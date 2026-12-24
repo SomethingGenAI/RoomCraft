@@ -16,21 +16,28 @@ import boto3
 from .config import get_settings
 from .llm_tiers import TIERS_PATH, TierFile, load_tiers
 
-# Only regular on-demand tokens. Exclude long context, caching and batch rates.
+# Standard context only. Automatic GPT cache writes use the 30-minute rate.
 _USAGE = re.compile(
-    r"_(input|output)(?:_tokens(_global)?_standard|TokenCount(_Global)?)-Units$", re.I
+    r"_(input|output)(?:_tokens(?:_global)?_standard|TokenCount(?:_Global)?)-Units$", re.I
+)
+_CACHE_USAGE = re.compile(
+    r"_cache_(read_tokens|write_tokens_30m)(?:_global)?_standard-Units$", re.I
 )
 
 
-def token_prices(products: list[dict[str, Any]], route: str) -> tuple[Decimal, Decimal]:
+def token_prices(
+    products: list[dict[str, Any]], route: str, *, cache: bool = False
+) -> tuple[Decimal, Decimal]:
     """USD per million tokens for exactly one region and inference route."""
-    found: dict[str, list[Decimal]] = {"input": [], "output": []}
+    pattern = _CACHE_USAGE if cache else _USAGE
+    first, second = ("read_tokens", "write_tokens_30m") if cache else ("input", "output")
+    found: dict[str, list[Decimal]] = {first: [], second: []}
     for product in products:
         attributes = product["product"]["attributes"]
         if attributes.get("feature") != "On-demand Inference":
             continue
-        match = _USAGE.search(attributes.get("usagetype", ""))
-        if not match or bool(match[2] or match[3]) != (route == "global"):
+        match = pattern.search(attributes.get("usagetype", ""))
+        if not match or ("_global" in match[0].lower()) != (route == "global"):
             continue
         for term in product["terms"].get("OnDemand", {}).values():
             for dimension in term["priceDimensions"].values():
@@ -38,8 +45,8 @@ def token_prices(products: list[dict[str, Any]], route: str) -> tuple[Decimal, D
                     raise ValueError(f"unexpected price unit {dimension['unit']!r}")
                 found[match[1].lower()].append(Decimal(dimension["pricePerUnit"]["USD"]))
     if any(len(values) != 1 for values in found.values()):
-        raise ValueError(f"expected one {route} input and output price, got {found}")
-    return found["input"][0], found["output"][0]
+        raise ValueError(f"expected one {route} {first} and {second} price, got {found}")
+    return found[first][0], found[second][0]
 
 
 def refreshed(region: str) -> TierFile:
@@ -59,6 +66,9 @@ def refreshed(region: str) -> TierFile:
             )
             products = [json.loads(item) for page in pages for item in page["PriceList"]]
             incoming, outgoing = token_prices(products, model["route"])
+            if "usd_per_mtok_cache_write" in model:
+                read, write = token_prices(products, model["route"], cache=True)
+                model.update(usd_per_mtok_cache_read=read, usd_per_mtok_cache_write=write)
             model.update(
                 usd_per_mtok_input=incoming, usd_per_mtok_output=outgoing, price_fetched=today
             )

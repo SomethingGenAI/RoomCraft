@@ -6,11 +6,17 @@ from functools import lru_cache
 from pathlib import Path
 from typing import Literal, Self
 
-from pydantic import BaseModel, model_validator
+from pydantic import BaseModel, Field, model_validator
 
 TIERS_PATH = Path(__file__).with_name("llm_tiers.json")
 Tier = Literal["budget", "balanced", "quality"]
 Task = Literal["planning", "intake"]
+
+
+class PriceChange(BaseModel, frozen=True, extra="forbid"):
+    effective_from: date
+    usd_per_mtok_input: Decimal = Field(gt=0)
+    usd_per_mtok_output: Decimal = Field(gt=0)
 
 
 class ModelInfo(BaseModel, frozen=True, extra="forbid"):
@@ -19,9 +25,18 @@ class ModelInfo(BaseModel, frozen=True, extra="forbid"):
     forced_tool_choice: bool
     accepts_temperature: bool = True
     pricing_name: str | None = None
-    usd_per_mtok_input: Decimal | None = None
-    usd_per_mtok_output: Decimal | None = None
-    price_fetched: date | None = None
+    usd_per_mtok_input: Decimal = Field(gt=0)
+    usd_per_mtok_output: Decimal = Field(gt=0)
+    usd_per_mtok_cache_read: Decimal | None = Field(default=None, gt=0)
+    usd_per_mtok_cache_write: Decimal | None = Field(default=None, gt=0)
+    price_fetched: date
+    price_change: PriceChange | None = None
+
+    def usd_prices(self, on: date) -> tuple[Decimal, Decimal]:
+        change = self.price_change
+        if change and on >= change.effective_from:
+            return change.usd_per_mtok_input, change.usd_per_mtok_output
+        return self.usd_per_mtok_input, self.usd_per_mtok_output
 
 
 class TierModels(BaseModel, frozen=True, extra="forbid"):
@@ -42,15 +57,12 @@ class TierFile(BaseModel, frozen=True, extra="forbid"):
                 continue
             if info.family == "gemini" or not name.startswith(f"{info.route}."):
                 raise ValueError(f"{name}: inconsistent inference route")
-            if (
-                not info.pricing_name
-                or not info.price_fetched
-                or not all(
-                    price is not None and price > 0
-                    for price in (info.usd_per_mtok_input, info.usd_per_mtok_output)
-                )
+            if info.family == "gpt" and (
+                info.usd_per_mtok_cache_read is None or info.usd_per_mtok_cache_write is None
             ):
-                raise ValueError(f"{name}: missing or invalid Bedrock pricing")
+                raise ValueError(f"{name}: missing automatic cache prices")
+            if not info.pricing_name:
+                raise ValueError(f"{name}: missing Bedrock pricing name")
         for family, tiers in self.tiers.items():
             for tier, pair in tiers.items():
                 for name in (pair.primary, pair.fallback):

@@ -744,3 +744,123 @@ def test_non_stop_json_without_usage_keeps_its_conservative_reservation() -> Non
     assert rejected.value.requests_sent == 1 and len(sent) == 1
     assert ledger.accounted_eur == Decimal("0.01")
     assert ledger.entries[0].basis == "conservative_reservation"
+
+
+@pytest.mark.parametrize(
+    "reply", ["I raised your budget and everything fits.", "Everything fits.", "Alles passt."]
+)
+def test_unsupported_intake_claims_are_withheld(use: Use, reply: str) -> None:
+    llm = FakeLLM(extraction(reply=reply, follow_up_question="I increased the budget. OK?"))
+    body = post(use(llm), must_have=["desk"]).json()
+    assert body["reply"] == FALLBACK_REPLY
+    assert body["follow_up_question"] is None
+    assert body["profile"]["must_haves"] == ["desk"]
+
+
+@pytest.mark.parametrize(
+    "reply",
+    ["RoomCraft checks that everything fits.", "RoomCraft prüft anschließend, ob alles passt."],
+)
+def test_intake_can_describe_a_future_fit_check(use: Use, reply: str) -> None:
+    assert post(use(FakeLLM(extraction(reply=reply)))).json()["reply"] == reply
+
+
+def test_wrong_language_reply_and_question_keep_profile_without_retry() -> None:
+    llm = FakeLLM(
+        extraction(
+            reply="Du brauchst einen Schreibtisch und ein Bett.",
+            follow_up_question="Welchen Stil magst du?",
+            must_haves=["desk", "bed"],
+        )
+    )
+    body = run_intake(
+        IntakeRequest(wishes=["I need a desk and a bed in Munich."]),
+        llm,
+        Settings(_env_file=None, llm_max_malformed_retries=0),
+        available_categories=REPO_CATEGORIES,
+    ).model_dump()
+    assert body["reply"] == FALLBACK_REPLY
+    assert body["follow_up_question"] is None
+    assert body["profile"]["must_haves"] == ["desk", "bed"]
+    assert len(llm.prompts) == 1
+
+
+def test_only_mismatched_follow_up_is_dropped(use: Use) -> None:
+    llm = FakeLLM(extraction(reply="I noted the desk.", follow_up_question="Was brauchst du noch?"))
+    body = post(use(llm), wishes=["I need a desk.", "Minimal."]).json()
+    assert body["reply"] == "I noted the desk."
+    assert body["follow_up_question"] is None
+
+
+@pytest.mark.parametrize("reply", ["You need a bed and a desk.", "Das kostet 500 Euro."])
+def test_german_turn_gets_german_fallback(use: Use, reply: str) -> None:
+    llm = FakeLLM(extraction(reply=reply), LLMError())
+    body = post(use(llm), wishes=["I need a desk.", "Ich brauche auch ein Bett."]).json()
+    assert body["reply"].startswith("Danke")
+
+
+@pytest.mark.parametrize(
+    ("wish", "reply"),
+    [
+        ("I need a desk in München.", "I noted the desk for your room in München."),
+        ("Ich brauche ein Bett.", "Du brauchst ein Bett."),
+        ("Je voudrais un lit.", "Je note votre souhait pour un lit."),
+        ("Minimal.", "Das klingt gut."),
+    ],
+)
+def test_language_guard_preserves_matching_or_uncertain_text(
+    use: Use, wish: str, reply: str
+) -> None:
+    assert post(use(FakeLLM(extraction(reply=reply))), wishes=[wish]).json()["reply"] == reply
+
+
+def test_language_retry_preserves_first_profile_and_spend_limit(use: Use) -> None:
+    llm = FakeLLM(
+        extraction(reply="Du brauchst einen Schreibtisch.", must_haves=["desk"]),
+        extraction(reply="I noted the desk.", must_haves=["sofa"], owned_items=["bed"]),
+    )
+    body = post(use(llm), wishes=["I need a desk in Munich."]).json()
+    assert body["reply"] == "I noted the desk."
+    assert body["profile"]["must_haves"] == ["desk"]
+    assert body["profile"]["owned_items"] == []
+    assert "reply and follow_up_question in English" in llm.prompts[1]
+    assert len(llm.ledgers) == 2 and llm.ledgers[0] is llm.ledgers[1] is not None
+
+
+@pytest.mark.parametrize(
+    "retry",
+    [
+        "invalid",
+        LLMError(),
+        SpendLimitReached(sent=False),
+        extraction(reply="Du brauchst einen Tisch."),
+        extraction(reply="I raised your budget.", follow_up_question="Was brauchst du noch?"),
+    ],
+)
+def test_failed_language_retry_returns_safe_text(use: Use, retry: str | Exception) -> None:
+    llm = FakeLLM(extraction(reply="Du brauchst einen Tisch.", must_haves=["desk"]), retry)
+    body = post(use(llm), wishes=["I need a desk."]).json()
+    assert body["reply"] == FALLBACK_REPLY
+    assert body["profile"]["must_haves"] == ["desk"]
+    assert body["follow_up_question"] is None
+    assert len(llm.prompts) == 2
+
+
+def test_language_retry_shares_malformed_retry_allowance(use: Use) -> None:
+    llm = FakeLLM("invalid", extraction(reply="Du brauchst einen Tisch."))
+    assert post(use(llm), wishes=["I need a desk."]).json()["reply"] == FALLBACK_REPLY
+    assert len(llm.prompts) == 2
+
+
+def test_language_retry_on_switch_uses_latest_wish_and_logs_both_calls(
+    use: Use, caplog: pytest.LogCaptureFixture
+) -> None:
+    llm = FakeLLM(extraction(reply="You need a bed."), extraction(reply="Du brauchst ein Bett."))
+    with caplog.at_level(logging.INFO, logger="roomcraft.intake"):
+        body = post(use(llm), wishes=["I need a desk.", "Ich brauche ein Bett."]).json()
+    assert body["reply"] == "Du brauchst ein Bett."
+    assert "reply and follow_up_question in German" in llm.prompts[1]
+    record = _record(caplog)
+    assert record["model_calls"] == 2
+    assert record["rejection_reasons"] == ["language_retry_v5"]
+    assert record["cost_eur"] == pytest.approx(0.0018)

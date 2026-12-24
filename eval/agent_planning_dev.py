@@ -197,8 +197,9 @@ def main() -> int:
         args.out.parent.mkdir(parents=True, exist_ok=True)
         payload = {
             "prompt": f"agent_system.v{settings.agent_prompt_version}",
+            "temperature": settings.llm_temperature if settings.llm_family == "gemini" else None,
             "family": settings.llm_family,
-            "tier": settings.llm_planning_tier or settings.llm_tier,
+            "tier": settings.tier_for("planning"),
             "plan_time_limit_s": settings.plan_time_limit_s,
             "model": client.models.primary,
             "fallback_model": client.models.fallback,

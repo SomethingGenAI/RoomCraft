@@ -1,5 +1,6 @@
 """All runtime settings come from environment variables or .env (see .env.example)."""
 
+from datetime import UTC, datetime
 from decimal import Decimal
 from functools import lru_cache
 from pathlib import Path
@@ -30,7 +31,9 @@ class Settings(BaseSettings):
     aws_bearer_token_bedrock: SecretStr | None = None
     aws_region: str = "eu-central-1"
     llm_family: str = "gemini"
-    llm_tier: Tier = "budget"
+    llm_tier: Tier = Field(
+        default_factory=lambda data: "balanced" if data.get("llm_family") == "claude" else "budget"
+    )
     llm_intake_tier: Tier | None = None
     llm_planning_tier: Tier | None = None
     llm_model: str = Field(default_factory=lambda: load_tiers().tiers["gemini"]["budget"].primary)
@@ -81,15 +84,22 @@ class Settings(BaseSettings):
     plan_recovery_round_candidates: list[Annotated[int, Field(ge=1, le=1000)]] | None = Field(
         default_factory=lambda: [200, 300, 300], min_length=3, max_length=3
     )
-    # Extra model calls when the reply does not match the schema (separate from HTTP retries).
+    # Extra calls for malformed JSON or a reply in the wrong language, separate from HTTP retries.
     llm_max_malformed_retries: int = 1
     llm_temperature: float = 0.2
     llm_max_output_tokens: int = Field(default=2048, gt=0, le=8192)
-    # Optional provider setting; leave unset to preserve the model's default.
-    llm_thinking_level: Literal["minimal", "low", "medium", "high"] | None = None
+    # Use the effort tested across all six Bedrock profiles. Preserve Gemini's SDK default.
+    llm_thinking_level: Literal["minimal", "low", "medium", "high"] | None = Field(
+        default_factory=lambda data: "low" if data.get("llm_family") in {"claude", "gpt"} else None
+    )
     # Bound the complete serialized generation input, including tools/history/system text.
-    llm_max_input_bytes: int = Field(default=32768, gt=0, le=131072)
-    # Legacy Gemini prices. Bedrock prices are per model in llm_tiers.json.
+    llm_max_input_bytes: int = Field(
+        # GPT tool turns carry opaque reasoning blocks that must survive the next call.
+        default_factory=lambda data: 49152 if data.get("llm_family") == "gpt" else 32768,
+        gt=0,
+        le=131072,
+    )
+    # Legacy Gemini overrides. All default generation prices live in llm_tiers.json.
     llm_price_input_eur_per_mtok: float | None = None
     llm_price_output_eur_per_mtok: float | None = None
     wish_intake_prompt_version: str = "v2"
@@ -110,11 +120,25 @@ class Settings(BaseSettings):
     # and is refused unless the app is password-protected.
     photo_display_mode: Literal["licensed_only", "classroom_demo"] = "licensed_only"
 
-    def models_for(self, task: Task) -> TierModels:
+    def tier_for(self, task: Task) -> Tier:
+        """Bedrock tiers can stay configured while Gemini uses its single registry entry."""
+        if self.llm_family == "gemini":
+            return "budget"
         tier = self.llm_intake_tier if task == "intake" else self.llm_planning_tier
-        return load_tiers().select(
-            self.llm_family, tier or self.llm_tier, self.llm_model, self.llm_fallback_model
+        return tier or self.llm_tier
+
+    def models_for(self, task: Task) -> TierModels:
+        pair = load_tiers().select(
+            self.llm_family, self.tier_for(task), self.llm_model, self.llm_fallback_model
         )
+        # An existing Gemini deployment without LLM_FAMILY must not acquire an
+        # extra paid attempt. Explicitly blank fallbacks disable it in any family.
+        legacy = "llm_family" not in self.model_fields_set
+        if not self.llm_fallback_model and (
+            legacy or "llm_fallback_model" in self.model_fields_set
+        ):
+            return TierModels(primary=pair.primary, fallback=None)
+        return pair
 
     @model_validator(mode="after")
     def _validate_model_choices(self) -> "Settings":
@@ -130,15 +154,13 @@ class Settings(BaseSettings):
         if self.llm_family == "gemini":
             incoming = self.llm_price_input_eur_per_mtok
             outgoing = self.llm_price_output_eur_per_mtok
-            if incoming is None or outgoing is None:
-                return None
-            return Decimal(str(incoming)), Decimal(str(outgoing))
+            if incoming is not None and outgoing is not None:
+                return Decimal(str(incoming)), Decimal(str(outgoing))
         rate = self.api_usd_to_eur
         if info is None or rate is None:
             return None
-        if info.usd_per_mtok_input is None or info.usd_per_mtok_output is None:
-            return None
-        return info.usd_per_mtok_input * rate, info.usd_per_mtok_output * rate
+        input_usd, output_usd = info.usd_prices(datetime.now(UTC).date())
+        return input_usd * rate, output_usd * rate
 
     @field_validator("embedding_dimensions")
     @classmethod

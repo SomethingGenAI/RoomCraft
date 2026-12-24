@@ -111,25 +111,75 @@ resets the database.
 | `data/catalogue/` | Source records, media manifests, portable vectors and dated development evidence |
 | `catalog/`, `eval/` | Legacy catalogue placeholder and separate development/evaluation scripts; final evaluation remains pending |
 
-**Settings.** Defaults live in `api/src/roomcraft_api/config.py`. To override one, copy
-`.env.example` to `.env` and edit it. Never commit `.env`. Gemini remains the default
-for generation and always handles embeddings, which require `GEMINI_API_KEY`.
+### Switching text models
 
-**Optional Bedrock text generation (ROO-158).** Set `AWS_BEARER_TOKEN_BEDROCK` privately.
-With the existing spend limits and `API_USD_TO_EUR` configured, try read-only discovery first.
+Copy [`.env.example`](.env.example) to `.env` for a new setup. Configure credentials once.
+**Change only `LLM_FAMILY` and restart the API** to switch text generation.
 
-```sh
-LLM_FAMILY=claude LLM_PLANNING_TIER=budget LLM_INTAKE_TIER=balanced uv run python -m roomcraft_api.check_llm
-```
+| `LLM_FAMILY` | Text provider | Key for text generation |
+| --- | --- | --- |
+| `claude` | Amazon Bedrock, EU | `AWS_BEARER_TOKEN_BEDROCK` |
+| `gpt` | Amazon Bedrock, global | `AWS_BEARER_TOKEN_BEDROCK` |
+| `gemini` (current default) | Google, 3.8 Flash | `GEMINI_API_KEY` |
 
-Use the same settings when launching the API. `LLM_TIER` defaults to `budget` and applies
-unless overridden for a task. Claude also supports `balanced` and `quality`. Explicit
-model IDs take precedence within their family. Existing Gemini prices stay with Gemini.
-Review the per-attempt reserve for both selected models before sending paid requests.
-The [registry](api/src/roomcraft_api/llm_tiers.json) records routes and prices for
-`eu-central-1`. Preview a refresh with `uv run python -m roomcraft_api.llm_prices`
-using AWS Pricing credentials. Add `--write` to update the file. Discovery alone
-does not confirm that an account can invoke a model.
+Live catalogue embeddings still use `GEMINI_API_KEY` with every text provider.
+`uv run python -m roomcraft_api.check_llm` lists text and embedding availability
+without sending prompts. The old draft setting `LLM_PROVIDER` has no effect.
+
+**Bedrock tiers.** The example sets `LLM_TIER=balanced`. Changing only the family
+selects Sonnet for Claude or Terra for GPT, for both intake and planning.
+Without a tier setting, Claude defaults to Sonnet and GPT to Luna. Explicit
+`LLM_INTAKE_TIER` and `LLM_PLANNING_TIER` override the shared tier for each task.
+Arrows show connection fallbacks.
+
+| Family | `budget` | `balanced` | `quality` |
+| --- | --- | --- | --- |
+| Claude 5.5 | Haiku → Sonnet | Sonnet → Haiku | Opus → Sonnet |
+| GPT-5.6 | Luna → Terra | Terra → Luna | Sol → Terra |
+
+Bedrock defaults to `LLM_THINKING_LEVEL=low`, the effort tested on all six
+profiles. They reject temperature, so the adapter omits it. Gemini keeps its
+existing thinking and temperature settings.
+
+With `LLM_FAMILY=gemini`, Gemini ignores Bedrock tiers and uses 3.8 Flash →
+3.1 Flash-Lite. Legacy setups with neither `LLM_FAMILY` nor a fallback configured
+still use Gemini without a fallback.
+
+The [model registry](api/src/roomcraft_api/llm_tiers.json) defines the model IDs
+and USD prices per million tokens. Explicit `LLM_MODEL` and `LLM_FALLBACK_MODEL`
+IDs override both tasks within their family. Set `LLM_FALLBACK_MODEL=` to disable fallback.
+Shell variables override `.env.local`, which overrides `.env`.
+
+The default `LLM_MAX_INPUT_BYTES` is 49,152 for GPT and 32,768 for Gemini and
+Claude. An explicit value applies to every family. If GPT stops at `input_limit`
+after a tool call, check whether an older setting still pins the limit to 32,768.
+The [development comparison](eval/results/roo-158-2026-12-24/README.md) covers
+the larger GPT histories and shows which cases were replayed.
+
+**Before live planning**, set two values once for the run.
+
+| Setting | What to enter |
+| --- | --- |
+| `API_USD_TO_EUR` | Euros per US dollar for all generation and embeddings. Keep the rate fixed for comparable runs. |
+| `LLM_ATTEMPT_RESERVE_EUR` | A conservative estimate in euros for one call at the input and output limits, including thinking. Allow for the fallback too. Bedrock automatically raises the reserve for a more expensive model. |
+
+[K6](docs/proposal.md#L88) targets €0.50 per plan. The app applies
+`SESSION_SPEND_CAP_EUR` separately to each intake or planning request. Retries,
+fallbacks and embeddings within a plan share that request's allowance. Before each
+call the app checks that the reserve fits. It then replaces the reserve with the
+estimated usage cost when both usage and prices are available. Otherwise it keeps
+the reserve. See [cost accounting](docs/api-cost-accounting.md).
+
+For Sol, a timeout without usage can leave too little of the €0.50 cap to
+try Terra. At 0.97 EUR/USD and 49,152 input bytes, the two reservations total
+€0.501 with 2,048 output tokens. Setting `LLM_MAX_OUTPUT_TOKENS=1024` reduces
+that total to €0.459, with less space for long answers.
+
+Preview Bedrock prices for `eu-central-1` with `uv run python -m roomcraft_api.llm_prices`
+using AWS Pricing credentials. Add `--write` to refresh only the Bedrock entries.
+Update [Google's standard text rates](https://aistudio.google.com/docs/pricing) in
+the registry directly. Existing Gemini setups that set both `LLM_PRICE_INPUT_EUR_PER_MTOK`
+and `LLM_PRICE_OUTPUT_EUR_PER_MTOK` still use that pair for Gemini calls.
 
 **Hosted database (Neon).** Only for the demo deployment, not for development: Neon project
 `snowy-tooth-66999814`, branch `production`, declared in `neon.ts`. The deployment gets its

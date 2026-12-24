@@ -30,6 +30,8 @@ class LLMResult:
     # Requests sent for this answer: busy retries and the fallback included. Only the answering
     # request reports usage, so the tokens above cover it alone when this is more than 1.
     requests: int = 1
+    cached_tokens: int = 0
+    cache_write_tokens: int = 0
 
 
 class LLMError(Exception):
@@ -112,6 +114,8 @@ class ProviderJsonLLM:
             model=result.model,  # the fallback model when it answered
             latency_ms=round(result.latency_s * 1000),
             prompt_tokens=usage.prompt_tokens or None,
+            cached_tokens=usage.cached_tokens,
+            cache_write_tokens=usage.cache_write_tokens,
             output_tokens=output or None,
             requests=len(result.failed_attempts) + 1,
         )
@@ -125,7 +129,12 @@ def cost_eur(result: LLMResult, settings: Settings) -> float | None:
     """API cost from token counts and configured prices; None when anything is unknown."""
     if result.prompt_tokens is None or result.output_tokens is None:
         return None
-    usage = Usage(prompt_tokens=result.prompt_tokens, output_tokens=result.output_tokens)
+    usage = Usage(
+        prompt_tokens=result.prompt_tokens,
+        output_tokens=result.output_tokens,
+        cached_tokens=result.cached_tokens,
+        cache_write_tokens=result.cache_write_tokens,
+    )
     cost = attempt_cost_eur(usage, settings, result.model)
     return float(cost) if cost is not None else None
 

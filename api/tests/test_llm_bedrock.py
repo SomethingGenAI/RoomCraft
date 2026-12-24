@@ -80,6 +80,7 @@ def make(
     monkeypatch.setattr(llm_bedrock, "bedrock_sdk_client", lambda *a, **k: runtime)
     values = {
         "llm_family": "claude",
+        "llm_tier": "budget",
         "aws_bearer_token_bedrock": "test-token",
         "llm_max_retries": 1,
         **settings,
@@ -89,11 +90,11 @@ def make(
 
 
 def test_factory_uses_the_requested_task() -> None:
-    settings = Settings(_env_file=None, llm_family="claude", llm_intake_tier="balanced")
+    settings = Settings(_env_file=None, llm_family="claude", llm_intake_tier="budget")
     client = make_llm_client(settings, task="intake")
     assert isinstance(client, BedrockClient)
-    assert client.models_in_order() == [SONNET, HAIKU]
-    assert make_llm_client(settings).models_in_order() == [HAIKU, SONNET]
+    assert client.models_in_order() == [HAIKU, SONNET]
+    assert make_llm_client(settings).models_in_order() == [SONNET, HAIKU]
 
 
 def test_plain_prompt_is_one_user_turn_and_output_is_capped(
@@ -126,16 +127,30 @@ def test_json_schema_and_thinking_level_map_to_output_config(
 
 
 @pytest.mark.parametrize(
-    ("tier", "model", "choice"), [("budget", HAIKU, "any"), ("balanced", SONNET, "auto")]
+    ("family", "tier", "model", "choice"),
+    [
+        ("claude", "budget", HAIKU, "any"),
+        ("claude", "balanced", SONNET, "auto"),
+        ("claude", "quality", "eu.anthropic.claude-opus-5-5", "auto"),
+        ("gpt", "budget", LUNA, "any"),
+        ("gpt", "balanced", TERRA, "any"),
+        ("gpt", "quality", "global.openai.gpt-5.6-sol", "any"),
+    ],
 )
 def test_forced_tools_use_any_only_where_the_model_accepts_it(
-    monkeypatch: pytest.MonkeyPatch, tier: str, model: str, choice: str
+    monkeypatch: pytest.MonkeyPatch, family: str, tier: str, model: str, choice: str
 ) -> None:
     call = {"toolUse": {"toolUseId": "t1", "name": "pick", "input": {"item": "desk"}}}
-    client, runtime = make(monkeypatch, {model: [answer(call, stop="tool_use")]}, llm_tier=tier)
-    config = GenerationConfig(system="Use tools.", tools=(TOOL,), force_tools=("pick",))
+    client, runtime = make(
+        monkeypatch, {model: [answer(call, stop="tool_use")]}, llm_family=family, llm_tier=tier
+    )
+    config = GenerationConfig(
+        system="Use tools.", tools=(TOOL,), force_tools=("pick",), temperature=0.2
+    )
     result = client.generate([Message(role="user", text="go")], purpose="agent", config=config)
     sent = runtime.sent[0]
+    assert sent["outputConfig"]["effort"] == "low"
+    assert "temperature" not in sent["inferenceConfig"]
     assert sent["system"] == [{"text": "Use tools."}]
     assert sent["toolConfig"]["toolChoice"] == {choice: {}}
     assert sent["toolConfig"]["tools"][0]["toolSpec"]["inputSchema"] == {"json": TOOL.parameters}
@@ -184,7 +199,7 @@ def test_history_resends_the_model_turn_unchanged_with_tool_results(
         ("max_tokens", "MAX_TOKENS"),
         ("guardrail_intervened", "SAFETY"),
         ("content_filtered", "SAFETY"),
-        ("something_new", "something_new"),
+        ("something_new", "INCOMPLETE"),
     ],
 )
 def test_stop_reasons_are_normalised(
@@ -312,7 +327,7 @@ def test_planning_route_builds_a_bedrock_client_when_selected() -> None:
     )
     request = Request({"type": "http", "app": FastAPI()})
     client = planning_routes.get_plan_client(request, settings)
-    assert isinstance(client, BedrockClient) and client.models.primary == HAIKU
+    assert isinstance(client, BedrockClient) and client.models.primary == SONNET
     client.close()
 
 
@@ -408,6 +423,8 @@ def test_attempt_cost_and_cap_follow_actual_model(monkeypatch: pytest.MonkeyPatc
         {SONNET: [client_error("ThrottlingException", 429)], HAIKU: [answer({"text": "{}"})]},
         llm_tier="balanced",
         llm_max_retries=0,
+        llm_max_input_bytes=4096,
+        llm_max_output_tokens=512,
         api_usd_to_eur="0.5",
         llm_attempt_reserve_eur="0.01",
         session_spend_cap_eur=0.02,
@@ -436,7 +453,7 @@ def test_discovery_separates_embeddings_and_task_models(
     from roomcraft_api import check_llm
     from roomcraft_api.llm_gemini import GeminiClient
 
-    settings = Settings(_env_file=None, llm_family="claude", llm_intake_tier="balanced")
+    settings = Settings(_env_file=None, llm_family="claude", llm_planning_tier="budget")
     monkeypatch.setattr(check_llm, "get_settings", lambda: settings)
     monkeypatch.setattr(BedrockClient, "available_models", lambda self: {HAIKU})
     monkeypatch.setattr(GeminiClient, "available_models", lambda self: {settings.embedding_model})
@@ -445,6 +462,22 @@ def test_discovery_separates_embeddings_and_task_models(
         f"{HAIKU}: available",
         f"{SONNET}: NOT available",
         f"{settings.embedding_model}: available",
+    ]
+
+
+def test_missing_embedding_key_does_not_hide_bedrock_discovery(
+    monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    from roomcraft_api import check_llm
+
+    settings = Settings(_env_file=None, llm_family="gpt", gemini_api_key=None)
+    monkeypatch.setattr(check_llm, "get_settings", lambda: settings)
+    monkeypatch.setattr(BedrockClient, "available_models", lambda self: {LUNA, TERRA})
+    assert check_llm.main() == 1
+    assert capsys.readouterr().out.splitlines() == [
+        f"{LUNA}: available",
+        f"{TERRA}: available",
+        f"{settings.embedding_model}: GEMINI_API_KEY is not set (see .env.example).",
     ]
 
 
@@ -503,3 +536,96 @@ def test_rejected_tool_is_never_executed(monkeypatch: pytest.MonkeyPatch) -> Non
     client, _ = make(monkeypatch, {HAIKU: [answer(tool, stop="tool_use")]}, agent_max_steps=1)
     result = run_agent_round(client, ToolDispatcher(TurnState()), "test", settings=client.settings)
     assert not result.complete and result.rejections == ["tool_not_authorized"]
+
+
+@pytest.mark.parametrize(
+    ("family", "first", "backup"), [("gpt", LUNA, TERRA), ("claude", HAIKU, SONNET)]
+)
+def test_pricier_fallback_requires_its_own_reservation(
+    monkeypatch: pytest.MonkeyPatch, family: str, first: str, backup: str
+) -> None:
+    from roomcraft_api.llm_client import LLMSpendLimitError
+
+    # The first attempt retains 0.04. A second 0.04 would fit but the fallback
+    # can cost more at the configured input and output limits.
+    client, runtime = make(
+        monkeypatch,
+        {
+            first: [client_error("ModelTimeoutException", 408)],
+            backup: [answer({"text": "unexpected"})],
+        },
+        llm_family=family,
+        llm_attempt_reserve_eur="0.04",
+        session_spend_cap_eur=0.08,
+        api_usd_to_eur="0.97",
+    )
+    ledger = plan_cost_ledger(client.settings)
+    with pytest.raises(LLMSpendLimitError) as error:
+        client.generate("desk", purpose="agent", ledger=ledger)
+    assert error.value.requests_sent == 1 and ledger.accounted_eur == Decimal("0.04")
+    assert [r["modelId"] for r in runtime.sent] == [first]
+
+
+def test_gpt_history_default_and_explicit_limit(monkeypatch: pytest.MonkeyPatch) -> None:
+    history = "x" * 36767
+    client, runtime = make(monkeypatch, {LUNA: [answer({"text": "ok"})]}, llm_family="gpt")
+    client.generate(history, purpose="agent")
+    assert len(runtime.sent) == 1
+    assert client.settings.llm_max_input_bytes == 49152
+    for family in ("gemini", "claude"):
+        assert Settings(_env_file=None, llm_family=family).llm_max_input_bytes == 32768
+    limited, runtime = make(monkeypatch, {}, llm_family="gpt", llm_max_input_bytes=32768)
+    with pytest.raises(LLMRequestError, match="LLM_MAX_INPUT_BYTES"):
+        limited.generate(history, purpose="agent")
+    assert not runtime.sent
+
+
+def test_gpt_cache_charges_match_intake_and_ledger(monkeypatch: pytest.MonkeyPatch) -> None:
+    from roomcraft_api.llm import ProviderJsonLLM, cost_eur
+
+    response = answer({"text": "{}"})
+    response["usage"].update(cacheWriteInputTokens=200, cacheReadInputTokens=300, totalTokens=620)
+    client, _ = make(
+        monkeypatch,
+        {TERRA: [response]},
+        llm_family="gpt",
+        llm_tier="balanced",
+        api_usd_to_eur="0.5",
+        llm_attempt_reserve_eur="0.01",
+    )
+    ledger = plan_cost_ledger(client.settings)
+    result = ProviderJsonLLM(client.settings, client).generate_json(
+        "wish", {"type": "object"}, ledger=ledger
+    )
+    # (100 * 2 + 200 * 2.50 + 300 * 0.20 + 20 * 12) * 0.5 / 1M
+    assert ledger.accounted_eur == Decimal("0.0005")
+    assert cost_eur(result, client.settings) == 0.0005
+    assert result.prompt_tokens == 600
+    assert client._attempt_bound(TERRA) == Decimal("0.073728")
+
+
+def test_converse_respects_forced_tool_subset() -> None:
+    other = ToolSpec("other", "Another tool", TOOL.parameters)
+    config = GenerationConfig(tools=(TOOL, other), force_tools=("pick",))
+    request = llm_bedrock.converse_request("go", config, Settings(_env_file=None))
+    assert [tool["toolSpec"]["name"] for tool in request["toolConfig"]["tools"]] == ["pick"]
+
+
+def test_schema_conversion_preserves_property_names_that_are_keywords() -> None:
+    schema = {"type": "object", "properties": {"maximum": {"type": "number", "minimum": 0}}}
+    assert llm_bedrock.closed_schema(schema) == {
+        "type": "object",
+        "properties": {"maximum": {"type": "number"}},
+        "additionalProperties": False,
+    }
+
+
+@pytest.mark.parametrize("reason", [[], {}, "STOP"])
+def test_invalid_stop_reason_cannot_release_an_answer(
+    monkeypatch: pytest.MonkeyPatch, reason: object
+) -> None:
+    response = answer({"text": "ok"})
+    response["stopReason"] = reason
+    client, _ = make(monkeypatch, {HAIKU: [response]})
+    result = client.generate("test", purpose="agent")
+    assert result.finish_reason == "INCOMPLETE" and result.assistant_message is None

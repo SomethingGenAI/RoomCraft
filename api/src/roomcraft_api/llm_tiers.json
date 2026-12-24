@@ -33,12 +33,23 @@
     "gemini-3.8-flash": {
       "family": "gemini",
       "route": "google",
-      "forced_tool_choice": true
+      "forced_tool_choice": true,
+      "usd_per_mtok_input": "0.75",
+      "usd_per_mtok_output": "3.75",
+      "price_fetched": "2026-12-24",
+      "price_change": {
+        "effective_from": "2027-01-01",
+        "usd_per_mtok_input": "1.50",
+        "usd_per_mtok_output": "7.50"
+      }
     },
     "gemini-3.1-flash-lite": {
       "family": "gemini",
       "route": "google",
-      "forced_tool_choice": true
+      "forced_tool_choice": true,
+      "usd_per_mtok_input": "0.25",
+      "usd_per_mtok_output": "1.50",
+      "price_fetched": "2026-12-24"
     },
     "global.openai.gpt-5.6-luna": {
       "family": "gpt",
@@ -48,7 +59,9 @@
       "accepts_temperature": false,
       "usd_per_mtok_input": "0.2000000000",
       "usd_per_mtok_output": "1.2000000000",
-      "price_fetched": "2026-12-22"
+      "usd_per_mtok_cache_read": "0.02",
+      "usd_per_mtok_cache_write": "0.25",
+      "price_fetched": "2026-12-24"
     },
     "global.openai.gpt-5.6-terra": {
       "family": "gpt",
@@ -58,7 +71,9 @@
       "accepts_temperature": false,
       "usd_per_mtok_input": "2.0000000000",
       "usd_per_mtok_output": "12.0000000000",
-      "price_fetched": "2026-12-22"
+      "usd_per_mtok_cache_read": "0.20",
+      "usd_per_mtok_cache_write": "2.50",
+      "price_fetched": "2026-12-24"
     },
     "global.openai.gpt-5.6-sol": {
       "family": "gpt",
@@ -68,14 +83,16 @@
       "accepts_temperature": false,
       "usd_per_mtok_input": "5.0000000000",
       "usd_per_mtok_output": "30.0000000000",
-      "price_fetched": "2026-12-22"
+      "usd_per_mtok_cache_read": "0.50",
+      "usd_per_mtok_cache_write": "6.25",
+      "price_fetched": "2026-12-24"
     }
   },
   "tiers": {
     "gemini": {
       "budget": {
         "primary": "gemini-3.8-flash",
-        "fallback": null
+        "fallback": "gemini-3.1-flash-lite"
       }
     },
     "claude": {

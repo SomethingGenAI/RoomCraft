@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+from decimal import Decimal
 from threading import Lock
 from typing import Any, Literal
 
@@ -20,7 +21,7 @@ from pydantic import BaseModel, Field, NonNegativeInt, ValidationError
 from pydantic_core import to_jsonable_python
 
 from .config import Settings
-from .llm_client import LLMClient, LLMConfigError, PreparedRequest
+from .llm_client import LLMClient, LLMConfigError, PreparedRequest, attempt_cost_eur
 from .llm_messages import Contents, GenerationConfig, Message, ToolCall, Usage
 from .llm_tiers import load_tiers
 
@@ -60,6 +61,7 @@ class _TokenCounts(BaseModel, strict=True):
     inputTokens: NonNegativeInt
     outputTokens: NonNegativeInt
     cacheReadInputTokens: NonNegativeInt = 0
+    cacheWriteInputTokens: NonNegativeInt = 0
 
 
 class _ToolUse(BaseModel, strict=True):
@@ -73,8 +75,11 @@ def _usage(value: object) -> Usage:
         counts = _TokenCounts.model_validate(value)
     except ValidationError:
         return Usage()  # Incomplete billing information keeps the full reservation.
+    # Converse reports uncached input separately from both cache counters.
+    cached = counts.cacheReadInputTokens + counts.cacheWriteInputTokens
     return Usage(
-        prompt_tokens=counts.inputTokens,
+        prompt_tokens=counts.inputTokens + cached,
+        cache_write_tokens=counts.cacheWriteInputTokens,
         cached_tokens=counts.cacheReadInputTokens,
         output_tokens=counts.outputTokens,
     )
@@ -137,12 +142,17 @@ def closed_schema(schema: object) -> object:
         return [closed_schema(item) for item in schema]
     if not isinstance(schema, dict):
         return schema
-    closed = {
-        key: closed_schema(value)
-        for key, value in schema.items()
-        if key not in _UNSUPPORTED_SCHEMA_KEYS
-        and not (key == "minItems" and isinstance(value, int) and value > 1)
-    }
+    closed = {}
+    for key, value in schema.items():
+        if key in _UNSUPPORTED_SCHEMA_KEYS:
+            continue
+        if key == "minItems" and isinstance(value, int) and value > 1:
+            continue
+        # These dictionaries contain user-defined names, not schema keywords.
+        if key in {"properties", "$defs"} and isinstance(value, dict):
+            closed[key] = {name: closed_schema(child) for name, child in value.items()}
+        else:
+            closed[key] = closed_schema(value)
     if closed.get("type") == "object" or "properties" in closed:
         closed["additionalProperties"] = False
     return closed
@@ -170,6 +180,8 @@ def converse_request(
     }
     if config.system:
         request["system"] = [{"text": config.system}]
+    if config.force_tools and not set(config.force_tools).issubset(t.name for t in config.tools):
+        raise LLMConfigError("Forced tools must have declarations")
     if config.tools:
         request["toolConfig"] = {
             "tools": [
@@ -181,6 +193,7 @@ def converse_request(
                     }
                 }
                 for tool in config.tools
+                if not config.force_tools or tool.name in config.force_tools
             ]
         }
     output: dict[str, Any] = {}
@@ -240,6 +253,23 @@ class BedrockClient(LLMClient[BedrockRequest]):
     def _ensure_ready(self) -> None:
         if error := self.configuration_error(self.settings):
             raise LLMConfigError(error)
+
+    def _attempt_bound(self, model: str) -> Decimal:
+        # A tier or fallback can be pricier than the model the operator budgeted for.
+        # Use the documented input byte ceiling as a conservative token estimate.
+        configured = super()._attempt_bound(model)
+        info = load_tiers().models[model]
+        limit = self.settings.llm_max_input_bytes
+        # Automatic caching can charge more for writes than ordinary input.
+        limits = Usage(
+            prompt_tokens=limit,
+            cache_write_tokens=limit if info.usd_per_mtok_cache_write else 0,
+            output_tokens=self.settings.llm_max_output_tokens,
+        )
+        estimate = attempt_cost_eur(limits, self.settings, model)
+        if estimate is None:
+            raise LLMConfigError("Bedrock needs model prices and API_USD_TO_EUR")
+        return max(configured, estimate)
 
     def available_models(self) -> set[str]:
         sdk = bedrock_sdk_client(self.settings, "bedrock", int(self.settings.llm_timeout_s))
@@ -302,7 +332,10 @@ class BedrockClient(LLMClient[BedrockRequest]):
         data = response if isinstance(response, dict) else {}
         usage = _usage(data.get("usage"))
         reason = data.get("stopReason")
-        finish = _STOP_REASONS.get(reason, reason)
+        # Only known Converse completion codes may become the neutral STOP signal.
+        finish = _STOP_REASONS.get(reason) if isinstance(reason, str) else None
+        if finish is None:
+            return None, "INCOMPLETE", usage
         output = data.get("output")
         raw = output.get("message") if isinstance(output, dict) else None
         if not isinstance(raw, dict) or raw.get("role") != "assistant":

@@ -1,5 +1,89 @@
 # Decisions
 
+## 24 December 2026 — Bedrock defaults ([ROO-158](https://linear.app/roomcraft/issue/ROO-158))
+
+When an operator selects Claude without specifying a tier or model, use Sonnet
+with Haiku as fallback for both tasks. Sonnet matched all 41 labelled intake
+fields and verified seven of eight ordinary planning cases in the
+[development comparison](../eval/results/roo-158-2026-12-24/README.md).
+This costs more per token than Haiku. Explicit overrides still win. GPT keeps
+Luna as its budget default. Use low effort on Bedrock unless explicitly
+configured, matching the six profiles tested. Gemini's defaults are unchanged.
+Switching the default family still requires the live comparison and team review.
+
+## 24 December 2026 — intake reply language ([ROO-158](https://linear.app/roomcraft/issue/ROO-158))
+
+Keep v2 for wish extraction. In the [language comparison](../eval/results/roo-158-2026-12-24/README.md#language-investigation-and-replay),
+each candidate lost labelled fields on at least one model when used alone.
+For a clear English/German reply mismatch, use v5 once for the text only if
+the existing validation retry allowance and spend ledger permit it. The latest
+recognizable wish determines the target. Keep the first validated profile and
+check the new reply and question before display. Fall back to a localized
+acknowledgement if correction fails and drop a mismatched question. The API
+continues to report the extraction version. The request log records
+`language_retry_v5` when correction is attempted. No provider or region change.
+
+## 24 December 2026 — Bedrock review ([ROO-158](https://linear.app/roomcraft/issue/ROO-158))
+
+The [dev comparison](../eval/results/roo-158-2026-12-24/README.md) found GPT tool histories
+that exceeded 32,768 bytes. Keep the complete history and use 49,152 bytes by default for
+GPT only. Explicit limits still win. Keep Gemini as the default family. The comparison
+used scripted Gemini responses and provides no live head-to-head result.
+
+GPT-5.6 reported automatic cache reads and writes separately from ordinary input.
+On 24 December the AWS Price List API for `AmazonBedrockFoundationModels` in
+`eu-central-1` returned global standard read/write prices of $0.02/$0.25 for Luna,
+$0.20/$2.50 for Terra and $0.50/$6.25 for Sol per million tokens (30-minute writes).
+Reserve at the write price and settle each counter at its own rate. Earlier GPT
+smoke estimates omit cache charges and should not be used for cost comparisons.
+
+Intake replaces common unsupported budget-change and fit statements in replies and
+discards affected follow-up questions. This narrow text filter cannot identify every
+paraphrase. The trusted budget and verification remain outside the model's control.
+
+## 24 December 2026 — generation prices and fallbacks ([ROO-158](https://linear.app/roomcraft/issue/ROO-158))
+
+All three families now use [one registry](../api/src/roomcraft_api/llm_tiers.json).
+Final compatibility review restored the legacy rule. With `LLM_FAMILY` and
+`LLM_FALLBACK_MODEL` both absent, Gemini has no fallback. Explicitly selecting
+`LLM_FAMILY=gemini` opts into Flash-Lite. An empty `LLM_FALLBACK_MODEL` disables
+fallback for every family. This avoids a second paid call on legacy timeouts.
+Existing paired Gemini EUR overrides still take precedence for Gemini only.
+
+The [Google price list](https://aistudio.google.com/docs/pricing) checked on 24 December
+lists standard text input/output per million tokens at $0.75/$3.75 for Flash 3.8,
+rising to $1.50/$7.50 on 1 January 2027, and $0.25/$1.50 for Flash-Lite 3.1.
+The live estimate uses the UTC date and the configured USD-to-EUR rate. The offline
+baseline retains its own dated pricing and expiry check.
+
+## 24 December 2026 — switching text providers ([ROO-158](https://linear.app/roomcraft/issue/ROO-158))
+
+After credentials and spending controls are set, changing `LLM_FAMILY` and restarting
+the API switches generation. Claude and GPT use Bedrock tiers. Gemini uses its existing
+Flash configuration regardless of saved Bedrock tiers. Development reports use the
+selected registry tier. Gemini remains the default pending the dev comparison and team
+review. Catalogue embeddings still use Google independently of text generation.
+
+[Paired Converse checks](../eval/results/bedrock-temperature-2026-12-24.json) in
+`eu-central-1` confirmed that all six configured Bedrock profiles rejected
+`temperature=0.2` on structured JSON requests with low effort. All six succeeded
+with only that field removed. Keep `accepts_temperature` false for these profiles.
+The checks did not measure the model's internal sampling temperature.
+
+## 23 December 2026 — GPT and Claude on Bedrock ([ROO-158](https://linear.app/roomcraft/issue/ROO-158))
+
+Implemented on the feature branch. Gemini remains the default pending a full dev
+comparison and team review. The [paid smoke runs](../eval/results/bedrock-smoke-2026-12-23/README.md)
+covered one synthetic planning case and one intake case. GPT-5.6 uses global profiles
+and Claude 5.5 uses EU profiles. Each family has three tiers. Nova remains deferred.
+
+Bedrock rejected Haiku 4.5 because the account lacks Anthropic use-case details.
+The budget fallbacks are now Sonnet for Haiku and Terra for Luna. Both cost more
+than the corresponding primary. An Opus call exceeded the local €0.04 reservation
+setting, although the test used a higher reserve. For each Bedrock model the shared
+loop now reserves at least the estimated price of the configured maximum input
+(one token per byte) and maximum output, subject to the same operation cap.
+
 ## 22 December 2026 — optional Bedrock text generation ([ROO-158](https://linear.app/roomcraft/issue/ROO-158))
 
 Implemented on the feature branch. Team review and a default decision are pending.
@@ -12,10 +96,9 @@ still owns retries, deadlines, cooldown and spend reservations. The answering mo
 price settles each successful attempt. Unknown usage keeps the reservation.
 Embeddings, agent tools, prompts and the solver and verification flow are unchanged.
 
-The four Claude profiles were listed in Frankfurt on 22 December. This confirms
+The four Claude profiles were listed in Frankfurt on 22 December. This confirmed
 discovery only. The AWS account check returned `NOT_AVAILABLE` for the Haiku 4.5
-agreement, so the budget fallback still needs a separate invocation check. GPT and Nova remain
-outside the active registry pending validation of their request options and access.
+agreement. At this stage GPT and Nova were outside the active registry.
 Changing the default requires a fresh comparison against Gemini on both development
 sets and team approval. The [test plan](roo-158-plan.md) describes the checks.
 

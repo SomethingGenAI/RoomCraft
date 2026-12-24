@@ -86,3 +86,5 @@ class Usage:
     output_tokens: int = 0
     thinking_tokens: int = 0
     tool_use_prompt_tokens: int = 0
+    # Cache reads and writes are subsets of prompt_tokens.
+    cache_write_tokens: int = 0

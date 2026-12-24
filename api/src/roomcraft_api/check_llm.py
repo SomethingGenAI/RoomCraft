@@ -17,18 +17,24 @@ def main() -> int:
             intake = settings.models_for("intake")
             names = dict.fromkeys(client.models_in_order() + [intake.primary, intake.fallback])
             listed = {name: name in available for name in names if name}
-        # Embedding calls stay on Gemini even when text generation uses Bedrock.
-        if settings.llm_family != "gemini":
-            with closing(GeminiClient(settings)) as gemini:
-                available = gemini.available_models()
-        listed[settings.embedding_model] = settings.embedding_model in available
     except LLMConfigError as error:
         print(error)
         return 1
     for model, found in listed.items():
         print(f"{model}: {'available' if found else 'NOT available'}")
+
+    # Embeddings still use Google. Report their setup separately from Bedrock text.
+    if settings.llm_family != "gemini":
+        try:
+            with closing(GeminiClient(settings)) as gemini:
+                available = gemini.available_models()
+        except LLMConfigError as error:
+            print(f"{settings.embedding_model}: {error}")
+            return 1
+    embedded = settings.embedding_model in available
+    print(f"{settings.embedding_model}: {'available' if embedded else 'NOT available'}")
     # Preserve the Gemini CLI's historical exit status for a missing fallback.
-    return int(settings.llm_family != "gemini" and not all(listed.values()))
+    return int(settings.llm_family != "gemini" and not (all(listed.values()) and embedded))
 
 
 if __name__ == "__main__":

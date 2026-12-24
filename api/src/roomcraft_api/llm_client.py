@@ -22,7 +22,7 @@ from typing import Any, Literal
 from .api_cost import ApiCostLimit, CostReservation, PlanCostLedger
 from .config import MIN_ATTEMPT_S, Settings, get_settings
 from .llm_messages import Contents, GenerationConfig, Message, Usage
-from .llm_tiers import Task
+from .llm_tiers import Task, load_tiers
 
 logger = logging.getLogger(__name__)
 
@@ -97,20 +97,37 @@ def plan_cost_ledger(settings: Settings) -> PlanCostLedger:
     )
 
 
-def attempt_cost_eur(usage: Usage, settings: Settings, model: str) -> Decimal | None:
+def attempt_cost_eur(usage: Usage, settings: Settings, model: str | None = None) -> Decimal | None:
     """Cost of one answered attempt from reported usage, or None when it is unknown.
 
     The provider sent no usage when every count is 0: that is unknown, not free. Thinking tokens are
-    billed as output; tool-use prompt tokens as input. Cached tokens are charged at the full
-    input price, which can only overestimate.
+    billed as output; tool-use prompt tokens as input. Automatic cache rates apply when available.
+    Otherwise reads use the full input price and unpriced writes retain the reservation.
     """
+    # Legacy Gemini callers omitted the model. Bedrock always needs the actual tier.
+    if model is None:
+        if settings.llm_family != "gemini":
+            return None
+        model = settings.models_for("planning").primary
     prices = settings.model_prices_eur(model)
     if prices is None or usage.prompt_tokens == 0:
         return None
     input_price, output_price = prices
     input_tokens = usage.prompt_tokens + usage.tool_use_prompt_tokens
     output_tokens = usage.output_tokens + usage.thinking_tokens
-    return (input_tokens * input_price + output_tokens * output_price) / 1_000_000
+    cost = input_tokens * input_price + output_tokens * output_price
+    if usage.cached_tokens or usage.cache_write_tokens:
+        model_info = load_tiers().models.get(model)
+        rate = settings.api_usd_to_eur
+        if model_info and model_info.usd_per_mtok_cache_read and rate:
+            cost += usage.cached_tokens * (model_info.usd_per_mtok_cache_read * rate - input_price)
+        if usage.cache_write_tokens:
+            if not model_info or not model_info.usd_per_mtok_cache_write or not rate:
+                return None
+            cost += usage.cache_write_tokens * (
+                model_info.usd_per_mtok_cache_write * rate - input_price
+            )
+    return cost / 1_000_000
 
 
 @dataclass(frozen=True)
@@ -259,13 +276,13 @@ class LLMClient[Payload](ABC):
         if prepared.timeout_s is not None:
             cap_s = min(cap_s, prepared.timeout_s)
         self._ensure_ready()  # missing credentials are a local LLMConfigError, not a rejection
-        bound = self._attempt_bound() if ledger is not None else None
         failed: list[Attempt] = []
         primary = model or self.models.primary
         models = self.models_in_order(model)
         if models[0] != primary:
             logger.info("llm_primary_cooling_down purpose=%s model=%s", purpose, primary)
         for model_id in models:
+            bound = self._attempt_bound(model_id) if ledger is not None else None
             for attempt in range(self.settings.llm_max_retries + 1):
                 if attempt and self._retry_delay_s:
                     delay = self._retry_delay_s * 2 ** (attempt - 1)
@@ -378,7 +395,7 @@ class LLMClient[Payload](ABC):
         """This client with every call charged to ``ledger``, e.g. for one planning request."""
         return LedgerBoundClient(self, ledger)
 
-    def _attempt_bound(self) -> Decimal:
+    def _attempt_bound(self, model: str) -> Decimal:
         bound = self.settings.llm_attempt_reserve_eur
         if bound is None:
             # Contract (docs/api-cost-accounting.md): a missing bound blocks paid calls.
