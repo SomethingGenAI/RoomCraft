@@ -1,5 +1,169 @@
 # Decisions
 
+## 25 December 2026 — Claude in the example configuration ([ROO-158](https://linear.app/roomcraft/issue/ROO-158))
+
+Following the [team decision](https://github.com/SomethingGenAI/RoomCraft/pull/102#issuecomment-8067151725),
+`.env.example` matches the production settings of `LLM_FAMILY=claude` and
+`LLM_TIER=balanced`. Intake and planning use Sonnet. Existing installations
+that omit `LLM_FAMILY` keep Gemini. Catalogue search still needs `GEMINI_API_KEY`
+for embeddings. A fresh live comparison with Gemini remains outstanding.
+
+## 25 December 2026 — Intake wording ([ROO-158](https://linear.app/roomcraft/issue/ROO-158))
+
+Remove the budget and fit phrase filter introduced on 24 December. It discarded
+valid refusals and questions such as “Have you changed your budget?” Keep the
+digit and language checks. The development evaluation still flags unsupported
+claims. Intake text cannot change the budget or verify a plan.
+
+## 24 December 2026 — Bedrock configuration and intake review ([ROO-158](https://linear.app/roomcraft/issue/ROO-158))
+
+Use `BEDROCK_REGION` (default `eu-central-1`) for model discovery, inference
+and the price region filter. [Vercel supplies the function's region](https://vercel.com/docs/environment-variables/reserved-environment-variables)
+in `AWS_REGION`, which may be outside the source regions for an EU profile.
+Reject unregistered `eu.` and `global.` overrides at startup. Existing Gemini
+aliases and known cross-family settings still work.
+
+Retry ambiguous connection failures and Bedrock model errors without an
+underlying status within the same deadline, retry count and spending cap.
+When a model error supplies a status, use it to distinguish a temporary
+failure from a rejection. Preserve the complete conversation when changing
+models. All six [live synthetic handoffs](../eval/results/roo-158-2026-12-24/README.md#live-fallback-after-a-tool-call)
+passed, including additional controls for signed reasoning.
+
+Before each generation attempt, keep the configured model order and check the
+remaining API allowance. If the first model's reservation no longer fits and
+the other configured model's does, skip to that model without counting a failed
+call or putting a healthy primary on cooldown. Log both model IDs and
+`reason=insufficient_reserve`. Otherwise the existing ledger blocks unaffordable
+calls. This applies to healthy requests and retries alike. The €0.50 default,
+actual usage settlement and independent furniture budget checks stay unchanged.
+
+Only an unrecognized single-word wish may inherit an earlier language.
+Leave longer unrecognized turns alone. The budget text check preserves
+direct refusals and budget-field instructions while still checking other
+claims in the same reply. These checks apply to every provider.
+
+## 24 December 2026 — Bedrock defaults ([ROO-158](https://linear.app/roomcraft/issue/ROO-158))
+
+When an operator selects Claude without specifying a tier or model, use Sonnet
+with Haiku as fallback for both tasks. Sonnet matched all 41 labelled intake
+fields and verified seven of eight ordinary planning cases in the
+[development comparison](../eval/results/roo-158-2026-12-24/README.md).
+This costs more per token than Haiku. Explicit overrides still win. GPT keeps
+Luna as its budget default. Use low effort on Bedrock unless explicitly
+configured, matching the six profiles tested. Gemini's defaults are unchanged.
+Switching the default family still requires the live comparison and team review.
+
+## 24 December 2026 — intake reply language ([ROO-158](https://linear.app/roomcraft/issue/ROO-158))
+
+Keep v2 for wish extraction. In the [language comparison](../eval/results/roo-158-2026-12-24/README.md#language-investigation-and-replay),
+each candidate lost labelled fields on at least one model when used alone.
+For a clear English/German reply mismatch, use v5 once for the text only if
+the existing validation retry allowance and spend ledger permit it. The latest
+recognizable wish determines the target. Keep the first validated profile and
+check the new reply and question before display. Fall back to a localized
+acknowledgement if correction fails and drop a mismatched question. The API
+continues to report the extraction version. The request log records
+`language_retry_v5` when correction is attempted. No provider or region change.
+
+## 24 December 2026 — Bedrock review ([ROO-158](https://linear.app/roomcraft/issue/ROO-158))
+
+The [dev comparison](../eval/results/roo-158-2026-12-24/README.md) found GPT tool histories
+that exceeded 32,768 bytes. Keep the complete history and use 49,152 bytes by default for
+GPT only. Explicit limits still win. Keep Gemini as the default family. The comparison
+used scripted Gemini responses and provides no live head-to-head result.
+
+GPT-5.6 reported automatic cache reads and writes separately from ordinary input.
+On 24 December the AWS Price List API for `AmazonBedrockFoundationModels` in
+`eu-central-1` returned global standard read/write prices of $0.02/$0.25 for Luna,
+$0.20/$2.50 for Terra and $0.50/$6.25 for Sol per million tokens (30-minute writes).
+Reserve at the write price and settle each counter at its own rate. Earlier GPT
+smoke estimates omit cache charges and should not be used for cost comparisons.
+
+Intake replaces common unsupported budget-change and fit statements in replies and
+discards affected follow-up questions. This narrow text filter cannot identify every
+paraphrase. The trusted budget and verification remain outside the model's control.
+
+## 24 December 2026 — generation prices and fallbacks ([ROO-158](https://linear.app/roomcraft/issue/ROO-158))
+
+All three families now use [one registry](../api/src/roomcraft_api/llm_tiers.json).
+Final compatibility review restored the legacy rule. With `LLM_FAMILY` and
+`LLM_FALLBACK_MODEL` both absent, Gemini has no fallback. Explicitly selecting
+`LLM_FAMILY=gemini` opts into Flash-Lite. An empty `LLM_FALLBACK_MODEL` disables
+fallback for every family. This avoids a second paid call on legacy timeouts.
+Existing paired Gemini EUR overrides still take precedence for Gemini only.
+
+The [Google price list](https://aistudio.google.com/docs/pricing) checked on 24 December
+lists standard text input/output per million tokens at $0.75/$3.75 for Flash 3.8,
+rising to $1.50/$7.50 on 1 January 2027, and $0.25/$1.50 for Flash-Lite 3.1.
+The live estimate uses the UTC date and the configured USD-to-EUR rate. The offline
+baseline retains its own dated pricing and expiry check.
+
+## 24 December 2026 — switching text providers ([ROO-158](https://linear.app/roomcraft/issue/ROO-158))
+
+After credentials and spending controls are set, changing `LLM_FAMILY` and restarting
+the API switches generation. Claude and GPT use Bedrock tiers. Gemini uses its existing
+Flash configuration regardless of saved Bedrock tiers. Development reports use the
+selected registry tier. Gemini remains the default pending the dev comparison and team
+review. Catalogue embeddings still use Google independently of text generation.
+
+[Paired Converse checks](../eval/results/bedrock-temperature-2026-12-24.json) in
+`eu-central-1` confirmed that all six configured Bedrock profiles rejected
+`temperature=0.2` on structured JSON requests with low effort. All six succeeded
+with only that field removed. Keep `accepts_temperature` false for these profiles.
+The checks did not measure the model's internal sampling temperature.
+
+## 23 December 2026 — GPT and Claude on Bedrock ([ROO-158](https://linear.app/roomcraft/issue/ROO-158))
+
+Implemented on the feature branch. Gemini remains the default pending a full dev
+comparison and team review. The [paid smoke runs](../eval/results/bedrock-smoke-2026-12-23/README.md)
+covered one synthetic planning case and one intake case. GPT-5.6 uses global profiles
+and Claude 5.5 uses EU profiles. Each family has three tiers. Nova remains deferred.
+
+Bedrock rejected Haiku 4.5 because the account lacks Anthropic use-case details.
+The budget fallbacks are now Sonnet for Haiku and Terra for Luna. Both cost more
+than the corresponding primary. An Opus call exceeded the local €0.04 reservation
+setting, although the test used a higher reserve. For each Bedrock model the shared
+loop now reserves at least the estimated price of the configured maximum input
+(one token per byte) and maximum output, subject to the same operation cap.
+
+## 22 December 2026 — optional Bedrock text generation ([ROO-158](https://linear.app/roomcraft/issue/ROO-158))
+
+Implemented on the feature branch. Team review and a default decision are pending.
+Proposed interface owners remain Akshat Tandon (A) and Ishani Budhwar (B).
+
+Gemini remains the default. Selecting the Claude family routes text generation through
+Bedrock Converse using an explicit API key. The draft's `LLM_PROVIDER` variable does
+not activate Bedrock. Intake and planning can use different tiers. The shared client
+still owns retries, deadlines, cooldown and spend reservations. The answering model's
+price settles each successful attempt. Unknown usage keeps the reservation.
+Embeddings, agent tools, prompts and the solver and verification flow are unchanged.
+
+The four Claude profiles were listed in Frankfurt on 22 December. This confirmed
+discovery only. The AWS account check returned `NOT_AVAILABLE` for the Haiku 4.5
+agreement. At this stage GPT and Nova were outside the active registry.
+Changing the default requires a fresh comparison against Gemini on both development
+sets and team approval. The [test plan](roo-158-plan.md) describes the checks.
+
+## 19 December 2026 — provider-neutral text generation ([ROO-157](https://linear.app/roomcraft/issue/ROO-157))
+
+Implemented on the feature branch. Proposed interface owners are Akshat Tandon (A)
+and Ishani Budhwar (B), pending review.
+
+The agent, intake and JSON tasks use the messages, tool calls and generation settings
+in `llm_messages.py`. In `llm_client.py`, `LLMClient` enforces deadlines, retries,
+fallback, cooldown and per-attempt accounting without importing a provider SDK.
+Application code uses `make_llm_client` from `llm_factory.py`. The factory builds
+`GeminiClient`, the only text provider in this change. Code that needs the concrete
+client now imports it from `llm_gemini.py`. That module translates SDK requests and
+responses, preserves signed turns and disables automatic tool execution.
+The dispatcher still validates all four tools.
+The orchestrator retains responsibility for solving and verifying each proposal.
+
+This refactor leaves prompts, model defaults, prices, embeddings and evaluation
+evidence unchanged. Any provider switch needs a separate dev-set comparison and
+team decision.
+
 ## 14 December 2026 — wall targeting and bed access ([ROO-150](https://linear.app/roomcraft/issue/ROO-150))
 
 On this branch, `against_wall` and `long_side_against_wall` accept an optional
@@ -858,6 +1022,7 @@ The product panel contains 16 explicit mock fixtures with copied reference image
 
 The AI Assistant is scripted preview UI: sample prompts, product attachments and dummy replies. Let AI choose tries two fixed mock products through code-based draft placement checks; no model decides geometry or budget. Product drops into a photo record only the selected source file and product choice, with an explicit unavailable-rendering message. Photo mapping and furnished-image generation remain backend work. Side by side shows the original photo beside the editable room; 3D remains inactive. (Since PR #40, 3D opens the 3D room view.)
 
+Furnish simplification (2026-12-01, Dennis feedback): remove the Furniture adjustment form, name/dimension editing, resize handles, Adjust, Preview, Sample reply, Mock collection and the visible Unverified draft footer from this studio. These removals do not change its unverified draft status or enable Review verification. Keep fixed-width rotation controls, pinning and minus/removal actions with new products in In plan. Confirm every removal inline, including mock products; keyboard minus follows Delete. Retain the full toolbar in photo views and add image-only zoom/pan/fit. The clickable Furnish 3D tab opens a placeholder, not a 3D renderer. Room-to-chat pointer transfers attach the saved furniture without committing the movement; native canvas image dragging is suppressed so the pointer gesture continues. Errors overlay the room without shifting the rotation controls.
 Furnish simplification (2026-12-01, Dennis feedback): remove the Furniture adjustment form, name/dimension editing, resize handles, Adjust, Preview, Sample reply, Mock collection and the visible Unverified draft footer from this studio. These removals do not change its unverified draft status or enable Review verification. Keep fixed-width rotation controls, pinning and minus/removal actions with new products in In plan. Confirm every removal inline, including mock products; keyboard minus follows Delete. Retain the full toolbar in photo views and add image-only zoom/pan/fit. The clickable Furnish 3D tab opens a placeholder, not a 3D renderer. (Since PR #40 it opens the 3D room view.) Room-to-chat pointer transfers attach the saved furniture without committing the movement; native canvas image dragging is suppressed so the pointer gesture continues. Errors overlay the room without shifting the rotation controls.
 ### Backend platform and exact checkout bytes (2 December 2026, Nam’s feedback goal)
 
@@ -924,6 +1089,15 @@ returns no proposal, recovery stops with the original timeout/search-limit outco
 it does not claim a proven substitution need. Invalid input and errors still stop. These code
 corrections do not establish human source validation, live integration or K2 results.
 
+Furnish pieces after a room change (2026-12-04, Ishani, follow-up to PR #15): opening the 17 m² example from the Plan page now clears the added Furnish pieces, as Create my room and Reset already did, so pieces from the previous room never land on the new one. Furnish edits are rejected only when they add a new draft problem; an edit that removes or moves pieces while an existing conflict remains is allowed, so a conflict can always be resolved. This is still a draft check, not verification.
+
+### Manual Plan/Furnish audit follow-up (2026-12-05, Dennis request)
+
+Stack the confirmed UI corrections on Ishani's PR #52. Draft recovery compares every conflicting object pair with stable issue codes, and reserved conflicts include the zone identity. History restores pass the same current pin/conflict checks as direct edits; deleted pin identities remain available for Undo until the room is replaced. Plan and Furnish editor instances stay mounted across planning steps to retain their history, camera and scripted conversation. An external room revision invalidates stale history; room replacement resets both editors.
+
+The manual draft placer searches whole-centimetre positions within the existing 850 cm input limit and tries a 90-degree footprint only when the default orientation has no free position. It does not choose products or change dimensions. Radiator wall identity and cumulative coordinate-origin shifts are editor metadata, alongside existing piece shapes, with no shared-schema/API change. Origin shifts apply equally to separately stored mocks, including pinned pieces. Door swings also exclude physical radiators. Invalid displayed room measurements block onward navigation; Review additionally checks the combined owned/mock draft. Split-view zoom/fit follows the photo or plan pane last used, retaining the photo target when switching from Photos to split view.
+
+These remain provisional editor checks. There is no model/provider, production catalogue, solver, verified-plan display or photo-mapping integration in this correction. Preserve the existing owned/reserved-area exception in the manual draft; backend reconciliation remains pending as documented above. This records the requested implementation, not team acceptance or real-user UAT.
 ## 4 December development evidence publication
 
 Publish the saved 60/60 development engine run and its source diagnosis with exact
@@ -1505,6 +1679,10 @@ backend API or prompt changes are included. Human review pending.
 ### 2026-12-13: ROO-151 review follow-up
 
 Dennis approved restoring the Furnish verification status beside the left-aligned "Drag to move." instruction. This supersedes the footer-only choice above. Pointer palette drags disable native dragging until completion and clean up on cancellation, lost capture, blur, hidden tab and unmount. The native 3D fallback remains available. No backend or verification rules change.
+
+### PR55 integration follow-up (2026-12-14, Dennis request)
+
+Integrate the earlier manual-editor audit with the current live-catalogue flow and PR52's updated base. Use catalogue overlay identity for reservation recovery; backend manual checks remain mandatory. Furnish history tracks the combined draft content because overlay edits do not increment the measured room revision. Current pins still gate history restores; deleted pin identities stay local for Undo and never become absent-item pins in backend requests. Radiator wall and origin metadata are stripped alongside other editor metadata before API serialization. Physical obstacle overlap blocks navigation, including two radiators; exact edge contact remains allowed. Retain main's UUID element IDs so rapid additions cannot share an ID and bypass pair checks. This is implemented draft validation, not new solver or UAT evidence.
 
 ## 16 December 2026 — catalogue expansion
 

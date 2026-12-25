@@ -45,6 +45,7 @@ export function addRoomElement(room: RoomDraft, kind: ElementKind, point: { x: n
     next.keep_free_zones.push({ ...wallRect(room, wall, offset, 80, 10), id: `${id}_clearance`, label: 'Window access' })
   } else if (kind === 'radiator') {
     next.obstacles.push({ ...wallRect(room, wall, offset, 80, 17), id, kind, label: 'Radiator', height_cm: 60 })
+    next.radiator_walls = { ...next.radiator_walls, [id]: wall }
   } else {
     next.keep_free_zones.push({ id, label: 'Reserved area', x_cm: Math.round(point.x - 40), y_cm: Math.round(point.y - 25), w_cm: 80, d_cm: 50 })
   }
