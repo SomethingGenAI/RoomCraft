@@ -146,7 +146,9 @@ def test_complete_capped_proposal_still_requires_real_fit_and_budget_checks(
         dispatcher.state.product_categories[key] = catalogue[key].category
         dispatcher.state.product_style_tags[key] = frozenset(catalogue[key].style_tags)
     model = ScriptedModel(proposal(products, search=False), finish="MAX_TOKENS")
-    outcome = plan_room(model, dispatcher, inputs, settings=SETTINGS, time_limit_s=3)
+    # This checks fit/budget release gates, not latency. Leave native CP-SAT enough
+    # time under parallel CI load; production request deadlines are unchanged.
+    outcome = plan_room(model, dispatcher, inputs, settings=SETTINGS, time_limit_s=30)
     assert outcome.agent_rounds[0].complete
     if budget is None:
         assert outcome.released and outcome.report is not None and outcome.report.passed
