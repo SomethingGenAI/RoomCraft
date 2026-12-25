@@ -28,8 +28,7 @@ export function Wishes({ source, wishes, start, required, update }: Props) {
           onClick={() => update({...wishes, style})}>{name}</button>
       })}
     </div>
-    <StyleMatch key={JSON.stringify([wishes.style, wishes.budget, wishes.message])}
-      source={source} wishes={wishes} start={start}/>
+    <StyleMatch source={source} wishes={wishes} start={start}/>
     <h3>Must-haves</h3>
     {selected.some(c => !wishes.mustHave.includes(c)) && <p>Includes your last plan’s requirements.</p>}
     <div className="rc-pairs" role="group" aria-label="Must-haves">

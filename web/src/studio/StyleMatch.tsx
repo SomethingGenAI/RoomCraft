@@ -11,7 +11,11 @@ type Props = {
 
 export function StyleMatch({ source, wishes, start }: Props) {
   const trigger = useRef<HTMLButtonElement>(null)
-  const [active, setActive] = useState(false)
+  // Keep the disclosure mounted while typing below it. Replacing it on each
+  // keystroke changes Chrome's scroll anchor and can push the input out of view.
+  const [openedFor, setOpenedFor] = useState<WishesDraft>()
+  const active = openedFor?.style === wishes.style && openedFor.budget === wishes.budget &&
+    openedFor.message === wishes.message
   const [cardId, setCardId] = useState('')
   const [last, setLast] = useState('')
   const { picks, feedback, loading, error } = source
@@ -28,7 +32,7 @@ export function StyleMatch({ source, wishes, start }: Props) {
   }
 
   function finish() {
-    setActive(false)
+    setOpenedFor(undefined)
     trigger.current?.focus({ preventScroll: true })
     trigger.current?.scrollIntoView?.({ block: 'nearest' })
   }
@@ -37,10 +41,12 @@ export function StyleMatch({ source, wishes, start }: Props) {
     <button ref={trigger} className="rc-disclosure" aria-label="Style match"
       aria-describedby="rc-vote-count" aria-expanded={active} aria-controls="rc-votes" onClick={() => {
         if (!active) {
+          setCardId('')
+          setLast('')
           start(wishes)
           requestAnimationFrame(() => trigger.current?.scrollIntoView?.({ block: 'start' }))
         }
-        setActive(!active)
+        setOpenedFor(active ? undefined : wishes)
       }}>
       <span>Style match<small id="rc-vote-count">{feedback.length
         ? `${liked} liked · ${feedback.length - liked} passed`

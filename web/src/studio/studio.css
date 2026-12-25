@@ -262,7 +262,8 @@ html:has(.rc-studio) {scrollbar-gutter:auto}
   .rc-panel .rc-receipt a.rc-line {color:inherit;padding-block:6px;border-color:#ccc}
 }
 
-.rc-match {border-block:1px solid var(--line);margin:16px 0;scroll-margin:6px}
+/* Keep the offscreen vote announcement inside the scrolling panel. */
+.rc-match {position:relative;border-block:1px solid var(--line);margin:16px 0;scroll-margin:6px}
 .rc-match .rc-disclosure {
   width:100%;padding:12px 4px;justify-content:flex-start;gap:12px;
   text-align:left;border-radius:4px;font-size:15px;font-weight:600;scroll-margin:6px;
@@ -297,8 +298,8 @@ html:has(.rc-studio) {scrollbar-gutter:auto}
   .rc-bottom {display:flex;align-items:center;gap:6px;padding:5px 10px max(5px,env(safe-area-inset-bottom))}
   .rc-bottom .rc-line {display:block;text-align:left;width:max-content;flex:0 1 auto;padding:2px 0}
   .rc-bottom .rc-line span {font-size:11px;color:var(--secondary)}
-  .rc-bottom .rc-line b {font-size:12px;display:block;white-space:nowrap}
-  .rc-bottom .rc-primary {flex:1;min-width:108px;padding-inline:5px;font-size:13px}
+  .rc-bottom .rc-line b {font-size:12px;display:block;white-space:normal;text-wrap:balance}
+  .rc-bottom .rc-primary {flex:1;min-width:88px;padding-inline:5px;font-size:13px;text-wrap:balance}
   .rc-bottom .rc-estimate {display:none}
   .rc-bottom:has(>button:nth-child(3)):not(:has(.rc-estimate)) {display:block}
   .rc-bottom:has(>button:nth-child(3)):not(:has(.rc-estimate)) .rc-line {display:none}

@@ -63,6 +63,22 @@ async function furnish() {
   await waitFor(() => expect(button('Review plan and costs')).toBeEnabled())
 }
 
+test('the bottom action advances from furnishing to review and redesign stays separate', async () => {
+  render(<Studio/>)
+  await waitFor(() => expect(button('Furnish room')).toBeEnabled())
+  expect(button('Furnish room').closest('.rc-bottom')).toBeInTheDocument()
+  expect(screen.queryByRole('button', {name:'Redesign room'})).toBeNull()
+  click('Furnish room')
+  await waitFor(() => expect(button('Review plan and costs')).toBeEnabled())
+  expect(button('Review plan and costs').closest('.rc-bottom')).toBeInTheDocument()
+  expect(button('Redesign room').closest('header')).toBeInTheDocument()
+  click('Redesign room')
+  click('Cancel')
+  click('Review plan and costs')
+  expect(screen.getByText('Verified measurements')).toBeInTheDocument()
+  expect(planRoom).toHaveBeenCalledTimes(1)
+})
+
 test('the first plan has no preset must-haves and accepts a room without a bed', async () => {
   render(<Studio/>)
   await waitFor(() => expect(button('Furnish room')).toBeEnabled())
@@ -320,6 +336,24 @@ test('the cover palette follows the room, including a return trip through the br
   click('Continue my room')
   expect(screen.getByLabelText('width')).toHaveValue(444)
   expect(document.querySelector('.rc-studio')).not.toHaveClass('rc-cool')
+})
+
+test('typing keeps the same scroll anchor, input and focus below Style match', async () => {
+  render(<Studio/>)
+  await waitFor(() => expect(button('Furnish room')).toBeEnabled())
+  click('Wishes')
+  const disclosure = button('Style match')
+  const field = screen.getByLabelText('Additional preferences')
+  const panel = field.closest('.rc-body')!
+  panel.scrollTop = 183
+  field.focus()
+  for (const text of ['A','A desk','A desk by the window']) {
+    change(field, text)
+    expect(button('Style match')).toBe(disclosure)
+    expect(field).toHaveFocus()
+    expect(panel.scrollTop).toBe(183)
+  }
+  expect(interpretWishes).not.toHaveBeenCalled()
 })
 
 test('Style match is a disclosure. Done keeps the vote for the selected finish', async () => {

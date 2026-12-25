@@ -425,9 +425,9 @@ export default function Studio({ onHome, palette }: { onHome?: () => void; palet
       <span>Studio</span>
       <button aria-label="New room" onClick={() => setConfirm('reset')} disabled={busy}><PlanIcon name="plus"/><span>New room</span></button>
       <Palette cool={cool} setCool={setCool}/>
-      <button className="rc-primary" aria-label="Review plan and costs"
-        title={shop ? 'See measurements, prices, delivery estimates and product links' : 'Available after checking your plan'}
-        disabled={!shop} onClick={() => open('Shop')}>Review<span> plan &amp; costs</span></button>
+      {pieces.length > 0 && <button className="rc-primary" aria-label="Redesign room"
+        title="Create a different layout and keep pinned pieces in place"
+        disabled={!canPlan} onClick={() => setConfirm('redesign')}>Redesign<span> room</span></button>}
     </header>
     <div className="rc-desk">
       <div className="rc-stage">
@@ -519,11 +519,13 @@ export default function Studio({ onHome, palette }: { onHome?: () => void; palet
           {estimate && <button className="rc-estimate" onClick={() => open('Shop')}>
             <span>Est. with delivery</span><span>{estimate.from && 'from '}{euro(estimate.total)}</span>
           </button>}
-          <button className="rc-primary" disabled={!canPlan}
-            onClick={() => pieces.length ? setConfirm('redesign') : void generate()}>
-            {pending ? (planning ? 'Planning…' : 'Checking…') : catalogue.loading ? 'Loading furniture…'
-              : pieces.length ? 'Redesign room' : 'Furnish room'}
-          </button>
+          {pieces.length > 0
+            ? <button className="rc-primary" aria-label="Review plan and costs"
+                title={shop ? 'See measurements, prices, delivery estimates and product links' : 'Available after checking your plan'}
+                disabled={!shop} onClick={() => open('Shop')}>Review plan &amp; costs</button>
+            : <button className="rc-primary" disabled={!canPlan} onClick={() => void generate()}>
+                {pending ? (planning ? 'Planning…' : 'Checking…') : catalogue.loading ? 'Loading furniture…' : 'Furnish room'}
+              </button>}
         </div>
       </aside>
     </div>
