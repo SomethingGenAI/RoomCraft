@@ -96,7 +96,9 @@ def product_descriptor(
             and source.netloc == "www.ikea.com"
             and not source.query
             and not source.fragment
-            and re.fullmatch(r"/de/en/p/[a-z0-9-]+-s?" + product.variant_id + r"/?", source.path)
+            and re.fullmatch(
+                r"/de/en/p/[a-z0-9-]+-s?" + re.escape(product.variant_id) + r"/?", source.path
+            )
             and record.get("language") == "en"
             and record.get("method") == "official_ikea_germany"
             and record.get("article_number") == product.variant_id
