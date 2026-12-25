@@ -3,14 +3,14 @@ const query = new URLSearchParams(location.search);
 const requested = query.has('id') ? query.get('id').padStart(3, '0') : null;
 const mode = query.get('view') === 'furniture' ? 'furniture' : 'room';
 if (query.get('capture') === '1') document.body.classList.add('capture');
-function studyUrl(id, view = mode) { return `?id=${encodeURIComponent(id)}&view=${view}`; }
+function studyUrl(id, view = mode) { return `?id=${encodeURIComponent(id)}&view=${view}${query.get('filter') === 'favorites' ? '&filter=favorites' : ''}`; }
 function showCards(studies, family, search = '') {
   const cards = document.querySelector('#cards');
   cards.replaceChildren();
-  const matching = studies.filter(s => (family === 'all' || s.family === family) && (!search || `${s.id} ${s.name} ${s.description}`.toLowerCase().includes(search.toLowerCase())));
+  const matching = studies.filter(s => (family === 'all' || (family === 'favorites' ? s.favorite : s.family === family)) && (!search || `${s.id} ${s.name} ${s.description}`.toLowerCase().includes(search.toLowerCase())));
   document.querySelector('#result-count').textContent = `${matching.length} designs`;
   for (const study of matching) {
-    const link = document.createElement('a'); link.className = 'card'; link.href = studyUrl(study.id, 'room');
+    const link = document.createElement('a'); link.className = 'card'; link.href = `?id=${encodeURIComponent(study.id)}&view=room${family === 'favorites' ? '&filter=favorites' : ''}`;
     const image = document.createElement('img'); image.src = study.room; image.alt = `${study.name}: complete room`; image.loading = 'lazy';
     const heading = document.createElement('h2'); const number = document.createElement('span'); number.textContent = study.id;
     heading.append(number, document.createTextNode(' '+study.name));
@@ -41,13 +41,19 @@ async function load() {
       const tab = document.querySelector(`#${view}-tab`); tab.href = studyUrl(selected.id, view);
       if (mode === view) tab.setAttribute('aria-current', 'page');
     }
-    const index = studies.indexOf(selected);
-    document.querySelector('#previous').href = studyUrl(studies[(index + studies.length - 1) % studies.length].id);
-    document.querySelector('#next').href = studyUrl(studies[(index + 1) % studies.length].id);
-    document.querySelector('#position').textContent = `${index + 1} of ${studies.length}`;
+    const navigation = query.get('filter') === 'favorites' && selected.favorite ? studies.filter(s => s.favorite) : studies;
+    if (query.get('filter') === 'favorites') {
+      document.querySelector('.all-link').href = 'index.html?filter=favorites';
+      document.querySelector('.all-link').textContent = 'Your 25 favorites';
+    }
+    const index = navigation.indexOf(selected);
+    document.querySelector('#previous').href = studyUrl(navigation[(index + navigation.length - 1) % navigation.length].id);
+    document.querySelector('#next').href = studyUrl(navigation[(index + 1) % navigation.length].id);
+    document.querySelector('#position').textContent = `${index + 1} of ${navigation.length}`;
     await image.decode();
   } else {
-    let family = 'all';
+    let family = query.get('filter') === 'favorites' ? 'favorites' : 'all';
+    for (const button of document.querySelectorAll('[data-family]')) button.setAttribute('aria-pressed', String(button.dataset.family === family));
     const search = document.querySelector('#search');
     const refresh = () => showCards(studies, family, search.value.trim());
     search.addEventListener('input', refresh);

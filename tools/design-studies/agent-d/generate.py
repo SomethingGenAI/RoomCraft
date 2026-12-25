@@ -303,6 +303,7 @@ def desk(kind: int, p: tuple[str, ...]) -> str:
         "M70 18H230A62 62 0 0 1 230 142H70A62 62 0 0 1 70 18Z",
         "M7 8H295V87H237V149H7Z",
         "M8 18Q70-1 135 14T292 13L297 137Q238 152 183 138T8 143Z",
+        "M8 8H292V148H8Z",
     ]
     body = ""
     for x in (21, 267):
@@ -534,7 +535,7 @@ def parts(index: int, p: tuple[str, ...]) -> dict[str, str]:
     block, offset = divmod(index, 10)
     return {
         "Bett": bed(offset, index, p),
-        "Schreibtisch": desk((offset * 3 + block * 2) % 10, p),
+        "Schreibtisch": desk(10 if index + 151 in (160, 167) else (offset * 3 + block * 2) % 10, p),
         "Schrank": storage((offset + block * 3) % 10, False, p),
         "Kommode": storage((offset * 3 + block + 2) % 10, True, p),
         "Regal": shelf((offset + block * 2) % 6, p),
@@ -724,11 +725,14 @@ def generate(output: Path) -> None:
                 raise ValueError(f"Duplicate IDs in {identifier}/{name}")
             (destination / f"{name}.svg").write_text(content, encoding="utf-8")
         desk_kind = (index % 10 * 3 + index // 10 * 2) % 10
+        desk_description = (
+            "schlichter rechteckiger Tisch" if index + 151 in (160, 167) else DESK_NAMES[desk_kind]
+        )
         manifest.append(
             {
                 "id": identifier,
                 "name": NAMES[index],
-                "description": f"{BED_NAMES[index % 10]}; {DESK_NAMES[desk_kind]}; "
+                "description": f"{BED_NAMES[index % 10]}; {desk_description}; "
                 "eigene Kombination aus Stauraum, Sitzmöbeln und textilen Details.",
                 "room": f"{identifier}/room.svg",
                 "furniture": f"{identifier}/furniture.svg",

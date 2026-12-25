@@ -51,7 +51,7 @@
   {
     "id": "008",
     "name": "Fensternische",
-    "description": "Rechtwinkliger Tisch mit Seitenfluegel mit seitlich gerahmtem Tagesbett.",
+    "description": "Gerader Holztisch mit sanft gerundeten Ecken mit seitlich gerahmtem Tagesbett.",
     "room": "008/room.svg",
     "furniture": "008/furniture.svg"
   },
@@ -79,7 +79,7 @@
   {
     "id": "012",
     "name": "Schwalbenschwanz",
-    "description": "Nach innen gezogene Vorderkante mit Massivholz-Plattformbett.",
+    "description": "Gerader Holztisch mit sanft gerundeten Ecken mit Massivholz-Plattformbett.",
     "room": "012/room.svg",
     "furniture": "012/furniture.svg"
   },
@@ -100,7 +100,7 @@
   {
     "id": "015",
     "name": "Schreibtisch mit Fluegel",
-    "description": "Asymmetrischer Tisch mit seitlicher Ablage mit Metallbett.",
+    "description": "Gerader Holztisch mit sanft gerundeten Ecken mit Metallbett.",
     "room": "015/room.svg",
     "furniture": "015/furniture.svg"
   },
@@ -121,21 +121,21 @@
   {
     "id": "018",
     "name": "Geteilte Platte",
-    "description": "Zweiteilige Tischplatte mit Mittelfuge mit seitlich gerahmtem Tagesbett.",
+    "description": "Gerader Holztisch mit sanft gerundeten Ecken mit seitlich gerahmtem Tagesbett.",
     "room": "018/room.svg",
     "furniture": "018/furniture.svg"
   },
   {
     "id": "019",
     "name": "Schlanker Sekretaer",
-    "description": "Kompakter Sekretaer mit Ablageriegel mit Geflecht-Kopfteil.",
+    "description": "Gerader Holztisch mit sanft gerundeten Ecken mit Geflecht-Kopfteil.",
     "room": "019/room.svg",
     "furniture": "019/furniture.svg"
   },
   {
     "id": "020",
     "name": "Kleiner Erker",
-    "description": "Fuenfeckige Platte mit flachem Erker mit Holzrahmen mit Polstereinlage.",
+    "description": "Gerader Holztisch mit sanft gerundeten Ecken mit Holzrahmen mit Polstereinlage.",
     "room": "020/room.svg",
     "furniture": "020/furniture.svg"
   },
@@ -198,7 +198,7 @@
   {
     "id": "029",
     "name": "Kompakter Winkel",
-    "description": "Kompakter L-Winkel mit Holzrahmen mit Polstereinlage.",
+    "description": "Gerader Holztisch mit sanft gerundeten Ecken mit Holzrahmen mit Polstereinlage.",
     "room": "029/room.svg",
     "furniture": "029/furniture.svg"
   },
@@ -289,14 +289,14 @@
   {
     "id": "042",
     "name": "Raum fuer zwei Pflanzen",
-    "description": "Tisch mit mittiger vorspringender Zunge mit Holzrahmen mit Polstereinlage.",
+    "description": "Gerader Holztisch mit sanft gerundeten Ecken mit Holzrahmen mit Polstereinlage.",
     "room": "042/room.svg",
     "furniture": "042/furniture.svg"
   },
   {
     "id": "043",
     "name": "Kleine Schreibinsel",
-    "description": "Kompakte Kapselplatte mit Geflecht-Kopfteil.",
+    "description": "Gerader Holztisch mit sanft gerundeten Ecken mit Geflecht-Kopfteil.",
     "room": "043/room.svg",
     "furniture": "043/furniture.svg"
   },

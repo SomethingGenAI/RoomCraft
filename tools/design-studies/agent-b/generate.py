@@ -284,6 +284,7 @@ def desk(style: int, n: int, p: tuple[str, ...]) -> str:
         "M38 0H122A38 38 0 0 1 122 76H38A38 38 0 0 1 38 0Z",
         "M0 0H160V84H109V66H0Z",
         "M0 0H103V71H0ZM109 0H160V83H109Z",
+        "M0 0H160V76H0Z",
     ]
     s = ""
     support = n // 10
@@ -485,7 +486,7 @@ def plant(style: int, p: tuple[str, ...]) -> str:
 
 def assets(n: int, p: tuple[str, ...]) -> list[str]:
     bed_style = n % 10
-    desk_style = (n * 3 + n // 10) % 10
+    desk_style = 10 if n + 51 == 92 else (n * 3 + n // 10) % 10
     store_style = (n * 7 + n // 10) % 10
     seat_style = (n * 9 + n // 10 * 2) % 10
     return [
@@ -673,6 +674,8 @@ def main() -> None:
             f"{BED_IDEAS[n % 10]}; {DESK_IDEAS[(n * 3 + n // 10) % 10]}. "
             "Eigenstaendige Stauraumfronten, Sitzkonstruktion und Alltagsdetails."
         )
+        if n + 51 == 92:
+            description = f"{BED_IDEAS[n % 10]}; schlichter rechteckiger Schreibtisch."
         manifest.append(
             {
                 "id": design_id,

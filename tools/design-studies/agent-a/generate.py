@@ -10,6 +10,7 @@ from pathlib import Path
 from xml.etree import ElementTree
 
 # Name, desk construction, bed construction, cabinet construction, seat construction.
+REGULAR_DESK_IDS = {8, 12, 15, 18, 19, 20, 29, 42, 43}
 DESIGNS = [
     ("Birke am Fenster", 0, 0, 0, 0),
     ("Weiche Ecke", 1, 1, 1, 1),
@@ -509,7 +510,7 @@ def furniture_parts(index: int) -> tuple[list[str], tuple[str, ...]]:
     p = PALETTES[(index * 7 + index // 10) % 10]
     parts = [
         bed(bk, index, p),
-        desk(dk, p),
+        desk(0 if index + 1 in REGULAR_DESK_IDS else dk, p),
         cabinet(ck, 143, 58, p, False),
         cabinet((ck + 3) % 10, 102, 47, p, True),
         shelf((ck + index // 10) % 10, p),
@@ -696,7 +697,7 @@ def main() -> None:
                 "id": design_id,
                 "name": name,
                 "description": (
-                    DESK_DESCRIPTIONS[dk]
+                    DESK_DESCRIPTIONS[0 if index + 1 in REGULAR_DESK_IDS else dk]
                     + " mit "
                     + [
                         "Massivholz-Plattformbett",

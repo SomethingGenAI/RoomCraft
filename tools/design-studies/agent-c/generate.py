@@ -476,9 +476,12 @@ def plant(mode: int) -> str:
 def pieces(row: tuple, index: int) -> dict[str, str]:
     _, b, d, c, sh, se, palette, _ = row
     p = PALETTES[palette]
+    desktop = desk(d, p, index)
+    if index + 101 in (134, 149):
+        desktop = group(desktop, 14, 7, 0.8)
     return {
         "Bett": bed(b, p, index),
-        "Schreibtisch": desk(d, p, index),
+        "Schreibtisch": desktop,
         "Schrank": storage(c, p),
         "Kommode": storage((c + 4) % 10, p, True),
         "Regal": shelf(sh, p),

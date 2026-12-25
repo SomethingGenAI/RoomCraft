@@ -65,7 +65,7 @@
   {
     "id": "160",
     "name": "Stadtzimmer",
-    "description": "Koje mit Ablage; schmaler ovaler Tisch; eigene Kombination aus Stauraum, Sitzmöbeln und textilen Details.",
+    "description": "Koje mit Ablage; schlichter rechteckiger Tisch; eigene Kombination aus Stauraum, Sitzmöbeln und textilen Details.",
     "room": "160/room.svg",
     "furniture": "160/furniture.svg"
   },
@@ -114,7 +114,7 @@
   {
     "id": "167",
     "name": "Kleiner Schreibtisch",
-    "description": "geflochtenes Kopfteil; Bohnenplatte; eigene Kombination aus Stauraum, Sitzmöbeln und textilen Details.",
+    "description": "geflochtenes Kopfteil; schlichter rechteckiger Tisch; eigene Kombination aus Stauraum, Sitzmöbeln und textilen Details.",
     "room": "167/room.svg",
     "furniture": "167/furniture.svg"
   },

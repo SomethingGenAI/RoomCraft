@@ -13,6 +13,33 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 PUBLIC = ROOT / "web" / "public" / "design-studies"
 FAMILIES = ("agent-a", "agent-b", "agent-c", "agent-d")
+FAVORITES = {
+    1,
+    8,
+    12,
+    15,
+    18,
+    19,
+    20,
+    25,
+    29,
+    32,
+    34,
+    35,
+    39,
+    42,
+    43,
+    92,
+    134,
+    139,
+    149,
+    154,
+    160,
+    167,
+    194,
+    195,
+    200,
+}
 
 
 def build(regenerate: bool = True) -> None:
@@ -49,6 +76,9 @@ def build(regenerate: bool = True) -> None:
                 entry[mode] = f"{family}/{relative.as_posix()}"
             entry["id"] = str(entry["id"]).zfill(3)
             entry["family"] = family
+            entry["favorite"] = int(entry["id"]) in FAVORITES
+            if int(entry["id"]) in (134, 149):
+                entry["description"] += " Tisch um 20 Prozent verkleinert."
             studies.append(entry)
     studies.sort(key=lambda study: int(study["id"]))
     if [study["id"] for study in studies] != [f"{index:03}" for index in range(1, 201)]:
