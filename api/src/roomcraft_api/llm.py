@@ -14,9 +14,10 @@ from .llm_client import (
     LLMRequestError,
     LLMSpendLimitError,
     LLMUnavailableError,
+    attempt_cost_eur,
 )
 from .llm_factory import llm_configuration_error, make_llm_client
-from .llm_messages import GenerationConfig
+from .llm_messages import GenerationConfig, Usage
 
 
 @dataclass(frozen=True)
@@ -29,6 +30,8 @@ class LLMResult:
     # Requests sent for this answer: busy retries and the fallback included. Only the answering
     # request reports usage, so the tokens above cover it alone when this is more than 1.
     requests: int = 1
+    cached_tokens: int = 0
+    cache_write_tokens: int = 0
 
 
 class LLMError(Exception):
@@ -75,7 +78,7 @@ class ProviderJsonLLM:
         if error := llm_configuration_error(settings):
             raise ValueError(error)
         self._settings = settings
-        self._client = client or make_llm_client(settings)
+        self._client = client or make_llm_client(settings, task="intake")
 
     def generate_json(
         self, prompt: str, schema: dict[str, Any], *, ledger: PlanCostLedger | None = None
@@ -111,6 +114,8 @@ class ProviderJsonLLM:
             model=result.model,  # the fallback model when it answered
             latency_ms=round(result.latency_s * 1000),
             prompt_tokens=usage.prompt_tokens or None,
+            cached_tokens=usage.cached_tokens,
+            cache_write_tokens=usage.cache_write_tokens,
             output_tokens=output or None,
             requests=len(result.failed_attempts) + 1,
         )
@@ -122,10 +127,16 @@ GeminiJsonLLM = ProviderJsonLLM
 
 def cost_eur(result: LLMResult, settings: Settings) -> float | None:
     """API cost from token counts and configured prices; None when anything is unknown."""
-    prices = (settings.llm_price_input_eur_per_mtok, settings.llm_price_output_eur_per_mtok)
-    if None in prices or result.prompt_tokens is None or result.output_tokens is None:
+    if result.prompt_tokens is None or result.output_tokens is None:
         return None
-    return (result.prompt_tokens * prices[0] + result.output_tokens * prices[1]) / 1_000_000
+    usage = Usage(
+        prompt_tokens=result.prompt_tokens,
+        output_tokens=result.output_tokens,
+        cached_tokens=result.cached_tokens,
+        cache_write_tokens=result.cache_write_tokens,
+    )
+    cost = attempt_cost_eur(usage, settings, result.model)
+    return float(cost) if cost is not None else None
 
 
 @lru_cache

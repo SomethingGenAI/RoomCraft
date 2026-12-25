@@ -269,12 +269,17 @@ def test_passed_deadline_starts_no_model_call() -> None:
     assert model.histories == []
 
 
-def test_deadline_reached_during_a_round_stops_before_the_next_call() -> None:
+def test_deadline_reached_during_a_round_stops_before_the_next_call(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    now = 0.0
+    monkeypatch.setattr("roomcraft_api.agent_loop.time", SimpleNamespace(monotonic=lambda: now))
     model = ScriptedModel([[call("search_catalog", category="desk", style="oak")]] * 6)
     real = model.generate
 
     def slow(contents: object, **kwargs: object) -> LLMResult:
-        time.sleep(0.05)
+        nonlocal now
+        now += 0.05
         return real(contents, **kwargs)  # type: ignore[arg-type]
 
     model.generate = slow  # type: ignore[method-assign]
@@ -284,7 +289,7 @@ def test_deadline_reached_during_a_round_stops_before_the_next_call() -> None:
         dispatcher,
         "system prompt",
         settings=Settings(_env_file=None),
-        deadline=time.monotonic() + 0.01,
+        deadline=now + 0.01,
     )
     assert result.stop_reason == "time_limit"
     assert len(model.histories) == 1  # the call in flight finished; no new one started
