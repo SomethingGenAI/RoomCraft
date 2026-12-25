@@ -82,7 +82,7 @@ the bounding minimum, x right and y down. Furniture remains rectangular and axis
   the item; an absent retailer fact cannot be treated as a validated zero by intake.
 - Quantified permanent wall-anchor gaps and a valid ordinary supported wall section.
   The follow-up assumes suitable fixing; legacy permission fields are accepted without
-  being required. This backend policy still needs merge/deployment (PR94).
+  being required. This backend policy still needs deployment.
   Extra installed height is applied when recorded; temporary assembly/tilting space, wall
   strength and choice of physical fixings are outside final-layout verification.
 - Continuous access from the selected entrance to every declared access side. The policy

@@ -31,11 +31,8 @@ shared Neon: the previous 300 preserved, plus 90 additions. It now includes 20 w
 support self-transport planning; 300 support delivery to 80331 at the recorded date.
 English details and eight sampled new photos were checked in the deployed classroom app.
 Human/physical review and photo rights remain pending. The ordinary-wall backend policy
-is implemented on this branch but not deployed. B no longer needs a confirmation control
+is implemented but not deployed. B no longer needs a confirmation control
 under Nam's agreed scope; the older planner may still require it until deployment.
-Review/merge is now two PRs: [backend/schema #96](https://github.com/SomethingGenAI/RoomCraft/pull/96),
-then [catalogue/evidence #97](https://github.com/SomethingGenAI/RoomCraft/pull/97). After #96
-merges into main, retarget/update/recheck #97 against main before merging it.
 The [catalogue operator](docs/catalogue-operator.md) connects bounded acquisition, review, renewal and atomic publication. [Expansion evidence and handoff](docs/catalogue-expansion-handoff-2026-12-16.md) explain current data, testing and integration gaps.
 
 A bounded real Gemini/Neon generation passed exact fit/access/budget checks in an authored

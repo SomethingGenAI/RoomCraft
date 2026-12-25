@@ -24,7 +24,7 @@ chests because their mounting clips left the installed envelope uncertain.
 
 ## What works now
 
-- **Self-transport:**390 eligible products. Product cost and layout can be checked; stock
+- **Self-transport:** 390 eligible products. Product cost and layout can be checked; stock
   at the chosen IKEA/JYSK store is unconfirmed. Travel/van costs remain outside the budget.
 - **Delivery to 80331:**300 eligible products. The other 90 have stock/delivery evidence
   gaps. The existing IKEA regular-price delivery tariff remains enforced.
@@ -41,7 +41,7 @@ No frontend files, controls or design were changed.
 
 ## Embeddings: before and now
 
-Live retrieval compared user requests with **300 image-only vectors before;390 now**.
+Live retrieval compared user requests with **300 image-only vectors before; 390 now**.
 A vector is the numeric representation used to find similar products. It does not decide fit.
 
 A separate **390 image-plus-text set is also stored in Neon but inactive**. The earlier
@@ -68,7 +68,7 @@ pending. Some lamp dimensions use explicitly documented conservative envelopes r
 measured assembled dimensions. This may reject a layout that would fit physically.
 
 Complete required purchases are included. For example, VIDJA needs six bulbs: three full
-two-bulb packs at €2.99 cost€8.97, plus the €29.99 fixture, giving €38.96 before delivery.
+two-bulb packs at €2.99 cost €8.97, plus the €29.99 fixture, giving €38.96 before delivery.
 The cumulative API ledger is €2.119690628 of the €10 allowance, including earlier charges
 and reservations. Image-use rights remain unconfirmed under the existing classroom-demo
 decision. No physical, human or held-out evaluation is claimed.

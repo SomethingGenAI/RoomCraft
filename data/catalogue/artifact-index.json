@@ -380,7 +380,7 @@
         "student-room-2026-12-16/publication.json",
         "student-room-2026-12-16/review.json"
       ],
-      "role": "Source-reviewed 300-product expansion, exact English media/variants, both real embedding recipes and registered provisional development evidence. Historical80 inputs remain unchanged.",
+      "role": "Source-reviewed 300-product expansion, exact English media/variants, both real embedding recipes and registered provisional development evidence. Historical 80 inputs remain unchanged.",
       "validation": "File/envelope inventory; exact Pydantic catalogue/media/vector joins, dated eligibility and freshness in test_student_room_catalogue.py. No human/physical/KPI or image-rights approval."
     },
     {
@@ -402,7 +402,7 @@
         "student-room-2026-12-17/source-review.json",
         "student-room-2026-12-17/vector-generation-receipts.json"
       ],
-      "role": "Published90-product coverage follow-up preserving300; exact English/photo records, separate embedding recipes and source/development/publication receipts.",
+      "role": "Published 90-product coverage follow-up preserving 300; exact English/photo records, separate embedding recipes and source/development/publication receipts.",
       "validation": "Inventory/envelopes here; count/identity/preservation, dated eligibility, full bulb-pack cost and both exact media/vector joins in test_catalogue_coverage_390.py. Authored software evidence, not physical/human/KPI approval."
     }
   ]

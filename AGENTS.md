@@ -8,16 +8,21 @@ or whole apartments, acoustics.
 Priorities, in order: the verified planning flow, a working live demo, evaluation evidence.
 
 Current state: the shared schema, solver/checker/recovery and database → Picks → Furnish
-flow are implemented. Shared Neon contains 390 source-reviewed products (360 IKEA /30 JYSK),
-including 20 wardrobes, 32 shelves, 32 chests, 20 complete lamps and 31 clothes/coat/shoe/trolley
-items. At the recorded date, 390 are self-transport eligible and 300 delivery eligible at 80331.
-English text and exact photos cover all products; photo rights and human/physical review remain
-pending. Live retrieval uses 390 image-only vectors; 390 image-plus-text vectors are stored but
-inactive. Thanh retains retrieval lead. The ordinary-wall backend policy is implemented but
-awaits merge/deployment; B does not need a wall-confirmation control under Nam's agreed scope.
-The catalogue work is being consolidated into two PRs: backend/schema support, then data/evidence.
-See docs/catalogue-expansion-handoff-2026-12-16.md. No frontend controls or final KPI claims
-are included in this pass.
+flow are implemented, including planning/manual-check endpoints and selected-item clearance
+preview (see `docs/live-catalogue.md`). Shared Neon contains 390 source-reviewed products
+(360 IKEA / 30 JYSK), including 20 wardrobes, 32 shelves, 32 chests, 20 complete lamps and 31
+clothes/coat/shoe/trolley items. At the recorded date, 390 are self-transport eligible and 300
+delivery eligible at 80331. English text and exact photos cover all products; photo rights and
+human source/physical review remain pending (see
+[the catalogue handoff](docs/catalogue-expansion-handoff-2026-12-16.md)). Live retrieval uses 390
+image-only vectors; 390 image-plus-text vectors are stored but unpromoted, and Thanh retains
+retrieval lead. The ordinary-wall backend policy is implemented but not yet deployed; B does not
+need a wall-confirmation control under Nam's agreed scope. A bounded real Gemini/Neon generation
+passed fit/access/budget in a synthetic room; a later pinned cheaper edit kept the pin but failed
+cheaper intent. Human review, edit-intent follow-up and final KPI evaluation remain open.
+Development/freeze/benchmark tooling, the isolated LLM-only baseline and gated final/reporting
+tools are included; the required measured-room held-out set is not prepared or frozen. Optional
+Feng Shui spatial preferences are implemented in the solver but stay outside the active app.
 Setup and run commands are in the [README](README.md#local-setup).
 
 ## Sources
