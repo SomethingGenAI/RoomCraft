@@ -36,6 +36,7 @@ from .db import get_pool
 from .embedding_provider import EmbeddingFailure, GeminiEmbeddingProducer
 from .embeddings import ImageEmbeddingCache
 from .llm_client import plan_cost_ledger
+from .planning_policy import check_policy
 
 router = APIRouter(prefix="/catalogue", tags=["catalogue"])
 PhotoDisplayMode = Literal["licensed_only", "classroom_demo"]
@@ -174,6 +175,7 @@ def browse_catalogue(
         as_of=now,
         fulfilment_mode=fulfilment_mode,
         pickup_store_id=pickup_store_id,
+        include_catalogue_use_clearance=check_policy().include_catalogue_use_clearance,
     )
     products = product_views(
         catalogue, bundle, validation, as_of=now, photo_display=settings.photo_display_mode
@@ -254,6 +256,7 @@ def style_recommendations(
             postal_code=request.postal_code,
             fulfilment_mode=request.fulfilment_mode,
             pickup_store_id=request.pickup_store_id,
+            include_catalogue_use_clearance=check_policy().include_catalogue_use_clearance,
         )
         wanted = {key for hit in ranking.hits for key in hit.compatible_variant_product_ids}
         products = [

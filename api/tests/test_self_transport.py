@@ -56,8 +56,8 @@ def _scenario(catalogue: CatalogueFile, budget: int = 4999):
     )
     context = VerificationContext(
         policy=CheckPolicy(
-            id="authored",
             walkway_width_cm=60,
+            id="authored",
             standing_headroom_cm=200,
             window_clearance_cm=60,
             radiator_clearance_cm=10,

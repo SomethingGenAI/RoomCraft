@@ -17,6 +17,7 @@ from contextlib import contextmanager
 from dataclasses import asdict, dataclass
 from datetime import UTC, datetime
 from decimal import Decimal
+from math import inf
 from pathlib import Path
 from typing import Literal
 
@@ -206,14 +207,18 @@ class GeminiEmbeddingProducer:
 
     def _limit(self) -> tuple[float, str]:
         """When the next call must end, and the failure code if it does not."""
-        own = time.monotonic() + self.settings.embedding_timeout_s
+        own = (
+            inf
+            if self.settings.preview_disable_time_limits
+            else time.monotonic() + self.settings.embedding_timeout_s
+        )
         if self.deadline is not None and self.deadline < own:
             return self.deadline, "REQUEST_DEADLINE"
         return own, "DEADLINE"
 
     def _http_options(self, timeout_s: float) -> types.HttpOptions:
         return types.HttpOptions(
-            timeout=max(1, int(timeout_s * 1000)),
+            timeout=max(1, int(timeout_s * 1000)) if timeout_s != inf else None,
             # SDK retries would bypass this producer's budget/deadline accounting.
             retry_options=types.HttpRetryOptions(attempts=1),
         )

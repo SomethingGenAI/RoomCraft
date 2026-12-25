@@ -268,8 +268,8 @@ def _geometry(catalogue: CatalogueFile, side: str, rotation: int, overrun: int =
     placement = ItemPlacement(item="cabinet", x_cm=x, y_cm=y, rotation=rotation)
     context = VerificationContext(
         policy=CheckPolicy(
-            id="authored",
             walkway_width_cm=60,
+            id="authored",
             window_clearance_cm=60,
             radiator_clearance_cm=10,
             allowed_rotations=[0, 90, 180, 270],

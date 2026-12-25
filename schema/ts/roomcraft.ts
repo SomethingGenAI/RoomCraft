@@ -701,6 +701,7 @@ export interface CheckPolicy {
    * Require a route from the entrance to each required furniture side.
    */
   require_walkway?: boolean;
+  include_catalogue_use_clearance?: boolean;
   /**
    * Minimum upright height across walking envelopes and reserved use rectangles on required access sides. None preserves legacy checks without standing headroom.
    */
@@ -3691,7 +3692,7 @@ export interface WishProfile {
  * Area the user wants kept free of furniture, e.g. a yoga mat spot or in front of a balcony door.
  *
  * Not a physical object (unlike an obstacle): no furniture footprint may overlap it, but door
- * and drawer clearances and the walkway may pass through it.
+ * and drawer clearances may pass through it.
  *
  * This interface was referenced by `RoomCraftSchema`'s JSON-Schema
  * via the `definition` "KeepFreeZone".
@@ -3929,7 +3930,7 @@ export interface PlanRequest {
   budget_cents: number;
   destination: PlanDestination;
   /**
-   * The door walkways start from; may be omitted with one door.
+   * The entrance door; may be omitted with one door.
    */
   entrance_id?: string | null;
   /**
@@ -3944,6 +3945,12 @@ export interface PlanRequest {
   owned_items?: {
     [k: string]: OwnedItemInfo;
   };
+  /**
+   * Explicitly selected catalogue products that must stay but may move.
+   *
+   * @maxItems 30
+   */
+  retained_product_ids?: string[];
   /**
    * Set for an edit; omitted for a first plan.
    */
@@ -5135,6 +5142,7 @@ export interface PlanResponse {
    */
   total_cents?: number | null;
   explanation?: PlanExplanation | null;
+  design_rationale?: string | null;
   rejection_reason?: string | null;
   rejection_ids?: string[];
   rejection_categories?: string[];
@@ -5224,7 +5232,7 @@ export interface RecoveryFeedback {
   /**
    * Unused request time in result feedback; the adapter's maximum time allowance when invoking substitution, narrowed by scheduled recovery to reserve solve time.
    */
-  remaining_time_s: number;
+  remaining_time_s: number | null;
   /**
    * Unused total candidates in result feedback; capped to the next solve round's allowance when invoking a scheduled substitution adapter.
    */
@@ -5267,7 +5275,11 @@ export interface RevisionAttempt {
  * via the `definition` "SolveLimits".
  */
 export interface SolveLimits {
-  time_limit_s: number;
+  time_limit_s: number | null;
+  /**
+   * Optional placement search limit before independent verification.
+   */
+  search_time_limit_s?: number | null;
   max_candidates: number;
   /**
    * Additional candidates shared by recovery revisions only. The initial solve keeps max_candidates; all revisions share the same overall time limit and a total of max_candidates + max_recovery_candidates. Standalone solves ignore this allowance.

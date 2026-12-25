@@ -807,3 +807,38 @@ def test_zero_operational_clearance_does_not_remove_access_requirement(
     report = verify_plan(room, plan, context)
     assert "NO_WALKWAY" in {v.code for v in report.violations}
     assert "CLEARANCE_BLOCKED" not in {v.code for v in report.violations}
+
+
+def test_narrow_entrance_keeps_fit_and_budget_checks(
+    room: Room, plan: Plan, context: VerificationContext
+) -> None:
+    context.policy.require_walkway = False
+    room.openings[0].width_cm = 59
+    assert verify_plan(room, plan, context).passed
+    result = solve_layout(room, plan, context, SolveLimits(time_limit_s=2, max_candidates=10))
+    assert result.status == "verified", result.reason
+
+    plan.budget_cents = context.budget_cents = 10999
+    plan.placements[0].x_cm = 260
+    assert _codes(room, plan, context) == {"OUT_OF_ROOM", "OVER_BUDGET", "CLEARANCE_BLOCKED"}
+
+
+def test_explicit_access_policy_fields_are_preserved(
+    context: VerificationContext,
+) -> None:
+    legacy = context.model_dump()
+    legacy["policy"].update(walkway_width_cm=60, require_walkway=True, max_grid_nodes=1)
+    restored = VerificationContext.model_validate(legacy)
+    assert restored.policy.require_walkway
+    assert restored.policy.walkway_width_cm == 60
+    assert restored.policy.max_grid_nodes == 1
+
+
+def test_item_at_wall_without_operating_clearance_passes(
+    room: Room, plan: Plan, context: VerificationContext
+) -> None:
+    context.policy.require_walkway = False
+    _resize(plan, context, front_clearance_cm=0)
+    plan.placements[0].y_cm = 250
+    report = verify_plan(room, plan, context)
+    assert report.passed

@@ -1,9 +1,10 @@
 # RoomCraft — shared agent instructions
 
-For the minimal #79/#86 integration approved by Nam on 25 December 2026, the app's
-server policy disables strict walkway connectivity. Other verification gates remain
-mandatory. Keep the reachability checker available for enabled policies, and state
-the access limitation when describing app verification or KPI evidence. See decisions.
+Current app policy: strict walkway connectivity is disabled, as approved by Nam for the
+minimal #79/#86 integration (25 December 2026; see docs/decisions.md). All other verification
+gates remain mandatory. Keep the independent reachability checker available for enabled
+policies; never describe disabled access checks as passed or as meeting the proposal's route
+guarantee. The extra AI layout review is opt-in and off by default.
 
 RoomCraft is a web app that turns one measured room, the user's taste and a budget into a
 furnishing plan of real products that is verified to fit. Target users: students, trainees and

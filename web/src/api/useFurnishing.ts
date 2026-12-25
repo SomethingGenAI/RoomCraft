@@ -1,17 +1,16 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
-import type { CatalogueView, IntakeRequest, ManualPlanDraft, OwnedItemInfo, PlanRequest, PlanResponse, ProductFeedback } from '../../../schema/ts/roomcraft'
+import type { CatalogueView, IntakeRequest, ManualPlanDraft, OwnedItemInfo, Plan, PlanRequest, PlanResponse, ProductFeedback } from '../../../schema/ts/roomcraft'
 import type { RoomDraft } from '../pages/plan/model/room'
 import { budgetCents, MAX_WISHES, MAX_WISH_LENGTH, type WishesDraft } from '../pages/ideas/wishes'
-import { matchesInput, measuredRoom, piecesFromPlan, type CataloguePiece } from '../pages/furnish/cataloguePreview'
+import { matchesInput, measuredRoom, ownedWithPlanPositions, piecesFromPlan, type CataloguePiece } from '../pages/furnish/cataloguePreview'
 import { checkPlan, interpretWishes, planRoom } from './planning'
 import { describePlanOutcome, PlanningError } from './planningMessages'
 
-/** `details` belongs to `message`: technical codes shown under Technical details. */
-type State = { pieces: CataloguePiece[]; pins: string[]; response: PlanResponse | null; pending: boolean; message: string; details?: string; inputKey: string }
-/** A verified plan is the assistant's answer; anything else is a System notice, not an assistant reply. */
+/** Technical details belong to the status message. */
+type State = { pieces: CataloguePiece[]; pins: string[]; response: PlanResponse | null; ownedPositionPlan: Plan | null; pending: boolean; message: string; details?: string; inputKey: string }
 export type Reply = { text: string; kind: 'assistant' | 'system'; details?: string }
 const system = (text: string, details?: string): Reply => ({ text, kind: 'system', ...(details ? { details } : {}) })
-const initial = (): State => ({ pieces: [], pins: [], response: null, pending: false, message: 'No furnishing plan has been verified.', inputKey: '' })
+const initial = (): State => ({ pieces: [], pins: [], response: null, ownedPositionPlan: null, pending: false, message: 'No furnishing plan has been verified.', inputKey: '' })
 
 /** The manual checker seam accepts a draft; only a backend verified response can release it. */
 export type ManualPlanChange = (pieces: CataloguePiece[], pins: string[]) => void
@@ -78,7 +77,8 @@ export function useFurnishing(room: RoomDraft | null, wishes: WishesDraft, catal
     const candidate: ManualPlanDraft = { id: previous?.id ?? 'plan', room_id: room.id, room_revision: room.revision,
       items: [...retained.map(item => ({ id: item.id, source: 'owned' as const, owned_item_id: item.id })),
         ...queued.pieces.map((piece, index) => ({ id: piece.id, source: 'catalogue' as const, product_id: piece.product_id, priority: index + 1, pinned: queued.pins.includes(piece.id) }))],
-      placements: [...retained.flatMap(item => item.placement ? [{ item: item.id, ...item.placement }] : []),
+      placements: [...ownedWithPlanPositions(room, previous).flatMap(item =>
+        item.mode !== 'replace' && item.placement ? [{ item: item.id, ...item.placement }] : []),
         ...queued.pieces.flatMap(piece => piece.placement ? [{ item: piece.id, ...piece.placement }] : [])] }
     update({ ...current.current, response: null, pending: true, message: 'Unverified draft. Independent check in progress…', inputKey: key })
     const check = async () => {
@@ -94,7 +94,8 @@ export function useFurnishing(room: RoomDraft | null, wishes: WishesDraft, catal
             (item.source === 'catalogue' ? actual.source === 'catalogue' && actual.product_id === item.product_id : actual.source === 'owned' && actual.owned_item_id === item.owned_item_id))) &&
           plan.placements?.length === candidate.placements?.length && candidate.placements?.every(position => plan.placements?.some(actual => matchesInput(actual, position)))) {
           lastVerified.current = { response, inputKey: key, request }
-          update({ ...current.current, pieces: piecesFromPlan(plan), pins: queued.pins, response, pending: false, message: describePlanOutcome(response, { manual: true }).text, inputKey: key })
+          const retained = new Set(queued.pieces.filter(piece => piece.manuallyAdded).map(piece => piece.product_id))
+          update({ ...current.current, pieces: piecesFromPlan(plan, retained), pins: queued.pins, response, ownedPositionPlan: plan, pending: false, message: describePlanOutcome(response, { manual: true }).text, inputKey: key })
         } else if (!lastVerified.current && response.status === 'selection_rejected' && response.rejection_reason === 'missing_must_have') {
           update({ ...current.current, pieces: queued.pieces, pins: queued.pins, response: null, pending: false, message: 'Unverified draft. Add the remaining must-have furniture before checking this draft.', inputKey: key })
         } else {
@@ -144,6 +145,7 @@ export function useFurnishing(room: RoomDraft | null, wishes: WishesDraft, catal
       const style = (wishes.style.toLowerCase().replaceAll(' ', '_') || 'no_preference') as PlanRequest['style']
       // The backend appends previous.change_request; do not send the latest edit twice.
       const planningWishes = previous && change ? text.slice(0, -1) : [...text]
+      const retained = new Set(current.current.pieces.filter(piece => piece.manuallyAdded).map(piece => piece.product_id))
       const preferredIds = [...new Set([...selectedVariantIds, ...current.current.pieces.map(piece => piece.product_id)])]
       if (preferredIds.length) {
         const preference = 'My current catalogue colour choices (exact product IDs): ' + preferredIds.join(', ')
@@ -165,6 +167,7 @@ export function useFurnishing(room: RoomDraft | null, wishes: WishesDraft, catal
       profileCache.current = { key: profileKey, sourceKey: historyKey, profile, wishes: text as PlanRequest['wishes'] }
       const request: PlanRequest = { room: measuredRoom(room), profile, wishes: planningWishes as PlanRequest['wishes'], style,
         budget_cents: budget, destination: { postal_code: '80331' }, feedback, owned_items: owned as Record<string, OwnedItemInfo>,
+        ...(!change && retained.size ? { retained_product_ids: [...retained] } : {}),
         ...(previous ? { previous: { plan: previous, pinned_item_ids: current.current.pins, change_request: change ?? null } } : {}) }
       const response = await planRoom(request, controller.signal)
       if (version !== sequence.current || latestIdentity.current !== key || controller.signal.aborted) return null
@@ -174,11 +177,12 @@ export function useFurnishing(room: RoomDraft | null, wishes: WishesDraft, catal
         if (!response.plan || !response.plan.verification?.passed || !response.verified_against ||
             response.plan.room_id !== room.id || response.plan.room_revision !== room.revision ||
             response.plan.budget_cents !== budget || response.plan.catalogue_snapshot !== catalogue.catalogue_snapshot ||
-            !matchesInput(response.verified_against, measuredRoom(room)) || response.total_cents == null) {
+            !matchesInput(response.verified_against, measuredRoom(room)) || response.total_cents == null ||
+            request.retained_product_ids?.some(id => !response.plan?.items.some(item => item.source === 'catalogue' && item.product_id === id))) {
           throw new Error('The plan response does not match the current inputs. Generate again.')
         }
         lastVerified.current = { response, inputKey: key, request }
-        update({ ...current.current, response, pieces: piecesFromPlan(response.plan), pending: false, message, inputKey: key })
+        update({ ...current.current, response, pieces: piecesFromPlan(response.plan, retained), ownedPositionPlan: response.plan, pending: false, message, inputKey: key })
         return { text: message, kind: 'assistant' }
       }
       update({ ...current.current, response: null, pending: false, message, details, inputKey: key })
@@ -191,6 +195,7 @@ export function useFurnishing(room: RoomDraft | null, wishes: WishesDraft, catal
       return system(message, details)
     }
   }
-  return { ...state, response: released, reset, draft, generate, invalidate }
+  const ownedItems = room ? ownedWithPlanPositions(room, state.ownedPositionPlan) : []
+  return { ...state, response: released, ownedItems, reset, draft, generate, invalidate }
 }
 export type FurnishingController = ReturnType<typeof useFurnishing>

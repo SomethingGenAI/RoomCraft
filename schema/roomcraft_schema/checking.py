@@ -38,6 +38,7 @@ class CheckPolicy(StrictModel):
         default=True,
         description="Require a route from the entrance to each required furniture side.",
     )
+    include_catalogue_use_clearance: StrictBool = True
     standing_headroom_cm: PositiveCm | None = Field(
         default=None,
         description=(
@@ -56,6 +57,8 @@ class CheckPolicy(StrictModel):
         value = handler(self)
         if value.get("require_walkway") is True:
             value.pop("require_walkway")
+        if value.get("include_catalogue_use_clearance") is True:
+            value.pop("include_catalogue_use_clearance")
         return value
 
     @model_validator(mode="after")
