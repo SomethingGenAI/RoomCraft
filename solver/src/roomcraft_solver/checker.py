@@ -12,6 +12,7 @@ from dataclasses import dataclass
 from datetime import UTC, datetime
 from fractions import Fraction
 from itertools import combinations
+from typing import Literal
 
 from roomcraft_schema import (
     CatalogueItem,
@@ -29,9 +30,15 @@ from roomcraft_schema import (
 from roomcraft_schema.checking import context_hash
 
 # Fraction coordinates also cover diagonal entrance threshold sweeps.
-from .checker_polygon import Rect, inside_polygon, opening_overlaps
+from .checker_polygon import (
+    Rect,
+    door_sweep_crosses_wall,
+    inside_polygon,
+    inward_sweep_overlaps,
+    opening_overlaps,
+)
 
-CHECKER_VERSION = "independent-0.7.0"
+CHECKER_VERSION = "independent-0.7.4"
 
 
 @dataclass(frozen=True)
@@ -157,9 +164,11 @@ def verify_plan(room: Room, plan: Plan, context: VerificationContext) -> CheckRe
 
     if total is not None and total > context.budget_cents:
         violations.append(Violation(code="OVER_BUDGET", amount_cents=total - context.budget_cents))
+    _check_fixed_door_conflicts(room, violations)
+    _check_fixed_window_conflicts(room, violations)
     _check_geometry(room, items, context, violations)
     complete = not issues and len(items) == len(plan.items)
-    if complete:
+    if complete and context.policy.require_walkway:
         # This module shares only checker-private geometry, never solver geometry.
         from .checker_walkway import check_access
 
@@ -415,6 +424,72 @@ def _headroom_deficits(room: Room, rect: Rect, height: int) -> list[tuple[str | 
     return deficits
 
 
+def _door_swing_violation(
+    room: Room,
+    door: DoorOpening,
+    rect: Rect,
+    code: Literal["DOOR_SWING_BLOCKED", "CLEARANCE_BLOCKED"],
+    items: list[str],
+) -> Violation | None:
+    a, b = room.walls()[door.wall]
+    if a.x_cm != b.x_cm and a.y_cm != b.y_cm:
+        if inward_sweep_overlaps(room, door, door.hinge, rect):
+            return Violation(code=code, items=items, target=door.id)
+        return None
+
+    bounds = _wall_strip(room, door.wall, door.offset_cm, door.width_cm, door.width_cm)
+    if not _overlap(rect, bounds):
+        return None
+    x, y, ex, ey = _wall_basis(room, door.wall)
+    offset = door.offset_cm + (door.width_cm if door.hinge == "end" else 0)
+    hx, hy = x + ex * offset, y + ey * offset
+    near_x = rect[0] - hx if hx == bounds[0] else hx - rect[2]
+    near_y = rect[1] - hy if hy == bounds[1] else hy - rect[3]
+    dx, dy = max(0, near_x), max(0, near_y)
+    squared = door.width_cm**2
+    if dx * dx + dy * dy >= squared:
+        return None
+    separation = min(
+        _penetration(rect, bounds),
+        math.ceil(math.sqrt(squared - dy * dy) - near_x),
+        math.ceil(math.sqrt(squared - dx * dx) - near_y),
+    )
+    return Violation(code=code, items=items, target=door.id, amount_cm=separation)
+
+
+def _check_fixed_door_conflicts(room: Room, violations: list[Violation]) -> None:
+    for door in room.openings:
+        if not isinstance(door, DoorOpening) or door.swing != "inward":
+            continue
+        a, b = room.walls()[door.wall]
+        diagonal = a.x_cm != b.x_cm and a.y_cm != b.y_cm
+        swing = _wall_strip(room, door.wall, door.offset_cm, door.width_cm, door.width_cm)
+        if (diagonal or not _inside(room, swing)) and door_sweep_crosses_wall(room, door):
+            violations.append(Violation(code="DOOR_SWING_BLOCKED", target=door.id))
+        for obstacle in room.obstacles:
+            x, y = obstacle.x_cm, obstacle.y_cm
+            rect = (x, y, x + obstacle.w_cm, y + obstacle.d_cm)
+            conflict = _door_swing_violation(room, door, rect, "DOOR_SWING_BLOCKED", [])
+            if conflict is not None:
+                violations.append(conflict)
+
+
+def _check_fixed_window_conflicts(room: Room, violations: list[Violation]) -> None:
+    for window in room.openings:
+        if not isinstance(window, WindowOpening):
+            continue
+        operation = window.operation
+        if operation is None or operation.kind != "inward":
+            continue
+        for obstacle in room.obstacles:
+            if obstacle.height_cm <= window.sill_height_cm:
+                continue
+            x, y = obstacle.x_cm, obstacle.y_cm
+            rect = (x, y, x + obstacle.w_cm, y + obstacle.d_cm)
+            if inward_sweep_overlaps(room, window, operation.hinge, rect):
+                violations.append(Violation(code="WINDOW_BLOCKED", target=window.id))
+
+
 def _check_geometry(
     room: Room, items: list[_Item], context: VerificationContext, violations: list[Violation]
 ) -> None:
@@ -466,16 +541,20 @@ def _check_geometry(
                 )
         opening_blockers = []
         diagonal_openings = []
+        door_swings = []
         for opening in room.openings:
             if isinstance(opening, DoorOpening):
-                if opening.swing == "outward":
-                    continue
-                depth, code = opening.width_cm, "DOOR_SWING_BLOCKED"
-            else:
-                assert isinstance(opening, WindowOpening)
-                if item.height <= opening.sill_height_cm:
-                    continue
-                depth, code = context.policy.window_clearance_cm, "WINDOW_BLOCKED"
+                if opening.swing == "inward":
+                    door_swings.append(opening)
+                    conflict = _door_swing_violation(
+                        room, opening, item.occupied, "DOOR_SWING_BLOCKED", [item.id]
+                    )
+                    if conflict is not None:
+                        violations.append(conflict)
+                continue
+            if item.height <= opening.sill_height_cm:
+                continue
+            depth, code = context.policy.window_clearance_cm, "WINDOW_BLOCKED"
             a = room.outline[opening.wall]
             b = room.outline[(opening.wall + 1) % len(room.outline)]
             if a.x_cm != b.x_cm and a.y_cm != b.y_cm:
@@ -564,6 +643,12 @@ def _check_geometry(
                     violations.append(
                         Violation(code="CLEARANCE_BLOCKED", items=[item.id], target=opening.id)
                     )
+            for door in door_swings:
+                conflict = _door_swing_violation(
+                    room, door, reserved, "CLEARANCE_BLOCKED", [item.id]
+                )
+                if conflict is not None:
+                    violations.append(conflict)
             blockers = (
                 obstacles
                 + opening_blockers

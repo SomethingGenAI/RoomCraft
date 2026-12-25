@@ -11,6 +11,7 @@ from pydantic import ValidationError
 
 from roomcraft_schema import (
     CatalogueItem,
+    DoorOpening,
     ItemPlacement,
     Plan,
     Room,
@@ -113,6 +114,15 @@ def solve_layout(
         if all(issue.code == "GRID_LIMIT" for issue in report.input_issues):
             return outcome("search_limit", "Verification grid exceeds the configured limit.")
         return outcome("invalid_input", "Selection conflicts with trusted requirements.")
+    conflicts = [
+        v
+        for v in report.violations
+        if not v.items and v.code in {"DOOR_SWING_BLOCKED", "WINDOW_BLOCKED"}
+    ]
+    if conflicts:
+        return outcome(
+            "infeasible", "A fixed part of the room blocks an inward door or window swing."
+        )
     conflicts = [v for v in report.violations if v.code == "OVER_BUDGET"]
     if conflicts:
         return outcome("infeasible", "Selection exceeds the trusted budget, including delivery.")
@@ -131,7 +141,11 @@ def solve_layout(
         if first.amount_cm is not None:
             detail += f" by {first.amount_cm} cm"
         return outcome("infeasible", detail + ".")
-    if selection.items and (entrance := entrance_conflict(room, context)) is not None:
+    if (
+        context.policy.require_walkway
+        and selection.items
+        and (entrance := entrance_conflict(room, context)) is not None
+    ):
         conflicts = [entrance]
         if entrance.code == "NO_WALKWAY":
             return outcome(
@@ -143,10 +157,12 @@ def solve_layout(
         )
     width = max(p.x_cm for p in room.outline)
     depth = max(p.y_cm for p in room.outline)
-    if (width // 5 + 1) * (depth // 5 + 1) > context.policy.max_grid_nodes:
-        return outcome("search_limit", "Verification grid exceeds the configured limit.")
-    if selection.items and context.policy.walkway_width_cm > min(width, depth):
-        return outcome("infeasible", "Required access width exceeds the room bounds.")
+    if context.policy.require_walkway:
+        step = context.policy.grid_cm
+        if (width // step + 1) * (depth // step + 1) > context.policy.max_grid_nodes:
+            return outcome("search_limit", "Verification grid exceeds the configured limit.")
+        if selection.items and context.policy.walkway_width_cm > min(width, depth):
+            return outcome("infeasible", "Required access width exceeds the room bounds.")
     for item in selection.items:
         facts = (
             context.products[item.product_id]
@@ -189,6 +205,15 @@ def solve_layout(
         return outcome("error", "CP-SAT rejected the constructed constraint model.")
     search_model = model.model
     grid_model = None
+    walls = room.walls()
+    diagonal_doors = {
+        door.id
+        for door in room.openings
+        if isinstance(door, DoorOpening)
+        and door.swing == "inward"
+        and walls[door.wall][0].x_cm != walls[door.wall][1].x_cm
+        and walls[door.wall][0].y_cm != walls[door.wall][1].y_cm
+    }
     while attempts < limits.max_candidates:
         remaining = limits.time_limit_s - (monotonic() - started)
         if remaining <= 0:
@@ -271,22 +296,49 @@ def solve_layout(
         if first_rejection is None:
             first_rejection = report
         rejection_codes.update(v.code for v in report.violations)
-        if any(v.code != "NO_WALKWAY" for v in report.violations):
-            return outcome("error", "Solver geometry disagrees with the independent checker.")
-        variables = model.assignment_variables()
-        rejected = [[solver.value(v) for v in variables]]
-        model.model.add_forbidden_assignments(variables, rejected)
-        if grid_model is None:
-            grid_model = model.grid_trial(set(positions), context.policy.grid_cm)
-            search_model = grid_model
-        elif search_model is grid_model:
-            grid_model.add_forbidden_assignments(variables, rejected)
-            if grid_model.has_objective() and not model.has_movement_preference:
-                # Try a different route once before falling back to grid feasibility.
-                search_model = model.entrance_aisle_trial(grid_model, room, context)
-                grid_model.clear_objective()
-        elif search_model is not model.model:
-            # Keep the aisle trial's cuts out of the ordinary grid search. Reordering
-            # that fallback can exhaust its candidate budget in tight rooms.
-            search_model = grid_model
-    return outcome("search_limit", "Candidate limit reached while checking reachable access.")
+        door_items = set()
+        blocked_route = False
+        for violation in report.violations:
+            if violation.code == "NO_WALKWAY":
+                blocked_route = True
+            elif (
+                violation.target in diagonal_doors
+                and violation.items
+                and violation.code in {"DOOR_SWING_BLOCKED", "CLEARANCE_BLOCKED"}
+            ):
+                door_items.update(violation.items)
+            else:
+                return outcome("error", "Solver geometry disagrees with the independent checker.")
+
+        # Unlike route connectivity, a door collision only depends on the named item's pose.
+        cuts = [
+            [item.x, item.y, item.rotation]
+            for key, item in model.items.items()
+            if key in door_items
+        ]
+        for variables in cuts:
+            rejected = [[solver.value(v) for v in variables]]
+            model.model.add_forbidden_assignments(variables, rejected)
+            if grid_model is not None:
+                grid_model.add_forbidden_assignments(variables, rejected)
+        if blocked_route:
+            variables = model.assignment_variables()
+            rejected = [[solver.value(v) for v in variables]]
+            model.model.add_forbidden_assignments(variables, rejected)
+            if grid_model is None:
+                grid_model = model.grid_trial(set(positions), context.policy.grid_cm)
+                search_model = grid_model
+            elif search_model is grid_model:
+                grid_model.add_forbidden_assignments(variables, rejected)
+                if grid_model.has_objective() and not model.has_movement_preference:
+                    # Try a different route once before falling back to grid feasibility.
+                    search_model = model.entrance_aisle_trial(grid_model, room, context)
+                    grid_model.clear_objective()
+            elif search_model is not model.model:
+                # Keep the aisle trial's cuts out of the ordinary grid search.
+                grid_model.add_forbidden_assignments(variables, rejected)
+                search_model = grid_model
+    reason = "Candidate limit reached while checking reachable access."
+    if diagonal_doors:
+        reason = "Candidate limit reached while checking door swings or reachable access."
+    return outcome("search_limit", reason)
