@@ -5,11 +5,13 @@
 This records the access part of Luis's review of
 [#86](https://github.com/SomethingGenAI/RoomCraft/pull/86), where the original review remains visible.
 
-## What we are merging now
+## What is merged now
 
-[#79](https://github.com/SomethingGenAI/RoomCraft/pull/79) keeps the independent walkway checker
-available and disables strict reachability in the app policy. The minimal #86 integration
-preserves that switch, current placement scoring, fit, operating clearance, pins and budget.
+[#79](https://github.com/SomethingGenAI/RoomCraft/pull/79) and
+[#86](https://github.com/SomethingGenAI/RoomCraft/pull/86) are merged into main.
+The independent walkway checker remains available with strict reachability disabled in the
+app policy. The minimal integration preserves current placement scoring, fit, operating
+clearance, pins and budget.
 Its extra AI layout review stays off by default. These choices aim to unblock useful planning
 without adding a new access algorithm during integration.
 
@@ -40,5 +42,6 @@ Thanh and Luis could agree the engine policy, with Nam helping integration and d
 cases. These are suggested takeovers, not assignments. Involve Group B only if the agreed
 policy needs a user-facing choice. No UI or engine work is included in this draft.
 
-Deferring this item requires Luis's agreement on #86. This tracking PR does not clear or
-resolve his existing changes-requested review automatically.
+Luis [approved the minimal #86 integration](https://github.com/SomethingGenAI/RoomCraft/pull/86#pullrequestreview-6509510371)
+on 25 December 2026, and it merged after that approval. This follow-up remains planned;
+the replacement access check has not been implemented.

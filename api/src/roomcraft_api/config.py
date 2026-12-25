@@ -1,5 +1,6 @@
 """All runtime settings come from environment variables or .env (see .env.example)."""
 
+import os
 from datetime import UTC, datetime
 from decimal import Decimal
 from functools import lru_cache
@@ -75,6 +76,13 @@ class Settings(BaseSettings):
     # be at least as long, or the platform cuts the request off first.
     plan_time_limit_s: float = Field(default=110, gt=0, le=120, allow_inf_nan=False)
     plan_edit_time_limit_s: float = Field(default=60, gt=0, le=60, allow_inf_nan=False)
+    # Opt in for a local preview only. Cost limits and revision counts still apply.
+    preview_disable_time_limits: bool = False
+    preview_keep_llm_timeout: bool = False
+    preview_review_layout: bool = False
+    plan_solver_search_time_limit_s: float | None = Field(
+        default=None, gt=0, le=120, allow_inf_nan=False
+    )
     # Planning agent prompt version (agent_system.v<N>.md); promote only after a dev-set run.
     agent_prompt_version: int = Field(default=6, ge=1)
     plan_max_candidates: int = Field(default=200, ge=1, le=1000)
@@ -120,6 +128,22 @@ class Settings(BaseSettings):
     # labelled as such (team decision, docs/decisions.md). It never marks a photo licensed
     # and is refused unless the app is password-protected.
     photo_display_mode: Literal["licensed_only", "classroom_demo"] = "licensed_only"
+
+    @model_validator(mode="after")
+    def _preview_is_local(self) -> "Settings":
+        if self.preview_disable_time_limits and (
+            os.environ.get("VERCEL") == "1"
+            or os.environ.get("VERCEL_ENV") == "production"
+            or os.environ.get("ENVIRONMENT") == "production"
+        ):
+            raise ValueError("PREVIEW_DISABLE_TIME_LIMITS is only allowed in a local preview")
+        return self
+
+    @property
+    def generation_timeout_s(self) -> float | None:
+        if self.preview_disable_time_limits and not self.preview_keep_llm_timeout:
+            return None
+        return self.llm_timeout_s
 
     def tier_for(self, task: Task) -> Tier:
         """Bedrock tiers can stay configured while Gemini uses its single registry entry."""

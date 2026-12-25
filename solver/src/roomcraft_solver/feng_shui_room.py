@@ -167,7 +167,7 @@ def _room_rules(
             logic.negate(_opening_hit(logic, room, poses[item.id].box, entrance, entry_depth)),
             f"The footprint leaves the entrance's {entry_depth} cm preferred inward buffer clear.",
             f"Move this item outside the entrance's {entry_depth} cm preferred inward buffer; "
-            f"hard access still passed.",
+            f"the configured fit checks still passed.",
             FengShuiRoomFacts(role=role, opening_ids=[entrance.id], maximum_gap_cm=entry_depth),
         )
         if item.id not in targets:

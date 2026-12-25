@@ -447,8 +447,8 @@ def test_validated_catalogue_runs_through_real_solver_and_independent_checker(
     )
     context = VerificationContext(
         policy=CheckPolicy(
-            id="synthetic",
             walkway_width_cm=60,
+            id="synthetic",
             window_clearance_cm=60,
             radiator_clearance_cm=10,
             allowed_rotations=[0, 90, 180, 270],

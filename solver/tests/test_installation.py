@@ -467,3 +467,17 @@ def test_new_checker_version_invalidates_older_success_report(
     assert report.passed
     report.checker_version = "independent-0.3.0"
     assert not report_is_current(report, room, plan, context)
+
+
+def test_valid_installation_has_current_verification(
+    room: Room, plan: Plan, context: VerificationContext
+) -> None:
+    setup_anchor(room, plan, context)
+    report = verify_plan(room, plan, context)
+    assert report.complete and report.passed
+    assert not report.input_issues and not report.violations
+    assert report.total_cents == 11000
+    assert report_is_current(report, room, plan, context)
+    assert report.input_hash == (
+        "sha256:1d5f3d649a5e37cba06c3bf1b9a727005963607c76c76376fede08d637c92e43"
+    )

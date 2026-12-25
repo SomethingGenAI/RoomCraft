@@ -8,6 +8,7 @@ from decimal import Decimal
 
 import pytest
 from fastapi.testclient import TestClient
+from test_agent_loop import call
 from test_catalogue_rag_flow import load_real_inputs, make_real_candidate
 from test_orchestrator import WISH, LedgerModel, proposal
 from test_planning_service import FakeProducer, runtime
@@ -16,7 +17,7 @@ from roomcraft_api.api_cost import PlanCostLedger
 from roomcraft_api.catalogue import validate_catalogue
 from roomcraft_api.catalogue_quotes import resolve_delivery
 from roomcraft_api.config import Settings, get_settings
-from roomcraft_api.llm_client import Usage
+from roomcraft_api.llm_client import LLMRequestError, Usage
 from roomcraft_api.llm_tasks import LLMResult
 from roomcraft_api.main import app
 from roomcraft_api.planning_routes import (
@@ -27,7 +28,7 @@ from roomcraft_api.planning_routes import (
     get_producer_factory,
     request_data,
 )
-from roomcraft_schema import CatalogueItem, PlanRequest, PlanResponse, SolveLimits
+from roomcraft_schema import CatalogueItem, PlanRequest, PlanResponse, SolveLimits, SolveResult
 from roomcraft_solver.placement import solve_layout
 
 # End-to-end planning flow (real catalogue + solver); deselect with -m 'not slow'.
@@ -146,6 +147,101 @@ def test_verified_plan_comes_with_measurements_shopping_list_and_code_facts(
     assert result.explanation is not None and result.explanation.state == "verified"
 
 
+@pytest.mark.parametrize("with_rationale", [True, False])
+def test_furnish_releases_rationale_without_discretionary_clearance(
+    client: tuple[TestClient, LedgerModel],
+    with_rationale: bool,
+) -> None:
+    http, model = client
+    app.dependency_overrides[get_settings] = lambda: SETTINGS.model_copy(
+        update={"agent_prompt_version": 7}
+    )
+    rationale = "Pair the desk with its own work area to leave the sleeping area separate."
+    if with_rationale:
+        for turn in model.turns:
+            for action in turn:
+                if action.name == "set_layout_preferences":
+                    action.args["design_rationale"] = rationale
+    reply = http.post("/api/plans", json=body())
+    assert reply.status_code == 200, reply.text
+    result = PlanResponse.model_validate(reply.json())
+    assert result.status == "verified", result.reason
+    if with_rationale:
+        assert result.design_rationale == rationale
+    else:
+        assert result.design_rationale
+        assert "along a wall" in result.design_rationale
+    assert result.plan is not None
+    assert result.plan.verification is not None and result.plan.verification.passed
+    for item in result.plan.items:
+        assert item.source == "catalogue"
+        assert (
+            item.snapshot.front_clearance_cm,
+            item.snapshot.left_clearance_cm,
+            item.snapshot.back_clearance_cm,
+            item.snapshot.right_clearance_cm,
+        ) == (0, 0, 0, 0)
+
+
+@pytest.mark.parametrize("review_reply", ["improve", "unknown_target", "keep", "unavailable"])
+def test_preview_reviews_the_verified_layout_once(
+    client: tuple[TestClient, LedgerModel],
+    monkeypatch: pytest.MonkeyPatch,
+    review_reply: str,
+) -> None:
+    http, model = client
+    app.dependency_overrides[get_settings] = lambda: SETTINGS.model_copy(
+        update={"agent_prompt_version": 7, "preview_review_layout": True}
+    )
+    _, initial, _ = make_real_candidate()
+    bed, desk, *_ = [item.product_id for item in initial.items if isinstance(item, CatalogueItem)]
+    for turn in model.turns:
+        for action in turn:
+            if action.name == "set_layout_preferences":
+                action.args["preferences"] = [
+                    {"type": "far_from", "item": desk, "target": bed, "weight": 1}
+                ]
+    review_prompts: list[str] = []
+    generate = model.generate
+    rationale = "Bringing the desk closer to the bed leaves the far side open for other activities."
+
+    def review(contents: object, **kwargs: object) -> LLMResult:
+        if kwargs["purpose"] != "layout_review":
+            return generate(contents, **kwargs)
+        review_prompts.append(str(contents))
+        if review_reply == "unavailable":
+            raise LLMRequestError("Synthetic review rejection.")
+        preference = None
+        if review_reply != "keep":
+            preference = {
+                "type": "near",
+                "item": desk,
+                "target": bed if review_reply == "improve" else "unknown_item",
+                "weight": 3,
+            }
+        return LLMResult(
+            text=json.dumps({"preference": preference, "rationale": rationale}),
+            model="scripted",
+            purpose="layout_review",
+            usage=Usage(),
+            latency_s=0,
+            used_fallback=False,
+            finish_reason="STOP",
+        )
+
+    monkeypatch.setattr(model, "generate", review)
+    reply = http.post("/api/plans", json=body())
+    assert reply.status_code == 200
+    result = PlanResponse.model_validate(reply.json())
+    assert result.status == "verified", result.reason
+    assert result.plan is not None and result.plan.verification is not None
+    assert result.plan.verification.passed
+    assert len(review_prompts) == 1
+    assert '"placements"' in review_prompts[0] and '"rotation"' in review_prompts[0]
+    assert any(p.type == "near" for p in result.plan.preferences) is (review_reply == "improve")
+    assert (result.design_rationale == rationale) is (review_reply in {"improve", "keep"})
+
+
 def test_unsupported_must_have_needs_the_user_and_calls_no_model(
     client: tuple[TestClient, LedgerModel],
 ) -> None:
@@ -203,7 +299,7 @@ def test_missing_cost_settings_are_503_before_any_model_call() -> None:
 
 def test_server_check_policy_loads() -> None:
     policy = check_policy()
-    assert policy.walkway_width_cm == 60 and policy.allowed_rotations == [0, 90, 180, 270]
+    assert policy.window_clearance_cm == 60 and policy.allowed_rotations == [0, 90, 180, 270]
 
 
 # --- Edits: the browser sends the last verified plan back; the server trusts none of it ----
@@ -257,9 +353,41 @@ def test_edit_keeps_the_pinned_position_and_reoffers_earlier_products(
     assert "Change to the current plan: a calmer look" in prompt and '"earlier": true' in prompt
 
 
-def test_either_side_keeps_a_pinned_right_access_bed(
+def test_new_plan_keeps_explicit_products_without_pinning_their_positions(
     client: tuple[TestClient, LedgerModel],
 ) -> None:
+    http, _ = client
+    _, original, _ = make_real_candidate()
+    products = [item.product_id for item in original.items if isinstance(item, CatalogueItem)]
+    turns = proposal(products, search=False)
+    turns.insert(0, [call("propose_selection", items=[{"product_id": products[0], "priority": 1}])])
+    model = RecordingLedgerModel(turns)
+    app.dependency_overrides[get_plan_client] = lambda: model
+
+    reply = http.post("/api/plans", json=body(retained_product_ids=products))
+
+    assert reply.status_code == 200, reply.text
+    result = PlanResponse.model_validate(reply.json())
+    assert result.status == "verified", result.reason
+    assert result.plan is not None
+    assert len(model.system_prompts) == 2  # the first incomplete product selection was refused
+    assert '"retained_product_ids"' in model.system_prompts[0]
+    assert {
+        item.product_id for item in result.plan.items if isinstance(item, CatalogueItem)
+    } == set(products)
+    assert all(
+        item.role == "must_have" and not item.pinned
+        for item in result.plan.items
+        if isinstance(item, CatalogueItem)
+    )
+
+
+def test_either_side_keeps_a_pinned_right_access_bed(
+    client: tuple[TestClient, LedgerModel],
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    policy = check_policy().model_copy(update={"include_catalogue_use_clearance": True})
+    monkeypatch.setattr("roomcraft_api.planning_routes.check_policy", lambda: policy)
     http, _ = client
     destination = {
         "postal_code": "80331",
@@ -360,6 +488,60 @@ def test_an_edit_uses_the_edit_time_limit(client: tuple[TestClient, LedgerModel]
     rescript([i["product_id"] for i in plan["items"]], search=False)  # type: ignore[index]
     result = edit(http, plan, [])
     assert (result["status"], result["reason"]) == ("agent_incomplete", "time_limit")
+    assert "Planning ran out of time" in result["explanation"]["message"]
+
+
+def test_preview_plans_without_a_roomcraft_deadline(client: tuple[TestClient, LedgerModel]) -> None:
+    http, model = client
+    app.dependency_overrides[get_settings] = lambda: SETTINGS.model_copy(
+        update={"preview_disable_time_limits": True, "plan_time_limit_s": 0.000001}
+    )
+
+    result = PlanResponse.model_validate(http.post("/api/plans", json=body()).json())
+
+    assert result.status == "verified", result.reason
+    assert model.deadlines and all(deadline is None for deadline in model.deadlines)
+
+
+@pytest.mark.parametrize(
+    ("during_revision", "expected"),
+    [
+        (False, "The model rejected the initial planning request"),
+        (True, "The solver ran out of time"),
+    ],
+)
+def test_gemini_request_error_explains_which_stage_failed(
+    client: tuple[TestClient, LedgerModel],
+    monkeypatch: pytest.MonkeyPatch,
+    during_revision: bool,
+    expected: str,
+) -> None:
+    http, model = client
+    scripted_generate = model.generate
+    remaining = len(model.turns) if during_revision else 0
+
+    def reject(contents: object, **kwargs: object) -> LLMResult:
+        if len(model.histories) >= remaining:
+            raise LLMRequestError("Synthetic provider-only details.")
+        return scripted_generate(contents, **kwargs)
+
+    monkeypatch.setattr(model, "generate", reject)
+    if during_revision:
+        monkeypatch.setattr(
+            "roomcraft_solver.placement.solve_layout",
+            lambda *args, **kwargs: SolveResult(
+                status="timeout", reason="Synthetic solve timeout.", attempts=1, elapsed_s=0
+            ),
+        )
+
+    reply = http.post("/api/plans", json=body())
+
+    assert reply.status_code == 200
+    result = PlanResponse.model_validate(reply.json())
+    assert result.status == "agent_unavailable" and result.reason == "LLMRequestError"
+    assert result.plan is None and result.explanation is not None
+    assert expected in result.explanation.message
+    assert "provider-only details" not in reply.text
 
 
 @pytest.mark.parametrize(
@@ -522,7 +704,10 @@ class CheaperDeskInterpreter:
 
 def test_cheaper_desk_preserves_unpinned_bed_access_after_manual_check(
     client: tuple[TestClient, LedgerModel],
+    monkeypatch: pytest.MonkeyPatch,
 ) -> None:
+    policy = check_policy().model_copy(update={"include_catalogue_use_clearance": True})
+    monkeypatch.setattr("roomcraft_api.planning_routes.check_policy", lambda: policy)
     http, _ = client
     request = body(wishes=["Bed access: either."], destination={"postal_code": "80331"})
     _, source, _ = make_real_candidate()
@@ -562,6 +747,7 @@ def test_cheaper_edit_respects_item_price_and_keeps_other_furniture(
     http, _ = client
     room, source, context = make_real_candidate()
     catalogue, _, _, _, as_of = load_real_inputs()
+    context.policy = check_policy()
     validation = validate_catalogue(
         catalogue,
         postal_code="80331",
@@ -569,10 +755,17 @@ def test_cheaper_edit_respects_item_price_and_keeps_other_furniture(
         fulfilment_mode="self_transport",
         pickup_store_id="ikea_de_066",
         bed_access_profile="single_left",
+        include_catalogue_use_clearance=context.policy.include_catalogue_use_clearance,
     )
+    context.products = {
+        assessment.product_id: assessment.snapshot
+        for assessment in validation.assessments
+        if assessment.eligible
+    }
     desk = next(item for item in source.items if item.id == "item_desk")
     desk.product_id = "ikea_69416884"
-    desk.snapshot = context.products[desk.product_id]
+    for item in source.items:
+        item.snapshot = context.products[item.product_id]
     assert desk.snapshot.price_cents == 3999
     context.delivery = resolve_delivery(source, validation)
     before = solve_layout(room, source, context, SolveLimits(time_limit_s=10, max_candidates=20))
