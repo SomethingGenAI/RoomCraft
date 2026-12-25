@@ -13,6 +13,9 @@ from roomcraft_schema import ProductFeedback, SolveLimits
 from roomcraft_schema.intake import WishProfile
 from roomcraft_solver.placement import solve_layout
 
+# End-to-end planning flow (real catalogue + solver); deselect with -m 'not slow'.
+pytestmark = pytest.mark.slow
+
 
 @pytest.mark.parametrize("failure", ["unsupported", "owned", "feedback_variant", "pin_pass"])
 def test_cheaper_edit_uses_shared_zero_model_preflight(failure: str) -> None:
@@ -306,9 +309,12 @@ def test_punctuated_explicit_target_disambiguates_two_desks(punctuation: str) ->
         },
     )
     data.previous.plan.items.append(second)
-    data.previous.plan.placements.append(
-        ItemPlacement(item=second.id, x_cm=300, y_cm=250, rotation=0)
-    )
+    # This test is about the named edit target. Keep the two desks disjoint
+    # regardless of which placement the solver found for the original desk.
+    data.previous.plan.placements = [
+        ItemPlacement(item=original.id, x_cm=150, y_cm=100, rotation=0),
+        ItemPlacement(item=second.id, x_cm=300, y_cm=250, rotation=0),
+    ]
     data.previous = PreviousPlan(
         data.previous.plan,
         data.previous.pinned_item_ids,

@@ -67,8 +67,8 @@ def _geometry(
     pose = ItemPlacement(item="cabinet", x_cm=x, y_cm=y, rotation=rotation)
     context = VerificationContext(
         policy=CheckPolicy(
-            id="synthetic_motion_policy",
             walkway_width_cm=60,
+            id="synthetic_motion_policy",
             standing_headroom_cm=200,
             window_clearance_cm=60,
             radiator_clearance_cm=10,
@@ -208,37 +208,6 @@ def test_compiled_low_furniture_does_not_waive_flat_standing_requirement(
     room, plan, context = _geometry(catalogue)
     room.ceiling_height_cm = height
     _assert_agree(room, plan, context, passes, "CLEARANCE_BLOCKED")
-
-
-@pytest.mark.parametrize("corridor", [60, 59])
-def test_clear_local_compound_space_still_requires_continuous_corridor(
-    catalogue: CatalogueFile, corridor: int
-) -> None:
-    room, plan, context = _geometry(catalogue)
-    _pose(plan, context, 240, 200, 0)
-    room.obstacles = [
-        Obstacle(id="top", kind="pillar", x_cm=120, y_cm=0, w_cm=20, d_cm=170, height_cm=100),
-        Obstacle(
-            id="bottom",
-            kind="pillar",
-            x_cm=120,
-            y_cm=170 + corridor,
-            w_cm=20,
-            d_cm=400 - 170 - corridor,
-            height_cm=100,
-        ),
-    ]
-    report = verify_plan(room, plan, context)
-    assert not report.input_issues
-    assert report.passed == (corridor == 60), report
-    result = solve_layout(room, plan, context, SolveLimits(time_limit_s=3, max_candidates=1))
-    if corridor == 60:
-        assert result.status == "verified", result
-        assert verify_plan(room, result.plan, context).passed
-    else:
-        assert {violation.code for violation in report.violations} == {"NO_WALKWAY"}
-        assert result.plan is None and result.status == "search_limit", result
-        assert result.candidate_rejection_codes == {"NO_WALKWAY": 1}
 
 
 @pytest.mark.parametrize("change", ["mechanical", "human"])

@@ -48,12 +48,22 @@ def test_api_uses_shared_contracts() -> None:
 
 
 def test_ideas_aliases_are_input_only_in_generated_contracts() -> None:
-    request = SharedRequest.model_json_schema()["properties"]["must_have"]
+    request_schema = SharedRequest.model_json_schema()
+    request = request_schema["properties"]["must_have"]
     assert request["maxItems"] == 7
-    accepted = {value for option in request["items"]["anyOf"] for value in option["enum"]}
+    accepted = set()
+    for option in request["items"]["anyOf"]:
+        resolved = (
+            request_schema["$defs"][option["$ref"].rsplit("/", 1)[-1]]
+            if "$ref" in option
+            else option
+        )
+        accepted.update(resolved["enum"])
     assert {"shelf", "lamp", "shelving", "lighting"} <= accepted
-    response = SharedResponse.model_json_schema()["$defs"]["WishProfile"]
-    output_ids = response["properties"]["must_haves"]["items"]["enum"]
+    response_schema = SharedResponse.model_json_schema()
+    response = response_schema["$defs"]["WishProfile"]
+    output_ref = response["properties"]["must_haves"]["items"]["$ref"]
+    output_ids = response_schema["$defs"][output_ref.rsplit("/", 1)[-1]]["enum"]
     assert "shelving" in output_ids and "lighting" in output_ids
     assert "shelf" not in output_ids and "lamp" not in output_ids
     # The model-response/profile vocabulary does not silently expand with HTTP aliases.

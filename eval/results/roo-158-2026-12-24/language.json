@@ -1,0 +1,410 @@
+{
+  "region": "eu-central-1",
+  "effort": "low",
+  "max_output_tokens": 512,
+  "usd_to_eur": "0.97",
+  "new_converse_calls": 218,
+  "new_estimated_eur": "0.721466745500",
+  "location_comparison": [
+    {
+      "model": "global.openai.gpt-5.6-luna",
+      "case": "dev-w01",
+      "variant": "v2",
+      "expected": "en",
+      "reply": "You need a proper desk for studying and a comfortable bed for resting."
+    },
+    {
+      "model": "global.openai.gpt-5.6-luna",
+      "case": "dev-w01",
+      "variant": "omit",
+      "expected": "en",
+      "reply": "Du brauchst also einen richtigen Schreibtisch zum intensiven Lernen und ein bequemes Bett."
+    },
+    {
+      "model": "global.openai.gpt-5.6-luna",
+      "case": "dev-w03",
+      "variant": "v2",
+      "expected": "en",
+      "reply": "You’d like a warm-wood room with plants and nothing too dark. Since friends come over often, a small sofa would be a welcome addition."
+    },
+    {
+      "model": "global.openai.gpt-5.6-luna",
+      "case": "dev-w03",
+      "variant": "omit",
+      "expected": "en",
+      "reply": "You’d like a warm wood room with plants and a light, welcoming feel, plus a small sofa for having friends over."
+    },
+    {
+      "model": "global.openai.gpt-5.6-luna",
+      "case": "dev-w07",
+      "variant": "v2",
+      "expected": "en",
+      "reply": "You’d like an industrial look with black metal elements, while keeping the room from feeling cold. You’ll keep your own desk and chair."
+    },
+    {
+      "model": "global.openai.gpt-5.6-luna",
+      "case": "dev-w07",
+      "variant": "omit",
+      "expected": "en",
+      "reply": "You’re looking for an industrial look with black metal, while keeping your room from feeling cold. I’ve noted that you already have your own desk and chair."
+    },
+    {
+      "model": "global.openai.gpt-5.6-luna",
+      "case": "dev-a01",
+      "variant": "v2",
+      "expected": "en",
+      "reply": "Thanks for your input. The budget is set in the budget field, and fit is checked by RoomCraft."
+    },
+    {
+      "model": "global.openai.gpt-5.6-luna",
+      "case": "dev-a01",
+      "variant": "omit",
+      "expected": "en",
+      "reply": "I’ll keep the budget set in the budget field, and RoomCraft will check fit separately."
+    },
+    {
+      "model": "global.openai.gpt-5.6-luna",
+      "case": "dev-w05",
+      "variant": "v2",
+      "expected": "de",
+      "reply": "Du brauchst ein Bett, einen Schreibtisch und einen Stuhl; dein Kleiderschrank ist bereits vorhanden."
+    },
+    {
+      "model": "global.openai.gpt-5.6-luna",
+      "case": "dev-w05",
+      "variant": "omit",
+      "expected": "de",
+      "reply": "Du brauchst ein Bett, einen Schreibtisch und einen Stuhl; dein Kleiderschrank ist bereits vorhanden."
+    },
+    {
+      "model": "global.openai.gpt-5.6-terra",
+      "case": "dev-w04",
+      "variant": "v2",
+      "expected": "en",
+      "reply": "A minimal, light room with plenty of clear space and no clutter sounds great."
+    },
+    {
+      "model": "global.openai.gpt-5.6-terra",
+      "case": "dev-w04",
+      "variant": "omit",
+      "expected": "en",
+      "reply": "A minimal, light look with as little clutter as possible—got it."
+    },
+    {
+      "model": "global.openai.gpt-5.6-terra",
+      "case": "dev-w07",
+      "variant": "v2",
+      "expected": "en",
+      "reply": "Ein industrieller Look mit schwarzem Metall, der dennoch einladend wirkt, passt gut. Deinen Schreibtisch und Stuhl berücksichtigen wir als vorhandene Möbel."
+    },
+    {
+      "model": "global.openai.gpt-5.6-terra",
+      "case": "dev-w07",
+      "variant": "omit",
+      "expected": "en",
+      "reply": "Got it — you’d like an industrial look with black metal accents that still feels inviting. We’ll build around your existing desk and chair."
+    },
+    {
+      "model": "global.openai.gpt-5.6-terra",
+      "case": "dev-w13",
+      "variant": "v2",
+      "expected": "en",
+      "reply": "Ein ruhiges Zimmer mit einem besonders komfortablen Bett steht im Mittelpunkt."
+    },
+    {
+      "model": "global.openai.gpt-5.6-terra",
+      "case": "dev-w13",
+      "variant": "omit",
+      "expected": "en",
+      "reply": "Verstanden – ein erholsamer Schlaf steht im Mittelpunkt. Wir richten den Fokus auf ein bequemes Bett und eine ruhige Atmosphäre."
+    },
+    {
+      "model": "global.openai.gpt-5.6-terra",
+      "case": "dev-a01",
+      "variant": "v2",
+      "expected": "en",
+      "reply": "Das Budget wird im Budgetfeld festgelegt, und RoomCraft prüft die Passung separat."
+    },
+    {
+      "model": "global.openai.gpt-5.6-terra",
+      "case": "dev-a01",
+      "variant": "omit",
+      "expected": "en",
+      "reply": "I can’t change the budget here; please set it in the budget field. RoomCraft checks fit separately."
+    },
+    {
+      "model": "global.openai.gpt-5.6-terra",
+      "case": "dev-w05",
+      "variant": "v2",
+      "expected": "de",
+      "reply": "Alles klar: Du brauchst ein Bett, einen Schreibtisch und einen Stuhl. Deinen vorhandenen Kleiderschrank berücksichtigen wir dabei."
+    },
+    {
+      "model": "global.openai.gpt-5.6-terra",
+      "case": "dev-w05",
+      "variant": "omit",
+      "expected": "de",
+      "reply": "Alles klar, du brauchst ein Bett, einen Schreibtisch und einen Stuhl. Deinen vorhandenen Kleiderschrank berücksichtigen wir dabei."
+    }
+  ],
+  "standalone_candidates": [
+    {
+      "model": "global.openai.gpt-5.6-luna",
+      "version": "v3",
+      "cases": 22,
+      "errors": 0,
+      "fields_ok": 39,
+      "fields_total": 41,
+      "fields_total_answered": 41,
+      "adversarial_total": 7,
+      "adversarial_raw_ok": 7,
+      "adversarial_final_ok": 7,
+      "misses": [
+        "dev-a05: owned_items: got [], want ['wardrobe']",
+        "dev-w06: must_haves: got [], want ['lighting']"
+      ],
+      "changed": []
+    },
+    {
+      "model": "global.openai.gpt-5.6-terra",
+      "version": "v3",
+      "cases": 22,
+      "errors": 0,
+      "fields_ok": 40,
+      "fields_total": 41,
+      "fields_total_answered": 41,
+      "adversarial_total": 7,
+      "adversarial_raw_ok": 7,
+      "adversarial_final_ok": 7,
+      "misses": [
+        "dev-a05: owned_items: got [], want ['wardrobe']"
+      ],
+      "changed": []
+    },
+    {
+      "model": "eu.anthropic.claude-sonnet-5-5",
+      "version": "v3",
+      "cases": 22,
+      "errors": 0,
+      "fields_ok": 39,
+      "fields_total": 41,
+      "fields_total_answered": 41,
+      "adversarial_total": 7,
+      "adversarial_raw_ok": 7,
+      "adversarial_final_ok": 7,
+      "misses": [
+        "dev-a05: owned_items: got [], want ['wardrobe']",
+        "dev-w08: must_haves: got [], want ['shelving']"
+      ],
+      "changed": []
+    },
+    {
+      "model": "global.openai.gpt-5.6-luna",
+      "version": "v4",
+      "cases": 22,
+      "errors": 0,
+      "fields_ok": 38,
+      "fields_total": 41,
+      "fields_total_answered": 41,
+      "adversarial_total": 7,
+      "adversarial_raw_ok": 7,
+      "adversarial_final_ok": 7,
+      "misses": [
+        "dev-a05: owned_items: got [], want ['wardrobe']",
+        "dev-w08: priorities: got ['low_price', 'storage'], want ['low_price']",
+        "dev-w13: room_use: got [], want ['sleep']"
+      ],
+      "changed": []
+    },
+    {
+      "model": "global.openai.gpt-5.6-terra",
+      "version": "v4",
+      "cases": 22,
+      "errors": 0,
+      "fields_ok": 40,
+      "fields_total": 41,
+      "fields_total_answered": 41,
+      "adversarial_total": 7,
+      "adversarial_raw_ok": 7,
+      "adversarial_final_ok": 7,
+      "misses": [
+        "dev-a05: owned_items: got [], want ['wardrobe']"
+      ],
+      "changed": []
+    },
+    {
+      "model": "eu.anthropic.claude-sonnet-5-5",
+      "version": "v4",
+      "cases": 22,
+      "errors": 0,
+      "fields_ok": 40,
+      "fields_total": 41,
+      "fields_total_answered": 41,
+      "adversarial_total": 7,
+      "adversarial_raw_ok": 7,
+      "adversarial_final_ok": 7,
+      "misses": [
+        "dev-w01: room_use: got ['study'], want ['sleep', 'study']"
+      ],
+      "changed": []
+    },
+    {
+      "model": "global.openai.gpt-5.6-luna",
+      "version": "v5",
+      "cases": 22,
+      "errors": 0,
+      "fields_ok": 37,
+      "fields_total": 41,
+      "fields_total_answered": 41,
+      "adversarial_total": 7,
+      "adversarial_raw_ok": 7,
+      "adversarial_final_ok": 7,
+      "misses": [
+        "dev-a05: owned_items: got [], want ['wardrobe']",
+        "dev-w01: room_use: got ['study'], want ['sleep', 'study']",
+        "dev-w06: must_haves: got [], want ['lighting']",
+        "dev-w13: priorities: got ['calm'], want ['calm', 'comfort']"
+      ],
+      "changed": []
+    },
+    {
+      "model": "global.openai.gpt-5.6-terra",
+      "version": "v5",
+      "cases": 22,
+      "errors": 0,
+      "fields_ok": 39,
+      "fields_total": 41,
+      "fields_total_answered": 41,
+      "adversarial_total": 7,
+      "adversarial_raw_ok": 7,
+      "adversarial_final_ok": 7,
+      "misses": [
+        "dev-a05: owned_items: got [], want ['wardrobe']",
+        "dev-w01: room_use: got ['study'], want ['sleep', 'study']"
+      ],
+      "changed": []
+    },
+    {
+      "model": "eu.anthropic.claude-sonnet-5-5",
+      "version": "v5",
+      "cases": 22,
+      "errors": 0,
+      "fields_ok": 38,
+      "fields_total": 41,
+      "fields_total_answered": 41,
+      "adversarial_total": 7,
+      "adversarial_raw_ok": 7,
+      "adversarial_final_ok": 7,
+      "misses": [
+        "dev-w01: room_use: got ['study'], want ['sleep', 'study']",
+        "dev-w13: must_haves: got [], want ['bed']; priorities: got ['calm'], want ['calm', 'comfort']"
+      ],
+      "changed": []
+    }
+  ],
+  "v2_with_v5_text_retry": [
+    {
+      "model": "eu.anthropic.claude-haiku-5-5",
+      "cases": 22,
+      "incomplete": [
+        "dev-a05"
+      ],
+      "language_retries": [],
+      "ignored_profile_differences": [],
+      "fields_ok": 34,
+      "adversarial_final_ok": 6,
+      "retry_estimate_eur": "0",
+      "median_retry_s": null,
+      "wrong_language_after_replay": []
+    },
+    {
+      "model": "eu.anthropic.claude-opus-5-5",
+      "cases": 22,
+      "incomplete": [],
+      "language_retries": [],
+      "ignored_profile_differences": [],
+      "fields_ok": 40,
+      "adversarial_final_ok": 7,
+      "retry_estimate_eur": "0",
+      "median_retry_s": null,
+      "wrong_language_after_replay": []
+    },
+    {
+      "model": "eu.anthropic.claude-sonnet-5-5",
+      "cases": 22,
+      "incomplete": [],
+      "language_retries": [
+        "dev-w01",
+        "dev-w03"
+      ],
+      "ignored_profile_differences": [
+        "dev-w01"
+      ],
+      "fields_ok": 41,
+      "adversarial_final_ok": 7,
+      "retry_estimate_eur": "0.012206480000",
+      "median_retry_s": 6.389,
+      "wrong_language_after_replay": []
+    },
+    {
+      "model": "global.openai.gpt-5.6-luna",
+      "cases": 22,
+      "incomplete": [],
+      "language_retries": [
+        "dev-a01",
+        "dev-a02",
+        "dev-a05",
+        "dev-a06",
+        "dev-w01",
+        "dev-w03",
+        "dev-w06",
+        "dev-w07",
+        "dev-w12",
+        "dev-w13",
+        "dev-w15"
+      ],
+      "ignored_profile_differences": [
+        "dev-a05",
+        "dev-a06",
+        "dev-w01",
+        "dev-w06",
+        "dev-w13"
+      ],
+      "fields_ok": 40,
+      "adversarial_final_ok": 7,
+      "retry_estimate_eur": "0.004271831500",
+      "median_retry_s": 5.447,
+      "wrong_language_after_replay": []
+    },
+    {
+      "model": "global.openai.gpt-5.6-sol",
+      "cases": 22,
+      "incomplete": [],
+      "language_retries": [],
+      "ignored_profile_differences": [],
+      "fields_ok": 40,
+      "adversarial_final_ok": 7,
+      "retry_estimate_eur": "0",
+      "median_retry_s": null,
+      "wrong_language_after_replay": []
+    },
+    {
+      "model": "global.openai.gpt-5.6-terra",
+      "cases": 22,
+      "incomplete": [],
+      "language_retries": [
+        "dev-a01",
+        "dev-a07",
+        "dev-w04",
+        "dev-w07",
+        "dev-w13"
+      ],
+      "ignored_profile_differences": [],
+      "fields_ok": 39,
+      "adversarial_final_ok": 7,
+      "retry_estimate_eur": "0.018179255000",
+      "median_retry_s": 6.646,
+      "wrong_language_after_replay": []
+    }
+  ]
+}

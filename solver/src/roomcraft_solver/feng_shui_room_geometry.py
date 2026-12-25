@@ -1,4 +1,4 @@
-"""Exact geometry used only by optional spatial-room-v2 preferences.
+"""Exact geometry for soft spatial preferences.
 
 Interprets reified CP-SAT comparisons or concrete integer measurements. This is not
 part of the independent hard-fit checker and never grants fit acceptance.
@@ -292,11 +292,21 @@ def _door_line(
     return logic.negate(logic.any(hits))
 
 
+def side_gap(source: Box, target: Box, direction: int) -> Expr:
+    """Signed edge gap along the target's outward normal, in the boxes' units."""
+    return {
+        0: source[1] - target[3],
+        90: target[0] - source[2],
+        180: target[1] - source[3],
+        270: source[0] - target[2],
+    }[direction]
+
+
 def _side_gap(
     logic: _Logic, source: _Pose, target: _Pose, direction: int, minimum: int, maximum: int
 ) -> tuple[Truth, Expr]:
     a, b = source.box, target.box
-    gap = {0: a[1] - b[3], 90: b[0] - a[2], 180: b[1] - a[3], 270: a[0] - b[2]}[direction]
+    gap = side_gap(a, b, direction)
     lo, hi = (0, 2) if direction in (0, 180) else (1, 3)
     return logic.all(
         [

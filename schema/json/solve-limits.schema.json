@@ -5,8 +5,28 @@
   "description": "Runtime settings supplied by code, never by an agent proposal.",
   "properties": {
     "time_limit_s": {
-      "exclusiveMinimum": 0,
-      "type": "number"
+      "anyOf": [
+        {
+          "exclusiveMinimum": 0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "search_time_limit_s": {
+      "anyOf": [
+        {
+          "exclusiveMinimum": 0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Optional placement search limit before independent verification."
     },
     "max_candidates": {
       "minimum": 1,

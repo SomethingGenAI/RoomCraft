@@ -4,6 +4,7 @@ The agent turns are authored tool calls (dev fixtures), not live model selection
 quality measurements. Catalogue, vectors and solver are the real ones from the A stack.
 """
 
+import json
 import logging
 import time
 from collections.abc import Callable, Iterator
@@ -26,13 +27,22 @@ from roomcraft_api.llm_client import LLMResult, LLMSpendLimitError, LLMUnavailab
 from roomcraft_api.orchestrator import PlanningInputs, build_context, plan_room
 from roomcraft_schema import (
     CatalogueRecommendationRequest,
+    KeepFreeZone,
+    Obstacle,
+    OwnedItem,
     OwnedRef,
+    Placement,
     ProductFeedback,
     RecoveryFeedback,
+    WindowOpening,
 )
+from roomcraft_schema.common import footprint
 from roomcraft_schema.embeddings import EmbeddingVector
 from roomcraft_schema.intake import WishProfile
 from roomcraft_solver.checker import report_is_current
+
+# End-to-end planning flow (real catalogue + solver); deselect with -m 'not slow'.
+pytestmark = pytest.mark.slow
 
 WISH = "Ein ruhiger Platz zum Lernen, bitte skandinavisch"  # must never reach the request log
 
@@ -46,7 +56,7 @@ class RecordingModel(ScriptedModel):
 
     def generate(self, contents: object, **kwargs: object) -> LLMResult:
         config = kwargs.get("config")
-        self.system_prompts.append(str(getattr(config, "system_instruction", "")))
+        self.system_prompts.append(str(getattr(config, "system", "")))
         return super().generate(contents, **kwargs)  # type: ignore[arg-type]
 
 
@@ -99,6 +109,84 @@ def setup(
     return ToolDispatcher(state, search=search), inputs, [i.product_id for i in original.items]
 
 
+@pytest.mark.parametrize("version", [2, 7])
+def test_measured_room_in_designer_prompt(version: int) -> None:
+    dispatcher, inputs, _ = setup()
+    placement = Placement(x_cm=120, y_cm=40, rotation=90)
+    fixed = OwnedItem(
+        id="cupboard",
+        label="Cupboard",
+        w_cm=80,
+        d_cm=45,
+        height_cm=150,
+        mode="fixed",
+        placement=placement,
+    )
+    movable = fixed.model_copy(update={"id": "movable", "mode": "place_anywhere"})
+    unplaced = movable.model_copy(update={"id": "unplaced", "placement": None})
+    replaced = fixed.model_copy(update={"id": "replaced", "mode": "replace"})
+    window = WindowOpening(
+        id="window", kind="window", wall=0, offset_cm=60, width_cm=100, sill_height_cm=90
+    )
+    radiator = Obstacle(
+        id="radiator", kind="radiator", x_cm=60, y_cm=0, w_cm=90, d_cm=10, height_cm=60
+    )
+    free = KeepFreeZone(id="free", x_cm=30, y_cm=280, w_cm=75, d_cm=160)
+    inputs = replace(
+        inputs,
+        room=inputs.room.model_copy(
+            update={
+                "owned_items": [fixed, movable, unplaced, replaced],
+                "openings": [*inputs.room.openings, window],
+                "obstacles": [radiator],
+                "keep_free_zones": [free],
+            }
+        ),
+        owned_item_categories={"cupboard": "wardrobe"},
+        owned_access_sides={"cupboard": ["front", "right"]},
+    )
+    model = RecordingModel([])
+    planner = orchestrator._Planner(
+        model, dispatcher, inputs, SETTINGS.model_copy(update={"agent_prompt_version": version})
+    )
+
+    planner.agent_round(inputs.original, 0, None)
+
+    room_data = model.system_prompts[0].split("<room>\n", 1)[1].split("\n</room>", 1)[0]
+    room = json.loads(room_data)
+    owned = {item["id"]: item for item in room["owned_items"]}
+    assert set(owned) == {"cupboard", "movable", "unplaced"}
+    assert "placement" not in owned["unplaced"]
+    if version == 2:
+        assert set(room) == {"openings", "obstacles", "owned_items"}
+        assert all(set(item) == {"id", "label", "mode"} for item in owned.values())
+        assert room["openings"] == [
+            {"id": "entry", "kind": "door"},
+            {"id": "window", "kind": "window"},
+        ]
+        assert room["obstacles"] == [{"id": "radiator", "kind": "radiator"}]
+        return
+
+    assert room["outline"] == [point.model_dump() for point in inputs.room.outline]
+    assert room["ceiling_height_cm"] == 250
+    assert room["entrance_id"] == "entry"
+    assert room["openings"] == [opening.model_dump() for opening in inputs.room.openings]
+    assert room["obstacles"] == [radiator.model_dump(exclude={"label"})]
+    assert room["keep_free_zones"] == [free.model_dump(exclude_none=True)]
+    assert owned["cupboard"] == {
+        "id": "cupboard",
+        "label": "Cupboard",
+        "mode": "fixed",
+        "placement": {"x_cm": 120, "y_cm": 40, "rotation": 90},
+        "w_cm": 80,
+        "d_cm": 45,
+        "height_cm": 150,
+        "category": "wardrobe",
+        "access_sides": ["front", "right"],
+    }
+    assert owned["movable"]["placement"] == owned["cupboard"]["placement"]
+
+
 def proposal(products: list[str], *, search: bool = True) -> list[list[object]]:
     by_category = {p.id: p.category for p in load_real_inputs()[0].products}
     turns: list[list[object]] = []
@@ -142,6 +230,51 @@ def test_agent_proposal_is_solved_verified_and_released(caplog: pytest.LogCaptur
     assert "planning status=verified" in log and "resolved_by=['initial']" in log
     assert "failed_llm_requests=0" in log
     assert "Lernen" not in log and "skandinavisch" not in log
+
+
+def test_catalogue_roles_reach_solver_for_a_workstation_request() -> None:
+    dispatcher, inputs, products = setup()
+    turns = proposal(products[:3])
+    turns[-1][-1] = call(
+        "set_layout_preferences",
+        preferences=[{"type": "near", "item": products[1], "target": products[2], "weight": 3}],
+    )
+    outcome = plan_room(ScriptedModel(turns), dispatcher, inputs, settings=SETTINGS)
+    assert outcome.released and outcome.plan
+    poses = {pose.item: pose for pose in outcome.plan.placements}
+    desk, chair = poses["item_desk"], poses["item_chair"]
+    assert (chair.rotation - desk.rotation) % 360 == 180
+    # Check the released footprints independently of the solver's pair objective.
+    desk_product, chair_product = (outcome.context.products[key] for key in products[1:3])
+    dw, dd = footprint(desk_product.w_cm, desk_product.d_cm, desk.rotation)
+    cw, cd = footprint(chair_product.w_cm, chair_product.d_cm, chair.rotation)
+    dx, dy = chair.x_cm - desk.x_cm, chair.y_cm - desk.y_cm
+    gap = {0: dy - dd, 90: -dx - cw, 180: -dy - cd, 270: dx - dw}[desk.rotation]
+    # A grid retry can centre the chair to within half a grid step.
+    twice_offset = 2 * dy + cd - dd if desk.rotation % 180 else 2 * dx + cw - dw
+    assert inputs.policy.walkway_width_cm <= gap <= 80
+    assert abs(twice_offset) <= inputs.policy.grid_cm
+
+
+def test_corner_request_reaches_solver_without_coordinates() -> None:
+    dispatcher, inputs, products = setup()
+    turns = proposal(products[:2])
+    turns[-1][-1] = call(
+        "set_layout_preferences",
+        preferences=[{"type": "in_corner", "item": products[0], "target": None, "weight": 5}],
+    )
+    settings = SETTINGS.model_copy(update={"agent_prompt_version": 3})
+    outcome = plan_room(ScriptedModel(turns), dispatcher, inputs, settings=settings)
+    assert outcome.released and outcome.plan
+    assert outcome.agent_rounds[0].prompt_id == "agent_system.v3"
+    pose = next(p for p in outcome.plan.placements if p.item == "item_bed")
+    bed = outcome.context.products[products[0]]
+    width, depth = footprint(bed.w_cm, bed.d_cm, pose.rotation)
+    assert any(
+        point.x_cm in (pose.x_cm, pose.x_cm + width)
+        and point.y_cm in (pose.y_cm, pose.y_cm + depth)
+        for point in inputs.room.outline
+    )
 
 
 def test_rule_removes_the_lowest_priority_optional_item_before_asking_the_agent() -> None:
@@ -492,11 +625,11 @@ def test_slow_agent_round_cannot_spend_more_than_the_request_time_budget() -> No
 
 
 def test_first_plan_and_edit_have_separate_time_limits() -> None:
-    # K6: a first plan may take up to 120 s, an edit up to 30 s.
+    # Hard request ceilings are distinct from the K6 median targets.
     defaults = Settings(_env_file=None)
-    assert defaults.plan_time_limit_s == 110 and defaults.plan_edit_time_limit_s == 25
+    assert defaults.plan_time_limit_s == 110 and defaults.plan_edit_time_limit_s == 60
     with pytest.raises(ValueError):
-        Settings(_env_file=None, plan_edit_time_limit_s=31)
+        Settings(_env_file=None, plan_edit_time_limit_s=61)
 
 
 @pytest.mark.parametrize("extra", [0, 5, 800])

@@ -1,5 +1,11 @@
 # RoomCraft — shared agent instructions
 
+Current app policy: strict walkway connectivity is disabled, as approved by Nam for the
+minimal #79/#86 integration (25 December 2026; see docs/decisions.md). All other verification
+gates remain mandatory. Keep the independent reachability checker available for enabled
+policies; never describe disabled access checks as passed or as meeting the proposal's route
+guarantee. The extra AI layout review is opt-in and off by default.
+
 RoomCraft is a web app that turns one measured room, the user's taste and a budget into a
 furnishing plan of real products that is verified to fit. Target users: students, trainees and
 early employees furnishing one room in Munich. Out of scope this semester: 3D/AR, multiple rooms
@@ -9,16 +15,20 @@ Priorities, in order: the verified planning flow, a working live demo, evaluatio
 
 Current state: the shared schema, solver/checker/recovery and database → Picks → Furnish
 flow are implemented, including planning/manual-check endpoints and selected-item clearance
-preview (see `docs/live-catalogue.md`). The catalogue contains 80 products and 21 variant groups;
-the current 80331 delivery observation finds 78 eligible. Source assertions are automated:
-human source/use and physical review remain at 0, and all 80 unconfirmed photo grants withhold
-display URLs. Image+text vectors/dev comparison are implemented but unpromoted; live retrieval
-remains image-only. A bounded real Gemini/Neon generation passed fit/access/budget in a synthetic
-room; a later pinned cheaper edit kept the pin but failed cheaper intent. Human review, edit-intent
-follow-up and final KPI evaluation remain open. Development/freeze/benchmark tooling, the isolated
-LLM-only baseline and gated final/reporting tools are included; the required measured-room
-held-out set is not prepared or frozen. Optional Feng Shui spatial preferences are implemented in
-the solver but stay outside the active app.
+preview (see `docs/live-catalogue.md`). Shared Neon contains 390 source-reviewed products
+(360 IKEA / 30 JYSK), including 20 wardrobes, 32 shelves, 32 chests, 20 complete lamps and 31
+clothes/coat/shoe/trolley items. At the recorded date, 390 are self-transport eligible and 300
+delivery eligible at 80331. English text and exact photos cover all products; photo rights and
+human source/physical review remain pending (see
+[the catalogue handoff](docs/catalogue-expansion-handoff-2026-12-16.md)). Live retrieval uses 390
+image-only vectors; 390 image-plus-text vectors are stored but unpromoted, and Thanh retains
+retrieval lead. The ordinary-wall backend policy is implemented but not yet deployed; B does not
+need a wall-confirmation control under Nam's agreed scope. A bounded real Gemini/Neon generation
+passed fit/access/budget in a synthetic room; a later pinned cheaper edit kept the pin but failed
+cheaper intent. Human review, edit-intent follow-up and final KPI evaluation remain open.
+Development/freeze/benchmark tooling, the isolated LLM-only baseline and gated final/reporting
+tools are included; the required measured-room held-out set is not prepared or frozen. Optional
+Feng Shui spatial preferences are implemented in the solver but stay outside the active app.
 Setup and run commands are in the [README](README.md#local-setup).
 
 ## Sources
@@ -135,7 +145,9 @@ styling. Browser tests do not replace testing with real users.
   `git diff --check`, `python3 -m json.tool .claude/settings.json`, `uv run pytest`,
   `uv run ruff check`, `uv run ruff format --check`, `npm run build`, `npm run lint` and
   `npm test` (`uv run pytest` includes `schema/tests`); after schema changes, also the
-  regeneration commands in `schema/README.md`.
+  regeneration commands in `schema/README.md`. `uv run pytest` runs in parallel (`-n0` for
+  serial); `-m "not slow"` skips the end-to-end planning tests for a quick loop while
+  iterating, but run the full suite before finishing.
 - Record consequential decisions in [decisions](docs/decisions.md).
 - After each substantial AI-assisted task, add one row to the [AI usage log](docs/ai-usage.md):
   operator and model, work done, checks the agent ran, and human review as a separate column.

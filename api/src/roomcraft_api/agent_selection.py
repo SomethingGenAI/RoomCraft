@@ -122,6 +122,7 @@ def selection_from_agent(
             type=p.type,
             item=aliases.get(p.item, p.item),
             target=aliases.get(p.target, p.target) if p.target is not None else None,
+            wall_side=p.wall_side,
             weight=p.weight,
         )
         for p in state.preferences

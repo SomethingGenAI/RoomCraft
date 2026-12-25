@@ -1,0 +1,133 @@
+{
+  "date": "2026-12-24",
+  "region": "eu-central-1",
+  "api": "Bedrock Runtime Converse",
+  "request": {
+    "messages": [
+      {
+        "role": "user",
+        "content": [
+          {
+            "text": "Return JSON with answer equal to OK."
+          }
+        ]
+      }
+    ],
+    "inferenceConfig": {
+      "maxTokens": 64
+    },
+    "outputConfig": {
+      "effort": "low",
+      "textFormat": {
+        "type": "json_schema",
+        "structure": {
+          "jsonSchema": {
+            "name": "answer",
+            "schema": "{\"type\": \"object\", \"properties\": {\"answer\": {\"type\": \"string\"}}, \"required\": [\"answer\"], \"additionalProperties\": false}"
+          }
+        }
+      }
+    }
+  },
+  "comparison": "Added inferenceConfig.temperature = 0.2 on the first pass. Omitted it on the second pass.",
+  "pricing": "Estimated from returned usage at the 2026-12-22 llm_tiers.json rates. Rejected calls returned no usage.",
+  "estimated_usd_for_successful_requests": "0.00256868",
+  "results": [
+    {
+      "model": "eu.anthropic.claude-haiku-5-5",
+      "temperature_0_2": {
+        "http": 400,
+        "code": "ValidationException",
+        "message": "The model returned the following errors: `temperature` is deprecated for this model."
+      },
+      "omitted": {
+        "http": 200,
+        "stop": "end_turn",
+        "answer": "OK",
+        "input_tokens": 208,
+        "output_tokens": 12,
+        "estimated_usd": "0.00002948"
+      }
+    },
+    {
+      "model": "eu.anthropic.claude-sonnet-5-5",
+      "temperature_0_2": {
+        "http": 400,
+        "code": "ValidationException",
+        "message": "The model returned the following errors: `temperature` is deprecated for this model."
+      },
+      "omitted": {
+        "http": 200,
+        "stop": "end_turn",
+        "answer": "OK",
+        "input_tokens": 208,
+        "output_tokens": 12,
+        "estimated_usd": "0.00058960"
+      }
+    },
+    {
+      "model": "eu.anthropic.claude-opus-5-5",
+      "temperature_0_2": {
+        "http": 400,
+        "code": "ValidationException",
+        "message": "The model returned the following errors: `temperature` is deprecated for this model."
+      },
+      "omitted": {
+        "http": 200,
+        "stop": "end_turn",
+        "answer": "OK",
+        "input_tokens": 208,
+        "output_tokens": 12,
+        "estimated_usd": "0.00117920"
+      }
+    },
+    {
+      "model": "global.openai.gpt-5.6-luna",
+      "temperature_0_2": {
+        "http": 400,
+        "code": "ValidationException",
+        "message": "This model doesn't support the temperature field. Remove temperature and try again."
+      },
+      "omitted": {
+        "http": 200,
+        "stop": "end_turn",
+        "answer": "OK",
+        "input_tokens": 35,
+        "output_tokens": 12,
+        "estimated_usd": "0.00002140"
+      }
+    },
+    {
+      "model": "global.openai.gpt-5.6-terra",
+      "temperature_0_2": {
+        "http": 400,
+        "code": "ValidationException",
+        "message": "This model doesn't support the temperature field. Remove temperature and try again."
+      },
+      "omitted": {
+        "http": 200,
+        "stop": "end_turn",
+        "answer": "OK",
+        "input_tokens": 35,
+        "output_tokens": 12,
+        "estimated_usd": "0.00021400"
+      }
+    },
+    {
+      "model": "global.openai.gpt-5.6-sol",
+      "temperature_0_2": {
+        "http": 400,
+        "code": "ValidationException",
+        "message": "This model doesn't support the temperature field. Remove temperature and try again."
+      },
+      "omitted": {
+        "http": 200,
+        "stop": "end_turn",
+        "answer": "OK",
+        "input_tokens": 35,
+        "output_tokens": 12,
+        "estimated_usd": "0.00053500"
+      }
+    }
+  ]
+}

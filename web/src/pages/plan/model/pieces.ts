@@ -1,4 +1,4 @@
-import { freePosition, newElementId, replaceOrAdd, roomSize, wallRect } from './room'
+import { freePosition, newElementId, radiatorWall, replaceOrAdd, roomSize, wallRect } from './room'
 import type { RoomDraft } from './room'
 import type { ElementSelection } from './elements'
 
@@ -12,10 +12,7 @@ export function pieceDetails(room: RoomDraft, selection: ElementSelection) {
   const [w, d] = roomSize(room)
   let wall = opening?.wall ?? 0
   if (obstacle) {
-    if (obstacle.y_cm === 0) wall = 0
-    else if (obstacle.x_cm + obstacle.w_cm === w) wall = 1
-    else if (obstacle.y_cm + obstacle.d_cm === d) wall = 2
-    else wall = 3
+    wall = radiatorWall(room, obstacle.id)
   }
   const horizontal = wall % 2 === 0
   const reserve = room.keep_free_zones.find(item => item.id === `${selection.id}_clearance`)
@@ -24,7 +21,7 @@ export function pieceDetails(room: RoomDraft, selection: ElementSelection) {
   const obstacleDepth = obstacle ? (horizontal ? obstacle.d_cm : obstacle.w_cm) : undefined
   const width = opening?.width_cm ?? owned?.w_cm ?? reserved?.w_cm ?? obstacleWidth ?? 80
   const defaultDepth = { door: 0, window: 10, radiator: 17, reserved: 50, furniture: 50 }[kind]
-  const depth = reserve ? (horizontal ? reserve.d_cm : reserve.w_cm) : owned?.d_cm ?? reserved?.d_cm ?? obstacleDepth ?? defaultDepth
+  const depth = opening?.kind === 'window' && room.window_clearance_depths?.[opening.id] != null ? room.window_clearance_depths[opening.id] : reserve ? (horizontal ? reserve.d_cm : reserve.w_cm) : owned?.d_cm ?? reserved?.d_cm ?? obstacleDepth ?? defaultDepth
   const height = owned?.height_cm ?? obstacle?.height_cm ?? (kind === 'radiator' ? 60 : 75)
   const names = { door: 'Door', window: 'Window', radiator: 'Radiator', reserved: 'Reserved area', furniture: 'Custom piece' }
   const label = owned?.label ?? obstacle?.label ?? reserved?.label ?? names[kind]
@@ -46,7 +43,7 @@ export function readPiece(room: RoomDraft, selection: ElementSelection, data: Fo
   const reserved = room.keep_free_zones.find(item => item.id === selection.id)
   const number = (name: string) => Number(data.get(name))
   const measurements = ['width', ...(kind !== 'door' ? ['depth'] : []), ...(kind === 'furniture' || kind === 'radiator' ? ['height'] : [])]
-  if (!measurements.every(name => Number.isSafeInteger(number(name)) && number(name) > 0 && number(name) <= 850)) return 'Use whole centimetres between 1 and 850.'
+  if (!measurements.every(name => Number.isSafeInteger(number(name)) && number(name) >= (kind === 'window' && name === 'depth' ? 0 : 1) && number(name) <= 850)) return 'Use whole centimetres between 1 and 850; window keep-clear depth may be zero.'
   const next = structuredClone(room)
   const id = selection.id ?? newElementId(kind)
   const label = kind === 'door' || kind === 'window' ? kind : String(data.get('label') ?? '').trim()
@@ -55,7 +52,7 @@ export function readPiece(room: RoomDraft, selection: ElementSelection, data: Fo
   if ((kind === 'furniture' || kind === 'reserved') && !position) return 'No free space for this piece. Try smaller measurements.'
   const rect = { id, label, x_cm: position?.x_cm ?? 0, y_cm: position?.y_cm ?? 0, w_cm: number('width'), d_cm: number('depth') }
   if (data.has('x') && data.has('y')) {
-    if (!['x', 'y'].every(name => Number.isSafeInteger(number(name)) && number(name) >= 0)) return 'Use whole centimetres for position.'
+    if (!['x', 'y'].every(name => (name === 'x' && changedField === 'right') || (name === 'y' && changedField === 'bottom') || (Number.isSafeInteger(number(name)) && number(name) >= 0))) return 'Use whole centimetres for position.'
     rect.x_cm = number('x'); rect.y_cm = number('y')
   }
   // Only the edited distance moves the piece; the opposite distance is derived.
@@ -73,13 +70,16 @@ export function readPiece(room: RoomDraft, selection: ElementSelection, data: Fo
     next.openings = replaceOrAdd(next.openings, { id, kind, wall: selectedWall, offset_cm: offset, width_cm: number('width'), hinge: data.get('hinge') as 'start' | 'end', swing: data.get('swing') as 'inward' | 'outward' })
   } else if (kind === 'window') {
     next.openings = replaceOrAdd(next.openings, { id, kind, wall: selectedWall, offset_cm: offset, width_cm: number('width'), sill_height_cm: number('sill') })
-    next.keep_free_zones = replaceOrAdd(next.keep_free_zones, { ...wallRect(room, selectedWall, offset, number('width'), number('depth')), id: `${id}_clearance`, label: 'Window access' })
+    next.window_clearance_depths = { ...next.window_clearance_depths, [id]: number('depth') }
+    next.keep_free_zones = next.keep_free_zones.filter(zone => zone.id !== `${id}_clearance`)
+    if (number('depth') > 0) next.keep_free_zones.push({ ...wallRect(room, selectedWall, offset, number('width'), number('depth')), id: `${id}_clearance`, label: 'Window access' })
   } else if (kind === 'radiator') {
     next.obstacles = replaceOrAdd(next.obstacles, { ...wallRect(room, selectedWall, offset, number('width'), number('depth')), id, label, kind, height_cm: number('height') })
+    next.radiator_walls = { ...next.radiator_walls, [id]: selectedWall }
   } else if (kind === 'reserved') {
     next.keep_free_zones = replaceOrAdd(next.keep_free_zones, rect)
   } else {
-    next.owned_items = replaceOrAdd(next.owned_items, { id, label, w_cm: rect.w_cm, d_cm: rect.d_cm, height_cm: number('height'), mode: 'fixed', front_clearance_cm: owned?.front_clearance_cm ?? 0, placement: { x_cm: rect.x_cm, y_cm: rect.y_cm, rotation: owned?.placement?.rotation ?? 0 } })
+    next.owned_items = replaceOrAdd(next.owned_items, { ...owned, id, label, w_cm: rect.w_cm, d_cm: rect.d_cm, height_cm: number('height'), mode: owned?.mode ?? 'fixed', front_clearance_cm: owned?.front_clearance_cm ?? 0, placement: { x_cm: rect.x_cm, y_cm: rect.y_cm, rotation: owned?.placement?.rotation ?? 0 } })
     const shape = data.get('shape')
     if (shape === 'rectangle' || shape === 'rounded' || shape === 'oval') next.piece_shapes = { ...next.piece_shapes, [id]: shape }
   }

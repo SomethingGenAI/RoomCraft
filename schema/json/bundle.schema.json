@@ -1326,16 +1326,7 @@
         },
         "unsupported_categories": {
           "items": {
-            "enum": [
-              "bed",
-              "desk",
-              "chair",
-              "wardrobe",
-              "shelving",
-              "sofa",
-              "lighting"
-            ],
-            "type": "string"
+            "$ref": "#/$defs/Category"
           },
           "type": "array"
         },
@@ -1353,15 +1344,7 @@
             "type": "array"
           },
           "propertyNames": {
-            "enum": [
-              "bed",
-              "desk",
-              "chair",
-              "wardrobe",
-              "shelving",
-              "sofa",
-              "lighting"
-            ]
+            "$ref": "#/$defs/Category"
           },
           "type": "object"
         }
@@ -1479,6 +1462,24 @@
       "title": "CatalogueView",
       "type": "object"
     },
+    "Category": {
+      "enum": [
+        "bed",
+        "desk",
+        "chair",
+        "wardrobe",
+        "shelving",
+        "sofa",
+        "lighting",
+        "chest_of_drawers",
+        "cabinet",
+        "side_table",
+        "coffee_table",
+        "armchair",
+        "clothes_rail"
+      ],
+      "type": "string"
+    },
     "CheaperAlternative": {
       "additionalProperties": false,
       "properties": {
@@ -1534,6 +1535,15 @@
           "description": "Length in whole centimetres, > 0.",
           "exclusiveMinimum": 0,
           "type": "integer"
+        },
+        "require_walkway": {
+          "default": true,
+          "description": "Require a route from the entrance to each required furniture side.",
+          "type": "boolean"
+        },
+        "include_catalogue_use_clearance": {
+          "default": true,
+          "type": "boolean"
         },
         "standing_headroom_cm": {
           "anyOf": [
@@ -2561,7 +2571,7 @@
           "type": "string"
         },
         "swing": {
-          "description": "Inward doors block a wall-aligned width x width square inside the room; outward doors block nothing.",
+          "description": "Inward doors reserve a 90-degree swing inside the room; outward doors reserve no indoor swing.",
           "enum": [
             "inward",
             "outward"
@@ -3754,6 +3764,32 @@
       "title": "GroundedCatalogueProduct",
       "type": "object"
     },
+    "HingedWindow": {
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "enum": [
+            "inward",
+            "outward"
+          ],
+          "type": "string"
+        },
+        "hinge": {
+          "description": "Hinge end measured along the wall. A single leaf uses the full opening width.",
+          "enum": [
+            "start",
+            "end"
+          ],
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "hinge"
+      ],
+      "title": "HingedWindow",
+      "type": "object"
+    },
     "ImageGrantSubject": {
       "additionalProperties": false,
       "description": "Exact variant/photo covered by the operator's rights assertion, not a family grant.",
@@ -4030,16 +4066,7 @@
           "items": {
             "anyOf": [
               {
-                "enum": [
-                  "bed",
-                  "desk",
-                  "chair",
-                  "wardrobe",
-                  "shelving",
-                  "sofa",
-                  "lighting"
-                ],
-                "type": "string"
+                "$ref": "#/$defs/Category"
               },
               {
                 "enum": [
@@ -4135,7 +4162,7 @@
     },
     "KeepFreeZone": {
       "additionalProperties": false,
-      "description": "Area the user wants kept free of furniture, e.g. a yoga mat spot or in front of a balcony door.\n\nNot a physical object (unlike an obstacle): no furniture footprint may overlap it, but door\nand drawer clearances and the walkway may pass through it.",
+      "description": "Area the user wants kept free of furniture, e.g. a yoga mat spot or in front of a balcony door.\n\nNot a physical object (unlike an obstacle): no furniture footprint may overlap it, but door\nand drawer clearances may pass through it.",
       "properties": {
         "id": {
           "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.",
@@ -4301,6 +4328,23 @@
         "candidate"
       ],
       "title": "ManualPlanRequest",
+      "type": "object"
+    },
+    "NonSwingingWindow": {
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "enum": [
+            "sliding",
+            "fixed"
+          ],
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind"
+      ],
+      "title": "NonSwingingWindow",
       "type": "object"
     },
     "Obstacle": {
@@ -4892,7 +4936,7 @@
             }
           ],
           "default": null,
-          "description": "The door walkways start from; may be omitted with one door."
+          "description": "The entrance door; may be omitted with one door."
         },
         "feedback": {
           "description": "Like/Pass votes from Picks.",
@@ -4913,6 +4957,16 @@
             "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter."
           },
           "type": "object"
+        },
+        "retained_product_ids": {
+          "description": "Explicitly selected catalogue products that must stay but may move.",
+          "items": {
+            "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.",
+            "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+            "type": "string"
+          },
+          "maxItems": 30,
+          "type": "array"
         },
         "previous": {
           "anyOf": [
@@ -5026,6 +5080,18 @@
           ],
           "default": null
         },
+        "design_rationale": {
+          "anyOf": [
+            {
+              "maxLength": 240,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
         "rejection_reason": {
           "anyOf": [
             {
@@ -5084,11 +5150,17 @@
       "additionalProperties": false,
       "properties": {
         "type": {
+          "description": "Soft spatial relation. beside_left and beside_right place the item alongside the target from the perspective of someone facing in the target's front direction.",
           "enum": [
             "near",
             "far_from",
             "facing",
-            "against_wall"
+            "against_wall",
+            "in_corner",
+            "beside_left",
+            "beside_right",
+            "long_side_against_wall",
+            "side_light"
           ],
           "type": "string"
         },
@@ -5109,7 +5181,25 @@
             }
           ],
           "default": null,
-          "description": "Plan item, opening or obstacle id. Required for near/far_from/facing; empty for against_wall."
+          "description": "Another plan item for beside_left or beside_right. A plan item, opening or obstacle for near, far_from or facing. A window for side_light. Empty for against_wall, long_side_against_wall and in_corner."
+        },
+        "wall_side": {
+          "anyOf": [
+            {
+              "enum": [
+                "left",
+                "right",
+                "top",
+                "bottom"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Requested room side on the floor plan, only for wall preferences."
         },
         "weight": {
           "maximum": 5,
@@ -5725,9 +5815,16 @@
           "type": "array"
         },
         "remaining_time_s": {
-          "description": "Unused request time in result feedback; the adapter's maximum time allowance when invoking substitution, narrowed by scheduled recovery to reserve solve time.",
-          "minimum": 0,
-          "type": "number"
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Unused request time in result feedback; the adapter's maximum time allowance when invoking substitution, narrowed by scheduled recovery to reserve solve time."
         },
         "remaining_candidates": {
           "description": "Unused total candidates in result feedback; capped to the next solve round's allowance when invoking a scheduled substitution adapter.",
@@ -6048,8 +6145,28 @@
       "description": "Runtime settings supplied by code, never by an agent proposal.",
       "properties": {
         "time_limit_s": {
-          "exclusiveMinimum": 0,
-          "type": "number"
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "search_time_limit_s": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Optional placement search limit before independent verification."
         },
         "max_candidates": {
           "minimum": 1,
@@ -6884,6 +7001,34 @@
           "description": "Length in whole centimetres.",
           "minimum": 0,
           "type": "integer"
+        },
+        "operation": {
+          "anyOf": [
+            {
+              "discriminator": {
+                "mapping": {
+                  "fixed": "#/$defs/NonSwingingWindow",
+                  "inward": "#/$defs/HingedWindow",
+                  "outward": "#/$defs/HingedWindow",
+                  "sliding": "#/$defs/NonSwingingWindow"
+                },
+                "propertyName": "kind"
+              },
+              "oneOf": [
+                {
+                  "$ref": "#/$defs/HingedWindow"
+                },
+                {
+                  "$ref": "#/$defs/NonSwingingWindow"
+                }
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Measured operation. If omitted, the actual swing remains unknown."
         }
       },
       "required": [
@@ -6960,48 +7105,21 @@
         },
         "must_haves": {
           "items": {
-            "enum": [
-              "bed",
-              "desk",
-              "chair",
-              "wardrobe",
-              "shelving",
-              "sofa",
-              "lighting"
-            ],
-            "type": "string"
+            "$ref": "#/$defs/Category"
           },
           "maxItems": 7,
           "type": "array"
         },
         "nice_to_haves": {
           "items": {
-            "enum": [
-              "bed",
-              "desk",
-              "chair",
-              "wardrobe",
-              "shelving",
-              "sofa",
-              "lighting"
-            ],
-            "type": "string"
+            "$ref": "#/$defs/Category"
           },
           "maxItems": 7,
           "type": "array"
         },
         "owned_items": {
           "items": {
-            "enum": [
-              "bed",
-              "desk",
-              "chair",
-              "wardrobe",
-              "shelving",
-              "sofa",
-              "lighting"
-            ],
-            "type": "string"
+            "$ref": "#/$defs/Category"
           },
           "maxItems": 7,
           "type": "array"

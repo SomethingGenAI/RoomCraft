@@ -27,6 +27,9 @@ from roomcraft_schema import (
 )
 from roomcraft_schema.plan import ItemPlacement
 
+# End-to-end planning flow (real catalogue + solver); deselect with -m 'not slow'.
+pytestmark = pytest.mark.slow
+
 
 @lru_cache(maxsize=1)
 def base() -> Plan:
@@ -46,7 +49,7 @@ def http(monkeypatch: pytest.MonkeyPatch) -> TestClient:
     def forbidden(*args: object, **kwargs: object) -> object:
         raise AssertionError("manual check must not construct/call model or embedding providers")
 
-    monkeypatch.setattr("roomcraft_api.llm_client.genai.Client", forbidden)
+    monkeypatch.setattr("roomcraft_api.llm_gemini.genai.Client", forbidden)
     app.dependency_overrides[get_settings] = lambda: Settings(_env_file=None)
     app.dependency_overrides[get_plan_client] = forbidden
     app.dependency_overrides[get_producer_factory] = forbidden
@@ -64,6 +67,47 @@ def check(http: TestClient, plan: Plan, **changes: object) -> PlanResponse:
     )
     assert reply.status_code == 200, reply.text
     return PlanResponse.model_validate(reply.json())
+
+
+@pytest.mark.parametrize(
+    "wishes,allowed",
+    [
+        (["Bed access: left."], False),
+        (["Bed access: right."], True),
+        (["Bed access: either."], True),
+        (["Bed access: both."], False),
+        (["Bed access: either.", "Actually, I need access on both sides of the bed."], False),
+        (["Bed access: right.", "Please leave both sides of the bed accessible."], False),
+        (["Bed access: either.", "Actually, I need access on both sides."], False),
+        (["Bed access: right.", "I'm not sure about bed access anymore."], False),
+        (["Bed access: right.", "Put the bed against the left wall."], True),
+    ],
+)
+def test_manual_bed_access_rechecks_exact_pose(
+    http: TestClient, monkeypatch: pytest.MonkeyPatch, wishes: list[str], allowed: bool
+) -> None:
+    from roomcraft_api.planning_routes import check_policy
+
+    policy = check_policy().model_copy(update={"include_catalogue_use_clearance": True})
+    monkeypatch.setattr("roomcraft_api.planning_routes.check_policy", lambda: policy)
+    plan = candidate("item_bed")
+    plan.placements[0].x_cm = 0  # At rotation zero only the right side is accessible.
+    request = body(
+        profile={"must_haves": ["bed"]},
+        wishes=wishes,
+        destination={"postal_code": "80331"},
+    )
+    reply = http.post(
+        "/api/plans/check", json={"request": request, "candidate": plan.model_dump(mode="json")}
+    )
+    result = PlanResponse.model_validate(reply.json())
+    assert (result.status == "verified") == allowed
+    if allowed:
+        assert result.plan and result.plan.placements == plan.placements
+        bed = result.plan.items[0].snapshot
+        assert (bed.left_clearance_cm, bed.right_clearance_cm) == (0, 80)
+    else:
+        assert result.plan is None and result.reason == "CLEARANCE_BLOCKED"
 
 
 def test_valid_manual_positions_are_held_exactly_without_model_configuration(
@@ -96,7 +140,9 @@ def test_wall_and_budget_boundary(http: TestClient, penetration: int) -> None:
 
 
 @pytest.mark.parametrize("penetration", [0, 1])
-def test_sourced_operating_clearance_boundary(http: TestClient, penetration: int) -> None:
+def test_removed_use_margin_does_not_remove_furniture_collision(
+    http: TestClient, penetration: int
+) -> None:
     plan = candidate("item_clothes_rail")
     p, item = plan.placements[0], plan.items[0]
     room = body()["room"]
@@ -105,7 +151,7 @@ def test_sourced_operating_clearance_boundary(http: TestClient, penetration: int
             "id": "block",
             "kind": "pillar",
             "x_cm": p.x_cm,
-            "y_cm": p.y_cm + item.snapshot.d_cm + item.snapshot.front_clearance_cm - penetration,
+            "y_cm": p.y_cm + item.snapshot.d_cm - penetration,
             "w_cm": 10,
             "d_cm": 10,
             "height_cm": 100,
@@ -118,36 +164,9 @@ def test_sourced_operating_clearance_boundary(http: TestClient, penetration: int
     result = PlanResponse.model_validate(reply.json())
     assert (result.status == "verified") == (penetration == 0), reply.text
     if penetration:
-        assert "CLEARANCE_BLOCKED" in {f.code for f in result.explanation.facts}
-
-
-@pytest.mark.parametrize("gap", [60, 59])
-def test_walkway_boundary(http: TestClient, gap: int) -> None:
-    room = body()["room"]
-    room["obstacles"] = [
-        {
-            "id": "top",
-            "kind": "pillar",
-            "x_cm": 100,
-            "y_cm": 0,
-            "w_cm": 20,
-            "d_cm": 350 - gap,
-            "height_cm": 100,
-        },
-        {
-            "id": "bottom",
-            "kind": "pillar",
-            "x_cm": 100,
-            "y_cm": 350,
-            "w_cm": 20,
-            "d_cm": 150,
-            "height_cm": 100,
-        },
-    ]
-    result = check(http, candidate(), room=room)
-    assert (result.status == "verified") == (gap == 60), result.reason
-    if gap == 59:
-        assert "NO_WALKWAY" in {f.code for f in result.explanation.facts}
+        assert "OBSTACLE_OVERLAP" in {f.code for f in result.explanation.facts}
+    else:
+        assert result.plan.items[0].snapshot.front_clearance_cm == 0
 
 
 @pytest.mark.parametrize("penetration", [0, 1])
@@ -356,18 +375,6 @@ def test_missing_manual_position_is_reported_and_never_arranged_automatically(
     assert not result.explanation.facts
 
 
-def test_incomplete_manual_check_withholds_plan_and_numeric_acceptance(
-    http: TestClient, monkeypatch: pytest.MonkeyPatch
-) -> None:
-    from roomcraft_api.planning_routes import check_policy
-
-    policy = check_policy().model_copy(update={"max_grid_nodes": 1})
-    monkeypatch.setattr("roomcraft_api.planning_routes.check_policy", lambda: policy)
-    result = check(http, candidate())
-    assert result.plan is None and result.total_cents is None and result.reason == "GRID_LIMIT"
-    assert not result.explanation.facts
-
-
 def test_valid_owned_only_id_draft_keeps_measured_furniture_and_has_no_purchases(
     http: TestClient,
 ) -> None:
@@ -417,3 +424,92 @@ def test_current_delivered_basket_cost_overwrites_claimed_free_delivery(http: Te
     result = check(http, forged, destination=destination, budget_cents=accepted.total_cents - 1)
     assert result.status == "not_verified" and result.plan is None
     assert next(f.value for f in result.explanation.facts if f.code == "OVER_BUDGET") == 1
+
+
+@pytest.mark.parametrize("penetration", [0, 1])
+def test_catalogue_use_clearance_boundary_when_enabled(
+    http: TestClient, monkeypatch: pytest.MonkeyPatch, penetration: int
+) -> None:
+    from roomcraft_api.planning_routes import check_policy
+
+    # This fixed clothes rail has a human-use margin, not a moving mechanism.
+    policy = check_policy().model_copy(update={"include_catalogue_use_clearance": True})
+    monkeypatch.setattr("roomcraft_api.planning_routes.check_policy", lambda: policy)
+    plan = candidate("item_clothes_rail")
+    p, item = plan.placements[0], plan.items[0]
+    room = body()["room"]
+    room["obstacles"] = [
+        {
+            "id": "block",
+            "kind": "pillar",
+            "x_cm": p.x_cm,
+            "y_cm": p.y_cm + item.snapshot.d_cm + item.snapshot.front_clearance_cm - penetration,
+            "w_cm": 10,
+            "d_cm": 10,
+            "height_cm": 100,
+        }
+    ]
+    request = body(room=room, profile={"must_haves": []})
+    reply = http.post(
+        "/api/plans/check", json={"request": request, "candidate": plan.model_dump(mode="json")}
+    )
+    result = PlanResponse.model_validate(reply.json())
+    assert (result.status == "verified") == (penetration == 0), reply.text
+    if penetration:
+        assert "CLEARANCE_BLOCKED" in {f.code for f in result.explanation.facts}
+
+
+@pytest.mark.parametrize(
+    ("gap", "require_walkway", "passes"),
+    [(60, True, True), (59, True, False), (59, False, True)],
+)
+def test_walkway_boundary(
+    http: TestClient,
+    monkeypatch: pytest.MonkeyPatch,
+    gap: int,
+    require_walkway: bool,
+    passes: bool,
+) -> None:
+    from roomcraft_api.planning_routes import check_policy
+
+    assert not check_policy().require_walkway
+    if require_walkway:
+        policy = check_policy().model_copy(update={"require_walkway": True})
+        monkeypatch.setattr("roomcraft_api.planning_routes.check_policy", lambda: policy)
+    room = body()["room"]
+    room["obstacles"] = [
+        {
+            "id": "top",
+            "kind": "pillar",
+            "x_cm": 100,
+            "y_cm": 0,
+            "w_cm": 20,
+            "d_cm": 350 - gap,
+            "height_cm": 100,
+        },
+        {
+            "id": "bottom",
+            "kind": "pillar",
+            "x_cm": 100,
+            "y_cm": 350,
+            "w_cm": 20,
+            "d_cm": 150,
+            "height_cm": 100,
+        },
+    ]
+    result = check(http, candidate(), room=room)
+    assert (result.status == "verified") == passes, result.reason
+    if not passes:
+        assert "NO_WALKWAY" in {f.code for f in result.explanation.facts}
+
+
+def test_incomplete_manual_check_withholds_plan_and_numeric_acceptance(
+    http: TestClient, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    from roomcraft_api.planning_routes import check_policy
+
+    policy = check_policy().model_copy(update={"max_grid_nodes": 1, "require_walkway": True})
+    monkeypatch.setattr("roomcraft_api.planning_routes.check_policy", lambda: policy)
+    result = check(http, candidate())
+    assert result.plan is None and result.total_cents is None and result.reason == "GRID_LIMIT"
+    assert not result.explanation.facts

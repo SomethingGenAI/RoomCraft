@@ -1,4 +1,23 @@
-# Storage and photo follow-up — 2 December 2026
+# Storage and photo follow-up
+
+**17 December — current:** the [390-product catalogue](../data/catalogue/student-room-2026-12-17/README.md)
+is published in Neon. All five coverage targets are met, including 20 wardrobes, 32 shelves
+and 32 chests. There are 360 IKEA /30 JYSK products and 139 named families. Self-transport
+eligibility is 390; delivery to 80331 is 300 at the recorded date. All products have English
+media and active image-only vectors; the enriched 390-vector set is stored but inactive.
+
+The ordinary-wall backend policy is implemented and awaits merge/deployment. B no longer
+needs wall confirmation under Nam's assumptions; placement, installed geometry, access and
+complete costs remain checked. Photo rights and human/physical review are still open.
+[The current handoff](catalogue-expansion-handoff-2026-12-16.md) explains evidence and next steps.
+
+The dated notes below are historical and do not describe the current catalogue.
+
+**16 December 2026:** [300 reviewed products](../data/catalogue/student-room-2026-12-16/README.md) are published in shared Neon: the original 80 renewed in English plus 220 additions. There are 277 IKEA / 23 JYSK products, 20 categories, 112 families and 55 exact variant groups. All 300 are eligible for self-transport at the recorded date; 249 are eligible for delivery to 80331. Source review is automated, not human or physical approval. No wardrobe is eligible yet. The current backend requires wall confirmation for the 17 anchored storage products. Nam's [planned follow-up](catalogue-coverage-follow-up-2026-12-16.md) replaces that prerequisite with a suitable-fixing assumption and excludes small wall-fixing costs; B no longer needs to build the control. Missing geometry still needs evidence.
+
+The deployed app reads the expanded image-only bundle and its photos. All 300 image-plus-English-text vectors are also prepared; recipe v2 remains staged until its compatible reader deploys and Thanh reviews it. Photo rights remain unconfirmed under the existing password-protected classroom mode. [Evidence and suggested handoff](catalogue-expansion-handoff-2026-12-16.md) distinguish implemented data from remaining B/human work.
+
+## Historical review — 2 December 2026
 
 Nam’s current feedback goal covers backend/catalogue work; B retains frontend wiring.
 This review preserves the working 80 selections. No new storage product or photo permission

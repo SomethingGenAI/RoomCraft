@@ -37,6 +37,9 @@ from roomcraft_solver.checker import report_is_current, verify_plan
 from roomcraft_solver.placement import solve_layout
 from roomcraft_solver.recovery import solve_with_recovery
 
+# End-to-end planning flow (real catalogue + solver); deselect with -m 'not slow'.
+pytestmark = pytest.mark.slow
+
 
 def flow() -> tuple[Room, Plan, VerificationContext, TurnState, CatalogueFile, CatalogueValidation]:
     catalogue, media, recommender, queries, as_of = load_real_inputs()

@@ -8,7 +8,7 @@ Pattern from Tutorial 07: the model only *proposes* tool calls; this module deci
   conflict codes must come from the solver feedback.
 - Every result is structured JSON. Retailer text is returned only under
   ``untrusted_retailer_text`` and is never treated as an instruction.
-- Placement, fit, walkway and budget checks are not tools. The orchestrator runs them after
+- Placement, fit and budget checks are not tools. The orchestrator runs them after
   every ``propose_selection``; a result here never means a plan is valid.
 
 The catalogue search is injected. It receives a ``CatalogQuery`` that mirrors the catalogue's
@@ -28,10 +28,9 @@ import copy
 import logging
 from collections.abc import Callable, Collection, Mapping
 from dataclasses import dataclass, field
-from typing import Literal, Self
+from typing import Literal
 
-from google.genai import types
-from pydantic import BaseModel, ConfigDict, Field, TypeAdapter, ValidationError, model_validator
+from pydantic import BaseModel, ConfigDict, Field, TypeAdapter, ValidationError
 
 from roomcraft_schema.common import Id
 from roomcraft_schema.plan import Preference
@@ -44,6 +43,7 @@ from .intake.catalogue_terms import (
     CATEGORY_TO_CATALOGUE,
 )
 from .intake.models import CatalogueTerms, WishProfile
+from .llm_messages import GenerationConfig, ToolCall, ToolResult, ToolSpec
 
 # Same as roomcraft_schema.common.Id (a test keeps them equal). Written out because Gemini
 # needs the plain pattern in the function declarations.
@@ -136,16 +136,10 @@ class ProposeSelectionArgs(_Args):
     )
 
 
-class LayoutPreference(_Args):
-    """Argument form of ``roomcraft_schema.plan.Preference``; accepted ones are converted to it.
+class LayoutPreference(Preference):
+    """One soft relationship between an item and the room or another item."""
 
-    Not the schema class itself: Gemini sends numbers as floats (3.0), which the schema's strict
-    integers would reject.
-    """
-
-    type: Literal["near", "far_from", "facing", "against_wall"] = Field(
-        description="Soft spatial relation. against_wall takes no target."
-    )
+    model_config = ConfigDict(str_strip_whitespace=True)
     item: str = _product_id("A product_id from the current selection, or an owned item id.")
     target: str | None = Field(
         default=None,
@@ -153,22 +147,31 @@ class LayoutPreference(_Args):
         max_length=64,
         pattern=_ID_PATTERN,
         description=(
-            "Id of a selected product, an owned item, or a door, window or obstacle from the "
-            "room. Required for near, far_from and facing; null for against_wall."
+            "Selected product or owned item ID for beside_left and beside_right. "
+            "For near, far_from and facing a door, window or obstacle ID is also valid. "
+            "Window ID for side_light. Null for against_wall, long_side_against_wall and in_corner."
         ),
     )
+    # Gemini may send integer weights as 3.0. Convert before building the strict plan.
     weight: int = Field(ge=1, le=5, description="Importance from 1 (nice to have) to 5.")
-
-    @model_validator(mode="after")
-    def _target_matches_type(self) -> Self:
-        if (self.type == "against_wall") != (self.target is None):
-            raise ValueError("against_wall takes no target; the other types need one")
-        return self
 
 
 class SetLayoutPreferencesArgs(_Args):
     preferences: list[LayoutPreference] = Field(
         min_length=1, max_length=20, description="Weighted soft preferences for the solver."
+    )
+    design_rationale: str | None = Field(
+        default=None,
+        max_length=240,
+        description="Optional user-facing sentence about the proposed design intent.",
+    )
+
+
+class SetLayoutPreferencesWithRationaleArgs(SetLayoutPreferencesArgs):
+    design_rationale: str = Field(
+        min_length=1,
+        max_length=240,
+        description="Explain in one short paragraph why the arrangement suits the room and user.",
     )
 
 
@@ -264,12 +267,14 @@ class TurnState:
     """
 
     pinned_product_ids: frozenset[str] = frozenset()
+    retained_product_ids: frozenset[str] = frozenset()
     violation_codes: frozenset[str] = frozenset()
     must_have_categories: frozenset[str] = frozenset()
     unsupported_must_have_categories: frozenset[str] = frozenset()
     owned_categories: frozenset[str] = frozenset()
     owned_item_ids: frozenset[str] = frozenset()
     room_feature_ids: frozenset[str] = frozenset()  # door, window and obstacle ids
+    window_ids: frozenset[str] = frozenset()
     disliked_attribute_tags: frozenset[str] = frozenset()  # from intake, filtered by search
     excluded_product_ids: frozenset[str] = frozenset()  # e.g. Picks the user passed on
     seen_product_ids: set[str] = field(default_factory=set)
@@ -299,28 +304,28 @@ def _inline_refs(schema: dict[str, object]) -> dict[str, object]:
     return result
 
 
-def tool_declarations() -> list[types.FunctionDeclaration]:
+def tool_declarations(*, require_design_rationale: bool = False) -> list[ToolSpec]:
+    models = TOOL_ARGS.copy()
+    if require_design_rationale:
+        models["set_layout_preferences"] = SetLayoutPreferencesWithRationaleArgs
     return [
-        types.FunctionDeclaration(
+        ToolSpec(
             name=name,
             description=TOOL_DESCRIPTIONS[name],
-            parameters_json_schema=_inline_refs(model.model_json_schema()),
+            parameters=_inline_refs(model.model_json_schema()),
         )
-        for name, model in TOOL_ARGS.items()
+        for name, model in models.items()
     ]
 
 
-def agent_generate_config(system_instruction: str) -> types.GenerateContentConfig:
-    """Config for agent calls: the four tools, and the model must answer with a tool call."""
-    return types.GenerateContentConfig(
-        system_instruction=system_instruction,
-        tools=[types.Tool(function_declarations=tool_declarations())],
-        tool_config=types.ToolConfig(
-            function_calling_config=types.FunctionCallingConfig(
-                mode=types.FunctionCallingConfigMode.ANY,
-                allowed_function_names=sorted(ALLOWED_AGENT_TOOLS),
-            )
-        ),
+def agent_generate_config(
+    system_instruction: str, *, require_design_rationale: bool = False
+) -> GenerationConfig:
+    """Require a call to one of the four agent tools."""
+    return GenerationConfig(
+        system=system_instruction,
+        tools=tuple(tool_declarations(require_design_rationale=require_design_rationale)),
+        force_tools=tuple(sorted(ALLOWED_AGENT_TOOLS)),
     )
 
 
@@ -372,6 +377,7 @@ def turn_state_for(
         owned_categories=owned,
         owned_item_ids=owned_ids,
         room_feature_ids=frozenset([o.id for o in room.openings] + [o.id for o in room.obstacles]),
+        window_ids=frozenset(o.id for o in room.openings if o.kind == "window"),
         disliked_attribute_tags=frozenset(terms.disliked_attribute_tags),
         excluded_product_ids=excluded_product_ids,
     )
@@ -401,6 +407,20 @@ class ToolDispatcher:
                 "tool": "propose_selection",
                 **TurnStateError("pin_pass_conflict", ids=tuple(conflicts)).as_result(),
             }
+        conflicts = sorted(
+            key
+            for key in self.state.retained_product_ids
+            if key in self.state.excluded_product_ids
+            or self.state.product_style_tags[key] & self.state.disliked_attribute_tags
+        )
+        if conflicts:
+            return _rejected(
+                "propose_selection",
+                "retained_product_conflicts_with_preferences",
+                product_ids=conflicts,
+                requires_user_action=True,
+                recovery="remove_selected_product_or_change_preferences",
+            )
         if self.state.unsupported_must_have_categories:
             return _rejected(
                 "propose_selection",
@@ -411,7 +431,7 @@ class ToolDispatcher:
             )
         return None
 
-    def dispatch(self, name: str | None, args: Mapping[str, object] | None) -> dict[str, object]:
+    def dispatch(self, name: str | None, args: object) -> dict[str, object]:
         tool = str(name or "")
         if tool not in TOOL_ARGS:
             return _rejected(tool, "tool_not_authorized")
@@ -429,13 +449,9 @@ class ToolDispatcher:
         handler = getattr(self, f"_{tool}")
         return handler(parsed)
 
-    def function_response_part(self, call: types.FunctionCall) -> types.Part:
-        """Dispatch one SDK function call and wrap the JSON result for the next model turn."""
-        result = self.dispatch(call.name, call.args)
-        part = types.Part.from_function_response(name=call.name or "", response=result)
-        if call.id and part.function_response is not None:
-            part.function_response.id = call.id
-        return part
+    def tool_result(self, call: ToolCall) -> ToolResult:
+        """Dispatch one proposed call and wrap the JSON result for the next model turn."""
+        return ToolResult(name=call.name, response=self.dispatch(call.name, call.args), id=call.id)
 
     def _search_catalog(self, args: SearchCatalogArgs) -> dict[str, object]:
         query = CatalogQuery(
@@ -550,6 +566,13 @@ class ToolDispatcher:
         missing = sorted(self.state.pinned_product_ids - set(ids))
         if missing:
             return _rejected("propose_selection", "pinned_item_missing", product_ids=missing)
+        if missing := sorted(self.state.retained_product_ids - set(ids)):
+            return _rejected(
+                "propose_selection",
+                "retained_product_missing",
+                product_ids=missing,
+                hint="Include these exact products in the selection. They may move.",
+            )
         selected = {self.state.product_categories.get(i) for i in ids}
         missing_must = sorted(
             must
@@ -582,15 +605,24 @@ class ToolDispatcher:
         if unknown:
             return _rejected("set_layout_preferences", "item_not_in_plan", ids=unknown)
         targets = items | self.state.room_feature_ids
-        bad = sorted({p.target for p in args.preferences if p.target is not None} - targets)
+        bad = set()
+        for pref in args.preferences:
+            allowed = items if pref.requires_item_target else targets
+            if pref.type == "side_light":
+                allowed = self.state.window_ids
+            if pref.target is not None and pref.target not in allowed:
+                bad.add(pref.target)
         if bad:
-            return _rejected("set_layout_preferences", "unknown_target", ids=bad)
+            return _rejected("set_layout_preferences", "unknown_target", ids=sorted(bad))
         if any(p.item == p.target for p in args.preferences):
             return _rejected("set_layout_preferences", "item_is_its_own_target")
         self.state.preferences = [
             Preference.model_validate(p.model_dump()) for p in args.preferences
         ]
-        return {"status": "received", "tool": "set_layout_preferences"}
+        response: dict[str, object] = {"status": "received", "tool": "set_layout_preferences"}
+        if rationale := (args.design_rationale or "").strip():
+            response["design_rationale"] = rationale
+        return response
 
     def _explain_conflict(self, args: ExplainConflictArgs) -> dict[str, object]:
         if args.violation_code not in self.state.violation_codes:
