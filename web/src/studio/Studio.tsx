@@ -358,6 +358,10 @@ export default function Studio({ onHome, palette }: { onHome?: () => void; palet
     if (!budget) return 'Enter a positive budget under Wishes.'
     if (pending) return planning ? 'Selecting furniture and checking the layout…' : 'Checking the current plan…'
     if (response) return 'Fit and budget checked. Walking route unchecked.'
+    if (pieces.length && planner.needsInterpretation &&
+        (planner.message.startsWith('Inputs changed') || planner.message.includes('Let AI choose'))) {
+      return 'Draft only. Applying wishes may change unpinned furniture.'
+    }
     if (planner.message.startsWith('Inputs changed')) {
       return pieces.length ? 'Draft only. Check the placement again or redesign your room.' : ''
     }
@@ -417,6 +421,10 @@ export default function Studio({ onHome, palette }: { onHome?: () => void; palet
     </>
   }
 
+  const reviewButton = <button className="rc-primary" aria-label="Review plan and costs"
+    title={shop ? 'See measurements, prices, delivery estimates and product links' : 'Available after checking your plan'}
+    disabled={!shop} onClick={() => open('Shop')}>Review<span> plan &amp; costs</span></button>
+
   return <div className={`rc-studio ${cool?'rc-cool':''} ${collapsed?'rc-focus':''}`}>
     <header className="rc-top">
       <RoomCraftBrand href="#welcome" title="Return to the welcome screen" onClick={event => {
@@ -425,7 +433,7 @@ export default function Studio({ onHome, palette }: { onHome?: () => void; palet
       <span>Studio</span>
       <button aria-label="New room" onClick={() => setConfirm('reset')} disabled={busy}><PlanIcon name="plus"/><span>New room</span></button>
       <Palette cool={cool} setCool={setCool}/>
-      {pieces.length > 0 && <button className="rc-primary" aria-label="Redesign room"
+      {collapsed ? reviewButton : pieces.length > 0 && <button className="rc-primary" aria-label="Redesign room"
         title="Create a different layout and keep pinned pieces in place"
         disabled={!canPlan} onClick={() => setConfirm('redesign')}>Redesign<span> room</span></button>}
     </header>
@@ -451,8 +459,9 @@ export default function Studio({ onHome, palette }: { onHome?: () => void; palet
             <span role="status">{status()}{pending && <Elapsed/>}</span>
             {!!pieces.length && !response && canPlan && <button onClick={() => {
               setNotice('')
-              planner.draft(pieces, pins)
-            }}>Recheck placement</button>}
+              if (planner.needsInterpretation) void generate()
+              else planner.draft(pieces, pins)
+            }}>{planner.needsInterpretation ? 'Apply wishes' : 'Recheck placement'}</button>}
           </div>
           <form onSubmit={e => {e.preventDefault(); send()}}>
             <PlanIcon name="chat"/>
@@ -516,13 +525,12 @@ export default function Studio({ onHome, palette }: { onHome?: () => void; palet
         <div className="rc-bottom">
           {catalogue.error&&<button onClick={catalogue.retry}>Retry catalogue · {catalogue.error}</button>}
           <button className="rc-line" onClick={()=>open('Wishes')}><span>Furniture budget</span><b>{euro(total)} / {budget?euro(budget):'Set budget'}</b></button>
-          {estimate && <button className="rc-estimate" onClick={() => open('Shop')}>
-            <span>Est. with delivery</span><span>{estimate.from && 'from '}{euro(estimate.total)}</span>
+          {pieces.length > 0 && <button className="rc-estimate" disabled={!estimate} onClick={() => open('Shop')}>
+            <span>Est. with delivery</span>
+            <span>{estimate ? <>{estimate.from && 'from '}{euro(estimate.total)}</> : '—'}</span>
           </button>}
           {pieces.length > 0
-            ? <button className="rc-primary" aria-label="Review plan and costs"
-                title={shop ? 'See measurements, prices, delivery estimates and product links' : 'Available after checking your plan'}
-                disabled={!shop} onClick={() => open('Shop')}>Review plan &amp; costs</button>
+            ? !collapsed && reviewButton
             : <button className="rc-primary" disabled={!canPlan} onClick={() => void generate()}>
                 {pending ? (planning ? 'Planning…' : 'Checking…') : catalogue.loading ? 'Loading furniture…' : 'Furnish room'}
               </button>}

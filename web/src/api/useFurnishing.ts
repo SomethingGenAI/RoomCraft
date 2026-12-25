@@ -45,9 +45,12 @@ export function useFurnishing(room: RoomDraft | null, wishes: WishesDraft, catal
   const sequence = useRef(0)
   const [manualRevision, setManualRevision] = useState(0)
   const manualQueue = useRef<{ pieces: CataloguePiece[]; pins: string[]; before: Pick<State, 'pieces' | 'pins'>; applied?: () => void } | null>(null)
-  const profileCache = useRef<{ key: string; sourceKey: string; profile: PlanRequest['profile']; wishes: PlanRequest['wishes'] } | null>(null)
+  const [profileCache, setProfileCache] = useState<{ key: string; sourceKey: string; profile: PlanRequest['profile']; wishes: PlanRequest['wishes'] } | null>(null)
   const historyKey = JSON.stringify([wishes.mustHave, wishes.messages])
   const profileKey = JSON.stringify([wishes.style, historyKey])
+  // The editor and the manual check must agree on when new words need intake.
+  const needsInterpretation = (wishes.messages.length > 0 || profileCache?.sourceKey === historyKey)
+    && profileCache?.key !== profileKey
   const lastVerified = useRef<{ response: PlanResponse; inputKey: string; request: PlanRequest } | null>(null)
   const identity = JSON.stringify([room, profileKey, wishes.budget, catalogue?.catalogue_snapshot, preferenceRevision, feedback, selectedVariantIds, destination])
   const latestIdentity = useRef(identity)
@@ -68,7 +71,7 @@ export function useFurnishing(room: RoomDraft | null, wishes: WishesDraft, catal
     return () => { pending.current?.abort() }
   }, [identity])
 
-  function reset() { pending.current?.abort(); ++sequence.current; lastVerified.current = null; manualQueue.current = null; profileCache.current = null; update(initial()) }
+  function reset() { pending.current?.abort(); ++sequence.current; lastVerified.current = null; manualQueue.current = null; setProfileCache(null); update(initial()) }
   function invalidate() { pending.current?.abort(); ++sequence.current; update({ ...current.current, response: null, pending: false, message: 'Unverified draft. Check the changed placement before relying on it.', inputKey: identity }) }
   function draft(pieces: CataloguePiece[], pins = current.current.pins, applied?: () => void) {
     pending.current?.abort(); ++sequence.current
@@ -83,11 +86,11 @@ export function useFurnishing(room: RoomDraft | null, wishes: WishesDraft, catal
     const budget = budgetCents(wishes.budget)
     const retained = room.owned_items.filter(item => item.mode !== 'replace')
     const owned = Object.fromEntries(retained.flatMap(item => room.owned_item_info?.[item.id] ? [[item.id, room.owned_item_info[item.id]]] : []))
-    const cached = profileCache.current?.key === profileKey ? profileCache.current : null
+    const cached = profileCache?.key === profileKey ? profileCache : null
     let problem = !budget ? 'Enter a positive furniture budget in Ideas.' :
       room.openings.filter(opening => opening.kind === 'door').length > 1 ? 'Keep at most one door in Plan before checking.' :
         retained.some(item => !owned[item.id]?.category || !owned[item.id]?.access_sides?.length) ? 'Existing furniture details are missing. Planning is unavailable for this draft.' :
-          (wishes.messages.length || profileCache.current?.sourceKey === historyKey) && !cached ? 'Use Let AI choose to interpret the current Ideas wishes before checking manual selections.' : ''
+          needsInterpretation ? 'Use Let AI choose to apply your new preferences before checking manual edits.' : ''
     const remembered = lastVerified.current?.response.plan
     const previous = remembered?.room_id === room.id && remembered.room_revision === room.revision ? remembered : null
     if (!previous && queued.pins.length) problem = 'Review pins after changing room measurements. Choose Allow moving before checking.'
@@ -177,7 +180,7 @@ export function useFurnishing(room: RoomDraft | null, wishes: WishesDraft, catal
     }
     update({ ...current.current, response: null, pending: true, message: 'Planning and independent verification in progress…', inputKey: key })
     try {
-      const history = profileCache.current?.sourceKey === historyKey ? profileCache.current : null
+      const history = profileCache?.sourceKey === historyKey ? profileCache : null
       const cached = history?.key === profileKey ? history : null
       const text = history ? [...history.wishes] : wishes.messages.map(message => message.text)
       if (!text.length) {
@@ -213,7 +216,7 @@ export function useFurnishing(room: RoomDraft | null, wishes: WishesDraft, catal
       const interpretation = { key: profileKey, sourceKey: historyKey, profile, wishes: text as PlanRequest['wishes'] }
       // Initial drafts can retry without paying for intake twice. A rejected edit
       // must not change the must-haves used to recheck the previously accepted room.
-      if (!remembered) profileCache.current = interpretation
+      if (!remembered) setProfileCache(interpretation)
       const request: PlanRequest = { room: measuredRoom(room), profile, wishes: planningWishes as PlanRequest['wishes'], style,
         budget_cents: budget, destination, feedback, owned_items: owned as Record<string, OwnedItemInfo>,
         ...(!change && retained.size ? { retained_product_ids: [...retained] } : {}),
@@ -233,7 +236,7 @@ export function useFurnishing(room: RoomDraft | null, wishes: WishesDraft, catal
             request.retained_product_ids?.some(id => !response.plan?.items.some(item => item.source === 'catalogue' && item.product_id === id))) {
           throw new Error('The plan response does not match the current inputs. Generate again.')
         }
-        profileCache.current = interpretation
+        setProfileCache(interpretation)
         lastVerified.current = { response, inputKey: key, request }
         update({ ...current.current, response, styleTags: profile.style_tags,
           accepted: { sourceKey: historyKey, mustHave: profile.must_haves },
@@ -254,6 +257,6 @@ export function useFurnishing(room: RoomDraft | null, wishes: WishesDraft, catal
   const ownedItems = useMemo(() => room ? ownedWithPlanPositions(room, state.ownedPositionPlan) : [],
     [room, state.ownedPositionPlan])
   const required = state.accepted?.sourceKey === historyKey ? state.accepted.mustHave : undefined
-  return { ...state, required, response: released, ownedItems, reset, draft, generate, invalidate }
+  return { ...state, required, needsInterpretation, response: released, ownedItems, reset, draft, generate, invalidate }
 }
 export type FurnishingController = ReturnType<typeof useFurnishing>

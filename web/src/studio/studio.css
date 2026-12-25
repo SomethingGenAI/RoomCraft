@@ -82,6 +82,7 @@
 .rc-body .selected-thumb,.rc-thumb {width:53px;height:53px;display:grid;place-items:center;overflow:hidden;border-radius:10px;background:#f6f5f3}
 .rc-panel .rc-delete,.rc-panel .field-error {color:#a73524;margin-top:12px}
 .rc-bottom {padding:4px var(--gutter) var(--gutter);border-top:1px solid var(--line)}
+.rc-bottom .rc-primary {display:block}
 .rc-bottom .rc-line {border:0;font-size:13px}
 .rc-bottom:has(.rc-estimate) .rc-line {padding-bottom:0}
 .rc-bottom .rc-estimate {width:100%;display:flex;justify-content:space-between;font-size:12px;color:var(--secondary);min-height:28px;margin:0 0 5px;padding:3px 0;gap:8px;font-variant-numeric:tabular-nums}
