@@ -477,3 +477,18 @@ def test_new_checker_version_invalidates_older_success_report(
     assert report.passed
     report.checker_version = "independent-0.7.0"
     assert not report_is_current(report, room, plan, context)
+
+
+def test_valid_installation_has_current_verification(
+    room: Room, plan: Plan, context: VerificationContext
+) -> None:
+    setup_anchor(room, plan, context)
+    report = verify_plan(room, plan, context)
+    assert report.complete and report.passed
+    assert not report.input_issues and not report.violations
+    assert report.total_cents == 11000
+    assert report_is_current(report, room, plan, context)
+    # Ordinary-wall policy: the shared setup has no wall-anchor permission entry.
+    assert report.input_hash == (
+        "sha256:b5b5ece837758cd38f0987918e1255ba4cda0bd147e8cbccf0a781143ee9345c"
+    )

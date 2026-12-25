@@ -105,7 +105,7 @@ class KeepFreeZone(StrictModel):
     """Area the user wants kept free of furniture, e.g. a yoga mat spot or in front of a balcony door.
 
     Not a physical object (unlike an obstacle): no furniture footprint may overlap it, but door
-    and drawer clearances and the walkway may pass through it.
+    and drawer clearances may pass through it.
     """  # noqa: E501 (docstring is the JSON Schema description)
 
     id: Id

@@ -199,7 +199,7 @@ class PlanRequestData:
 
     ``user_wish`` and ``style_text`` are user text: they reach the model only inside prompt
     delimiters and the embedding template. ``budget_cents`` is the user's, never the model's.
-    ``policy`` is the check policy the plan is verified against (walkway width, clearances).
+    ``policy`` is the check policy the plan is verified against (including clearances).
     ``owned_item_categories`` maps measured retained owned items to a confirmed category;
     ``owned_access_sides`` gives their access sides. Both come from the user, not the model.
     """
@@ -217,6 +217,7 @@ class PlanRequestData:
     owned_item_categories: Mapping[str, str] = field(default_factory=dict)
     owned_access_sides: Mapping[str, list[AccessSide]] = field(default_factory=dict)
     previous: PreviousPlan | None = None
+    retained_product_ids: tuple[str, ...] = ()
 
 
 @dataclass
@@ -269,8 +270,7 @@ def gemini_producer(
 
 
 def start_plan(data: PlanRequestData, validation: CatalogueValidation) -> Plan:
-    """The trusted starting plan: the user's budget, retained owned furniture and, for an edit,
-    the pinned products with their earlier positions. No other products.
+    """Seed retained owned furniture, required catalogue choices and pins.
 
     Owned plan items reuse the room's owned item IDs, so ``owned_access_sides`` keys match.
     Pinned items get the current catalogue snapshot (price, size), never the caller's copy;
@@ -282,6 +282,7 @@ def start_plan(data: PlanRequestData, validation: CatalogueValidation) -> Plan:
         if item.mode != "replace"
     ]
     placements = []
+    eligible = {a.product_id: a.snapshot for a in validation.assessments if a.eligible}
     previous = data.previous
     if previous is not None:
         if (previous.plan.room_id, previous.plan.room_revision) != (
@@ -289,7 +290,6 @@ def start_plan(data: PlanRequestData, validation: CatalogueValidation) -> Plan:
             data.room.revision,
         ):
             raise EditRejected("invalid_input", "previous_plan_other_room", [])
-        eligible = {a.product_id: a.snapshot for a in validation.assessments if a.eligible}
         placed = {p.item: p for p in previous.plan.placements}
         earlier = {i.id: i for i in previous.plan.items if isinstance(i, CatalogueItem)}
         if bad := sorted(previous.pinned_item_ids - (earlier.keys() & placed.keys())):
@@ -316,6 +316,26 @@ def start_plan(data: PlanRequestData, validation: CatalogueValidation) -> Plan:
                 )
             )
             placements.append(placed[key])
+    if gone := sorted(set(data.retained_product_ids) - eligible.keys()):
+        raise EditRejected("user_action_required", "retained_product_unavailable", gone)
+    pinned_products = {item.product_id for item in items if isinstance(item, CatalogueItem)}
+    retained_products = list(dict.fromkeys(data.retained_product_ids))
+    for priority, product_id in enumerate(retained_products, start=len(pinned_products) + 1):
+        if product_id in pinned_products:
+            continue
+        if any(item.id == product_id for item in items):
+            raise EditRejected("invalid_input", "retained_product_id_conflict", [product_id])
+        items.append(
+            CatalogueItem(
+                id=product_id,
+                source="catalogue",
+                product_id=product_id,
+                snapshot=eligible[product_id],
+                role="must_have",
+                priority=priority,
+                pinned=False,
+            )
+        )
     return Plan(
         schema_version="1.0",
         id=data.plan_id,
@@ -413,7 +433,7 @@ def _cheaper_edit(
     client: TextGenerator,
     runtime: CatalogueRuntime,
     settings: Settings,
-    deadline: float,
+    deadline: float | None,
     state: TurnState,
     now: Callable[[], datetime],
 ) -> PlanningOutcome:
@@ -587,8 +607,8 @@ def _cheaper_edit(
         return done(
             PlanningOutcome("user_action_required", "Unpin the furniture you passed on first.")
         )
-    remaining = deadline - time.monotonic()
-    if remaining <= 0:
+    remaining = deadline - time.monotonic() if deadline is not None else None
+    if remaining is not None and remaining <= 0:
         return done(PlanningOutcome("not_verified", "The cheaper-item search ran out of time."))
     alternatives = runtime.recommender.cheaper_edit(
         data.room,
@@ -597,7 +617,11 @@ def _cheaper_edit(
         AlternativeSearchLimits(
             max_results=1,
             max_products=min(len(products), 500),
-            solve=SolveLimits(time_limit_s=remaining, max_candidates=settings.plan_max_candidates),
+            solve=SolveLimits(
+                time_limit_s=remaining,
+                search_time_limit_s=settings.plan_solver_search_time_limit_s,
+                max_candidates=settings.plan_max_candidates,
+            ),
         ),
         target_item_id=target,
         as_of=now(),
@@ -670,7 +694,8 @@ def run_planning(
     default_limit = (
         settings.plan_edit_time_limit_s if data.previous is not None else settings.plan_time_limit_s
     )
-    deadline = started + (default_limit if time_limit_s is None else time_limit_s)
+    limit = default_limit if time_limit_s is None else time_limit_s
+    deadline = None if settings.preview_disable_time_limits else started + limit
     as_of = now()
 
     def finish(outcome: PlanningOutcome, explanation: Explanation | None = None) -> PlanningResult:
@@ -707,6 +732,7 @@ def run_planning(
         fulfilment_mode=data.destination.fulfilment_mode,
         pickup_store_id=data.destination.pickup_store_id,
         bed_access_profile=data.destination.bed_access_profile,
+        include_catalogue_use_clearance=data.policy.include_catalogue_use_clearance,
     )
     try:
         original = start_plan(data, validation)
@@ -715,12 +741,18 @@ def run_planning(
             catalogue_terms(data.profile, available=runtime.recommender.catalogue_categories),
             data.room,
             pinned_product_ids=frozenset(
-                i.product_id for i in original.items if isinstance(i, CatalogueItem)
+                i.product_id for i in original.items if isinstance(i, CatalogueItem) and i.pinned
             ),
             excluded_product_ids=frozenset(v.product_id for v in data.feedback if v.vote == "pass"),
             owned_item_categories=data.owned_item_categories,
             catalogue_categories=runtime.recommender.catalogue_categories,
         )
+        state.retained_product_ids = frozenset(data.retained_product_ids)
+        for product in runtime.catalogue.products:
+            if product.id in state.retained_product_ids:
+                state.seen_product_ids.add(product.id)
+                state.product_categories[product.id] = str(product.category)
+                state.product_style_tags[product.id] = frozenset(product.style_tags)
         if rejection := ToolDispatcher(state).input_rejection():
             return finish(
                 PlanningOutcome(
@@ -757,7 +789,7 @@ def run_planning(
                     },
                 )
             )
-        if time.monotonic() >= deadline:
+        if deadline is not None and time.monotonic() >= deadline:
             return finish(PlanningOutcome("agent_incomplete", "time_limit"))
         try:
             bound_client = bind_request_ledger(client, ledger)
@@ -784,7 +816,7 @@ def run_planning(
             )
             return finish(outcome, explain(data.room, outcome))
         earlier = offer_earlier_products(state, data, runtime.catalogue, validation)
-        if time.monotonic() >= deadline:
+        if deadline is not None and time.monotonic() >= deadline:
             return finish(PlanningOutcome("agent_incomplete", "time_limit"))
         # #57: every factory receives the request deadline; the live producer also gets
         # the catalogue's exact embedding space.
@@ -828,6 +860,7 @@ def run_planning(
                     else None
                 ),
                 owned_access_sides=data.owned_access_sides,
+                owned_item_categories=data.owned_item_categories,
                 earlier_products=earlier,
                 current_validation=lambda: validate_catalogue(
                     runtime.catalogue,
@@ -836,6 +869,7 @@ def run_planning(
                     fulfilment_mode=data.destination.fulfilment_mode,
                     pickup_store_id=data.destination.pickup_store_id,
                     bed_access_profile=data.destination.bed_access_profile,
+                    include_catalogue_use_clearance=data.policy.include_catalogue_use_clearance,
                 ),
                 previous_plan=data.previous.plan if data.previous is not None else None,
             )
@@ -845,7 +879,7 @@ def run_planning(
                 inputs,
                 settings=settings,
                 ledger=ledger,
-                time_limit_s=max(0, deadline - time.monotonic()),
+                time_limit_s=max(0, deadline - time.monotonic()) if deadline is not None else None,
                 ledger_bound=True,
                 log_request=False,
             )
@@ -860,7 +894,7 @@ def run_planning(
             return finish(PlanningOutcome("agent_incomplete", "time_limit"))
         if exc.code in _SPEND_CODES:
             return finish(PlanningOutcome("spend_limit", _SPEND_CODES[exc.code]))
-        if exc.code == "DEADLINE" and time.monotonic() >= deadline:
+        if exc.code == "DEADLINE" and deadline is not None and time.monotonic() >= deadline:
             return finish(PlanningOutcome("agent_incomplete", "time_limit"))
         return finish(PlanningOutcome("agent_unavailable", f"EmbeddingFailure:{exc.code}"))
     return finish(outcome, explain(data.room, outcome))
@@ -886,10 +920,14 @@ def require_release_eligibility(
         fulfilment_mode=data.destination.fulfilment_mode,
         pickup_store_id=data.destination.pickup_store_id,
         bed_access_profile=data.destination.bed_access_profile,
+        include_catalogue_use_clearance=data.policy.include_catalogue_use_clearance,
     )
     eligible = {a.product_id: a.snapshot for a in validation.assessments if a.eligible}
     selected = [item for item in plan.items if isinstance(item, CatalogueItem)]
-    unavailable = sorted({item.product_id for item in selected} - eligible.keys())
+    selected_products = {item.product_id for item in selected}
+    if missing := sorted(set(data.retained_product_ids) - selected_products):
+        raise EditRejected("release_check_failed", "retained_product_missing", missing)
+    unavailable = sorted(selected_products - eligible.keys())
     if unavailable:
         raise EditRejected(
             "release_check_failed", "catalogue_unavailable_before_release", unavailable
@@ -916,7 +954,7 @@ def require_release_eligibility(
 
 def explain(room: Room, outcome: PlanningOutcome) -> Explanation | None:
     """A's code-owned facts for the final solve attempt; None when nothing was solved."""
-    if outcome.plan is not None and outcome.context is not None and outcome.recovery is None:
+    if outcome.released and outcome.plan is not None and outcome.context is not None:
         return render_verification_explanation(room, outcome.plan, outcome.context, outcome.report)
     if outcome.recovery is None or outcome.context is None or not outcome.recovery.attempts:
         return None

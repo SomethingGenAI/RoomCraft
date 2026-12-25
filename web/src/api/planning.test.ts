@@ -41,3 +41,8 @@ test('an unreachable server is reported as a network failure, and aborts stay ab
   vi.stubGlobal('fetch', vi.fn().mockRejectedValue(abort))
   await expect(planRoom(request)).rejects.toBe(abort)
 })
+
+test('network failures show the user that the planning server could not be reached', async () => {
+  vi.stubGlobal('fetch', vi.fn().mockRejectedValue(new TypeError('NetworkError')))
+  await expect(planRoom(request)).rejects.toThrow('The server could not be reached')
+})

@@ -6,6 +6,13 @@ For students, trainees and early employees furnishing one room in Munich: enter 
 taste and budget; receive a to-scale plan, make chat edits and leave with a shopping list.
 The LLM selects products and preferences; a solver places them and code verifies every plan.
 
+The integrated Furnish policy checks fit, operating clearance and budget, with strict walkway
+connectivity disabled (require_walkway: false). It does not guarantee a route from the door
+to every furniture side. The existing reachability checker remains available for policies
+that enable it. The extra AI review of a finished layout is off (PREVIEW_REVIEW_LAYOUT=false);
+main's v6 placement prompt remains the default, and Thanh's separate v7 is an opt-in preview.
+See the [integration decision](docs/decisions.md#25-december-2026--minimal-doorwindow-and-furnish-integration).
+
 ## Status and starting point
 
 The [proposal](docs/proposal.md) was approved on 5 Nov 2026. The shared
@@ -203,6 +210,21 @@ using AWS Pricing credentials. Add `--write` to refresh only the Bedrock entries
 Update [Google's standard text rates](https://aistudio.google.com/docs/pricing) in
 the registry directly. Existing Gemini setups that set both `LLM_PRICE_INPUT_EUR_PER_MTOK`
 and `LLM_PRICE_OUTPUT_EUR_PER_MTOK` still use that pair for Gemini calls.
+
+**Local Furnish preview.** After configuring the usual database and Gemini settings, load
+the tracked [preview profile](config/furnish-preview.env) before starting the API:
+
+```bash
+set -a
+source config/furnish-preview.env
+set +a
+uv run uvicorn roomcraft_api.main:app --port 8000
+```
+
+In another terminal, run `npm run dev`. This profile uses prompt v5 and its local model
+limits. The app keeps approved operating and installation clearances and excludes assumed
+human-use margins from its hard constraints. Room boundaries, collision and budget checks
+still run. Results from the preview are development evidence.
 
 **Hosted database (Neon).** Only for the demo deployment, not for development: Neon project
 `snowy-tooth-66999814`, branch `production`, declared in `neon.ts`. The deployment gets its

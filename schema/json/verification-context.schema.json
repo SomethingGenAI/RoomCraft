@@ -21,6 +21,10 @@
           "description": "Require a route from the entrance to each required furniture side.",
           "type": "boolean"
         },
+        "include_catalogue_use_clearance": {
+          "default": true,
+          "type": "boolean"
+        },
         "standing_headroom_cm": {
           "anyOf": [
             {

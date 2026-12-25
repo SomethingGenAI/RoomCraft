@@ -2,6 +2,10 @@
 
 ## 25 December 2026 — Minimal door/window and Furnish integration
 
+Nam subsequently requested a documentation-only draft for the deferred access work:
+[PR #103](https://github.com/SomethingGenAI/RoomCraft/pull/103). It adds no replacement
+implementation and does not clear Luis's changes-requested review on #86 automatically.
+
 Nam approved merging PRs #79 and #86 with strict walkway enforcement disabled and the
 optional AI layout review disabled by default. Keep #79's `require_walkway` switch and
 existing checker available: omitted policies still require reachability. The app explicitly
@@ -15,6 +19,7 @@ Preserve current main's placement scoring, provider interfaces and UI. Resolve i
 defects before merging #86; keep its extra verified-layout review opt-in. Proposed boundary
 owners are Thanh/Nam (solver/backend) and Dennis/Zishan (UI); fresh reviewer approval is
 separate from Nam's authorization to integrate and merge.
+
 
 ## 25 December 2026 — Claude in the example configuration ([ROO-158](https://linear.app/roomcraft/issue/ROO-158))
 
@@ -1692,6 +1697,37 @@ fixed and untyped windows add no inward obstacle check. The existing furniture/w
 clearance remains a separate rule. Frontend input for measured window operation
 needs the Group B handoff. Human boundary review is pending.
 
+### Furnish designer preview (11 December 2026)
+
+The local Furnish preview combines prompt v5, a short user-facing design rationale and a
+progress indicator with the existing solver and independent verification. The model describes
+its proposed relationships. Code still owns coordinates and verification. The preview
+uses 4,096 output tokens per request, low thinking, and deadlines of 110 seconds for initial
+planning and 30 seconds for an edit. Prompt v2 remains the default outside this profile.
+
+Human boundary review and prompt promotion remain pending.
+
+### Removal of walking connectivity on the Furnish branch (11 December 2026)
+
+Historical branch choice, superseded by the 25 December minimal integration above.
+
+The checker and solver no longer require a route from the entrance to furniture. The active
+policy has no route width or enable flag. Older input files can still be read. Their retired
+policy fields are discarded, and older verification results must be checked again against
+the current policy. Existing evidence files and the proposal retain their original scope.
+The branch continues to validate door swings, window clearance, radiator clearance, protected
+areas, room boundaries and budget. Reachability is outside the fit claim for new runs.
+
+### Operating clearance only in the Furnish app (11 December 2026)
+
+The app's planning policy carries approved operating measurements, derived hinge geometry
+and manufacturer-backed installation requirements into product snapshots. Generic human-use
+margins, such as the fixed chair pull-back and fixed bed approach assumptions, are kept in
+the catalogue evidence. They are excluded from the app's hard constraints. When a record
+combines sourced movement with a use allowance, the planner keeps only the sourced movement.
+Product eligibility, measured owned furniture and other room rules still apply. Historical
+and offline catalogue assessments keep their original interpretation unless requested with
+the app policy.
 ## 12 December 2026 - restore editor UI (Dennis request)
 
 Frontend-only changes restore the simpler Plan properties, remove the extra owned-furniture
@@ -1841,3 +1877,9 @@ change. Policy v2 keeps `require_walkway: false`, so the app's walkway behaviour
 The combined checker is `independent-0.8.1`, newer than both main's 0.7.4 and #96's 0.8.0,
 so reports from either earlier checker are not current. Recorded evidence keeps its original
 checker versions.
+
+Merging #86 (69ae4d2) afterwards: main had independently added its own `check_policy_v2`.
+The combined v2 keeps main's settings (`require_walkway: false`,
+`include_catalogue_use_clearance: false`) with a note covering the ordinary-wall assumption.
+Policy loading stays in main's `planning_policy.py`. The new installation hash test pins the
+ordinary-wall room, which has no wall-anchor permission entry.

@@ -185,3 +185,20 @@ test('catalogue draft history works without changing the measured revision and r
   fireEvent.click(screen.getByRole('button', { name: 'Redo' }))
   expect(screen.getByRole('alert')).toHaveTextContent('Allow moving')
 })
+
+test('assistant keeps the last verified rationale after a manual edit', () => {
+  const design_rationale = 'The desk uses daylight from the window.'
+  const response = { status: 'verified' as const, reason: 'Verified.', total_cents: 0, shopping_list: [], design_rationale }
+  const props = { attachment: null, onAttach: vi.fn(), products: catalogue.products }
+  const { rerender } = render(<StudioAssistant {...props} response={{ ...response, status: 'not_verified' }} />)
+  const chat = within(screen.getByRole('log', { name: 'Conversation' }))
+  expect(chat.queryByText(design_rationale)).not.toBeInTheDocument()
+
+  rerender(<StudioAssistant {...props} response={response} />)
+  expect(chat.getByText('Design rationale')).toBeInTheDocument()
+  expect(chat.getByText(design_rationale)).toBeInTheDocument()
+
+  rerender(<StudioAssistant {...props} response={{ ...response, design_rationale: null }} />)
+  expect(chat.getByText('Previous design rationale')).toBeInTheDocument()
+  expect(chat.getByText(design_rationale)).toBeInTheDocument()
+})
