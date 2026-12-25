@@ -59,6 +59,8 @@ export function StudioAssistant({ attachment, onAttach, products, pending, statu
     try {
       const reply = await onGenerate(message)
       if (reply) setMessages(previous => [...previous, reply.kind === 'assistant' ? { role: 'assistant', text: reply.text } : { role: 'system', text: reply.text, details: reply.details }])
+    } catch {
+      setMessages(previous => [...previous, { role: 'system', text: 'The assistant is unavailable. Please try again.' }])
     } finally {
       setGenerating(false)
     }
@@ -76,7 +78,9 @@ export function StudioAssistant({ attachment, onAttach, products, pending, statu
     <div className="studio-inspiration"><h3><PlanIcon name="spark" />Get inspired</h3><div>
       {['What would make this room feel more like me?', 'Which pieces would work well together?'].map(prompt => <button key={prompt} type="button" onClick={() => { setText(prompt); input.current?.focus() }}>{prompt}</button>)}
     </div><button type="button" className="studio-choose" disabled={busy || !onGenerate} onClick={() => { void submit() }}><PlanIcon name="spark" />Let AI choose</button></div>
-    <div ref={conversation} className="studio-messages" role="log" aria-label="Conversation">
+    {/* Keep the announcement outside the busy log, independent of the rotating text and timer. */}
+    <span className="sr-only" role="status">{generating ? 'Thinking…' : ''}</span>
+    <div ref={conversation} className="studio-messages" role="log" aria-label="Conversation" aria-busy={generating}>
       <div className="studio-message assistant"><small>Verification</small><p role="status">{response?.status === 'verified' ? 'Verified for the current inputs' : 'Unverified'} · {status}</p><TechnicalDetails details={statusDetails} /></div>
       {response?.status === 'verified' && <div className="studio-message assistant">
         <p>Verified total: {euro(response.total_cents!)} · Delivery to 80331: {response.delivery_cents == null ? 'unavailable' : euro(response.delivery_cents)}</p>
@@ -87,19 +91,16 @@ export function StudioAssistant({ attachment, onAttach, products, pending, statu
       {displayedRationale && <div className="studio-message assistant">
         <small>{designRationale ? 'Design rationale' : 'Previous design rationale'}</small><p>{displayedRationale}</p>
       </div>}
-      {generating && <div className="studio-progress">
-        <div className="studio-progress-display" aria-hidden="true">
-          <PlanIcon name="spark" />
-          <p key={progressIndex} className="studio-progress-label">{progressMessages[progressIndex]}</p>
-          <span className="studio-progress-time">{elapsedLabel}</span>
-        </div>
-        <span className="sr-only">Working on your request…</span>
-      </div>}
       {messages.map((message, index) => message.role === 'system'
         ? <div key={index} className="studio-notice"><small>System</small><p>{message.text}</p><TechnicalDetails details={message.details} /></div>
         : <div key={index} className={`studio-message ${message.role}`}>
           <small>{message.role === 'assistant' ? 'RoomCraft' : 'You'}</small><p>{message.text}</p>
         </div>)}
+      {generating && <div className="studio-progress" aria-hidden="true">
+        <PlanIcon name="spark" />
+        <p key={progressIndex} className="studio-progress-label">{progressMessages[progressIndex]}</p>
+        <span className="studio-progress-time">{elapsedLabel}</span>
+      </div>}
     </div>
     <form className="studio-composer" onSubmit={event => { event.preventDefault(); send() }}>
       {attachment && <div className="studio-attachment">{attachment.product.image && <img src={attachment.product.image} alt="" />}<span>{attachment.product.name}</span><button type="button" aria-label="Remove product attachment" onClick={() => onAttach(null)}>×</button></div>}

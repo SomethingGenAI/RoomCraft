@@ -1,10 +1,10 @@
 import { useState } from 'react'
 /** Synthetic catalogue/API fixtures only; no live provider or user-testing evidence. */
-import { cleanup, fireEvent, render, screen, within } from '@testing-library/react'
+import { act, cleanup, fireEvent, render, screen, within } from '@testing-library/react'
 import { afterEach, beforeEach, expect, test, vi } from 'vitest'
 import { catalogue, white, grey, roomFixture, verified, wishes } from '../../api/planning.fixtures'
 import * as planning from '../../api/planning'
-import { useFurnishing } from '../../api/useFurnishing'
+import { useFurnishing, type Reply } from '../../api/useFurnishing'
 import FurnishPage from './FurnishPage'
 import { FurnishPanels } from './FurnishPanels'
 import { RoomPhotos } from './RoomPhotos'
@@ -90,6 +90,61 @@ test('assistant submits the user request to its controller, without scripted pro
   expect(onGenerate).toHaveBeenCalledWith('a cheaper desk')
   expect(await screen.findByText('Backend returned no verified layout.')).toBeInTheDocument()
   expect(screen.queryByText(/MICKE|examples/)).not.toBeInTheDocument()
+})
+
+test('progress follows the latest message and blocks duplicate requests until the reply', async () => {
+  let finish!: (reply: Reply) => void
+  const onGenerate = vi.fn(() => new Promise<Reply>(resolve => { finish = resolve }))
+  render(<StudioAssistant attachment={null} onAttach={vi.fn()} products={[]} onGenerate={onGenerate} />)
+  const choose = screen.getByRole('button', { name: 'Let AI choose' })
+  const log = screen.getByRole('log', { name: 'Conversation' })
+  const input = screen.getByRole('textbox', { name: 'Message' })
+  const send = screen.getByRole('button', { name: 'Send message' })
+  fireEvent.click(choose)
+  expect(log).toHaveAttribute('aria-busy', 'true')
+  expect(log.lastElementChild).toHaveTextContent('Planning your room…')
+  expect(log.lastElementChild).toHaveAttribute('aria-hidden', 'true')
+  const announcement = screen.getByText('Thinking…')
+  expect(announcement).toHaveAttribute('role', 'status')
+  expect(log).not.toContainElement(announcement)
+  expect(choose).toBeDisabled()
+  fireEvent.change(input, { target: { value: 'add a lamp' } })
+  expect(send).toBeDisabled()
+  fireEvent.keyDown(input, { key: 'Enter' })
+  expect(onGenerate).toHaveBeenCalledTimes(1)
+  await act(async () => { finish({ kind: 'assistant', text: 'Layout ready.' }) })
+  expect(log.lastElementChild).toHaveTextContent('Layout ready.')
+  expect(log).toHaveAttribute('aria-busy', 'false')
+  expect(announcement).toBeEmptyDOMElement()
+  expect(screen.queryByText('Planning your room…')).not.toBeInTheDocument()
+  expect(input).toHaveValue('add a lamp')
+  expect(send).toBeEnabled()
+})
+
+test('a rejected chat request clears progress and allows a retry after a System notice', async () => {
+  const onGenerate = vi.fn().mockRejectedValueOnce(new Error('private details')).mockResolvedValueOnce(null)
+  render(<StudioAssistant attachment={null} onAttach={vi.fn()} products={[]} onGenerate={onGenerate} />)
+  const input = screen.getByRole('textbox', { name: 'Message' })
+  fireEvent.change(input, { target: { value: 'move the desk' } })
+  fireEvent.keyDown(input, { key: 'Enter' })
+  const notice = await screen.findByText('The assistant is unavailable. Please try again.')
+  expect(notice.closest('.studio-notice')).toHaveTextContent(/^System/)
+  expect(screen.queryByText('private details')).not.toBeInTheDocument()
+  expect(screen.queryByText('Thinking…')).not.toBeInTheDocument()
+  const choose = screen.getByRole('button', { name: 'Let AI choose' })
+  expect(choose).toBeEnabled()
+  await act(async () => { fireEvent.click(choose) })
+  expect(onGenerate).toHaveBeenCalledTimes(2)
+  expect(screen.getByRole('log')).toHaveAttribute('aria-busy', 'false')
+  expect(screen.queryByText('Planning your room…')).not.toBeInTheDocument()
+})
+
+test('manual draft checks disable requests without announcing chat progress', () => {
+  render(<StudioAssistant attachment={null} onAttach={vi.fn()} products={[]} onGenerate={vi.fn()} pending status="Checking this draft…" />)
+  expect(screen.getByRole('button', { name: 'Let AI choose' })).toBeDisabled()
+  expect(screen.getByRole('log')).toHaveAttribute('aria-busy', 'false')
+  expect(screen.queryByText('Thinking…')).not.toBeInTheDocument()
+  expect(screen.queryByText('Planning your room…')).not.toBeInTheDocument()
 })
 
 test('a failed request appears as a System notice with collapsed technical details', async () => {
