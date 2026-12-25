@@ -18,7 +18,8 @@ from roomcraft_api import planning_service
 from roomcraft_api.catalogue import validate_catalogue
 from roomcraft_api.catalogue_quotes import resolve_delivery
 from roomcraft_api.config import get_settings
-from roomcraft_api.llm_client import GeminiClient, LLMResult
+from roomcraft_api.llm_client import LLMResult
+from roomcraft_api.llm_gemini import GeminiClient
 from roomcraft_api.main import app
 from roomcraft_api.planning_routes import get_catalogue, get_clock, get_plan_client
 from roomcraft_schema import Plan, SolveLimits, VerificationContext

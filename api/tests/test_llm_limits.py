@@ -11,14 +11,15 @@ from test_llm_client import FALLBACK, PRIMARY, Clock, api_error, make, ok, price
 
 from roomcraft_api.api_cost import PlanCostLedger
 from roomcraft_api.config import Settings
-from roomcraft_api.llm_client import GeminiClient, LLMDeadlineError, LLMRequestError
+from roomcraft_api.llm_client import LLMDeadlineError, LLMRequestError
+from roomcraft_api.llm_gemini import GeminiClient
 
 
 def test_oversized_input_does_not_initialize_transport_or_reserve(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
     created = []
-    monkeypatch.setattr("roomcraft_api.llm_client.genai.Client", lambda **kw: created.append(kw))
+    monkeypatch.setattr("roomcraft_api.llm_gemini.genai.Client", lambda **kw: created.append(kw))
     client = GeminiClient(
         Settings(_env_file=None, gemini_api_key="offline", llm_max_input_bytes=256)
     )

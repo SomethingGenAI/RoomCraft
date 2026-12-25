@@ -73,9 +73,27 @@ revision `3.0`, generation and token-counting support on 28 Nov 2026. Token coun
 generation access is not established by metadata alone. Future paired runs must record the real
 agent's exact model/configuration and inputs; using the same setting does not prove that pairing.
 
-All baseline limits are configured with `BASELINE_*` settings in .env.example. Defaults:
-three attempts, 60-second HTTP timeout, 20,000 input-token ceiling, 4,096 total output tokens
-(including thoughts), low thinking level, API v1, seed zero and a US$0.05 estimate cap per run.
+The offline Gemini baseline has its own [defaults](baseline_provider.py), independent
+of the live provider and tiers. Only add the `BASELINE_*` settings you want to override
+to your local environment. These values reproduce the current defaults.
+
+```dotenv
+BASELINE_MODEL_REVISION=3.0
+BASELINE_PRICING_MODEL=gemini-3.8-flash
+BASELINE_PRICING_VALID_UNTIL=2026-12-31
+BASELINE_INPUT_USD_PER_MILLION_TOKENS=0.75
+BASELINE_OUTPUT_USD_PER_MILLION_TOKENS=3.75
+BASELINE_SPEND_CAP_USD=0.05
+BASELINE_MAX_REQUESTS=3
+BASELINE_TIMEOUT_S=60
+BASELINE_MAX_PROMPT_BYTES=100000
+BASELINE_MAX_INPUT_TOKENS=20000
+BASELINE_MAX_OUTPUT_TOKENS=4096
+BASELINE_API_VERSION=v1
+BASELINE_THINKING_LEVEL=low
+BASELINE_SEED=0
+```
+
 SDK retries and automatic function calling are disabled. Count/input failures consume an attempt
 without a paid generation. Each paid attempt reserves the input and total-output ceilings first
 (US$0.03036 at defaults). Verified usage counts replace that reservation; missing/inconsistent

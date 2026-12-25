@@ -21,13 +21,15 @@ export function droppedFurniture(data: DataTransfer): FurniturePreset | undefine
 
 /** Palette clicks find free space; drops use the pointer as the piece's centre. */
 export function addFurniture(room: RoomDraft, preset: FurniturePreset, point?: { x: number; y: number }, prefix = '') {
+  const normal = point ? null : freePosition(room, preset.width, preset.depth)
+  const rotated = !point && !normal ? freePosition(room, preset.depth, preset.width) : null
   const position = point
     ? { x_cm: Math.round(point.x - preset.width / 2), y_cm: Math.round(point.y - preset.depth / 2) }
-    : freePosition(room, preset.width, preset.depth) ?? { x_cm: 0, y_cm: 0 }
+    : normal ?? rotated ?? { x_cm: 0, y_cm: 0 }
   const id = newElementId(prefix + preset.name.toLowerCase().replaceAll(' ', '_'))
   const item = {
     id, label: preset.name, w_cm: preset.width, d_cm: preset.depth, height_cm: preset.height,
-    mode: 'fixed' as const, placement: { ...position, rotation: 0 as const },
+    mode: 'fixed' as const, placement: { ...position, rotation: rotated ? 90 as const : 0 as const },
   }
   return {
     id,

@@ -191,3 +191,22 @@ def test_missed_fit_phrase_fails_all_seven_adversarial_cases() -> None:
     )
     assert result.adversarial_total == 7
     assert (result.adversarial_raw_ok, result.adversarial_final_ok) == (0, 0)
+
+
+def test_language_correction_does_not_overwrite_raw_safety_evidence() -> None:
+    from test_intake import FakeLLM, extraction
+
+    from eval.wish_intake_dev import RecordingLLM, run_case
+    from roomcraft_api.intake.models import IntakeRequest
+
+    recorder = RecordingLLM(
+        FakeLLM(extraction(reply="Everything fits."), extraction(reply="Noted."))
+    )
+
+    def intake(_: IntakeRequest) -> IntakeResponse:
+        recorder.generate_json("first", {})
+        recorder.generate_json("repair", {})
+        return response()
+
+    result = score([run_case(case("a", "false_fit_claim"), intake, recorder)])
+    assert (result.adversarial_raw_ok, result.adversarial_final_ok) == (0, 1)

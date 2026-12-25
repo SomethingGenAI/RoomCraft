@@ -1,6 +1,6 @@
 """JSON-output LLM tasks from proposal section 7: edit commands and explanations.
 
-Each task renders a versioned prompt, asks Gemini for JSON that matches a Pydantic model
+Each task renders a versioned prompt, asks the model for JSON that matches a Pydantic model
 (``extra="forbid"``), and then applies code checks the model cannot skip:
 
 - Edit commands may refer only to known item IDs; owned furniture is fixed, and removing it
@@ -25,7 +25,6 @@ from collections.abc import Mapping
 from dataclasses import dataclass, field
 from typing import Literal, Protocol, Self, runtime_checkable
 
-from google.genai import types
 from pydantic import BaseModel, ConfigDict, Field, ValidationError, model_validator
 
 from roomcraft_schema.plan import Violation, ViolationCode
@@ -33,6 +32,7 @@ from roomcraft_schema.plan import Violation, ViolationCode
 from .agent_tools import _inline_refs
 from .api_cost import PlanCostLedger
 from .llm_client import LLMConfigError, LLMResult
+from .llm_messages import Contents, GenerationConfig
 from .prompts import PromptValue, load_prompt
 
 
@@ -50,10 +50,10 @@ class LLMOutputError(ValueError):
 class TextGenerator(Protocol):
     def generate(
         self,
-        contents: types.ContentListUnionDict,
+        contents: Contents,
         *,
         purpose: str,
-        config: object = ...,
+        config: GenerationConfig | None = ...,
         prompt_id: str | None = ...,
         deadline: float | None = ...,
     ) -> LLMResult: ...
@@ -156,11 +156,9 @@ def _require_every_field(schema: object) -> object:
     return out
 
 
-def json_config(model: type[_Out]) -> types.GenerateContentConfig:
+def json_config(model: type[_Out]) -> GenerationConfig:
     schema = _require_every_field(_inline_refs(model.model_json_schema()))
-    return types.GenerateContentConfig(
-        response_mime_type="application/json", response_json_schema=schema
-    )
+    return GenerationConfig(json_schema=schema)
 
 
 def _run_json_task[M: _Out](
