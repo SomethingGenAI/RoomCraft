@@ -2,6 +2,10 @@
 
 ## 25 December 2026 — Minimal door/window and Furnish integration
 
+Nam subsequently requested a documentation-only draft for the deferred access work:
+[PR #103](https://github.com/SomethingGenAI/RoomCraft/pull/103). It adds no replacement
+implementation and does not clear Luis's changes-requested review on #86 automatically.
+
 Nam approved merging PRs #79 and #86 with strict walkway enforcement disabled and the
 optional AI layout review disabled by default. Keep #79's `require_walkway` switch and
 existing checker available: omitted policies still require reachability. The app explicitly

@@ -109,7 +109,7 @@ def setup(
     return ToolDispatcher(state, search=search), inputs, [i.product_id for i in original.items]
 
 
-@pytest.mark.parametrize("version", [2, 5])
+@pytest.mark.parametrize("version", [2, 7])
 def test_measured_room_in_designer_prompt(version: int) -> None:
     dispatcher, inputs, _ = setup()
     placement = Placement(x_cm=120, y_cm=40, rotation=90)

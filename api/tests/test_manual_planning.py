@@ -84,8 +84,12 @@ def check(http: TestClient, plan: Plan, **changes: object) -> PlanResponse:
     ],
 )
 def test_manual_bed_access_rechecks_exact_pose(
-    http: TestClient, wishes: list[str], allowed: bool
+    http: TestClient, monkeypatch: pytest.MonkeyPatch, wishes: list[str], allowed: bool
 ) -> None:
+    from roomcraft_api.planning_routes import check_policy
+
+    policy = check_policy().model_copy(update={"include_catalogue_use_clearance": True})
+    monkeypatch.setattr("roomcraft_api.planning_routes.check_policy", lambda: policy)
     plan = candidate("item_bed")
     plan.placements[0].x_cm = 0  # At rotation zero only the right side is accessible.
     request = body(
@@ -420,3 +424,92 @@ def test_current_delivered_basket_cost_overwrites_claimed_free_delivery(http: Te
     result = check(http, forged, destination=destination, budget_cents=accepted.total_cents - 1)
     assert result.status == "not_verified" and result.plan is None
     assert next(f.value for f in result.explanation.facts if f.code == "OVER_BUDGET") == 1
+
+
+@pytest.mark.parametrize("penetration", [0, 1])
+def test_catalogue_use_clearance_boundary_when_enabled(
+    http: TestClient, monkeypatch: pytest.MonkeyPatch, penetration: int
+) -> None:
+    from roomcraft_api.planning_routes import check_policy
+
+    # This fixed clothes rail has a human-use margin, not a moving mechanism.
+    policy = check_policy().model_copy(update={"include_catalogue_use_clearance": True})
+    monkeypatch.setattr("roomcraft_api.planning_routes.check_policy", lambda: policy)
+    plan = candidate("item_clothes_rail")
+    p, item = plan.placements[0], plan.items[0]
+    room = body()["room"]
+    room["obstacles"] = [
+        {
+            "id": "block",
+            "kind": "pillar",
+            "x_cm": p.x_cm,
+            "y_cm": p.y_cm + item.snapshot.d_cm + item.snapshot.front_clearance_cm - penetration,
+            "w_cm": 10,
+            "d_cm": 10,
+            "height_cm": 100,
+        }
+    ]
+    request = body(room=room, profile={"must_haves": []})
+    reply = http.post(
+        "/api/plans/check", json={"request": request, "candidate": plan.model_dump(mode="json")}
+    )
+    result = PlanResponse.model_validate(reply.json())
+    assert (result.status == "verified") == (penetration == 0), reply.text
+    if penetration:
+        assert "CLEARANCE_BLOCKED" in {f.code for f in result.explanation.facts}
+
+
+@pytest.mark.parametrize(
+    ("gap", "require_walkway", "passes"),
+    [(60, True, True), (59, True, False), (59, False, True)],
+)
+def test_walkway_boundary(
+    http: TestClient,
+    monkeypatch: pytest.MonkeyPatch,
+    gap: int,
+    require_walkway: bool,
+    passes: bool,
+) -> None:
+    from roomcraft_api.planning_routes import check_policy
+
+    assert not check_policy().require_walkway
+    if require_walkway:
+        policy = check_policy().model_copy(update={"require_walkway": True})
+        monkeypatch.setattr("roomcraft_api.planning_routes.check_policy", lambda: policy)
+    room = body()["room"]
+    room["obstacles"] = [
+        {
+            "id": "top",
+            "kind": "pillar",
+            "x_cm": 100,
+            "y_cm": 0,
+            "w_cm": 20,
+            "d_cm": 350 - gap,
+            "height_cm": 100,
+        },
+        {
+            "id": "bottom",
+            "kind": "pillar",
+            "x_cm": 100,
+            "y_cm": 350,
+            "w_cm": 20,
+            "d_cm": 150,
+            "height_cm": 100,
+        },
+    ]
+    result = check(http, candidate(), room=room)
+    assert (result.status == "verified") == passes, result.reason
+    if not passes:
+        assert "NO_WALKWAY" in {f.code for f in result.explanation.facts}
+
+
+def test_incomplete_manual_check_withholds_plan_and_numeric_acceptance(
+    http: TestClient, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    from roomcraft_api.planning_routes import check_policy
+
+    policy = check_policy().model_copy(update={"max_grid_nodes": 1, "require_walkway": True})
+    monkeypatch.setattr("roomcraft_api.planning_routes.check_policy", lambda: policy)
+    result = check(http, candidate())
+    assert result.plan is None and result.total_cents is None and result.reason == "GRID_LIMIT"
+    assert not result.explanation.facts

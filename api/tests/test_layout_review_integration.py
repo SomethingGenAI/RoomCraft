@@ -17,6 +17,9 @@ def test_new_main_preferences_keep_the_verified_layout_without_a_model_call(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
     room, plan, context = make_real_candidate()
+    solved = solve_layout(room, plan, context, SolveLimits(time_limit_s=5, max_candidates=40))
+    assert solved.status == "verified" and solved.plan is not None
+    plan = solved.plan
     plan.preferences = [Preference(type="in_corner", item=plan.items[0].id, weight=5)]
     report = verify_plan(room, plan, context)
     catalogue, *_ = load_real_inputs()
