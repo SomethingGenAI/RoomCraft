@@ -1,0 +1,674 @@
+{
+  "assessed_at": "2026-12-16T13:36:12.283506+00:00",
+  "catalogue_snapshot": "sha256:04eddd5eae19083e9b467eb94b22953bf23827c1c63cc46b5a495ca56c7f07c4",
+  "source_reviewed": 300,
+  "original_products_renewed": 80,
+  "new_products": 220,
+  "retailers": {
+    "ikea_de": 277,
+    "jysk_de": 23
+  },
+  "categories": {
+    "desk": 27,
+    "chair": 70,
+    "bed": 24,
+    "coffee_table": 29,
+    "stool": 6,
+    "sofa": 21,
+    "side_table": 32,
+    "open_storage_table": 2,
+    "shoe_rack": 3,
+    "shoe_storage_bench": 5,
+    "clothes_rail": 2,
+    "coat_rack": 1,
+    "bench": 3,
+    "pouf": 2,
+    "footstool": 12,
+    "armchair": 27,
+    "floor_lamp": 15,
+    "storage_trolley": 2,
+    "chest_of_drawers": 16,
+    "shelf": 1
+  },
+  "families": 112,
+  "variant_groups": 55,
+  "image_vectors": 300,
+  "profile_vectors": 300,
+  "human_review": "pending",
+  "physical_validation": "not performed",
+  "validation": {
+    "self_transport": {
+      "eligible": 300,
+      "excluded": {}
+    },
+    "delivery": {
+      "eligible": 249,
+      "excluded": {
+        "ikea_40477726": [
+          {
+            "field": "availability",
+            "code": "UNAVAILABLE",
+            "detail": "Availability is unknown or unavailable."
+          }
+        ],
+        "ikea_60506898": [
+          {
+            "field": "availability",
+            "code": "UNAVAILABLE",
+            "detail": "Availability is unknown or unavailable."
+          }
+        ],
+        "ikea_40517906": [
+          {
+            "field": "availability",
+            "code": "UNAVAILABLE",
+            "detail": "Availability is unknown or unavailable."
+          }
+        ],
+        "ikea_20557875": [
+          {
+            "field": "availability",
+            "code": "UNAVAILABLE",
+            "detail": "Availability is unknown or unavailable."
+          }
+        ],
+        "ikea_70554577": [
+          {
+            "field": "availability",
+            "code": "UNAVAILABLE",
+            "detail": "Availability is unknown or unavailable."
+          }
+        ],
+        "ikea_70519763": [
+          {
+            "field": "availability",
+            "code": "UNAVAILABLE",
+            "detail": "Availability is unknown or unavailable."
+          }
+        ],
+        "ikea_30620579": [
+          {
+            "field": "availability",
+            "code": "UNAVAILABLE",
+            "detail": "Availability is unknown or unavailable."
+          }
+        ],
+        "ikea_90566744": [
+          {
+            "field": "availability",
+            "code": "UNAVAILABLE",
+            "detail": "Availability is unknown or unavailable."
+          }
+        ],
+        "ikea_60566745": [
+          {
+            "field": "availability",
+            "code": "UNAVAILABLE",
+            "detail": "Availability is unknown or unavailable."
+          }
+        ],
+        "ikea_09640391": [
+          {
+            "field": "availability",
+            "code": "UNAVAILABLE",
+            "detail": "Availability is unknown or unavailable."
+          }
+        ],
+        "ikea_80587718": [
+          {
+            "field": "availability",
+            "code": "UNAVAILABLE",
+            "detail": "Availability is unknown or unavailable."
+          }
+        ],
+        "ikea_70605162": [
+          {
+            "field": "availability",
+            "code": "UNAVAILABLE",
+            "detail": "Availability is unknown or unavailable."
+          }
+        ],
+        "jysk_3690468": [
+          {
+            "field": "availability",
+            "code": "MISSING",
+            "detail": "Required catalogue evidence is missing."
+          },
+          {
+            "field": "delivery_rule_id",
+            "code": "MISSING",
+            "detail": "Required catalogue evidence is missing."
+          },
+          {
+            "field": "delivery",
+            "code": "MISSING",
+            "detail": "A supported, sourced delivery rule is required."
+          }
+        ],
+        "jysk_3640179": [
+          {
+            "field": "availability",
+            "code": "MISSING",
+            "detail": "Required catalogue evidence is missing."
+          },
+          {
+            "field": "delivery_rule_id",
+            "code": "MISSING",
+            "detail": "Required catalogue evidence is missing."
+          },
+          {
+            "field": "delivery",
+            "code": "MISSING",
+            "detail": "A supported, sourced delivery rule is required."
+          }
+        ],
+        "ikea_80533481": [
+          {
+            "field": "availability",
+            "code": "UNAVAILABLE",
+            "detail": "Availability is unknown or unavailable."
+          }
+        ],
+        "ikea_00249487": [
+          {
+            "field": "availability",
+            "code": "UNAVAILABLE",
+            "detail": "Availability is unknown or unavailable."
+          }
+        ],
+        "ikea_20656743": [
+          {
+            "field": "availability",
+            "code": "UNAVAILABLE",
+            "detail": "Availability is unknown or unavailable."
+          }
+        ],
+        "ikea_20627147": [
+          {
+            "field": "availability",
+            "code": "UNAVAILABLE",
+            "detail": "Availability is unknown or unavailable."
+          }
+        ],
+        "jysk_3640386": [
+          {
+            "field": "availability",
+            "code": "MISSING",
+            "detail": "Required catalogue evidence is missing."
+          },
+          {
+            "field": "delivery_rule_id",
+            "code": "MISSING",
+            "detail": "Required catalogue evidence is missing."
+          },
+          {
+            "field": "delivery",
+            "code": "MISSING",
+            "detail": "A supported, sourced delivery rule is required."
+          }
+        ],
+        "jysk_3640387": [
+          {
+            "field": "availability",
+            "code": "MISSING",
+            "detail": "Required catalogue evidence is missing."
+          },
+          {
+            "field": "delivery_rule_id",
+            "code": "MISSING",
+            "detail": "Required catalogue evidence is missing."
+          },
+          {
+            "field": "delivery",
+            "code": "MISSING",
+            "detail": "A supported, sourced delivery rule is required."
+          }
+        ],
+        "jysk_3640385": [
+          {
+            "field": "availability",
+            "code": "MISSING",
+            "detail": "Required catalogue evidence is missing."
+          },
+          {
+            "field": "delivery_rule_id",
+            "code": "MISSING",
+            "detail": "Required catalogue evidence is missing."
+          },
+          {
+            "field": "delivery",
+            "code": "MISSING",
+            "detail": "A supported, sourced delivery rule is required."
+          }
+        ],
+        "jysk_3630038": [
+          {
+            "field": "availability",
+            "code": "MISSING",
+            "detail": "Required catalogue evidence is missing."
+          },
+          {
+            "field": "delivery_rule_id",
+            "code": "MISSING",
+            "detail": "Required catalogue evidence is missing."
+          },
+          {
+            "field": "delivery",
+            "code": "MISSING",
+            "detail": "A supported, sourced delivery rule is required."
+          }
+        ],
+        "jysk_3670168": [
+          {
+            "field": "availability",
+            "code": "MISSING",
+            "detail": "Required catalogue evidence is missing."
+          },
+          {
+            "field": "delivery_rule_id",
+            "code": "MISSING",
+            "detail": "Required catalogue evidence is missing."
+          },
+          {
+            "field": "delivery",
+            "code": "MISSING",
+            "detail": "A supported, sourced delivery rule is required."
+          }
+        ],
+        "jysk_3610129": [
+          {
+            "field": "availability",
+            "code": "MISSING",
+            "detail": "Required catalogue evidence is missing."
+          },
+          {
+            "field": "delivery_rule_id",
+            "code": "MISSING",
+            "detail": "Required catalogue evidence is missing."
+          },
+          {
+            "field": "delivery",
+            "code": "MISSING",
+            "detail": "A supported, sourced delivery rule is required."
+          }
+        ],
+        "jysk_3640251": [
+          {
+            "field": "availability",
+            "code": "MISSING",
+            "detail": "Required catalogue evidence is missing."
+          },
+          {
+            "field": "delivery_rule_id",
+            "code": "MISSING",
+            "detail": "Required catalogue evidence is missing."
+          },
+          {
+            "field": "delivery",
+            "code": "MISSING",
+            "detail": "A supported, sourced delivery rule is required."
+          }
+        ],
+        "jysk_3680088": [
+          {
+            "field": "availability",
+            "code": "MISSING",
+            "detail": "Required catalogue evidence is missing."
+          },
+          {
+            "field": "delivery_rule_id",
+            "code": "MISSING",
+            "detail": "Required catalogue evidence is missing."
+          },
+          {
+            "field": "delivery",
+            "code": "MISSING",
+            "detail": "A supported, sourced delivery rule is required."
+          }
+        ],
+        "jysk_3670120": [
+          {
+            "field": "availability",
+            "code": "MISSING",
+            "detail": "Required catalogue evidence is missing."
+          },
+          {
+            "field": "delivery_rule_id",
+            "code": "MISSING",
+            "detail": "Required catalogue evidence is missing."
+          },
+          {
+            "field": "delivery",
+            "code": "MISSING",
+            "detail": "A supported, sourced delivery rule is required."
+          }
+        ],
+        "jysk_3620223": [
+          {
+            "field": "availability",
+            "code": "MISSING",
+            "detail": "Required catalogue evidence is missing."
+          },
+          {
+            "field": "delivery_rule_id",
+            "code": "MISSING",
+            "detail": "Required catalogue evidence is missing."
+          },
+          {
+            "field": "delivery",
+            "code": "MISSING",
+            "detail": "A supported, sourced delivery rule is required."
+          }
+        ],
+        "jysk_3610138": [
+          {
+            "field": "availability",
+            "code": "MISSING",
+            "detail": "Required catalogue evidence is missing."
+          },
+          {
+            "field": "delivery_rule_id",
+            "code": "MISSING",
+            "detail": "Required catalogue evidence is missing."
+          },
+          {
+            "field": "delivery",
+            "code": "MISSING",
+            "detail": "A supported, sourced delivery rule is required."
+          }
+        ],
+        "jysk_3610136": [
+          {
+            "field": "availability",
+            "code": "MISSING",
+            "detail": "Required catalogue evidence is missing."
+          },
+          {
+            "field": "delivery_rule_id",
+            "code": "MISSING",
+            "detail": "Required catalogue evidence is missing."
+          },
+          {
+            "field": "delivery",
+            "code": "MISSING",
+            "detail": "A supported, sourced delivery rule is required."
+          }
+        ],
+        "jysk_3610135": [
+          {
+            "field": "availability",
+            "code": "MISSING",
+            "detail": "Required catalogue evidence is missing."
+          },
+          {
+            "field": "delivery_rule_id",
+            "code": "MISSING",
+            "detail": "Required catalogue evidence is missing."
+          },
+          {
+            "field": "delivery",
+            "code": "MISSING",
+            "detail": "A supported, sourced delivery rule is required."
+          }
+        ],
+        "jysk_3620176": [
+          {
+            "field": "availability",
+            "code": "MISSING",
+            "detail": "Required catalogue evidence is missing."
+          },
+          {
+            "field": "delivery_rule_id",
+            "code": "MISSING",
+            "detail": "Required catalogue evidence is missing."
+          },
+          {
+            "field": "delivery",
+            "code": "MISSING",
+            "detail": "A supported, sourced delivery rule is required."
+          }
+        ],
+        "jysk_3630037": [
+          {
+            "field": "availability",
+            "code": "MISSING",
+            "detail": "Required catalogue evidence is missing."
+          },
+          {
+            "field": "delivery_rule_id",
+            "code": "MISSING",
+            "detail": "Required catalogue evidence is missing."
+          },
+          {
+            "field": "delivery",
+            "code": "MISSING",
+            "detail": "A supported, sourced delivery rule is required."
+          }
+        ],
+        "jysk_3620315": [
+          {
+            "field": "availability",
+            "code": "MISSING",
+            "detail": "Required catalogue evidence is missing."
+          },
+          {
+            "field": "delivery_rule_id",
+            "code": "MISSING",
+            "detail": "Required catalogue evidence is missing."
+          },
+          {
+            "field": "delivery",
+            "code": "MISSING",
+            "detail": "A supported, sourced delivery rule is required."
+          }
+        ],
+        "jysk_3650188": [
+          {
+            "field": "availability",
+            "code": "MISSING",
+            "detail": "Required catalogue evidence is missing."
+          },
+          {
+            "field": "delivery_rule_id",
+            "code": "MISSING",
+            "detail": "Required catalogue evidence is missing."
+          },
+          {
+            "field": "delivery",
+            "code": "MISSING",
+            "detail": "A supported, sourced delivery rule is required."
+          }
+        ],
+        "jysk_3650187": [
+          {
+            "field": "availability",
+            "code": "MISSING",
+            "detail": "Required catalogue evidence is missing."
+          },
+          {
+            "field": "delivery_rule_id",
+            "code": "MISSING",
+            "detail": "Required catalogue evidence is missing."
+          },
+          {
+            "field": "delivery",
+            "code": "MISSING",
+            "detail": "A supported, sourced delivery rule is required."
+          }
+        ],
+        "jysk_3650044": [
+          {
+            "field": "availability",
+            "code": "MISSING",
+            "detail": "Required catalogue evidence is missing."
+          },
+          {
+            "field": "delivery_rule_id",
+            "code": "MISSING",
+            "detail": "Required catalogue evidence is missing."
+          },
+          {
+            "field": "delivery",
+            "code": "MISSING",
+            "detail": "A supported, sourced delivery rule is required."
+          }
+        ],
+        "jysk_3650045": [
+          {
+            "field": "availability",
+            "code": "MISSING",
+            "detail": "Required catalogue evidence is missing."
+          },
+          {
+            "field": "delivery_rule_id",
+            "code": "MISSING",
+            "detail": "Required catalogue evidence is missing."
+          },
+          {
+            "field": "delivery",
+            "code": "MISSING",
+            "detail": "A supported, sourced delivery rule is required."
+          }
+        ],
+        "jysk_3640436": [
+          {
+            "field": "availability",
+            "code": "MISSING",
+            "detail": "Required catalogue evidence is missing."
+          },
+          {
+            "field": "delivery_rule_id",
+            "code": "MISSING",
+            "detail": "Required catalogue evidence is missing."
+          },
+          {
+            "field": "delivery",
+            "code": "MISSING",
+            "detail": "A supported, sourced delivery rule is required."
+          }
+        ],
+        "ikea_29019594": [
+          {
+            "field": "availability",
+            "code": "UNAVAILABLE",
+            "detail": "Availability is unknown or unavailable."
+          }
+        ],
+        "ikea_09020032": [
+          {
+            "field": "availability",
+            "code": "UNAVAILABLE",
+            "detail": "Availability is unknown or unavailable."
+          }
+        ],
+        "ikea_99552752": [
+          {
+            "field": "availability",
+            "code": "UNAVAILABLE",
+            "detail": "Availability is unknown or unavailable."
+          }
+        ],
+        "ikea_70656745": [
+          {
+            "field": "availability",
+            "code": "UNAVAILABLE",
+            "detail": "Availability is unknown or unavailable."
+          }
+        ],
+        "ikea_39651726": [
+          {
+            "field": "availability",
+            "code": "UNAVAILABLE",
+            "detail": "Availability is unknown or unavailable."
+          }
+        ],
+        "ikea_29651722": [
+          {
+            "field": "availability",
+            "code": "UNAVAILABLE",
+            "detail": "Availability is unknown or unavailable."
+          }
+        ],
+        "ikea_20554382": [
+          {
+            "field": "availability",
+            "code": "UNAVAILABLE",
+            "detail": "Availability is unknown or unavailable."
+          }
+        ],
+        "ikea_20575068": [
+          {
+            "field": "availability",
+            "code": "UNAVAILABLE",
+            "detail": "Availability is unknown or unavailable."
+          }
+        ],
+        "ikea_30488546": [
+          {
+            "field": "availability",
+            "code": "UNAVAILABLE",
+            "detail": "Availability is unknown or unavailable."
+          }
+        ],
+        "ikea_40369109": [
+          {
+            "field": "availability",
+            "code": "UNAVAILABLE",
+            "detail": "Availability is unknown or unavailable."
+          }
+        ],
+        "ikea_00211088": [
+          {
+            "field": "availability",
+            "code": "UNAVAILABLE",
+            "detail": "Availability is unknown or unavailable."
+          }
+        ],
+        "ikea_90339233": [
+          {
+            "field": "availability",
+            "code": "UNAVAILABLE",
+            "detail": "Availability is unknown or unavailable."
+          }
+        ]
+      }
+    }
+  },
+  "retrieval_comparison": {
+    "accounted_total_eur": "0.0897035145",
+    "image_category_recall_at_k": 0.9285714285714286,
+    "image_precision_at_k": 0.6470588235294118,
+    "products": 300,
+    "profile_bundle_id": "sha256:941323aa2eff1f5344e750537336a4219d75b94aad5c727dbad4b3d0a1660590",
+    "profile_category_recall_at_k": 1.0,
+    "profile_precision_at_k": 0.6823529411764706,
+    "status": "provisional_dev_comparison_not_promoted"
+  },
+  "publication": {
+    "published_at": "2026-12-16T13:42:36.136944+00:00",
+    "database": "shared Neon development",
+    "previous_catalogue_snapshot": "sha256:5e35a050a10b56fe895a2e3f89e4f97fc12bfbd0b4c15d5199318173a3f6c1ca",
+    "previous_bundle_id": "sha256:6a7c0928c3ed88722f79958dded110901a36530bea596631d94cb41a44da1139",
+    "catalogue_snapshot": "sha256:04eddd5eae19083e9b467eb94b22953bf23827c1c63cc46b5a495ca56c7f07c4",
+    "bundle_id": "sha256:1ca4d2207baee4d42d10b73227bfcc9a9fc8cbf1621cc3b1dc2cb55dfe26299f",
+    "products": 300,
+    "media": 300,
+    "vectors": 300,
+    "variant_groups": 55,
+    "active_recipe": "image-raw-text-retrieval-v1",
+    "profile_v2": "generated and staged; compatible reader deployment and Thanh review pending",
+    "atomic_expected_heads_checked": true,
+    "database_readback_passed": true
+  },
+  "files_sha256": {
+    "image-vectors.json": "sha256:a5a6b44c8bc6a447121dfde725794fce3341555872dee3145971e6db02190839",
+    "catalogue.json": "sha256:22feed6fabeb5af5753c2258a82211ce9ba9f07906aed6ca25c3c13e4411aa5f",
+    "media.json": "sha256:c56c5b61df73c906ca5ad9e759456ac3630f908c122c14352e742400c378dd80",
+    "profile-vectors.json": "sha256:2e431bd66b7fedf587755e76d09b941530e247cb35fe09ddff1b954518ff4d90"
+  },
+  "operational_api_accounting": {
+    "cap_eur": "10",
+    "accounted_eur": "2.0897035145",
+    "basis": "generation estimate plus EUR 2 conservatively reserved for deployed recommendations/plans; not invoice"
+  }
+}

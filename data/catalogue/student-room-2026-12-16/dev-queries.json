@@ -1,0 +1,569 @@
+{
+  "version": "catalogue-expansion-dev-v1",
+  "catalogue_snapshot": "sha256:04eddd5eae19083e9b467eb94b22953bf23827c1c63cc46b5a495ca56c7f07c4",
+  "status": "ai_authored_provisional_not_kpi",
+  "scorer_version": "source-relevance-v1",
+  "k": 5,
+  "queries": [
+    {
+      "id": "white_drawers",
+      "text": "White chest of drawers",
+      "coverage": [
+        "category",
+        "sourced_appearance"
+      ],
+      "relevant_product_ids": [
+        "ikea_30627533",
+        "ikea_80630477",
+        "ikea_80424745",
+        "ikea_10239280",
+        "ikea_60630478",
+        "ikea_40630479",
+        "ikea_90611647"
+      ],
+      "required_categories": [
+        "chest_of_drawers"
+      ],
+      "label_status": "ai_authored_provisional",
+      "rationale": "AI-authored provisional labels registered before ranks. Exact source category and named colour/wood appearance only; no inferred fit or certified style. Empty labels show coverage gaps."
+    },
+    {
+      "id": "dark_drawers",
+      "text": "Dark grey chest of drawers",
+      "coverage": [
+        "category",
+        "sourced_appearance"
+      ],
+      "relevant_product_ids": [
+        "ikea_20611641",
+        "ikea_70610738",
+        "ikea_60628220"
+      ],
+      "required_categories": [
+        "chest_of_drawers"
+      ],
+      "label_status": "ai_authored_provisional",
+      "rationale": "AI-authored provisional labels registered before ranks. Exact source category and named colour/wood appearance only; no inferred fit or certified style. Empty labels show coverage gaps."
+    },
+    {
+      "id": "white_bed",
+      "text": "White bed frame",
+      "coverage": [
+        "category",
+        "sourced_appearance"
+      ],
+      "relevant_product_ids": [
+        "ikea_20607154",
+        "ikea_80608122",
+        "ikea_70608066",
+        "ikea_00249487",
+        "ikea_79552753",
+        "ikea_09614491",
+        "ikea_39614499",
+        "ikea_29019594",
+        "ikea_09020032",
+        "ikea_00615541"
+      ],
+      "required_categories": [
+        "bed"
+      ],
+      "label_status": "ai_authored_provisional",
+      "rationale": "AI-authored provisional labels registered before ranks. Exact source category and named colour/wood appearance only; no inferred fit or certified style. Empty labels show coverage gaps."
+    },
+    {
+      "id": "black_chair",
+      "text": "Black chair",
+      "coverage": [
+        "category",
+        "sourced_appearance"
+      ],
+      "relevant_product_ids": [
+        "ikea_00635167",
+        "ikea_30605423",
+        "ikea_60446786",
+        "ikea_40500345",
+        "ikea_30553706",
+        "ikea_60554083",
+        "ikea_59618199",
+        "ikea_59618217",
+        "ikea_99618215",
+        "ikea_40369109",
+        "ikea_00570000",
+        "ikea_39608120",
+        "ikea_09608744",
+        "ikea_00211088",
+        "ikea_00593596",
+        "ikea_10430863",
+        "ikea_50544867"
+      ],
+      "required_categories": [
+        "chair"
+      ],
+      "label_status": "ai_authored_provisional",
+      "rationale": "AI-authored provisional labels registered before ranks. Exact source category and named colour/wood appearance only; no inferred fit or certified style. Empty labels show coverage gaps."
+    },
+    {
+      "id": "blue_seat",
+      "text": "Blue upholstered armchair",
+      "coverage": [
+        "category",
+        "sourced_appearance"
+      ],
+      "relevant_product_ids": [
+        "ikea_99628648",
+        "ikea_59625005"
+      ],
+      "required_categories": [
+        "armchair"
+      ],
+      "label_status": "ai_authored_provisional",
+      "rationale": "AI-authored provisional labels registered before ranks. Exact source category and named colour/wood appearance only; no inferred fit or certified style. Empty labels show coverage gaps."
+    },
+    {
+      "id": "wood_table",
+      "text": "Wood-look side table",
+      "coverage": [
+        "category",
+        "sourced_appearance"
+      ],
+      "relevant_product_ids": [
+        "ikea_70319028",
+        "ikea_80619880",
+        "ikea_80587718",
+        "ikea_80628035",
+        "jysk_3640386",
+        "jysk_3640387",
+        "jysk_3630038",
+        "jysk_3620223",
+        "jysk_3610138"
+      ],
+      "required_categories": [
+        "side_table"
+      ],
+      "label_status": "ai_authored_provisional",
+      "rationale": "AI-authored provisional labels registered before ranks. Exact source category and named colour/wood appearance only; no inferred fit or certified style. Empty labels show coverage gaps."
+    },
+    {
+      "id": "black_coffee",
+      "text": "Black coffee table",
+      "coverage": [
+        "category",
+        "sourced_appearance"
+      ],
+      "relevant_product_ids": [
+        "ikea_40104294",
+        "ikea_30500355",
+        "ikea_00104291",
+        "ikea_70497582",
+        "ikea_80262253",
+        "ikea_30635849",
+        "ikea_70635847",
+        "ikea_70587605",
+        "jysk_3640385",
+        "ikea_80213309"
+      ],
+      "required_categories": [
+        "coffee_table"
+      ],
+      "label_status": "ai_authored_provisional",
+      "rationale": "AI-authored provisional labels registered before ranks. Exact source category and named colour/wood appearance only; no inferred fit or certified style. Empty labels show coverage gaps."
+    },
+    {
+      "id": "white_desk",
+      "text": "White desk",
+      "coverage": [
+        "category",
+        "sourced_appearance"
+      ],
+      "relevant_product_ids": [
+        "ikea_90493955",
+        "ikea_59417252",
+        "ikea_69416884",
+        "ikea_30582445",
+        "ikea_90585101",
+        "ikea_99563835",
+        "ikea_69563691",
+        "ikea_89563685",
+        "ikea_29563829",
+        "ikea_79416874",
+        "ikea_99417207",
+        "ikea_29416758",
+        "ikea_59417153",
+        "ikea_29416763",
+        "ikea_89417156",
+        "ikea_49416088",
+        "ikea_99416340",
+        "ikea_79416336"
+      ],
+      "required_categories": [
+        "desk"
+      ],
+      "label_status": "ai_authored_provisional",
+      "rationale": "AI-authored provisional labels registered before ranks. Exact source category and named colour/wood appearance only; no inferred fit or certified style. Empty labels show coverage gaps."
+    },
+    {
+      "id": "dark_lamp",
+      "text": "Black floor lamp",
+      "coverage": [
+        "category",
+        "sourced_appearance"
+      ],
+      "relevant_product_ids": [
+        "ikea_10430368",
+        "ikea_20404095"
+      ],
+      "required_categories": [
+        "floor_lamp"
+      ],
+      "label_status": "ai_authored_provisional",
+      "rationale": "AI-authored provisional labels registered before ranks. Exact source category and named colour/wood appearance only; no inferred fit or certified style. Empty labels show coverage gaps."
+    },
+    {
+      "id": "wood_stool",
+      "text": "Wood-look stool",
+      "coverage": [
+        "category",
+        "sourced_appearance"
+      ],
+      "relevant_product_ids": [
+        "ikea_60416925",
+        "ikea_80485338",
+        "ikea_80623716"
+      ],
+      "required_categories": [
+        "stool"
+      ],
+      "label_status": "ai_authored_provisional",
+      "rationale": "AI-authored provisional labels registered before ranks. Exact source category and named colour/wood appearance only; no inferred fit or certified style. Empty labels show coverage gaps."
+    },
+    {
+      "id": "light_footstool",
+      "text": "Beige footstool",
+      "coverage": [
+        "category",
+        "sourced_appearance"
+      ],
+      "relevant_product_ids": [
+        "ikea_90624428",
+        "ikea_00624395",
+        "ikea_09625423",
+        "ikea_49625440",
+        "ikea_39617723"
+      ],
+      "required_categories": [
+        "footstool"
+      ],
+      "label_status": "ai_authored_provisional",
+      "rationale": "AI-authored provisional labels registered before ranks. Exact source category and named colour/wood appearance only; no inferred fit or certified style. Empty labels show coverage gaps."
+    },
+    {
+      "id": "shoe_bench",
+      "text": "White bench with open shoe storage",
+      "coverage": [
+        "category",
+        "sourced_appearance"
+      ],
+      "relevant_product_ids": [
+        "ikea_70152702",
+        "ikea_00243800"
+      ],
+      "required_categories": [
+        "shoe_storage_bench"
+      ],
+      "label_status": "ai_authored_provisional",
+      "rationale": "AI-authored provisional labels registered before ranks. Exact source category and named colour/wood appearance only; no inferred fit or certified style. Empty labels show coverage gaps."
+    },
+    {
+      "id": "any_shelf",
+      "text": "Open bookcase or shelving unit",
+      "coverage": [
+        "category",
+        "sourced_appearance"
+      ],
+      "relevant_product_ids": [
+        "ikea_40503546"
+      ],
+      "required_categories": [
+        "shelf"
+      ],
+      "label_status": "ai_authored_provisional",
+      "rationale": "AI-authored provisional labels registered before ranks. Exact source category and named colour/wood appearance only; no inferred fit or certified style. Empty labels show coverage gaps."
+    },
+    {
+      "id": "any_rail",
+      "text": "Clothes rail",
+      "coverage": [
+        "category",
+        "sourced_appearance"
+      ],
+      "relevant_product_ids": [
+        "ikea_40177233",
+        "ikea_60179434"
+      ],
+      "required_categories": [
+        "clothes_rail"
+      ],
+      "label_status": "ai_authored_provisional",
+      "rationale": "AI-authored provisional labels registered before ranks. Exact source category and named colour/wood appearance only; no inferred fit or certified style. Empty labels show coverage gaps."
+    },
+    {
+      "id": "scandinavian",
+      "text": "Scandinavian room with light wood and white furniture",
+      "coverage": [
+        "subjective_style"
+      ],
+      "relevant_product_ids": [
+        "ikea_90493955",
+        "ikea_40395245",
+        "ikea_59417252",
+        "ikea_69416884",
+        "ikea_00590480",
+        "ikea_00635167",
+        "ikea_10576718",
+        "ikea_10605424",
+        "ikea_20607154",
+        "ikea_80608122",
+        "ikea_90449905",
+        "ikea_50319029",
+        "ikea_60416925",
+        "ikea_80485338",
+        "ikea_10608130",
+        "ikea_30449908",
+        "ikea_70319028",
+        "ikea_30514791",
+        "ikea_80619880",
+        "ikea_30152638",
+        "ikea_70152702",
+        "ikea_10415594",
+        "ikea_50345957",
+        "ikea_10624413",
+        "ikea_60179434",
+        "ikea_20611127",
+        "ikea_00321317",
+        "ikea_00541526",
+        "ikea_10430368",
+        "ikea_10559257",
+        "ikea_20404095",
+        "ikea_30405042",
+        "ikea_40477726",
+        "ikea_60163862",
+        "ikea_80405073",
+        "ikea_90303106",
+        "ikea_00598532",
+        "ikea_40431535",
+        "ikea_80449901",
+        "ikea_90557886",
+        "ikea_10637236",
+        "ikea_70519763",
+        "ikea_10637241",
+        "ikea_60500325",
+        "ikea_30553706",
+        "ikea_60587502",
+        "ikea_80609126",
+        "ikea_20556507",
+        "jysk_3690468",
+        "jysk_3640179",
+        "ikea_30582445",
+        "ikea_90585101",
+        "ikea_49628641",
+        "ikea_00609125",
+        "ikea_70622091",
+        "ikea_20286638",
+        "ikea_70608066",
+        "ikea_00249487",
+        "ikea_79552753",
+        "ikea_59385958",
+        "ikea_19385960",
+        "ikea_30627533",
+        "ikea_80630477",
+        "ikea_80424745",
+        "ikea_10239280",
+        "ikea_40503546",
+        "ikea_60630478",
+        "ikea_40630479",
+        "ikea_90611647",
+        "jysk_3670168",
+        "jysk_3640251",
+        "jysk_3670120",
+        "ikea_09614491",
+        "ikea_39614499",
+        "ikea_29019594",
+        "ikea_09020032",
+        "ikea_00615541",
+        "ikea_80623716",
+        "ikea_09625423",
+        "ikea_69625420",
+        "ikea_00243800",
+        "ikea_99563835",
+        "ikea_69563691",
+        "ikea_29628675",
+        "ikea_00369111",
+        "ikea_30635175",
+        "ikea_90635177",
+        "ikea_80569998",
+        "ikea_89563685",
+        "ikea_29563829",
+        "ikea_10422504",
+        "ikea_19625012",
+        "ikea_20594019",
+        "ikea_30592760",
+        "ikea_39240787",
+        "ikea_49617713",
+        "ikea_50569103",
+        "ikea_59514385",
+        "ikea_59625005",
+        "ikea_60359996",
+        "ikea_69240823",
+        "ikea_69625019",
+        "ikea_80565274",
+        "ikea_90303446",
+        "ikea_90339233",
+        "ikea_90350937",
+        "ikea_79416874",
+        "ikea_99417207",
+        "ikea_29416758",
+        "ikea_59417153",
+        "ikea_29416763",
+        "ikea_89417156",
+        "ikea_49416088",
+        "ikea_99416340",
+        "ikea_79416336"
+      ],
+      "required_categories": [],
+      "label_status": "ai_authored_provisional",
+      "rationale": "Provisional AI proxy based on explicitly named appearance. This is not a human style judgement or final KPI; raters must review the actual images."
+    },
+    {
+      "id": "industrial",
+      "text": "Industrial room with black metal furniture",
+      "coverage": [
+        "subjective_style"
+      ],
+      "relevant_product_ids": [
+        "ikea_00582442",
+        "ikea_59417252",
+        "ikea_69416884",
+        "ikea_80507627",
+        "ikea_00635167",
+        "ikea_30605423",
+        "ikea_60446786",
+        "ikea_40104294",
+        "ikea_89625202",
+        "ikea_80104268",
+        "ikea_20569977",
+        "ikea_40619882",
+        "ikea_30500355",
+        "ikea_50152703",
+        "ikea_40177233",
+        "ikea_20585883",
+        "ikea_10152639",
+        "ikea_10430368",
+        "ikea_20404095",
+        "ikea_00104291",
+        "ikea_40500345",
+        "ikea_30553706",
+        "ikea_60554083",
+        "ikea_70497582",
+        "ikea_80262253",
+        "ikea_30635849",
+        "ikea_70635847",
+        "ikea_70587605",
+        "jysk_3640386",
+        "jysk_3640387",
+        "jysk_3640385",
+        "jysk_3650044",
+        "jysk_3650045",
+        "ikea_20554382",
+        "ikea_99563835",
+        "ikea_59618199",
+        "ikea_59618217",
+        "ikea_40575029",
+        "ikea_20506225",
+        "ikea_99618215",
+        "ikea_40369109",
+        "ikea_00570000",
+        "ikea_39608120",
+        "ikea_09608744",
+        "ikea_89549958",
+        "ikea_99549953",
+        "ikea_29563829",
+        "ikea_00211088",
+        "ikea_00250249",
+        "ikea_00593596",
+        "ikea_10430863",
+        "ikea_50544867",
+        "ikea_69240823",
+        "ikea_80213309",
+        "ikea_09584026",
+        "ikea_79585372",
+        "ikea_29416763",
+        "ikea_89417156",
+        "ikea_29416094",
+        "ikea_99416340"
+      ],
+      "required_categories": [],
+      "label_status": "ai_authored_provisional",
+      "rationale": "Provisional AI proxy based on explicitly named appearance. This is not a human style judgement or final KPI; raters must review the actual images."
+    },
+    {
+      "id": "cosy",
+      "text": "Cosy room with beige upholstered seating",
+      "coverage": [
+        "subjective_style"
+      ],
+      "relevant_product_ids": [
+        "ikea_19627247",
+        "ikea_89625202",
+        "ikea_90624428",
+        "ikea_20523611",
+        "ikea_60506898",
+        "ikea_60566745",
+        "ikea_40587503",
+        "ikea_60587502",
+        "ikea_59640421",
+        "ikea_60554988",
+        "ikea_10624328",
+        "ikea_90533174",
+        "ikea_30624351",
+        "ikea_80624344",
+        "ikea_50574473",
+        "jysk_3630037",
+        "jysk_3620315",
+        "ikea_99552752",
+        "ikea_00624395",
+        "ikea_09625423",
+        "ikea_49625440",
+        "ikea_39617723",
+        "ikea_59618217",
+        "ikea_39628689",
+        "ikea_90651756",
+        "ikea_79608745",
+        "ikea_09628695",
+        "ikea_19549952",
+        "ikea_00593884",
+        "ikea_19625012",
+        "ikea_20594019",
+        "ikea_30592760",
+        "ikea_30604348",
+        "ikea_39240787",
+        "ikea_59514385",
+        "ikea_60359996",
+        "ikea_80565274"
+      ],
+      "required_categories": [],
+      "label_status": "ai_authored_provisional",
+      "rationale": "Provisional AI proxy based on explicitly named appearance. This is not a human style judgement or final KPI; raters must review the actual images."
+    },
+    {
+      "id": "missing_wardrobe",
+      "text": "A wardrobe for my clothes",
+      "coverage": [
+        "missing_category"
+      ],
+      "relevant_product_ids": [],
+      "required_categories": [],
+      "label_status": "ai_authored_provisional",
+      "rationale": "No admitted wardrobe exists in this snapshot. Empty labels remain unscored; returning other furniture cannot establish wardrobe coverage."
+    }
+  ]
+}

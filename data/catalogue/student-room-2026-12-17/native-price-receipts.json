@@ -1,0 +1,5797 @@
+{
+  "receipts": [
+    {
+      "source_url": "https://prod.cart.caas.selling.ingka.com/api/v1/de/items",
+      "method": "POST",
+      "status": 201,
+      "observed_at": "2026-12-16T23:41:20.466Z",
+      "response_sha256": "sha256:3ae2a28f4ac820d0e5a75e9c0f2debb45d814eba99034d2e5544265877b145f6",
+      "bytes": 1640707,
+      "requested": [
+        {
+          "itemNo": "60407271",
+          "quantity": 1
+        },
+        {
+          "itemNo": "60456916",
+          "quantity": 1
+        },
+        {
+          "itemNo": "70458203",
+          "quantity": 1
+        },
+        {
+          "itemNo": "80458207",
+          "quantity": 1
+        },
+        {
+          "itemNo": "10458201",
+          "quantity": 1
+        },
+        {
+          "itemNo": "00458206",
+          "quantity": 1
+        },
+        {
+          "itemNo": "70458217",
+          "quantity": 1
+        },
+        {
+          "itemNo": "90458221",
+          "quantity": 1
+        },
+        {
+          "itemNo": "20458205",
+          "quantity": 1
+        },
+        {
+          "itemNo": "90458202",
+          "quantity": 1
+        },
+        {
+          "itemNo": "10458215",
+          "quantity": 1
+        },
+        {
+          "itemNo": "30458219",
+          "quantity": 1
+        },
+        {
+          "itemNo": "90458216",
+          "quantity": 1
+        },
+        {
+          "itemNo": "10458220",
+          "quantity": 1
+        },
+        {
+          "itemNo": "50458204",
+          "quantity": 1
+        },
+        {
+          "itemNo": "50458218",
+          "quantity": 1
+        },
+        {
+          "itemNo": "70458222",
+          "quantity": 1
+        },
+        {
+          "itemNo": "60458208",
+          "quantity": 1
+        },
+        {
+          "itemNo": "00439468",
+          "quantity": 1
+        },
+        {
+          "itemNo": "30439476",
+          "quantity": 1
+        }
+      ],
+      "retry_after": null,
+      "scope": "Native anonymous website price metadata; no checkout, booking, purchase, tokens, headers or cart identifiers retained.",
+      "complete": true,
+      "currency": "EUR",
+      "items": [
+        {
+          "itemNo": "60407271",
+          "quantity": 1,
+          "price": {
+            "unitPrice": {
+              "current": {
+                "inclTax": 199,
+                "exclTax": 167.23,
+                "tax": 31.77,
+                "validFromDate": null,
+                "validToDate": null
+              },
+              "base": null,
+              "upsell": null,
+              "isFamilyItem": false,
+              "priceType": null,
+              "lowestPreviousPrice": null,
+              "previousSalesPrice": null
+            },
+            "reference": {
+              "regular": {
+                "perItem": {
+                  "current": {
+                    "inclTax": 199,
+                    "exclTax": 167.23,
+                    "tax": 31.77
+                  },
+                  "previous": null,
+                  "lowestPrevious": null
+                },
+                "perUnit": null,
+                "changeType": null,
+                "constraints": null
+              },
+              "family": null,
+              "preferences": {
+                "unitPrice": false
+              }
+            },
+            "subtotal": {
+              "current": {
+                "inclTax": 199,
+                "exclTax": 167.23,
+                "tax": 31.77
+              },
+              "upsell": null,
+              "base": null,
+              "savings": null,
+              "discounts": null
+            }
+          },
+          "source_name": "HAUGA",
+          "quantitySetsOf": null,
+          "minOrderQuantity": null
+        },
+        {
+          "itemNo": "60456916",
+          "quantity": 1,
+          "price": {
+            "unitPrice": {
+              "current": {
+                "inclTax": 199,
+                "exclTax": 167.23,
+                "tax": 31.77,
+                "validFromDate": null,
+                "validToDate": null
+              },
+              "base": null,
+              "upsell": null,
+              "isFamilyItem": false,
+              "priceType": null,
+              "lowestPreviousPrice": null,
+              "previousSalesPrice": null
+            },
+            "reference": {
+              "regular": {
+                "perItem": {
+                  "current": {
+                    "inclTax": 199,
+                    "exclTax": 167.23,
+                    "tax": 31.77
+                  },
+                  "previous": null,
+                  "lowestPrevious": null
+                },
+                "perUnit": null,
+                "changeType": null,
+                "constraints": null
+              },
+              "family": null,
+              "preferences": {
+                "unitPrice": false
+              }
+            },
+            "subtotal": {
+              "current": {
+                "inclTax": 199,
+                "exclTax": 167.23,
+                "tax": 31.77
+              },
+              "upsell": null,
+              "base": null,
+              "savings": null,
+              "discounts": null
+            }
+          },
+          "source_name": "HAUGA",
+          "quantitySetsOf": null,
+          "minOrderQuantity": null
+        },
+        {
+          "itemNo": "70458203",
+          "quantity": 1,
+          "price": {
+            "unitPrice": {
+              "current": {
+                "inclTax": 80,
+                "exclTax": 67.23,
+                "tax": 12.77,
+                "validFromDate": null,
+                "validToDate": null
+              },
+              "base": null,
+              "upsell": null,
+              "isFamilyItem": false,
+              "priceType": null,
+              "lowestPreviousPrice": null,
+              "previousSalesPrice": null
+            },
+            "reference": {
+              "regular": {
+                "perItem": {
+                  "current": {
+                    "inclTax": 80,
+                    "exclTax": 67.23,
+                    "tax": 12.77
+                  },
+                  "previous": null,
+                  "lowestPrevious": null
+                },
+                "perUnit": null,
+                "changeType": null,
+                "constraints": null
+              },
+              "family": null,
+              "preferences": {
+                "unitPrice": false
+              }
+            },
+            "subtotal": {
+              "current": {
+                "inclTax": 80,
+                "exclTax": 67.23,
+                "tax": 12.77
+              },
+              "upsell": null,
+              "base": null,
+              "savings": null,
+              "discounts": null
+            }
+          },
+          "source_name": "PAX",
+          "quantitySetsOf": null,
+          "minOrderQuantity": null
+        },
+        {
+          "itemNo": "80458207",
+          "quantity": 1,
+          "price": {
+            "unitPrice": {
+              "current": {
+                "inclTax": 100,
+                "exclTax": 84.03,
+                "tax": 15.97,
+                "validFromDate": null,
+                "validToDate": null
+              },
+              "base": null,
+              "upsell": null,
+              "isFamilyItem": false,
+              "priceType": null,
+              "lowestPreviousPrice": null,
+              "previousSalesPrice": null
+            },
+            "reference": {
+              "regular": {
+                "perItem": {
+                  "current": {
+                    "inclTax": 100,
+                    "exclTax": 84.03,
+                    "tax": 15.97
+                  },
+                  "previous": null,
+                  "lowestPrevious": null
+                },
+                "perUnit": null,
+                "changeType": null,
+                "constraints": null
+              },
+              "family": null,
+              "preferences": {
+                "unitPrice": false
+              }
+            },
+            "subtotal": {
+              "current": {
+                "inclTax": 100,
+                "exclTax": 84.03,
+                "tax": 15.97
+              },
+              "upsell": null,
+              "base": null,
+              "savings": null,
+              "discounts": null
+            }
+          },
+          "source_name": "PAX",
+          "quantitySetsOf": null,
+          "minOrderQuantity": null
+        },
+        {
+          "itemNo": "10458201",
+          "quantity": 1,
+          "price": {
+            "unitPrice": {
+              "current": {
+                "inclTax": 80,
+                "exclTax": 67.23,
+                "tax": 12.77,
+                "validFromDate": null,
+                "validToDate": null
+              },
+              "base": null,
+              "upsell": null,
+              "isFamilyItem": false,
+              "priceType": null,
+              "lowestPreviousPrice": null,
+              "previousSalesPrice": null
+            },
+            "reference": {
+              "regular": {
+                "perItem": {
+                  "current": {
+                    "inclTax": 80,
+                    "exclTax": 67.23,
+                    "tax": 12.77
+                  },
+                  "previous": null,
+                  "lowestPrevious": null
+                },
+                "perUnit": null,
+                "changeType": null,
+                "constraints": null
+              },
+              "family": null,
+              "preferences": {
+                "unitPrice": false
+              }
+            },
+            "subtotal": {
+              "current": {
+                "inclTax": 80,
+                "exclTax": 67.23,
+                "tax": 12.77
+              },
+              "upsell": null,
+              "base": null,
+              "savings": null,
+              "discounts": null
+            }
+          },
+          "source_name": "PAX",
+          "quantitySetsOf": null,
+          "minOrderQuantity": null
+        },
+        {
+          "itemNo": "00458206",
+          "quantity": 1,
+          "price": {
+            "unitPrice": {
+              "current": {
+                "inclTax": 100,
+                "exclTax": 84.03,
+                "tax": 15.97,
+                "validFromDate": null,
+                "validToDate": null
+              },
+              "base": null,
+              "upsell": null,
+              "isFamilyItem": false,
+              "priceType": null,
+              "lowestPreviousPrice": null,
+              "previousSalesPrice": null
+            },
+            "reference": {
+              "regular": {
+                "perItem": {
+                  "current": {
+                    "inclTax": 100,
+                    "exclTax": 84.03,
+                    "tax": 15.97
+                  },
+                  "previous": null,
+                  "lowestPrevious": null
+                },
+                "perUnit": null,
+                "changeType": null,
+                "constraints": null
+              },
+              "family": null,
+              "preferences": {
+                "unitPrice": false
+              }
+            },
+            "subtotal": {
+              "current": {
+                "inclTax": 100,
+                "exclTax": 84.03,
+                "tax": 15.97
+              },
+              "upsell": null,
+              "base": null,
+              "savings": null,
+              "discounts": null
+            }
+          },
+          "source_name": "PAX",
+          "quantitySetsOf": null,
+          "minOrderQuantity": null
+        },
+        {
+          "itemNo": "70458217",
+          "quantity": 1,
+          "price": {
+            "unitPrice": {
+              "current": {
+                "inclTax": 70,
+                "exclTax": 58.82,
+                "tax": 11.18,
+                "validFromDate": null,
+                "validToDate": null
+              },
+              "base": null,
+              "upsell": null,
+              "isFamilyItem": false,
+              "priceType": null,
+              "lowestPreviousPrice": null,
+              "previousSalesPrice": null
+            },
+            "reference": {
+              "regular": {
+                "perItem": {
+                  "current": {
+                    "inclTax": 70,
+                    "exclTax": 58.82,
+                    "tax": 11.18
+                  },
+                  "previous": null,
+                  "lowestPrevious": null
+                },
+                "perUnit": null,
+                "changeType": null,
+                "constraints": null
+              },
+              "family": null,
+              "preferences": {
+                "unitPrice": false
+              }
+            },
+            "subtotal": {
+              "current": {
+                "inclTax": 70,
+                "exclTax": 58.82,
+                "tax": 11.18
+              },
+              "upsell": null,
+              "base": null,
+              "savings": null,
+              "discounts": null
+            }
+          },
+          "source_name": "PAX",
+          "quantitySetsOf": null,
+          "minOrderQuantity": null
+        },
+        {
+          "itemNo": "90458221",
+          "quantity": 1,
+          "price": {
+            "unitPrice": {
+              "current": {
+                "inclTax": 80,
+                "exclTax": 67.23,
+                "tax": 12.77,
+                "validFromDate": null,
+                "validToDate": null
+              },
+              "base": null,
+              "upsell": null,
+              "isFamilyItem": false,
+              "priceType": null,
+              "lowestPreviousPrice": null,
+              "previousSalesPrice": null
+            },
+            "reference": {
+              "regular": {
+                "perItem": {
+                  "current": {
+                    "inclTax": 80,
+                    "exclTax": 67.23,
+                    "tax": 12.77
+                  },
+                  "previous": null,
+                  "lowestPrevious": null
+                },
+                "perUnit": null,
+                "changeType": null,
+                "constraints": null
+              },
+              "family": null,
+              "preferences": {
+                "unitPrice": false
+              }
+            },
+            "subtotal": {
+              "current": {
+                "inclTax": 80,
+                "exclTax": 67.23,
+                "tax": 12.77
+              },
+              "upsell": null,
+              "base": null,
+              "savings": null,
+              "discounts": null
+            }
+          },
+          "source_name": "PAX",
+          "quantitySetsOf": null,
+          "minOrderQuantity": null
+        },
+        {
+          "itemNo": "20458205",
+          "quantity": 1,
+          "price": {
+            "unitPrice": {
+              "current": {
+                "inclTax": 100,
+                "exclTax": 84.03,
+                "tax": 15.97,
+                "validFromDate": null,
+                "validToDate": null
+              },
+              "base": null,
+              "upsell": null,
+              "isFamilyItem": false,
+              "priceType": null,
+              "lowestPreviousPrice": null,
+              "previousSalesPrice": null
+            },
+            "reference": {
+              "regular": {
+                "perItem": {
+                  "current": {
+                    "inclTax": 100,
+                    "exclTax": 84.03,
+                    "tax": 15.97
+                  },
+                  "previous": null,
+                  "lowestPrevious": null
+                },
+                "perUnit": null,
+                "changeType": null,
+                "constraints": null
+              },
+              "family": null,
+              "preferences": {
+                "unitPrice": false
+              }
+            },
+            "subtotal": {
+              "current": {
+                "inclTax": 100,
+                "exclTax": 84.03,
+                "tax": 15.97
+              },
+              "upsell": null,
+              "base": null,
+              "savings": null,
+              "discounts": null
+            }
+          },
+          "source_name": "PAX",
+          "quantitySetsOf": null,
+          "minOrderQuantity": null
+        },
+        {
+          "itemNo": "90458202",
+          "quantity": 1,
+          "price": {
+            "unitPrice": {
+              "current": {
+                "inclTax": 80,
+                "exclTax": 67.23,
+                "tax": 12.77,
+                "validFromDate": null,
+                "validToDate": null
+              },
+              "base": null,
+              "upsell": null,
+              "isFamilyItem": false,
+              "priceType": null,
+              "lowestPreviousPrice": null,
+              "previousSalesPrice": null
+            },
+            "reference": {
+              "regular": {
+                "perItem": {
+                  "current": {
+                    "inclTax": 80,
+                    "exclTax": 67.23,
+                    "tax": 12.77
+                  },
+                  "previous": null,
+                  "lowestPrevious": null
+                },
+                "perUnit": null,
+                "changeType": null,
+                "constraints": null
+              },
+              "family": null,
+              "preferences": {
+                "unitPrice": false
+              }
+            },
+            "subtotal": {
+              "current": {
+                "inclTax": 80,
+                "exclTax": 67.23,
+                "tax": 12.77
+              },
+              "upsell": null,
+              "base": null,
+              "savings": null,
+              "discounts": null
+            }
+          },
+          "source_name": "PAX",
+          "quantitySetsOf": null,
+          "minOrderQuantity": null
+        },
+        {
+          "itemNo": "10458215",
+          "quantity": 1,
+          "price": {
+            "unitPrice": {
+              "current": {
+                "inclTax": 70,
+                "exclTax": 58.82,
+                "tax": 11.18,
+                "validFromDate": null,
+                "validToDate": null
+              },
+              "base": null,
+              "upsell": null,
+              "isFamilyItem": false,
+              "priceType": null,
+              "lowestPreviousPrice": null,
+              "previousSalesPrice": null
+            },
+            "reference": {
+              "regular": {
+                "perItem": {
+                  "current": {
+                    "inclTax": 70,
+                    "exclTax": 58.82,
+                    "tax": 11.18
+                  },
+                  "previous": null,
+                  "lowestPrevious": null
+                },
+                "perUnit": null,
+                "changeType": null,
+                "constraints": null
+              },
+              "family": null,
+              "preferences": {
+                "unitPrice": false
+              }
+            },
+            "subtotal": {
+              "current": {
+                "inclTax": 70,
+                "exclTax": 58.82,
+                "tax": 11.18
+              },
+              "upsell": null,
+              "base": null,
+              "savings": null,
+              "discounts": null
+            }
+          },
+          "source_name": "PAX",
+          "quantitySetsOf": null,
+          "minOrderQuantity": null
+        },
+        {
+          "itemNo": "30458219",
+          "quantity": 1,
+          "price": {
+            "unitPrice": {
+              "current": {
+                "inclTax": 80,
+                "exclTax": 67.23,
+                "tax": 12.77,
+                "validFromDate": null,
+                "validToDate": null
+              },
+              "base": null,
+              "upsell": null,
+              "isFamilyItem": false,
+              "priceType": null,
+              "lowestPreviousPrice": null,
+              "previousSalesPrice": null
+            },
+            "reference": {
+              "regular": {
+                "perItem": {
+                  "current": {
+                    "inclTax": 80,
+                    "exclTax": 67.23,
+                    "tax": 12.77
+                  },
+                  "previous": null,
+                  "lowestPrevious": null
+                },
+                "perUnit": null,
+                "changeType": null,
+                "constraints": null
+              },
+              "family": null,
+              "preferences": {
+                "unitPrice": false
+              }
+            },
+            "subtotal": {
+              "current": {
+                "inclTax": 80,
+                "exclTax": 67.23,
+                "tax": 12.77
+              },
+              "upsell": null,
+              "base": null,
+              "savings": null,
+              "discounts": null
+            }
+          },
+          "source_name": "PAX",
+          "quantitySetsOf": null,
+          "minOrderQuantity": null
+        },
+        {
+          "itemNo": "90458216",
+          "quantity": 1,
+          "price": {
+            "unitPrice": {
+              "current": {
+                "inclTax": 70,
+                "exclTax": 58.82,
+                "tax": 11.18,
+                "validFromDate": null,
+                "validToDate": null
+              },
+              "base": null,
+              "upsell": null,
+              "isFamilyItem": false,
+              "priceType": null,
+              "lowestPreviousPrice": null,
+              "previousSalesPrice": null
+            },
+            "reference": {
+              "regular": {
+                "perItem": {
+                  "current": {
+                    "inclTax": 70,
+                    "exclTax": 58.82,
+                    "tax": 11.18
+                  },
+                  "previous": null,
+                  "lowestPrevious": null
+                },
+                "perUnit": null,
+                "changeType": null,
+                "constraints": null
+              },
+              "family": null,
+              "preferences": {
+                "unitPrice": false
+              }
+            },
+            "subtotal": {
+              "current": {
+                "inclTax": 70,
+                "exclTax": 58.82,
+                "tax": 11.18
+              },
+              "upsell": null,
+              "base": null,
+              "savings": null,
+              "discounts": null
+            }
+          },
+          "source_name": "PAX",
+          "quantitySetsOf": null,
+          "minOrderQuantity": null
+        },
+        {
+          "itemNo": "10458220",
+          "quantity": 1,
+          "price": {
+            "unitPrice": {
+              "current": {
+                "inclTax": 80,
+                "exclTax": 67.23,
+                "tax": 12.77,
+                "validFromDate": null,
+                "validToDate": null
+              },
+              "base": null,
+              "upsell": null,
+              "isFamilyItem": false,
+              "priceType": null,
+              "lowestPreviousPrice": null,
+              "previousSalesPrice": null
+            },
+            "reference": {
+              "regular": {
+                "perItem": {
+                  "current": {
+                    "inclTax": 80,
+                    "exclTax": 67.23,
+                    "tax": 12.77
+                  },
+                  "previous": null,
+                  "lowestPrevious": null
+                },
+                "perUnit": null,
+                "changeType": null,
+                "constraints": null
+              },
+              "family": null,
+              "preferences": {
+                "unitPrice": false
+              }
+            },
+            "subtotal": {
+              "current": {
+                "inclTax": 80,
+                "exclTax": 67.23,
+                "tax": 12.77
+              },
+              "upsell": null,
+              "base": null,
+              "savings": null,
+              "discounts": null
+            }
+          },
+          "source_name": "PAX",
+          "quantitySetsOf": null,
+          "minOrderQuantity": null
+        },
+        {
+          "itemNo": "50458204",
+          "quantity": 1,
+          "price": {
+            "unitPrice": {
+              "current": {
+                "inclTax": 80,
+                "exclTax": 67.23,
+                "tax": 12.77,
+                "validFromDate": null,
+                "validToDate": null
+              },
+              "base": null,
+              "upsell": null,
+              "isFamilyItem": false,
+              "priceType": null,
+              "lowestPreviousPrice": null,
+              "previousSalesPrice": null
+            },
+            "reference": {
+              "regular": {
+                "perItem": {
+                  "current": {
+                    "inclTax": 80,
+                    "exclTax": 67.23,
+                    "tax": 12.77
+                  },
+                  "previous": null,
+                  "lowestPrevious": null
+                },
+                "perUnit": null,
+                "changeType": null,
+                "constraints": null
+              },
+              "family": null,
+              "preferences": {
+                "unitPrice": false
+              }
+            },
+            "subtotal": {
+              "current": {
+                "inclTax": 80,
+                "exclTax": 67.23,
+                "tax": 12.77
+              },
+              "upsell": null,
+              "base": null,
+              "savings": null,
+              "discounts": null
+            }
+          },
+          "source_name": "PAX",
+          "quantitySetsOf": null,
+          "minOrderQuantity": null
+        },
+        {
+          "itemNo": "50458218",
+          "quantity": 1,
+          "price": {
+            "unitPrice": {
+              "current": {
+                "inclTax": 70,
+                "exclTax": 58.82,
+                "tax": 11.18,
+                "validFromDate": null,
+                "validToDate": null
+              },
+              "base": null,
+              "upsell": null,
+              "isFamilyItem": false,
+              "priceType": null,
+              "lowestPreviousPrice": null,
+              "previousSalesPrice": null
+            },
+            "reference": {
+              "regular": {
+                "perItem": {
+                  "current": {
+                    "inclTax": 70,
+                    "exclTax": 58.82,
+                    "tax": 11.18
+                  },
+                  "previous": null,
+                  "lowestPrevious": null
+                },
+                "perUnit": null,
+                "changeType": null,
+                "constraints": null
+              },
+              "family": null,
+              "preferences": {
+                "unitPrice": false
+              }
+            },
+            "subtotal": {
+              "current": {
+                "inclTax": 70,
+                "exclTax": 58.82,
+                "tax": 11.18
+              },
+              "upsell": null,
+              "base": null,
+              "savings": null,
+              "discounts": null
+            }
+          },
+          "source_name": "PAX",
+          "quantitySetsOf": null,
+          "minOrderQuantity": null
+        },
+        {
+          "itemNo": "70458222",
+          "quantity": 1,
+          "price": {
+            "unitPrice": {
+              "current": {
+                "inclTax": 80,
+                "exclTax": 67.23,
+                "tax": 12.77,
+                "validFromDate": null,
+                "validToDate": null
+              },
+              "base": null,
+              "upsell": null,
+              "isFamilyItem": false,
+              "priceType": null,
+              "lowestPreviousPrice": null,
+              "previousSalesPrice": null
+            },
+            "reference": {
+              "regular": {
+                "perItem": {
+                  "current": {
+                    "inclTax": 80,
+                    "exclTax": 67.23,
+                    "tax": 12.77
+                  },
+                  "previous": null,
+                  "lowestPrevious": null
+                },
+                "perUnit": null,
+                "changeType": null,
+                "constraints": null
+              },
+              "family": null,
+              "preferences": {
+                "unitPrice": false
+              }
+            },
+            "subtotal": {
+              "current": {
+                "inclTax": 80,
+                "exclTax": 67.23,
+                "tax": 12.77
+              },
+              "upsell": null,
+              "base": null,
+              "savings": null,
+              "discounts": null
+            }
+          },
+          "source_name": "PAX",
+          "quantitySetsOf": null,
+          "minOrderQuantity": null
+        },
+        {
+          "itemNo": "60458208",
+          "quantity": 1,
+          "price": {
+            "unitPrice": {
+              "current": {
+                "inclTax": 100,
+                "exclTax": 84.03,
+                "tax": 15.97,
+                "validFromDate": null,
+                "validToDate": null
+              },
+              "base": null,
+              "upsell": null,
+              "isFamilyItem": false,
+              "priceType": null,
+              "lowestPreviousPrice": null,
+              "previousSalesPrice": null
+            },
+            "reference": {
+              "regular": {
+                "perItem": {
+                  "current": {
+                    "inclTax": 100,
+                    "exclTax": 84.03,
+                    "tax": 15.97
+                  },
+                  "previous": null,
+                  "lowestPrevious": null
+                },
+                "perUnit": null,
+                "changeType": null,
+                "constraints": null
+              },
+              "family": null,
+              "preferences": {
+                "unitPrice": false
+              }
+            },
+            "subtotal": {
+              "current": {
+                "inclTax": 100,
+                "exclTax": 84.03,
+                "tax": 15.97
+              },
+              "upsell": null,
+              "base": null,
+              "savings": null,
+              "discounts": null
+            }
+          },
+          "source_name": "PAX",
+          "quantitySetsOf": null,
+          "minOrderQuantity": null
+        },
+        {
+          "itemNo": "00439468",
+          "quantity": 1,
+          "price": {
+            "unitPrice": {
+              "current": {
+                "inclTax": 299,
+                "exclTax": 251.26,
+                "tax": 47.74,
+                "validFromDate": null,
+                "validToDate": null
+              },
+              "base": null,
+              "upsell": null,
+              "isFamilyItem": false,
+              "priceType": null,
+              "lowestPreviousPrice": null,
+              "previousSalesPrice": null
+            },
+            "reference": {
+              "regular": {
+                "perItem": {
+                  "current": {
+                    "inclTax": 299,
+                    "exclTax": 251.26,
+                    "tax": 47.74
+                  },
+                  "previous": null,
+                  "lowestPrevious": null
+                },
+                "perUnit": null,
+                "changeType": null,
+                "constraints": null
+              },
+              "family": null,
+              "preferences": {
+                "unitPrice": false
+              }
+            },
+            "subtotal": {
+              "current": {
+                "inclTax": 299,
+                "exclTax": 251.26,
+                "tax": 47.74
+              },
+              "upsell": null,
+              "base": null,
+              "savings": null,
+              "discounts": null
+            }
+          },
+          "source_name": "NORDKISA",
+          "quantitySetsOf": null,
+          "minOrderQuantity": null
+        },
+        {
+          "itemNo": "30439476",
+          "quantity": 1,
+          "price": {
+            "unitPrice": {
+              "current": {
+                "inclTax": 249,
+                "exclTax": 209.24,
+                "tax": 39.76,
+                "validFromDate": null,
+                "validToDate": null
+              },
+              "base": null,
+              "upsell": null,
+              "isFamilyItem": false,
+              "priceType": null,
+              "lowestPreviousPrice": null,
+              "previousSalesPrice": null
+            },
+            "reference": {
+              "regular": {
+                "perItem": {
+                  "current": {
+                    "inclTax": 249,
+                    "exclTax": 209.24,
+                    "tax": 39.76
+                  },
+                  "previous": null,
+                  "lowestPrevious": null
+                },
+                "perUnit": null,
+                "changeType": null,
+                "constraints": null
+              },
+              "family": null,
+              "preferences": {
+                "unitPrice": false
+              }
+            },
+            "subtotal": {
+              "current": {
+                "inclTax": 249,
+                "exclTax": 209.24,
+                "tax": 39.76
+              },
+              "upsell": null,
+              "base": null,
+              "savings": null,
+              "discounts": null
+            }
+          },
+          "source_name": "NORDKISA",
+          "quantitySetsOf": null,
+          "minOrderQuantity": null
+        }
+      ],
+      "missing": [],
+      "duplicates": []
+    },
+    {
+      "source_url": "https://prod.cart.caas.selling.ingka.com/api/v1/de/items",
+      "method": "POST",
+      "status": 201,
+      "observed_at": "2026-12-16T23:58:04.476Z",
+      "response_sha256": "sha256:532d619d560546942c5b5549c8067a1164ab3bf3ab0a9527335884601cdf93a6",
+      "bytes": 1720320,
+      "requested": [
+        {
+          "itemNo": "00263850",
+          "quantity": 1
+        },
+        {
+          "itemNo": "00275848",
+          "quantity": 1
+        },
+        {
+          "itemNo": "00309198",
+          "quantity": 1
+        },
+        {
+          "itemNo": "00309235",
+          "quantity": 1
+        },
+        {
+          "itemNo": "00324518",
+          "quantity": 1
+        },
+        {
+          "itemNo": "00392041",
+          "quantity": 1
+        },
+        {
+          "itemNo": "00392847",
+          "quantity": 1
+        },
+        {
+          "itemNo": "00477337",
+          "quantity": 1
+        },
+        {
+          "itemNo": "00508471",
+          "quantity": 1
+        },
+        {
+          "itemNo": "00570222",
+          "quantity": 1
+        },
+        {
+          "itemNo": "10324513",
+          "quantity": 1
+        },
+        {
+          "itemNo": "10401931",
+          "quantity": 1
+        },
+        {
+          "itemNo": "10508625",
+          "quantity": 1
+        },
+        {
+          "itemNo": "10508932",
+          "quantity": 1
+        },
+        {
+          "itemNo": "10585888",
+          "quantity": 1
+        },
+        {
+          "itemNo": "10599480",
+          "quantity": 1
+        },
+        {
+          "itemNo": "20275885",
+          "quantity": 1
+        },
+        {
+          "itemNo": "20409936",
+          "quantity": 1
+        },
+        {
+          "itemNo": "20436713",
+          "quantity": 1
+        },
+        {
+          "itemNo": "20477379",
+          "quantity": 1
+        }
+      ],
+      "retry_after": null,
+      "scope": "Native anonymous website price metadata; no checkout, booking, purchase, tokens, headers or cart identifiers retained.",
+      "complete": true,
+      "currency": "EUR",
+      "items": [
+        {
+          "itemNo": "00263850",
+          "quantity": 1,
+          "price": {
+            "unitPrice": {
+              "current": {
+                "inclTax": 49.99,
+                "exclTax": 42.01,
+                "tax": 7.98,
+                "validFromDate": null,
+                "validToDate": null
+              },
+              "base": null,
+              "upsell": null,
+              "isFamilyItem": false,
+              "priceType": null,
+              "lowestPreviousPrice": null,
+              "previousSalesPrice": null
+            },
+            "reference": {
+              "regular": {
+                "perItem": {
+                  "current": {
+                    "inclTax": 49.99,
+                    "exclTax": 42.01,
+                    "tax": 7.98
+                  },
+                  "previous": null,
+                  "lowestPrevious": null
+                },
+                "perUnit": null,
+                "changeType": null,
+                "constraints": null
+              },
+              "family": null,
+              "preferences": {
+                "unitPrice": false
+              }
+            },
+            "subtotal": {
+              "current": {
+                "inclTax": 49.99,
+                "exclTax": 42.01,
+                "tax": 7.98
+              },
+              "upsell": null,
+              "base": null,
+              "savings": null,
+              "discounts": null
+            }
+          },
+          "source_name": "BILLY",
+          "quantitySetsOf": null,
+          "minOrderQuantity": null
+        },
+        {
+          "itemNo": "00275848",
+          "quantity": 1,
+          "price": {
+            "unitPrice": {
+              "current": {
+                "inclTax": 39.99,
+                "exclTax": 33.61,
+                "tax": 6.38,
+                "validFromDate": "2026-08-31",
+                "validToDate": "2027-08-31"
+              },
+              "base": {
+                "inclTax": 49.99,
+                "exclTax": 42.01,
+                "tax": 7.98
+              },
+              "upsell": null,
+              "isFamilyItem": false,
+              "priceType": "NEW_LOWER_PRICE",
+              "lowestPreviousPrice": null,
+              "previousSalesPrice": {
+                "inclTax": 49.99,
+                "exclTax": 42.01,
+                "tax": 7.98
+              }
+            },
+            "reference": {
+              "regular": {
+                "perItem": {
+                  "current": {
+                    "inclTax": 39.99,
+                    "exclTax": 33.61,
+                    "tax": 6.38
+                  },
+                  "previous": {
+                    "inclTax": 49.99,
+                    "exclTax": 42.01,
+                    "tax": 7.98
+                  },
+                  "lowestPrevious": null
+                },
+                "perUnit": null,
+                "changeType": "NEW_LOWER_PRICE",
+                "constraints": {
+                  "validFromDate": "2026-09-01",
+                  "validToDate": "2027-08-31"
+                }
+              },
+              "family": null,
+              "preferences": {
+                "unitPrice": false
+              }
+            },
+            "subtotal": {
+              "current": {
+                "inclTax": 39.99,
+                "exclTax": 33.61,
+                "tax": 6.38
+              },
+              "upsell": null,
+              "base": {
+                "inclTax": 49.99,
+                "exclTax": 42.01,
+                "tax": 7.98
+              },
+              "savings": null,
+              "discounts": null
+            }
+          },
+          "source_name": "KALLAX",
+          "quantitySetsOf": null,
+          "minOrderQuantity": null
+        },
+        {
+          "itemNo": "00309198",
+          "quantity": 1,
+          "price": {
+            "unitPrice": {
+              "current": {
+                "inclTax": 29.99,
+                "exclTax": 25.2,
+                "tax": 4.79,
+                "validFromDate": null,
+                "validToDate": null
+              },
+              "base": null,
+              "upsell": null,
+              "isFamilyItem": false,
+              "priceType": null,
+              "lowestPreviousPrice": null,
+              "previousSalesPrice": null
+            },
+            "reference": {
+              "regular": {
+                "perItem": {
+                  "current": {
+                    "inclTax": 29.99,
+                    "exclTax": 25.2,
+                    "tax": 4.79
+                  },
+                  "previous": null,
+                  "lowestPrevious": null
+                },
+                "perUnit": null,
+                "changeType": null,
+                "constraints": null
+              },
+              "family": null,
+              "preferences": {
+                "unitPrice": false
+              }
+            },
+            "subtotal": {
+              "current": {
+                "inclTax": 29.99,
+                "exclTax": 25.2,
+                "tax": 4.79
+              },
+              "upsell": null,
+              "base": null,
+              "savings": null,
+              "discounts": null
+            }
+          },
+          "source_name": "VIDJA",
+          "quantitySetsOf": null,
+          "minOrderQuantity": null
+        },
+        {
+          "itemNo": "00309235",
+          "quantity": 1,
+          "price": {
+            "unitPrice": {
+              "current": {
+                "inclTax": 99,
+                "exclTax": 83.19,
+                "tax": 15.81,
+                "validFromDate": null,
+                "validToDate": null
+              },
+              "base": null,
+              "upsell": null,
+              "isFamilyItem": false,
+              "priceType": null,
+              "lowestPreviousPrice": null,
+              "previousSalesPrice": null
+            },
+            "reference": {
+              "regular": {
+                "perItem": {
+                  "current": {
+                    "inclTax": 99,
+                    "exclTax": 83.19,
+                    "tax": 15.81
+                  },
+                  "previous": null,
+                  "lowestPrevious": null
+                },
+                "perUnit": null,
+                "changeType": null,
+                "constraints": null
+              },
+              "family": null,
+              "preferences": {
+                "unitPrice": false
+              }
+            },
+            "subtotal": {
+              "current": {
+                "inclTax": 99,
+                "exclTax": 83.19,
+                "tax": 15.81
+              },
+              "upsell": null,
+              "base": null,
+              "savings": null,
+              "discounts": null
+            }
+          },
+          "source_name": "KULLEN",
+          "quantitySetsOf": null,
+          "minOrderQuantity": null
+        },
+        {
+          "itemNo": "00324518",
+          "quantity": 1,
+          "price": {
+            "unitPrice": {
+              "current": {
+                "inclTax": 59.99,
+                "exclTax": 50.41,
+                "tax": 9.58,
+                "validFromDate": "2026-08-31",
+                "validToDate": "2027-08-31"
+              },
+              "base": {
+                "inclTax": 74.99,
+                "exclTax": 63.02,
+                "tax": 11.97
+              },
+              "upsell": null,
+              "isFamilyItem": false,
+              "priceType": "NEW_LOWER_PRICE",
+              "lowestPreviousPrice": null,
+              "previousSalesPrice": {
+                "inclTax": 74.99,
+                "exclTax": 63.02,
+                "tax": 11.97
+              }
+            },
+            "reference": {
+              "regular": {
+                "perItem": {
+                  "current": {
+                    "inclTax": 59.99,
+                    "exclTax": 50.41,
+                    "tax": 9.58
+                  },
+                  "previous": {
+                    "inclTax": 74.99,
+                    "exclTax": 63.02,
+                    "tax": 11.97
+                  },
+                  "lowestPrevious": null
+                },
+                "perUnit": null,
+                "changeType": "NEW_LOWER_PRICE",
+                "constraints": {
+                  "validFromDate": "2026-09-01",
+                  "validToDate": "2027-08-31"
+                }
+              },
+              "family": null,
+              "preferences": {
+                "unitPrice": false
+              }
+            },
+            "subtotal": {
+              "current": {
+                "inclTax": 59.99,
+                "exclTax": 50.41,
+                "tax": 9.58
+              },
+              "upsell": null,
+              "base": {
+                "inclTax": 74.99,
+                "exclTax": 63.02,
+                "tax": 11.97
+              },
+              "savings": null,
+              "discounts": null
+            }
+          },
+          "source_name": "KALLAX",
+          "quantitySetsOf": null,
+          "minOrderQuantity": null
+        },
+        {
+          "itemNo": "00392041",
+          "quantity": 1,
+          "price": {
+            "unitPrice": {
+              "current": {
+                "inclTax": 79.99,
+                "exclTax": 67.22,
+                "tax": 12.77,
+                "validFromDate": null,
+                "validToDate": null
+              },
+              "base": null,
+              "upsell": null,
+              "isFamilyItem": false,
+              "priceType": null,
+              "lowestPreviousPrice": null,
+              "previousSalesPrice": null
+            },
+            "reference": {
+              "regular": {
+                "perItem": {
+                  "current": {
+                    "inclTax": 79.99,
+                    "exclTax": 67.22,
+                    "tax": 12.77
+                  },
+                  "previous": null,
+                  "lowestPrevious": null
+                },
+                "perUnit": null,
+                "changeType": null,
+                "constraints": null
+              },
+              "family": null,
+              "preferences": {
+                "unitPrice": false
+              }
+            },
+            "subtotal": {
+              "current": {
+                "inclTax": 79.99,
+                "exclTax": 67.22,
+                "tax": 12.77
+              },
+              "upsell": null,
+              "base": null,
+              "savings": null,
+              "discounts": null
+            }
+          },
+          "source_name": "BRIMNES",
+          "quantitySetsOf": null,
+          "minOrderQuantity": null
+        },
+        {
+          "itemNo": "00392847",
+          "quantity": 1,
+          "price": {
+            "unitPrice": {
+              "current": {
+                "inclTax": 39.99,
+                "exclTax": 33.61,
+                "tax": 6.38,
+                "validFromDate": "2026-08-31",
+                "validToDate": "2027-08-31"
+              },
+              "base": {
+                "inclTax": 49.99,
+                "exclTax": 42.01,
+                "tax": 7.98
+              },
+              "upsell": null,
+              "isFamilyItem": false,
+              "priceType": "NEW_LOWER_PRICE",
+              "lowestPreviousPrice": null,
+              "previousSalesPrice": {
+                "inclTax": 49.99,
+                "exclTax": 42.01,
+                "tax": 7.98
+              }
+            },
+            "reference": {
+              "regular": {
+                "perItem": {
+                  "current": {
+                    "inclTax": 39.99,
+                    "exclTax": 33.61,
+                    "tax": 6.38
+                  },
+                  "previous": {
+                    "inclTax": 49.99,
+                    "exclTax": 42.01,
+                    "tax": 7.98
+                  },
+                  "lowestPrevious": null
+                },
+                "perUnit": null,
+                "changeType": "NEW_LOWER_PRICE",
+                "constraints": {
+                  "validFromDate": "2026-09-01",
+                  "validToDate": "2027-08-31"
+                }
+              },
+              "family": null,
+              "preferences": {
+                "unitPrice": false
+              }
+            },
+            "subtotal": {
+              "current": {
+                "inclTax": 39.99,
+                "exclTax": 33.61,
+                "tax": 6.38
+              },
+              "upsell": null,
+              "base": {
+                "inclTax": 49.99,
+                "exclTax": 42.01,
+                "tax": 7.98
+              },
+              "savings": null,
+              "discounts": null
+            }
+          },
+          "source_name": "KALLAX",
+          "quantitySetsOf": null,
+          "minOrderQuantity": null
+        },
+        {
+          "itemNo": "00477337",
+          "quantity": 1,
+          "price": {
+            "unitPrice": {
+              "current": {
+                "inclTax": 44.99,
+                "exclTax": 37.81,
+                "tax": 7.18,
+                "validFromDate": "2026-09-30",
+                "validToDate": "2027-08-31"
+              },
+              "base": {
+                "inclTax": 54.99,
+                "exclTax": 46.21,
+                "tax": 8.78
+              },
+              "upsell": null,
+              "isFamilyItem": false,
+              "priceType": "NEW_LOWER_PRICE",
+              "lowestPreviousPrice": null,
+              "previousSalesPrice": {
+                "inclTax": 54.99,
+                "exclTax": 46.21,
+                "tax": 8.78
+              }
+            },
+            "reference": {
+              "regular": {
+                "perItem": {
+                  "current": {
+                    "inclTax": 44.99,
+                    "exclTax": 37.81,
+                    "tax": 7.18
+                  },
+                  "previous": {
+                    "inclTax": 54.99,
+                    "exclTax": 46.21,
+                    "tax": 8.78
+                  },
+                  "lowestPrevious": null
+                },
+                "perUnit": null,
+                "changeType": "NEW_LOWER_PRICE",
+                "constraints": {
+                  "validFromDate": "2026-10-01",
+                  "validToDate": "2027-08-31"
+                }
+              },
+              "family": null,
+              "preferences": {
+                "unitPrice": false
+              }
+            },
+            "subtotal": {
+              "current": {
+                "inclTax": 44.99,
+                "exclTax": 37.81,
+                "tax": 7.18
+              },
+              "upsell": null,
+              "base": {
+                "inclTax": 54.99,
+                "exclTax": 46.21,
+                "tax": 8.78
+              },
+              "savings": null,
+              "discounts": null
+            }
+          },
+          "source_name": "BILLY",
+          "quantitySetsOf": null,
+          "minOrderQuantity": null
+        },
+        {
+          "itemNo": "00508471",
+          "quantity": 1,
+          "price": {
+            "unitPrice": {
+              "current": {
+                "inclTax": 39.99,
+                "exclTax": 33.61,
+                "tax": 6.38,
+                "validFromDate": "2026-08-31",
+                "validToDate": "2027-08-31"
+              },
+              "base": {
+                "inclTax": 49.99,
+                "exclTax": 42.01,
+                "tax": 7.98
+              },
+              "upsell": null,
+              "isFamilyItem": false,
+              "priceType": "NEW_LOWER_PRICE",
+              "lowestPreviousPrice": null,
+              "previousSalesPrice": {
+                "inclTax": 49.99,
+                "exclTax": 42.01,
+                "tax": 7.98
+              }
+            },
+            "reference": {
+              "regular": {
+                "perItem": {
+                  "current": {
+                    "inclTax": 39.99,
+                    "exclTax": 33.61,
+                    "tax": 6.38
+                  },
+                  "previous": {
+                    "inclTax": 49.99,
+                    "exclTax": 42.01,
+                    "tax": 7.98
+                  },
+                  "lowestPrevious": null
+                },
+                "perUnit": null,
+                "changeType": "NEW_LOWER_PRICE",
+                "constraints": {
+                  "validFromDate": "2026-09-01",
+                  "validToDate": "2027-08-31"
+                }
+              },
+              "family": null,
+              "preferences": {
+                "unitPrice": false
+              }
+            },
+            "subtotal": {
+              "current": {
+                "inclTax": 39.99,
+                "exclTax": 33.61,
+                "tax": 6.38
+              },
+              "upsell": null,
+              "base": {
+                "inclTax": 49.99,
+                "exclTax": 42.01,
+                "tax": 7.98
+              },
+              "savings": null,
+              "discounts": null
+            }
+          },
+          "source_name": "KALLAX",
+          "quantitySetsOf": null,
+          "minOrderQuantity": null
+        },
+        {
+          "itemNo": "00570222",
+          "quantity": 1,
+          "price": {
+            "unitPrice": {
+              "current": {
+                "inclTax": 49.99,
+                "exclTax": 42.01,
+                "tax": 7.98,
+                "validFromDate": null,
+                "validToDate": null
+              },
+              "base": null,
+              "upsell": null,
+              "isFamilyItem": false,
+              "priceType": null,
+              "lowestPreviousPrice": null,
+              "previousSalesPrice": null
+            },
+            "reference": {
+              "regular": {
+                "perItem": {
+                  "current": {
+                    "inclTax": 49.99,
+                    "exclTax": 42.01,
+                    "tax": 7.98
+                  },
+                  "previous": null,
+                  "lowestPrevious": null
+                },
+                "perUnit": null,
+                "changeType": null,
+                "constraints": null
+              },
+              "family": null,
+              "preferences": {
+                "unitPrice": false
+              }
+            },
+            "subtotal": {
+              "current": {
+                "inclTax": 49.99,
+                "exclTax": 42.01,
+                "tax": 7.98
+              },
+              "upsell": null,
+              "base": null,
+              "savings": null,
+              "discounts": null
+            }
+          },
+          "source_name": "GR\u00c5FJ\u00c4LLET",
+          "quantitySetsOf": null,
+          "minOrderQuantity": null
+        },
+        {
+          "itemNo": "10324513",
+          "quantity": 1,
+          "price": {
+            "unitPrice": {
+              "current": {
+                "inclTax": 119,
+                "exclTax": 100,
+                "tax": 19,
+                "validFromDate": "2026-08-31",
+                "validToDate": "2027-08-31"
+              },
+              "base": {
+                "inclTax": 149,
+                "exclTax": 125.21,
+                "tax": 23.79
+              },
+              "upsell": null,
+              "isFamilyItem": false,
+              "priceType": "NEW_LOWER_PRICE",
+              "lowestPreviousPrice": null,
+              "previousSalesPrice": {
+                "inclTax": 149,
+                "exclTax": 125.21,
+                "tax": 23.79
+              }
+            },
+            "reference": {
+              "regular": {
+                "perItem": {
+                  "current": {
+                    "inclTax": 119,
+                    "exclTax": 100,
+                    "tax": 19
+                  },
+                  "previous": {
+                    "inclTax": 149,
+                    "exclTax": 125.21,
+                    "tax": 23.79
+                  },
+                  "lowestPrevious": null
+                },
+                "perUnit": null,
+                "changeType": "NEW_LOWER_PRICE",
+                "constraints": {
+                  "validFromDate": "2026-09-01",
+                  "validToDate": "2027-08-31"
+                }
+              },
+              "family": null,
+              "preferences": {
+                "unitPrice": false
+              }
+            },
+            "subtotal": {
+              "current": {
+                "inclTax": 119,
+                "exclTax": 100,
+                "tax": 19
+              },
+              "upsell": null,
+              "base": {
+                "inclTax": 149,
+                "exclTax": 125.21,
+                "tax": 23.79
+              },
+              "savings": null,
+              "discounts": null
+            }
+          },
+          "source_name": "KALLAX",
+          "quantitySetsOf": null,
+          "minOrderQuantity": null
+        },
+        {
+          "itemNo": "10401931",
+          "quantity": 1,
+          "price": {
+            "unitPrice": {
+              "current": {
+                "inclTax": 69.99,
+                "exclTax": 58.82,
+                "tax": 11.17,
+                "validFromDate": null,
+                "validToDate": null
+              },
+              "base": null,
+              "upsell": null,
+              "isFamilyItem": false,
+              "priceType": null,
+              "lowestPreviousPrice": null,
+              "previousSalesPrice": null
+            },
+            "reference": {
+              "regular": {
+                "perItem": {
+                  "current": {
+                    "inclTax": 69.99,
+                    "exclTax": 58.82,
+                    "tax": 11.17
+                  },
+                  "previous": null,
+                  "lowestPrevious": null
+                },
+                "perUnit": null,
+                "changeType": null,
+                "constraints": null
+              },
+              "family": null,
+              "preferences": {
+                "unitPrice": false
+              }
+            },
+            "subtotal": {
+              "current": {
+                "inclTax": 69.99,
+                "exclTax": 58.82,
+                "tax": 11.17
+              },
+              "upsell": null,
+              "base": null,
+              "savings": null,
+              "discounts": null
+            }
+          },
+          "source_name": "BILLY",
+          "quantitySetsOf": null,
+          "minOrderQuantity": null
+        },
+        {
+          "itemNo": "10508625",
+          "quantity": 1,
+          "price": {
+            "unitPrice": {
+              "current": {
+                "inclTax": 34.99,
+                "exclTax": 29.4,
+                "tax": 5.59,
+                "validFromDate": "2026-09-30",
+                "validToDate": "2027-08-31"
+              },
+              "base": {
+                "inclTax": 44.99,
+                "exclTax": 37.81,
+                "tax": 7.18
+              },
+              "upsell": null,
+              "isFamilyItem": false,
+              "priceType": "NEW_LOWER_PRICE",
+              "lowestPreviousPrice": null,
+              "previousSalesPrice": {
+                "inclTax": 44.99,
+                "exclTax": 37.81,
+                "tax": 7.18
+              }
+            },
+            "reference": {
+              "regular": {
+                "perItem": {
+                  "current": {
+                    "inclTax": 34.99,
+                    "exclTax": 29.4,
+                    "tax": 5.59
+                  },
+                  "previous": {
+                    "inclTax": 44.99,
+                    "exclTax": 37.81,
+                    "tax": 7.18
+                  },
+                  "lowestPrevious": null
+                },
+                "perUnit": null,
+                "changeType": "NEW_LOWER_PRICE",
+                "constraints": {
+                  "validFromDate": "2026-10-01",
+                  "validToDate": "2027-08-31"
+                }
+              },
+              "family": null,
+              "preferences": {
+                "unitPrice": false
+              }
+            },
+            "subtotal": {
+              "current": {
+                "inclTax": 34.99,
+                "exclTax": 29.4,
+                "tax": 5.59
+              },
+              "upsell": null,
+              "base": {
+                "inclTax": 44.99,
+                "exclTax": 37.81,
+                "tax": 7.18
+              },
+              "savings": null,
+              "discounts": null
+            }
+          },
+          "source_name": "BILLY",
+          "quantitySetsOf": null,
+          "minOrderQuantity": null
+        },
+        {
+          "itemNo": "10508932",
+          "quantity": 1,
+          "price": {
+            "unitPrice": {
+              "current": {
+                "inclTax": 59.99,
+                "exclTax": 50.41,
+                "tax": 9.58,
+                "validFromDate": "2026-09-30",
+                "validToDate": "2027-08-31"
+              },
+              "base": {
+                "inclTax": 69.99,
+                "exclTax": 58.82,
+                "tax": 11.17
+              },
+              "upsell": null,
+              "isFamilyItem": false,
+              "priceType": "NEW_LOWER_PRICE",
+              "lowestPreviousPrice": null,
+              "previousSalesPrice": {
+                "inclTax": 69.99,
+                "exclTax": 58.82,
+                "tax": 11.17
+              }
+            },
+            "reference": {
+              "regular": {
+                "perItem": {
+                  "current": {
+                    "inclTax": 59.99,
+                    "exclTax": 50.41,
+                    "tax": 9.58
+                  },
+                  "previous": {
+                    "inclTax": 69.99,
+                    "exclTax": 58.82,
+                    "tax": 11.17
+                  },
+                  "lowestPrevious": null
+                },
+                "perUnit": null,
+                "changeType": "NEW_LOWER_PRICE",
+                "constraints": {
+                  "validFromDate": "2026-10-01",
+                  "validToDate": "2027-08-31"
+                }
+              },
+              "family": null,
+              "preferences": {
+                "unitPrice": false
+              }
+            },
+            "subtotal": {
+              "current": {
+                "inclTax": 59.99,
+                "exclTax": 50.41,
+                "tax": 9.58
+              },
+              "upsell": null,
+              "base": {
+                "inclTax": 69.99,
+                "exclTax": 58.82,
+                "tax": 11.17
+              },
+              "savings": null,
+              "discounts": null
+            }
+          },
+          "source_name": "BILLY",
+          "quantitySetsOf": null,
+          "minOrderQuantity": null
+        },
+        {
+          "itemNo": "10585888",
+          "quantity": 1,
+          "price": {
+            "unitPrice": {
+              "current": {
+                "inclTax": 29.99,
+                "exclTax": 25.2,
+                "tax": 4.79,
+                "validFromDate": null,
+                "validToDate": null
+              },
+              "base": null,
+              "upsell": null,
+              "isFamilyItem": false,
+              "priceType": null,
+              "lowestPreviousPrice": null,
+              "previousSalesPrice": null
+            },
+            "reference": {
+              "regular": {
+                "perItem": {
+                  "current": {
+                    "inclTax": 29.99,
+                    "exclTax": 25.2,
+                    "tax": 4.79
+                  },
+                  "previous": null,
+                  "lowestPrevious": null
+                },
+                "perUnit": null,
+                "changeType": null,
+                "constraints": null
+              },
+              "family": null,
+              "preferences": {
+                "unitPrice": false
+              }
+            },
+            "subtotal": {
+              "current": {
+                "inclTax": 29.99,
+                "exclTax": 25.2,
+                "tax": 4.79
+              },
+              "upsell": null,
+              "base": null,
+              "savings": null,
+              "discounts": null
+            }
+          },
+          "source_name": "\u00c4LGAN\u00c4S",
+          "quantitySetsOf": null,
+          "minOrderQuantity": null
+        },
+        {
+          "itemNo": "10599480",
+          "quantity": 1,
+          "price": {
+            "unitPrice": {
+              "current": {
+                "inclTax": 279,
+                "exclTax": 234.45,
+                "tax": 44.55,
+                "validFromDate": "2026-08-31",
+                "validToDate": "2027-08-31"
+              },
+              "base": {
+                "inclTax": 349,
+                "exclTax": 293.28,
+                "tax": 55.72
+              },
+              "upsell": null,
+              "isFamilyItem": false,
+              "priceType": "NEW_LOWER_PRICE",
+              "lowestPreviousPrice": null,
+              "previousSalesPrice": {
+                "inclTax": 349,
+                "exclTax": 293.28,
+                "tax": 55.72
+              }
+            },
+            "reference": {
+              "regular": {
+                "perItem": {
+                  "current": {
+                    "inclTax": 279,
+                    "exclTax": 234.45,
+                    "tax": 44.55
+                  },
+                  "previous": {
+                    "inclTax": 349,
+                    "exclTax": 293.28,
+                    "tax": 55.72
+                  },
+                  "lowestPrevious": null
+                },
+                "perUnit": null,
+                "changeType": "NEW_LOWER_PRICE",
+                "constraints": {
+                  "validFromDate": "2026-09-01",
+                  "validToDate": "2027-08-31"
+                }
+              },
+              "family": null,
+              "preferences": {
+                "unitPrice": false
+              }
+            },
+            "subtotal": {
+              "current": {
+                "inclTax": 279,
+                "exclTax": 234.45,
+                "tax": 44.55
+              },
+              "upsell": null,
+              "base": {
+                "inclTax": 349,
+                "exclTax": 293.28,
+                "tax": 55.72
+              },
+              "savings": null,
+              "discounts": null
+            }
+          },
+          "source_name": "HAVSTA",
+          "quantitySetsOf": null,
+          "minOrderQuantity": null
+        },
+        {
+          "itemNo": "20275885",
+          "quantity": 1,
+          "price": {
+            "unitPrice": {
+              "current": {
+                "inclTax": 59.99,
+                "exclTax": 50.41,
+                "tax": 9.58,
+                "validFromDate": "2026-08-31",
+                "validToDate": "2027-08-31"
+              },
+              "base": {
+                "inclTax": 74.99,
+                "exclTax": 63.02,
+                "tax": 11.97
+              },
+              "upsell": null,
+              "isFamilyItem": false,
+              "priceType": "NEW_LOWER_PRICE",
+              "lowestPreviousPrice": null,
+              "previousSalesPrice": {
+                "inclTax": 74.99,
+                "exclTax": 63.02,
+                "tax": 11.97
+              }
+            },
+            "reference": {
+              "regular": {
+                "perItem": {
+                  "current": {
+                    "inclTax": 59.99,
+                    "exclTax": 50.41,
+                    "tax": 9.58
+                  },
+                  "previous": {
+                    "inclTax": 74.99,
+                    "exclTax": 63.02,
+                    "tax": 11.97
+                  },
+                  "lowestPrevious": null
+                },
+                "perUnit": null,
+                "changeType": "NEW_LOWER_PRICE",
+                "constraints": {
+                  "validFromDate": "2026-09-01",
+                  "validToDate": "2027-08-31"
+                }
+              },
+              "family": null,
+              "preferences": {
+                "unitPrice": false
+              }
+            },
+            "subtotal": {
+              "current": {
+                "inclTax": 59.99,
+                "exclTax": 50.41,
+                "tax": 9.58
+              },
+              "upsell": null,
+              "base": {
+                "inclTax": 74.99,
+                "exclTax": 63.02,
+                "tax": 11.97
+              },
+              "savings": null,
+              "discounts": null
+            }
+          },
+          "source_name": "KALLAX",
+          "quantitySetsOf": null,
+          "minOrderQuantity": null
+        },
+        {
+          "itemNo": "20409936",
+          "quantity": 1,
+          "price": {
+            "unitPrice": {
+              "current": {
+                "inclTax": 89.99,
+                "exclTax": 75.62,
+                "tax": 14.37,
+                "validFromDate": "2026-08-31",
+                "validToDate": "2027-08-31"
+              },
+              "base": {
+                "inclTax": 129,
+                "exclTax": 108.4,
+                "tax": 20.6
+              },
+              "upsell": null,
+              "isFamilyItem": false,
+              "priceType": "NEW_LOWER_PRICE",
+              "lowestPreviousPrice": null,
+              "previousSalesPrice": {
+                "inclTax": 129,
+                "exclTax": 108.4,
+                "tax": 20.6
+              }
+            },
+            "reference": {
+              "regular": {
+                "perItem": {
+                  "current": {
+                    "inclTax": 89.99,
+                    "exclTax": 75.62,
+                    "tax": 14.37
+                  },
+                  "previous": {
+                    "inclTax": 129,
+                    "exclTax": 108.4,
+                    "tax": 20.6
+                  },
+                  "lowestPrevious": null
+                },
+                "perUnit": null,
+                "changeType": "NEW_LOWER_PRICE",
+                "constraints": {
+                  "validFromDate": "2026-09-01",
+                  "validToDate": "2027-08-31"
+                }
+              },
+              "family": null,
+              "preferences": {
+                "unitPrice": false
+              }
+            },
+            "subtotal": {
+              "current": {
+                "inclTax": 89.99,
+                "exclTax": 75.62,
+                "tax": 14.37
+              },
+              "upsell": null,
+              "base": {
+                "inclTax": 129,
+                "exclTax": 108.4,
+                "tax": 20.6
+              },
+              "savings": null,
+              "discounts": null
+            }
+          },
+          "source_name": "KALLAX",
+          "quantitySetsOf": null,
+          "minOrderQuantity": null
+        },
+        {
+          "itemNo": "20436713",
+          "quantity": 1,
+          "price": {
+            "unitPrice": {
+              "current": {
+                "inclTax": 27,
+                "exclTax": 22.69,
+                "tax": 4.31,
+                "validFromDate": null,
+                "validToDate": null
+              },
+              "base": null,
+              "upsell": null,
+              "isFamilyItem": false,
+              "priceType": null,
+              "lowestPreviousPrice": null,
+              "previousSalesPrice": null
+            },
+            "reference": {
+              "regular": {
+                "perItem": {
+                  "current": {
+                    "inclTax": 27,
+                    "exclTax": 22.69,
+                    "tax": 4.31
+                  },
+                  "previous": null,
+                  "lowestPrevious": null
+                },
+                "perUnit": null,
+                "changeType": null,
+                "constraints": null
+              },
+              "family": null,
+              "preferences": {
+                "unitPrice": false
+              }
+            },
+            "subtotal": {
+              "current": {
+                "inclTax": 27,
+                "exclTax": 22.69,
+                "tax": 4.31
+              },
+              "upsell": null,
+              "base": null,
+              "savings": null,
+              "discounts": null
+            }
+          },
+          "source_name": "BAGGEBO",
+          "quantitySetsOf": null,
+          "minOrderQuantity": null
+        },
+        {
+          "itemNo": "20477379",
+          "quantity": 1,
+          "price": {
+            "unitPrice": {
+              "current": {
+                "inclTax": 34.99,
+                "exclTax": 29.4,
+                "tax": 5.59,
+                "validFromDate": "2026-09-30",
+                "validToDate": "2027-08-31"
+              },
+              "base": {
+                "inclTax": 44.99,
+                "exclTax": 37.81,
+                "tax": 7.18
+              },
+              "upsell": null,
+              "isFamilyItem": false,
+              "priceType": "NEW_LOWER_PRICE",
+              "lowestPreviousPrice": null,
+              "previousSalesPrice": {
+                "inclTax": 44.99,
+                "exclTax": 37.81,
+                "tax": 7.18
+              }
+            },
+            "reference": {
+              "regular": {
+                "perItem": {
+                  "current": {
+                    "inclTax": 34.99,
+                    "exclTax": 29.4,
+                    "tax": 5.59
+                  },
+                  "previous": {
+                    "inclTax": 44.99,
+                    "exclTax": 37.81,
+                    "tax": 7.18
+                  },
+                  "lowestPrevious": null
+                },
+                "perUnit": null,
+                "changeType": "NEW_LOWER_PRICE",
+                "constraints": {
+                  "validFromDate": "2026-10-01",
+                  "validToDate": "2027-08-31"
+                }
+              },
+              "family": null,
+              "preferences": {
+                "unitPrice": false
+              }
+            },
+            "subtotal": {
+              "current": {
+                "inclTax": 34.99,
+                "exclTax": 29.4,
+                "tax": 5.59
+              },
+              "upsell": null,
+              "base": {
+                "inclTax": 44.99,
+                "exclTax": 37.81,
+                "tax": 7.18
+              },
+              "savings": null,
+              "discounts": null
+            }
+          },
+          "source_name": "BILLY",
+          "quantitySetsOf": null,
+          "minOrderQuantity": null
+        }
+      ],
+      "missing": [],
+      "duplicates": []
+    },
+    {
+      "source_url": "https://prod.cart.caas.selling.ingka.com/api/v1/de/items",
+      "method": "POST",
+      "status": 201,
+      "observed_at": "2026-12-16T23:59:35.400Z",
+      "response_sha256": "sha256:9be911c2f9ac0026222c962fa51d872724ec76eb47ca9b98f7b26b4827eafb9f",
+      "bytes": 1805859,
+      "requested": [
+        {
+          "itemNo": "20548409",
+          "quantity": 1
+        },
+        {
+          "itemNo": "20598606",
+          "quantity": 1
+        },
+        {
+          "itemNo": "20609860",
+          "quantity": 1
+        },
+        {
+          "itemNo": "20653320",
+          "quantity": 1
+        },
+        {
+          "itemNo": "30256891",
+          "quantity": 1
+        },
+        {
+          "itemNo": "30263844",
+          "quantity": 1
+        },
+        {
+          "itemNo": "30275861",
+          "quantity": 1
+        },
+        {
+          "itemNo": "30477331",
+          "quantity": 1
+        },
+        {
+          "itemNo": "30483073",
+          "quantity": 1
+        },
+        {
+          "itemNo": "30508648",
+          "quantity": 1
+        },
+        {
+          "itemNo": "30566737",
+          "quantity": 1
+        },
+        {
+          "itemNo": "30571772",
+          "quantity": 1
+        },
+        {
+          "itemNo": "30599479",
+          "quantity": 1
+        },
+        {
+          "itemNo": "30602801",
+          "quantity": 1
+        },
+        {
+          "itemNo": "39319686",
+          "quantity": 1
+        },
+        {
+          "itemNo": "40324516",
+          "quantity": 1
+        },
+        {
+          "itemNo": "40477340",
+          "quantity": 1
+        },
+        {
+          "itemNo": "40554381",
+          "quantity": 1
+        },
+        {
+          "itemNo": "40594928",
+          "quantity": 1
+        },
+        {
+          "itemNo": "40595131",
+          "quantity": 1
+        }
+      ],
+      "retry_after": null,
+      "scope": "Native anonymous website price metadata; no checkout, booking, purchase, tokens, headers or cart identifiers retained.",
+      "complete": true,
+      "currency": "EUR",
+      "items": [
+        {
+          "itemNo": "20548409",
+          "quantity": 1,
+          "price": {
+            "unitPrice": {
+              "current": {
+                "inclTax": 4.99,
+                "exclTax": 4.19,
+                "tax": 0.8,
+                "validFromDate": null,
+                "validToDate": null
+              },
+              "base": null,
+              "upsell": null,
+              "isFamilyItem": false,
+              "priceType": null,
+              "lowestPreviousPrice": null,
+              "previousSalesPrice": null
+            },
+            "reference": {
+              "regular": {
+                "perItem": {
+                  "current": {
+                    "inclTax": 4.99,
+                    "exclTax": 4.19,
+                    "tax": 0.8
+                  },
+                  "previous": null,
+                  "lowestPrevious": null
+                },
+                "perUnit": null,
+                "changeType": null,
+                "constraints": null
+              },
+              "family": null,
+              "preferences": {
+                "unitPrice": false
+              }
+            },
+            "subtotal": {
+              "current": {
+                "inclTax": 4.99,
+                "exclTax": 4.19,
+                "tax": 0.8
+              },
+              "upsell": null,
+              "base": null,
+              "savings": null,
+              "discounts": null
+            }
+          },
+          "source_name": "SOLHETTA",
+          "quantitySetsOf": null,
+          "minOrderQuantity": null
+        },
+        {
+          "itemNo": "20598606",
+          "quantity": 1,
+          "price": {
+            "unitPrice": {
+              "current": {
+                "inclTax": 149,
+                "exclTax": 125.21,
+                "tax": 23.79,
+                "validFromDate": null,
+                "validToDate": null
+              },
+              "base": null,
+              "upsell": null,
+              "isFamilyItem": false,
+              "priceType": null,
+              "lowestPreviousPrice": null,
+              "previousSalesPrice": null
+            },
+            "reference": {
+              "regular": {
+                "perItem": {
+                  "current": {
+                    "inclTax": 149,
+                    "exclTax": 125.21,
+                    "tax": 23.79
+                  },
+                  "previous": null,
+                  "lowestPrevious": null
+                },
+                "perUnit": null,
+                "changeType": null,
+                "constraints": null
+              },
+              "family": null,
+              "preferences": {
+                "unitPrice": false
+              }
+            },
+            "subtotal": {
+              "current": {
+                "inclTax": 149,
+                "exclTax": 125.21,
+                "tax": 23.79
+              },
+              "upsell": null,
+              "base": null,
+              "savings": null,
+              "discounts": null
+            }
+          },
+          "source_name": "F\u00c5GELFJ\u00c4LLET",
+          "quantitySetsOf": null,
+          "minOrderQuantity": null
+        },
+        {
+          "itemNo": "20609860",
+          "quantity": 1,
+          "price": {
+            "unitPrice": {
+              "current": {
+                "inclTax": 49,
+                "exclTax": 41.18,
+                "tax": 7.82,
+                "validFromDate": null,
+                "validToDate": null
+              },
+              "base": null,
+              "upsell": null,
+              "isFamilyItem": false,
+              "priceType": null,
+              "lowestPreviousPrice": null,
+              "previousSalesPrice": null
+            },
+            "reference": {
+              "regular": {
+                "perItem": {
+                  "current": {
+                    "inclTax": 49,
+                    "exclTax": 41.18,
+                    "tax": 7.82
+                  },
+                  "previous": null,
+                  "lowestPrevious": null
+                },
+                "perUnit": null,
+                "changeType": null,
+                "constraints": null
+              },
+              "family": null,
+              "preferences": {
+                "unitPrice": false
+              }
+            },
+            "subtotal": {
+              "current": {
+                "inclTax": 49,
+                "exclTax": 41.18,
+                "tax": 7.82
+              },
+              "upsell": null,
+              "base": null,
+              "savings": null,
+              "discounts": null
+            }
+          },
+          "source_name": "RAST",
+          "quantitySetsOf": null,
+          "minOrderQuantity": null
+        },
+        {
+          "itemNo": "20653320",
+          "quantity": 1,
+          "price": {
+            "unitPrice": {
+              "current": {
+                "inclTax": 29.99,
+                "exclTax": 25.2,
+                "tax": 4.79,
+                "validFromDate": "2026-08-31",
+                "validToDate": "2027-08-31"
+              },
+              "base": {
+                "inclTax": 39.99,
+                "exclTax": 33.61,
+                "tax": 6.38
+              },
+              "upsell": null,
+              "isFamilyItem": false,
+              "priceType": "NEW_LOWER_PRICE",
+              "lowestPreviousPrice": null,
+              "previousSalesPrice": {
+                "inclTax": 39.99,
+                "exclTax": 33.61,
+                "tax": 6.38
+              }
+            },
+            "reference": {
+              "regular": {
+                "perItem": {
+                  "current": {
+                    "inclTax": 29.99,
+                    "exclTax": 25.2,
+                    "tax": 4.79
+                  },
+                  "previous": {
+                    "inclTax": 39.99,
+                    "exclTax": 33.61,
+                    "tax": 6.38
+                  },
+                  "lowestPrevious": null
+                },
+                "perUnit": null,
+                "changeType": "NEW_LOWER_PRICE",
+                "constraints": {
+                  "validFromDate": "2026-09-01",
+                  "validToDate": "2027-08-31"
+                }
+              },
+              "family": null,
+              "preferences": {
+                "unitPrice": false
+              }
+            },
+            "subtotal": {
+              "current": {
+                "inclTax": 29.99,
+                "exclTax": 25.2,
+                "tax": 4.79
+              },
+              "upsell": null,
+              "base": {
+                "inclTax": 39.99,
+                "exclTax": 33.61,
+                "tax": 6.38
+              },
+              "savings": null,
+              "discounts": null
+            }
+          },
+          "source_name": "KALLAX",
+          "quantitySetsOf": null,
+          "minOrderQuantity": null
+        },
+        {
+          "itemNo": "30256891",
+          "quantity": 1,
+          "price": {
+            "unitPrice": {
+              "current": {
+                "inclTax": 10,
+                "exclTax": 8.4,
+                "tax": 1.6,
+                "validFromDate": null,
+                "validToDate": null
+              },
+              "base": null,
+              "upsell": null,
+              "isFamilyItem": false,
+              "priceType": null,
+              "lowestPreviousPrice": null,
+              "previousSalesPrice": null
+            },
+            "reference": {
+              "regular": {
+                "perItem": {
+                  "current": {
+                    "inclTax": 10,
+                    "exclTax": 8.4,
+                    "tax": 1.6
+                  },
+                  "previous": null,
+                  "lowestPrevious": null
+                },
+                "perUnit": null,
+                "changeType": null,
+                "constraints": null
+              },
+              "family": null,
+              "preferences": {
+                "unitPrice": false
+              }
+            },
+            "subtotal": {
+              "current": {
+                "inclTax": 10,
+                "exclTax": 8.4,
+                "tax": 1.6
+              },
+              "upsell": null,
+              "base": null,
+              "savings": null,
+              "discounts": null
+            }
+          },
+          "source_name": "KOMPLEMENT",
+          "quantitySetsOf": null,
+          "minOrderQuantity": null
+        },
+        {
+          "itemNo": "30263844",
+          "quantity": 1,
+          "price": {
+            "unitPrice": {
+              "current": {
+                "inclTax": 39.99,
+                "exclTax": 33.61,
+                "tax": 6.38,
+                "validFromDate": null,
+                "validToDate": null
+              },
+              "base": null,
+              "upsell": null,
+              "isFamilyItem": false,
+              "priceType": null,
+              "lowestPreviousPrice": null,
+              "previousSalesPrice": null
+            },
+            "reference": {
+              "regular": {
+                "perItem": {
+                  "current": {
+                    "inclTax": 39.99,
+                    "exclTax": 33.61,
+                    "tax": 6.38
+                  },
+                  "previous": null,
+                  "lowestPrevious": null
+                },
+                "perUnit": null,
+                "changeType": null,
+                "constraints": null
+              },
+              "family": null,
+              "preferences": {
+                "unitPrice": false
+              }
+            },
+            "subtotal": {
+              "current": {
+                "inclTax": 39.99,
+                "exclTax": 33.61,
+                "tax": 6.38
+              },
+              "upsell": null,
+              "base": null,
+              "savings": null,
+              "discounts": null
+            }
+          },
+          "source_name": "BILLY",
+          "quantitySetsOf": null,
+          "minOrderQuantity": null
+        },
+        {
+          "itemNo": "30275861",
+          "quantity": 1,
+          "price": {
+            "unitPrice": {
+              "current": {
+                "inclTax": 99,
+                "exclTax": 83.19,
+                "tax": 15.81,
+                "validFromDate": "2026-08-31",
+                "validToDate": "2027-08-31"
+              },
+              "base": {
+                "inclTax": 129,
+                "exclTax": 108.4,
+                "tax": 20.6
+              },
+              "upsell": null,
+              "isFamilyItem": false,
+              "priceType": "NEW_LOWER_PRICE",
+              "lowestPreviousPrice": null,
+              "previousSalesPrice": {
+                "inclTax": 129,
+                "exclTax": 108.4,
+                "tax": 20.6
+              }
+            },
+            "reference": {
+              "regular": {
+                "perItem": {
+                  "current": {
+                    "inclTax": 99,
+                    "exclTax": 83.19,
+                    "tax": 15.81
+                  },
+                  "previous": {
+                    "inclTax": 129,
+                    "exclTax": 108.4,
+                    "tax": 20.6
+                  },
+                  "lowestPrevious": null
+                },
+                "perUnit": null,
+                "changeType": "NEW_LOWER_PRICE",
+                "constraints": {
+                  "validFromDate": "2026-09-01",
+                  "validToDate": "2027-08-31"
+                }
+              },
+              "family": null,
+              "preferences": {
+                "unitPrice": false
+              }
+            },
+            "subtotal": {
+              "current": {
+                "inclTax": 99,
+                "exclTax": 83.19,
+                "tax": 15.81
+              },
+              "upsell": null,
+              "base": {
+                "inclTax": 129,
+                "exclTax": 108.4,
+                "tax": 20.6
+              },
+              "savings": null,
+              "discounts": null
+            }
+          },
+          "source_name": "KALLAX",
+          "quantitySetsOf": null,
+          "minOrderQuantity": null
+        },
+        {
+          "itemNo": "30477331",
+          "quantity": 1,
+          "price": {
+            "unitPrice": {
+              "current": {
+                "inclTax": 34.99,
+                "exclTax": 29.4,
+                "tax": 5.59,
+                "validFromDate": "2026-09-30",
+                "validToDate": "2027-08-31"
+              },
+              "base": {
+                "inclTax": 44.99,
+                "exclTax": 37.81,
+                "tax": 7.18
+              },
+              "upsell": null,
+              "isFamilyItem": false,
+              "priceType": "NEW_LOWER_PRICE",
+              "lowestPreviousPrice": null,
+              "previousSalesPrice": {
+                "inclTax": 44.99,
+                "exclTax": 37.81,
+                "tax": 7.18
+              }
+            },
+            "reference": {
+              "regular": {
+                "perItem": {
+                  "current": {
+                    "inclTax": 34.99,
+                    "exclTax": 29.4,
+                    "tax": 5.59
+                  },
+                  "previous": {
+                    "inclTax": 44.99,
+                    "exclTax": 37.81,
+                    "tax": 7.18
+                  },
+                  "lowestPrevious": null
+                },
+                "perUnit": null,
+                "changeType": "NEW_LOWER_PRICE",
+                "constraints": {
+                  "validFromDate": "2026-10-01",
+                  "validToDate": "2027-08-31"
+                }
+              },
+              "family": null,
+              "preferences": {
+                "unitPrice": false
+              }
+            },
+            "subtotal": {
+              "current": {
+                "inclTax": 34.99,
+                "exclTax": 29.4,
+                "tax": 5.59
+              },
+              "upsell": null,
+              "base": {
+                "inclTax": 44.99,
+                "exclTax": 37.81,
+                "tax": 7.18
+              },
+              "savings": null,
+              "discounts": null
+            }
+          },
+          "source_name": "BILLY",
+          "quantitySetsOf": null,
+          "minOrderQuantity": null
+        },
+        {
+          "itemNo": "30483073",
+          "quantity": 1,
+          "price": {
+            "unitPrice": {
+              "current": {
+                "inclTax": 12,
+                "exclTax": 10.08,
+                "tax": 1.92,
+                "validFromDate": null,
+                "validToDate": null
+              },
+              "base": null,
+              "upsell": null,
+              "isFamilyItem": false,
+              "priceType": null,
+              "lowestPreviousPrice": null,
+              "previousSalesPrice": null
+            },
+            "reference": {
+              "regular": {
+                "perItem": {
+                  "current": {
+                    "inclTax": 12,
+                    "exclTax": 10.08,
+                    "tax": 1.92
+                  },
+                  "previous": null,
+                  "lowestPrevious": null
+                },
+                "perUnit": null,
+                "changeType": null,
+                "constraints": null
+              },
+              "family": null,
+              "preferences": {
+                "unitPrice": false
+              }
+            },
+            "subtotal": {
+              "current": {
+                "inclTax": 12,
+                "exclTax": 10.08,
+                "tax": 1.92
+              },
+              "upsell": null,
+              "base": null,
+              "savings": null,
+              "discounts": null
+            }
+          },
+          "source_name": "OMAR",
+          "quantitySetsOf": null,
+          "minOrderQuantity": null
+        },
+        {
+          "itemNo": "30508648",
+          "quantity": 1,
+          "price": {
+            "unitPrice": {
+              "current": {
+                "inclTax": 44.99,
+                "exclTax": 37.81,
+                "tax": 7.18,
+                "validFromDate": "2026-09-30",
+                "validToDate": "2027-08-31"
+              },
+              "base": {
+                "inclTax": 54.99,
+                "exclTax": 46.21,
+                "tax": 8.78
+              },
+              "upsell": null,
+              "isFamilyItem": false,
+              "priceType": "NEW_LOWER_PRICE",
+              "lowestPreviousPrice": null,
+              "previousSalesPrice": {
+                "inclTax": 54.99,
+                "exclTax": 46.21,
+                "tax": 8.78
+              }
+            },
+            "reference": {
+              "regular": {
+                "perItem": {
+                  "current": {
+                    "inclTax": 44.99,
+                    "exclTax": 37.81,
+                    "tax": 7.18
+                  },
+                  "previous": {
+                    "inclTax": 54.99,
+                    "exclTax": 46.21,
+                    "tax": 8.78
+                  },
+                  "lowestPrevious": null
+                },
+                "perUnit": null,
+                "changeType": "NEW_LOWER_PRICE",
+                "constraints": {
+                  "validFromDate": "2026-10-01",
+                  "validToDate": "2027-08-31"
+                }
+              },
+              "family": null,
+              "preferences": {
+                "unitPrice": false
+              }
+            },
+            "subtotal": {
+              "current": {
+                "inclTax": 44.99,
+                "exclTax": 37.81,
+                "tax": 7.18
+              },
+              "upsell": null,
+              "base": {
+                "inclTax": 54.99,
+                "exclTax": 46.21,
+                "tax": 8.78
+              },
+              "savings": null,
+              "discounts": null
+            }
+          },
+          "source_name": "BILLY",
+          "quantitySetsOf": null,
+          "minOrderQuantity": null
+        },
+        {
+          "itemNo": "30566737",
+          "quantity": 1,
+          "price": {
+            "unitPrice": {
+              "current": {
+                "inclTax": 9.99,
+                "exclTax": 8.39,
+                "tax": 1.6,
+                "validFromDate": null,
+                "validToDate": null
+              },
+              "base": null,
+              "upsell": null,
+              "isFamilyItem": false,
+              "priceType": null,
+              "lowestPreviousPrice": null,
+              "previousSalesPrice": null
+            },
+            "reference": {
+              "regular": {
+                "perItem": {
+                  "current": {
+                    "inclTax": 9.99,
+                    "exclTax": 8.39,
+                    "tax": 1.6
+                  },
+                  "previous": null,
+                  "lowestPrevious": null
+                },
+                "perUnit": null,
+                "changeType": null,
+                "constraints": null
+              },
+              "family": null,
+              "preferences": {
+                "unitPrice": false
+              }
+            },
+            "subtotal": {
+              "current": {
+                "inclTax": 9.99,
+                "exclTax": 8.39,
+                "tax": 1.6
+              },
+              "upsell": null,
+              "base": null,
+              "savings": null,
+              "discounts": null
+            }
+          },
+          "source_name": "STRANDAD",
+          "quantitySetsOf": null,
+          "minOrderQuantity": null
+        },
+        {
+          "itemNo": "30571772",
+          "quantity": 1,
+          "price": {
+            "unitPrice": {
+              "current": {
+                "inclTax": 429,
+                "exclTax": 360.5,
+                "tax": 68.5,
+                "validFromDate": "2026-08-31",
+                "validToDate": "2027-08-31"
+              },
+              "base": {
+                "inclTax": 499,
+                "exclTax": 419.33,
+                "tax": 79.67
+              },
+              "upsell": null,
+              "isFamilyItem": false,
+              "priceType": "NEW_LOWER_PRICE",
+              "lowestPreviousPrice": null,
+              "previousSalesPrice": {
+                "inclTax": 499,
+                "exclTax": 419.33,
+                "tax": 79.67
+              }
+            },
+            "reference": {
+              "regular": {
+                "perItem": {
+                  "current": {
+                    "inclTax": 429,
+                    "exclTax": 360.5,
+                    "tax": 68.5
+                  },
+                  "previous": {
+                    "inclTax": 499,
+                    "exclTax": 419.33,
+                    "tax": 79.67
+                  },
+                  "lowestPrevious": null
+                },
+                "perUnit": null,
+                "changeType": "NEW_LOWER_PRICE",
+                "constraints": {
+                  "validFromDate": "2026-09-01",
+                  "validToDate": "2027-08-31"
+                }
+              },
+              "family": null,
+              "preferences": {
+                "unitPrice": false
+              }
+            },
+            "subtotal": {
+              "current": {
+                "inclTax": 429,
+                "exclTax": 360.5,
+                "tax": 68.5
+              },
+              "upsell": null,
+              "base": {
+                "inclTax": 499,
+                "exclTax": 419.33,
+                "tax": 79.67
+              },
+              "savings": null,
+              "discounts": null
+            }
+          },
+          "source_name": "STOREMOLLA",
+          "quantitySetsOf": null,
+          "minOrderQuantity": null
+        },
+        {
+          "itemNo": "30599479",
+          "quantity": 1,
+          "price": {
+            "unitPrice": {
+              "current": {
+                "inclTax": 279,
+                "exclTax": 234.45,
+                "tax": 44.55,
+                "validFromDate": "2026-08-31",
+                "validToDate": "2027-08-31"
+              },
+              "base": {
+                "inclTax": 349,
+                "exclTax": 293.28,
+                "tax": 55.72
+              },
+              "upsell": null,
+              "isFamilyItem": false,
+              "priceType": "NEW_LOWER_PRICE",
+              "lowestPreviousPrice": null,
+              "previousSalesPrice": {
+                "inclTax": 349,
+                "exclTax": 293.28,
+                "tax": 55.72
+              }
+            },
+            "reference": {
+              "regular": {
+                "perItem": {
+                  "current": {
+                    "inclTax": 279,
+                    "exclTax": 234.45,
+                    "tax": 44.55
+                  },
+                  "previous": {
+                    "inclTax": 349,
+                    "exclTax": 293.28,
+                    "tax": 55.72
+                  },
+                  "lowestPrevious": null
+                },
+                "perUnit": null,
+                "changeType": "NEW_LOWER_PRICE",
+                "constraints": {
+                  "validFromDate": "2026-09-01",
+                  "validToDate": "2027-08-31"
+                }
+              },
+              "family": null,
+              "preferences": {
+                "unitPrice": false
+              }
+            },
+            "subtotal": {
+              "current": {
+                "inclTax": 279,
+                "exclTax": 234.45,
+                "tax": 44.55
+              },
+              "upsell": null,
+              "base": {
+                "inclTax": 349,
+                "exclTax": 293.28,
+                "tax": 55.72
+              },
+              "savings": null,
+              "discounts": null
+            }
+          },
+          "source_name": "HAVSTA",
+          "quantitySetsOf": null,
+          "minOrderQuantity": null
+        },
+        {
+          "itemNo": "30602801",
+          "quantity": 1,
+          "price": {
+            "unitPrice": {
+              "current": {
+                "inclTax": 79.99,
+                "exclTax": 67.22,
+                "tax": 12.77,
+                "validFromDate": null,
+                "validToDate": null
+              },
+              "base": null,
+              "upsell": null,
+              "isFamilyItem": false,
+              "priceType": null,
+              "lowestPreviousPrice": null,
+              "previousSalesPrice": null
+            },
+            "reference": {
+              "regular": {
+                "perItem": {
+                  "current": {
+                    "inclTax": 79.99,
+                    "exclTax": 67.22,
+                    "tax": 12.77
+                  },
+                  "previous": null,
+                  "lowestPrevious": null
+                },
+                "perUnit": null,
+                "changeType": null,
+                "constraints": null
+              },
+              "family": null,
+              "preferences": {
+                "unitPrice": false
+              }
+            },
+            "subtotal": {
+              "current": {
+                "inclTax": 79.99,
+                "exclTax": 67.22,
+                "tax": 12.77
+              },
+              "upsell": null,
+              "base": null,
+              "savings": null,
+              "discounts": null
+            }
+          },
+          "source_name": "BRIMNES",
+          "quantitySetsOf": null,
+          "minOrderQuantity": null
+        },
+        {
+          "itemNo": "39319686",
+          "quantity": 1,
+          "price": {
+            "unitPrice": {
+              "current": {
+                "inclTax": 69.99,
+                "exclTax": 58.82,
+                "tax": 11.17,
+                "validFromDate": null,
+                "validToDate": null
+              },
+              "base": null,
+              "upsell": null,
+              "isFamilyItem": false,
+              "priceType": null,
+              "lowestPreviousPrice": null,
+              "previousSalesPrice": null
+            },
+            "reference": {
+              "regular": {
+                "perItem": {
+                  "current": {
+                    "inclTax": 69.99,
+                    "exclTax": 58.82,
+                    "tax": 11.17
+                  },
+                  "previous": null,
+                  "lowestPrevious": null
+                },
+                "perUnit": null,
+                "changeType": null,
+                "constraints": null
+              },
+              "family": null,
+              "preferences": {
+                "unitPrice": false
+              }
+            },
+            "subtotal": {
+              "current": {
+                "inclTax": 69.99,
+                "exclTax": 58.82,
+                "tax": 11.17
+              },
+              "upsell": null,
+              "base": null,
+              "savings": null,
+              "discounts": null
+            }
+          },
+          "source_name": "NYM\u00d6 / SKAFTET",
+          "quantitySetsOf": null,
+          "minOrderQuantity": null
+        },
+        {
+          "itemNo": "40324516",
+          "quantity": 1,
+          "price": {
+            "unitPrice": {
+              "current": {
+                "inclTax": 44.99,
+                "exclTax": 37.81,
+                "tax": 7.18,
+                "validFromDate": "2026-08-31",
+                "validToDate": "2027-08-31"
+              },
+              "base": {
+                "inclTax": 54.99,
+                "exclTax": 46.21,
+                "tax": 8.78
+              },
+              "upsell": null,
+              "isFamilyItem": false,
+              "priceType": "NEW_LOWER_PRICE",
+              "lowestPreviousPrice": null,
+              "previousSalesPrice": {
+                "inclTax": 54.99,
+                "exclTax": 46.21,
+                "tax": 8.78
+              }
+            },
+            "reference": {
+              "regular": {
+                "perItem": {
+                  "current": {
+                    "inclTax": 44.99,
+                    "exclTax": 37.81,
+                    "tax": 7.18
+                  },
+                  "previous": {
+                    "inclTax": 54.99,
+                    "exclTax": 46.21,
+                    "tax": 8.78
+                  },
+                  "lowestPrevious": null
+                },
+                "perUnit": null,
+                "changeType": "NEW_LOWER_PRICE",
+                "constraints": {
+                  "validFromDate": "2026-09-01",
+                  "validToDate": "2027-08-31"
+                }
+              },
+              "family": null,
+              "preferences": {
+                "unitPrice": false
+              }
+            },
+            "subtotal": {
+              "current": {
+                "inclTax": 44.99,
+                "exclTax": 37.81,
+                "tax": 7.18
+              },
+              "upsell": null,
+              "base": {
+                "inclTax": 54.99,
+                "exclTax": 46.21,
+                "tax": 8.78
+              },
+              "savings": null,
+              "discounts": null
+            }
+          },
+          "source_name": "KALLAX",
+          "quantitySetsOf": null,
+          "minOrderQuantity": null
+        },
+        {
+          "itemNo": "40477340",
+          "quantity": 1,
+          "price": {
+            "unitPrice": {
+              "current": {
+                "inclTax": 59.99,
+                "exclTax": 50.41,
+                "tax": 9.58,
+                "validFromDate": "2026-09-30",
+                "validToDate": "2027-08-31"
+              },
+              "base": {
+                "inclTax": 69.99,
+                "exclTax": 58.82,
+                "tax": 11.17
+              },
+              "upsell": null,
+              "isFamilyItem": false,
+              "priceType": "NEW_LOWER_PRICE",
+              "lowestPreviousPrice": null,
+              "previousSalesPrice": {
+                "inclTax": 69.99,
+                "exclTax": 58.82,
+                "tax": 11.17
+              }
+            },
+            "reference": {
+              "regular": {
+                "perItem": {
+                  "current": {
+                    "inclTax": 59.99,
+                    "exclTax": 50.41,
+                    "tax": 9.58
+                  },
+                  "previous": {
+                    "inclTax": 69.99,
+                    "exclTax": 58.82,
+                    "tax": 11.17
+                  },
+                  "lowestPrevious": null
+                },
+                "perUnit": null,
+                "changeType": "NEW_LOWER_PRICE",
+                "constraints": {
+                  "validFromDate": "2026-10-01",
+                  "validToDate": "2027-08-31"
+                }
+              },
+              "family": null,
+              "preferences": {
+                "unitPrice": false
+              }
+            },
+            "subtotal": {
+              "current": {
+                "inclTax": 59.99,
+                "exclTax": 50.41,
+                "tax": 9.58
+              },
+              "upsell": null,
+              "base": {
+                "inclTax": 69.99,
+                "exclTax": 58.82,
+                "tax": 11.17
+              },
+              "savings": null,
+              "discounts": null
+            }
+          },
+          "source_name": "BILLY",
+          "quantitySetsOf": null,
+          "minOrderQuantity": null
+        },
+        {
+          "itemNo": "40554381",
+          "quantity": 1,
+          "price": {
+            "unitPrice": {
+              "current": {
+                "inclTax": 39.99,
+                "exclTax": 33.61,
+                "tax": 6.38,
+                "validFromDate": null,
+                "validToDate": null
+              },
+              "base": null,
+              "upsell": null,
+              "isFamilyItem": false,
+              "priceType": null,
+              "lowestPreviousPrice": null,
+              "previousSalesPrice": null
+            },
+            "reference": {
+              "regular": {
+                "perItem": {
+                  "current": {
+                    "inclTax": 39.99,
+                    "exclTax": 33.61,
+                    "tax": 6.38
+                  },
+                  "previous": null,
+                  "lowestPrevious": null
+                },
+                "perUnit": null,
+                "changeType": null,
+                "constraints": null
+              },
+              "family": null,
+              "preferences": {
+                "unitPrice": false
+              }
+            },
+            "subtotal": {
+              "current": {
+                "inclTax": 39.99,
+                "exclTax": 33.61,
+                "tax": 6.38
+              },
+              "upsell": null,
+              "base": null,
+              "savings": null,
+              "discounts": null
+            }
+          },
+          "source_name": "BONDSK\u00c4RET",
+          "quantitySetsOf": null,
+          "minOrderQuantity": null
+        },
+        {
+          "itemNo": "40594928",
+          "quantity": 1,
+          "price": {
+            "unitPrice": {
+              "current": {
+                "inclTax": 44.99,
+                "exclTax": 37.81,
+                "tax": 7.18,
+                "validFromDate": "2026-09-30",
+                "validToDate": "2027-08-31"
+              },
+              "base": {
+                "inclTax": 54.99,
+                "exclTax": 46.21,
+                "tax": 8.78
+              },
+              "upsell": null,
+              "isFamilyItem": false,
+              "priceType": "NEW_LOWER_PRICE",
+              "lowestPreviousPrice": null,
+              "previousSalesPrice": {
+                "inclTax": 54.99,
+                "exclTax": 46.21,
+                "tax": 8.78
+              }
+            },
+            "reference": {
+              "regular": {
+                "perItem": {
+                  "current": {
+                    "inclTax": 44.99,
+                    "exclTax": 37.81,
+                    "tax": 7.18
+                  },
+                  "previous": {
+                    "inclTax": 54.99,
+                    "exclTax": 46.21,
+                    "tax": 8.78
+                  },
+                  "lowestPrevious": null
+                },
+                "perUnit": null,
+                "changeType": "NEW_LOWER_PRICE",
+                "constraints": {
+                  "validFromDate": "2026-10-01",
+                  "validToDate": "2027-08-31"
+                }
+              },
+              "family": null,
+              "preferences": {
+                "unitPrice": false
+              }
+            },
+            "subtotal": {
+              "current": {
+                "inclTax": 44.99,
+                "exclTax": 37.81,
+                "tax": 7.18
+              },
+              "upsell": null,
+              "base": {
+                "inclTax": 54.99,
+                "exclTax": 46.21,
+                "tax": 8.78
+              },
+              "savings": null,
+              "discounts": null
+            }
+          },
+          "source_name": "BILLY",
+          "quantitySetsOf": null,
+          "minOrderQuantity": null
+        },
+        {
+          "itemNo": "40595131",
+          "quantity": 1,
+          "price": {
+            "unitPrice": {
+              "current": {
+                "inclTax": 79.99,
+                "exclTax": 67.22,
+                "tax": 12.77,
+                "validFromDate": null,
+                "validToDate": null
+              },
+              "base": null,
+              "upsell": null,
+              "isFamilyItem": false,
+              "priceType": null,
+              "lowestPreviousPrice": null,
+              "previousSalesPrice": null
+            },
+            "reference": {
+              "regular": {
+                "perItem": {
+                  "current": {
+                    "inclTax": 79.99,
+                    "exclTax": 67.22,
+                    "tax": 12.77
+                  },
+                  "previous": null,
+                  "lowestPrevious": null
+                },
+                "perUnit": null,
+                "changeType": null,
+                "constraints": null
+              },
+              "family": null,
+              "preferences": {
+                "unitPrice": false
+              }
+            },
+            "subtotal": {
+              "current": {
+                "inclTax": 79.99,
+                "exclTax": 67.22,
+                "tax": 12.77
+              },
+              "upsell": null,
+              "base": null,
+              "savings": null,
+              "discounts": null
+            }
+          },
+          "source_name": "VARPTROSS",
+          "quantitySetsOf": null,
+          "minOrderQuantity": null
+        }
+      ],
+      "missing": [],
+      "duplicates": []
+    },
+    {
+      "source_url": "https://prod.cart.caas.selling.ingka.com/api/v1/de/items",
+      "method": "POST",
+      "status": 201,
+      "observed_at": "2026-12-17T00:00:00.052Z",
+      "response_sha256": "sha256:f66ed7b9c8cd4ffe32c192f6386e3819b09e1cb9ebbb3a085e694c319b05a04c",
+      "bytes": 1887210,
+      "requested": [
+        {
+          "itemNo": "40627537",
+          "quantity": 1
+        },
+        {
+          "itemNo": "40628221",
+          "quantity": 1
+        },
+        {
+          "itemNo": "50231630",
+          "quantity": 1
+        },
+        {
+          "itemNo": "50263838",
+          "quantity": 1
+        },
+        {
+          "itemNo": "50508652",
+          "quantity": 1
+        },
+        {
+          "itemNo": "50530988",
+          "quantity": 1
+        },
+        {
+          "itemNo": "50530993",
+          "quantity": 1
+        },
+        {
+          "itemNo": "50571771",
+          "quantity": 1
+        },
+        {
+          "itemNo": "50585914",
+          "quantity": 1
+        },
+        {
+          "itemNo": "50586145",
+          "quantity": 1
+        },
+        {
+          "itemNo": "50586150",
+          "quantity": 1
+        },
+        {
+          "itemNo": "50599478",
+          "quantity": 1
+        },
+        {
+          "itemNo": "60477382",
+          "quantity": 1
+        },
+        {
+          "itemNo": "60611639",
+          "quantity": 1
+        },
+        {
+          "itemNo": "70477334",
+          "quantity": 1
+        },
+        {
+          "itemNo": "70583966",
+          "quantity": 1
+        },
+        {
+          "itemNo": "70609914",
+          "quantity": 1
+        },
+        {
+          "itemNo": "80263832",
+          "quantity": 1
+        },
+        {
+          "itemNo": "80508641",
+          "quantity": 1
+        },
+        {
+          "itemNo": "80624645",
+          "quantity": 1
+        }
+      ],
+      "retry_after": null,
+      "scope": "Native anonymous website price metadata; no checkout, booking, purchase, tokens, headers or cart identifiers retained.",
+      "complete": true,
+      "currency": "EUR",
+      "items": [
+        {
+          "itemNo": "40627537",
+          "quantity": 1,
+          "price": {
+            "unitPrice": {
+              "current": {
+                "inclTax": 119,
+                "exclTax": 100,
+                "tax": 19,
+                "validFromDate": null,
+                "validToDate": null
+              },
+              "base": null,
+              "upsell": null,
+              "isFamilyItem": false,
+              "priceType": null,
+              "lowestPreviousPrice": null,
+              "previousSalesPrice": null
+            },
+            "reference": {
+              "regular": {
+                "perItem": {
+                  "current": {
+                    "inclTax": 119,
+                    "exclTax": 100,
+                    "tax": 19
+                  },
+                  "previous": null,
+                  "lowestPrevious": null
+                },
+                "perUnit": null,
+                "changeType": null,
+                "constraints": null
+              },
+              "family": null,
+              "preferences": {
+                "unitPrice": false
+              }
+            },
+            "subtotal": {
+              "current": {
+                "inclTax": 119,
+                "exclTax": 100,
+                "tax": 19
+              },
+              "upsell": null,
+              "base": null,
+              "savings": null,
+              "discounts": null
+            }
+          },
+          "source_name": "STORKLINTA",
+          "quantitySetsOf": null,
+          "minOrderQuantity": null
+        },
+        {
+          "itemNo": "40628221",
+          "quantity": 1,
+          "price": {
+            "unitPrice": {
+              "current": {
+                "inclTax": 119,
+                "exclTax": 100,
+                "tax": 19,
+                "validFromDate": null,
+                "validToDate": null
+              },
+              "base": null,
+              "upsell": null,
+              "isFamilyItem": false,
+              "priceType": null,
+              "lowestPreviousPrice": null,
+              "previousSalesPrice": null
+            },
+            "reference": {
+              "regular": {
+                "perItem": {
+                  "current": {
+                    "inclTax": 119,
+                    "exclTax": 100,
+                    "tax": 19
+                  },
+                  "previous": null,
+                  "lowestPrevious": null
+                },
+                "perUnit": null,
+                "changeType": null,
+                "constraints": null
+              },
+              "family": null,
+              "preferences": {
+                "unitPrice": false
+              }
+            },
+            "subtotal": {
+              "current": {
+                "inclTax": 119,
+                "exclTax": 100,
+                "tax": 19
+              },
+              "upsell": null,
+              "base": null,
+              "savings": null,
+              "discounts": null
+            }
+          },
+          "source_name": "STORKLINTA",
+          "quantitySetsOf": null,
+          "minOrderQuantity": null
+        },
+        {
+          "itemNo": "50231630",
+          "quantity": 1,
+          "price": {
+            "unitPrice": {
+              "current": {
+                "inclTax": 19.99,
+                "exclTax": 16.8,
+                "tax": 3.19,
+                "validFromDate": null,
+                "validToDate": null
+              },
+              "base": null,
+              "upsell": null,
+              "isFamilyItem": false,
+              "priceType": null,
+              "lowestPreviousPrice": null,
+              "previousSalesPrice": null
+            },
+            "reference": {
+              "regular": {
+                "perItem": {
+                  "current": {
+                    "inclTax": 19.99,
+                    "exclTax": 16.8,
+                    "tax": 3.19
+                  },
+                  "previous": null,
+                  "lowestPrevious": null
+                },
+                "perUnit": null,
+                "changeType": null,
+                "constraints": null
+              },
+              "family": null,
+              "preferences": {
+                "unitPrice": false
+              }
+            },
+            "subtotal": {
+              "current": {
+                "inclTax": 19.99,
+                "exclTax": 16.8,
+                "tax": 3.19
+              },
+              "upsell": null,
+              "base": null,
+              "savings": null,
+              "discounts": null
+            }
+          },
+          "source_name": "RIGGA",
+          "quantitySetsOf": null,
+          "minOrderQuantity": null
+        },
+        {
+          "itemNo": "50263838",
+          "quantity": 1,
+          "price": {
+            "unitPrice": {
+              "current": {
+                "inclTax": 39.99,
+                "exclTax": 33.61,
+                "tax": 6.38,
+                "validFromDate": null,
+                "validToDate": null
+              },
+              "base": null,
+              "upsell": null,
+              "isFamilyItem": false,
+              "priceType": null,
+              "lowestPreviousPrice": null,
+              "previousSalesPrice": null
+            },
+            "reference": {
+              "regular": {
+                "perItem": {
+                  "current": {
+                    "inclTax": 39.99,
+                    "exclTax": 33.61,
+                    "tax": 6.38
+                  },
+                  "previous": null,
+                  "lowestPrevious": null
+                },
+                "perUnit": null,
+                "changeType": null,
+                "constraints": null
+              },
+              "family": null,
+              "preferences": {
+                "unitPrice": false
+              }
+            },
+            "subtotal": {
+              "current": {
+                "inclTax": 39.99,
+                "exclTax": 33.61,
+                "tax": 6.38
+              },
+              "upsell": null,
+              "base": null,
+              "savings": null,
+              "discounts": null
+            }
+          },
+          "source_name": "BILLY",
+          "quantitySetsOf": null,
+          "minOrderQuantity": null
+        },
+        {
+          "itemNo": "50508652",
+          "quantity": 1,
+          "price": {
+            "unitPrice": {
+              "current": {
+                "inclTax": 59.99,
+                "exclTax": 50.41,
+                "tax": 9.58,
+                "validFromDate": "2026-09-30",
+                "validToDate": "2027-08-31"
+              },
+              "base": {
+                "inclTax": 69.99,
+                "exclTax": 58.82,
+                "tax": 11.17
+              },
+              "upsell": null,
+              "isFamilyItem": false,
+              "priceType": "NEW_LOWER_PRICE",
+              "lowestPreviousPrice": null,
+              "previousSalesPrice": {
+                "inclTax": 69.99,
+                "exclTax": 58.82,
+                "tax": 11.17
+              }
+            },
+            "reference": {
+              "regular": {
+                "perItem": {
+                  "current": {
+                    "inclTax": 59.99,
+                    "exclTax": 50.41,
+                    "tax": 9.58
+                  },
+                  "previous": {
+                    "inclTax": 69.99,
+                    "exclTax": 58.82,
+                    "tax": 11.17
+                  },
+                  "lowestPrevious": null
+                },
+                "perUnit": null,
+                "changeType": "NEW_LOWER_PRICE",
+                "constraints": {
+                  "validFromDate": "2026-10-01",
+                  "validToDate": "2027-08-31"
+                }
+              },
+              "family": null,
+              "preferences": {
+                "unitPrice": false
+              }
+            },
+            "subtotal": {
+              "current": {
+                "inclTax": 59.99,
+                "exclTax": 50.41,
+                "tax": 9.58
+              },
+              "upsell": null,
+              "base": {
+                "inclTax": 69.99,
+                "exclTax": 58.82,
+                "tax": 11.17
+              },
+              "savings": null,
+              "discounts": null
+            }
+          },
+          "source_name": "BILLY",
+          "quantitySetsOf": null,
+          "minOrderQuantity": null
+        },
+        {
+          "itemNo": "50530988",
+          "quantity": 1,
+          "price": {
+            "unitPrice": {
+              "current": {
+                "inclTax": 79.99,
+                "exclTax": 67.22,
+                "tax": 12.77,
+                "validFromDate": null,
+                "validToDate": null
+              },
+              "base": null,
+              "upsell": null,
+              "isFamilyItem": false,
+              "priceType": null,
+              "lowestPreviousPrice": null,
+              "previousSalesPrice": null
+            },
+            "reference": {
+              "regular": {
+                "perItem": {
+                  "current": {
+                    "inclTax": 79.99,
+                    "exclTax": 67.22,
+                    "tax": 12.77
+                  },
+                  "previous": null,
+                  "lowestPrevious": null
+                },
+                "perUnit": null,
+                "changeType": null,
+                "constraints": null
+              },
+              "family": null,
+              "preferences": {
+                "unitPrice": false
+              }
+            },
+            "subtotal": {
+              "current": {
+                "inclTax": 79.99,
+                "exclTax": 67.22,
+                "tax": 12.77
+              },
+              "upsell": null,
+              "base": null,
+              "savings": null,
+              "discounts": null
+            }
+          },
+          "source_name": "MACKAP\u00c4R",
+          "quantitySetsOf": null,
+          "minOrderQuantity": null
+        },
+        {
+          "itemNo": "50530993",
+          "quantity": 1,
+          "price": {
+            "unitPrice": {
+              "current": {
+                "inclTax": 29.99,
+                "exclTax": 25.2,
+                "tax": 4.79,
+                "validFromDate": null,
+                "validToDate": null
+              },
+              "base": null,
+              "upsell": null,
+              "isFamilyItem": false,
+              "priceType": null,
+              "lowestPreviousPrice": null,
+              "previousSalesPrice": null
+            },
+            "reference": {
+              "regular": {
+                "perItem": {
+                  "current": {
+                    "inclTax": 29.99,
+                    "exclTax": 25.2,
+                    "tax": 4.79
+                  },
+                  "previous": null,
+                  "lowestPrevious": null
+                },
+                "perUnit": null,
+                "changeType": null,
+                "constraints": null
+              },
+              "family": null,
+              "preferences": {
+                "unitPrice": false
+              }
+            },
+            "subtotal": {
+              "current": {
+                "inclTax": 29.99,
+                "exclTax": 25.2,
+                "tax": 4.79
+              },
+              "upsell": null,
+              "base": null,
+              "savings": null,
+              "discounts": null
+            }
+          },
+          "source_name": "MACKAP\u00c4R",
+          "quantitySetsOf": null,
+          "minOrderQuantity": null
+        },
+        {
+          "itemNo": "50571771",
+          "quantity": 1,
+          "price": {
+            "unitPrice": {
+              "current": {
+                "inclTax": 429,
+                "exclTax": 360.5,
+                "tax": 68.5,
+                "validFromDate": "2026-08-31",
+                "validToDate": "2027-08-31"
+              },
+              "base": {
+                "inclTax": 499,
+                "exclTax": 419.33,
+                "tax": 79.67
+              },
+              "upsell": null,
+              "isFamilyItem": false,
+              "priceType": "NEW_LOWER_PRICE",
+              "lowestPreviousPrice": null,
+              "previousSalesPrice": {
+                "inclTax": 499,
+                "exclTax": 419.33,
+                "tax": 79.67
+              }
+            },
+            "reference": {
+              "regular": {
+                "perItem": {
+                  "current": {
+                    "inclTax": 429,
+                    "exclTax": 360.5,
+                    "tax": 68.5
+                  },
+                  "previous": {
+                    "inclTax": 499,
+                    "exclTax": 419.33,
+                    "tax": 79.67
+                  },
+                  "lowestPrevious": null
+                },
+                "perUnit": null,
+                "changeType": "NEW_LOWER_PRICE",
+                "constraints": {
+                  "validFromDate": "2026-09-01",
+                  "validToDate": "2027-08-31"
+                }
+              },
+              "family": null,
+              "preferences": {
+                "unitPrice": false
+              }
+            },
+            "subtotal": {
+              "current": {
+                "inclTax": 429,
+                "exclTax": 360.5,
+                "tax": 68.5
+              },
+              "upsell": null,
+              "base": {
+                "inclTax": 499,
+                "exclTax": 419.33,
+                "tax": 79.67
+              },
+              "savings": null,
+              "discounts": null
+            }
+          },
+          "source_name": "STOREMOLLA",
+          "quantitySetsOf": null,
+          "minOrderQuantity": null
+        },
+        {
+          "itemNo": "50585914",
+          "quantity": 1,
+          "price": {
+            "unitPrice": {
+              "current": {
+                "inclTax": 99.99,
+                "exclTax": 84.03,
+                "tax": 15.96,
+                "validFromDate": null,
+                "validToDate": null
+              },
+              "base": null,
+              "upsell": null,
+              "isFamilyItem": false,
+              "priceType": null,
+              "lowestPreviousPrice": null,
+              "previousSalesPrice": null
+            },
+            "reference": {
+              "regular": {
+                "perItem": {
+                  "current": {
+                    "inclTax": 99.99,
+                    "exclTax": 84.03,
+                    "tax": 15.96
+                  },
+                  "previous": null,
+                  "lowestPrevious": null
+                },
+                "perUnit": null,
+                "changeType": null,
+                "constraints": null
+              },
+              "family": null,
+              "preferences": {
+                "unitPrice": false
+              }
+            },
+            "subtotal": {
+              "current": {
+                "inclTax": 99.99,
+                "exclTax": 84.03,
+                "tax": 15.96
+              },
+              "upsell": null,
+              "base": null,
+              "savings": null,
+              "discounts": null
+            }
+          },
+          "source_name": "STOCKHOLM 2025",
+          "quantitySetsOf": null,
+          "minOrderQuantity": null
+        },
+        {
+          "itemNo": "50586145",
+          "quantity": 1,
+          "price": {
+            "unitPrice": {
+              "current": {
+                "inclTax": 79.99,
+                "exclTax": 67.22,
+                "tax": 12.77,
+                "validFromDate": null,
+                "validToDate": null
+              },
+              "base": null,
+              "upsell": null,
+              "isFamilyItem": false,
+              "priceType": null,
+              "lowestPreviousPrice": null,
+              "previousSalesPrice": null
+            },
+            "reference": {
+              "regular": {
+                "perItem": {
+                  "current": {
+                    "inclTax": 79.99,
+                    "exclTax": 67.22,
+                    "tax": 12.77
+                  },
+                  "previous": null,
+                  "lowestPrevious": null
+                },
+                "perUnit": null,
+                "changeType": null,
+                "constraints": null
+              },
+              "family": null,
+              "preferences": {
+                "unitPrice": false
+              }
+            },
+            "subtotal": {
+              "current": {
+                "inclTax": 79.99,
+                "exclTax": 67.22,
+                "tax": 12.77
+              },
+              "upsell": null,
+              "base": null,
+              "savings": null,
+              "discounts": null
+            }
+          },
+          "source_name": "NIP\u00c5SEN",
+          "quantitySetsOf": null,
+          "minOrderQuantity": null
+        },
+        {
+          "itemNo": "50586150",
+          "quantity": 1,
+          "price": {
+            "unitPrice": {
+              "current": {
+                "inclTax": 39.99,
+                "exclTax": 33.61,
+                "tax": 6.38,
+                "validFromDate": null,
+                "validToDate": null
+              },
+              "base": null,
+              "upsell": null,
+              "isFamilyItem": false,
+              "priceType": null,
+              "lowestPreviousPrice": null,
+              "previousSalesPrice": null
+            },
+            "reference": {
+              "regular": {
+                "perItem": {
+                  "current": {
+                    "inclTax": 39.99,
+                    "exclTax": 33.61,
+                    "tax": 6.38
+                  },
+                  "previous": null,
+                  "lowestPrevious": null
+                },
+                "perUnit": null,
+                "changeType": null,
+                "constraints": null
+              },
+              "family": null,
+              "preferences": {
+                "unitPrice": false
+              }
+            },
+            "subtotal": {
+              "current": {
+                "inclTax": 39.99,
+                "exclTax": 33.61,
+                "tax": 6.38
+              },
+              "upsell": null,
+              "base": null,
+              "savings": null,
+              "discounts": null
+            }
+          },
+          "source_name": "NIP\u00c5SEN",
+          "quantitySetsOf": null,
+          "minOrderQuantity": null
+        },
+        {
+          "itemNo": "50599478",
+          "quantity": 1,
+          "price": {
+            "unitPrice": {
+              "current": {
+                "inclTax": 279,
+                "exclTax": 234.45,
+                "tax": 44.55,
+                "validFromDate": "2026-08-31",
+                "validToDate": "2027-08-31"
+              },
+              "base": {
+                "inclTax": 349,
+                "exclTax": 293.28,
+                "tax": 55.72
+              },
+              "upsell": null,
+              "isFamilyItem": false,
+              "priceType": "NEW_LOWER_PRICE",
+              "lowestPreviousPrice": null,
+              "previousSalesPrice": {
+                "inclTax": 349,
+                "exclTax": 293.28,
+                "tax": 55.72
+              }
+            },
+            "reference": {
+              "regular": {
+                "perItem": {
+                  "current": {
+                    "inclTax": 279,
+                    "exclTax": 234.45,
+                    "tax": 44.55
+                  },
+                  "previous": {
+                    "inclTax": 349,
+                    "exclTax": 293.28,
+                    "tax": 55.72
+                  },
+                  "lowestPrevious": null
+                },
+                "perUnit": null,
+                "changeType": "NEW_LOWER_PRICE",
+                "constraints": {
+                  "validFromDate": "2026-09-01",
+                  "validToDate": "2027-08-31"
+                }
+              },
+              "family": null,
+              "preferences": {
+                "unitPrice": false
+              }
+            },
+            "subtotal": {
+              "current": {
+                "inclTax": 279,
+                "exclTax": 234.45,
+                "tax": 44.55
+              },
+              "upsell": null,
+              "base": {
+                "inclTax": 349,
+                "exclTax": 293.28,
+                "tax": 55.72
+              },
+              "savings": null,
+              "discounts": null
+            }
+          },
+          "source_name": "HAVSTA",
+          "quantitySetsOf": null,
+          "minOrderQuantity": null
+        },
+        {
+          "itemNo": "60477382",
+          "quantity": 1,
+          "price": {
+            "unitPrice": {
+              "current": {
+                "inclTax": 44.99,
+                "exclTax": 37.81,
+                "tax": 7.18,
+                "validFromDate": "2026-09-30",
+                "validToDate": "2027-08-31"
+              },
+              "base": {
+                "inclTax": 54.99,
+                "exclTax": 46.21,
+                "tax": 8.78
+              },
+              "upsell": null,
+              "isFamilyItem": false,
+              "priceType": "NEW_LOWER_PRICE",
+              "lowestPreviousPrice": null,
+              "previousSalesPrice": {
+                "inclTax": 54.99,
+                "exclTax": 46.21,
+                "tax": 8.78
+              }
+            },
+            "reference": {
+              "regular": {
+                "perItem": {
+                  "current": {
+                    "inclTax": 44.99,
+                    "exclTax": 37.81,
+                    "tax": 7.18
+                  },
+                  "previous": {
+                    "inclTax": 54.99,
+                    "exclTax": 46.21,
+                    "tax": 8.78
+                  },
+                  "lowestPrevious": null
+                },
+                "perUnit": null,
+                "changeType": "NEW_LOWER_PRICE",
+                "constraints": {
+                  "validFromDate": "2026-10-01",
+                  "validToDate": "2027-08-31"
+                }
+              },
+              "family": null,
+              "preferences": {
+                "unitPrice": false
+              }
+            },
+            "subtotal": {
+              "current": {
+                "inclTax": 44.99,
+                "exclTax": 37.81,
+                "tax": 7.18
+              },
+              "upsell": null,
+              "base": {
+                "inclTax": 54.99,
+                "exclTax": 46.21,
+                "tax": 8.78
+              },
+              "savings": null,
+              "discounts": null
+            }
+          },
+          "source_name": "BILLY",
+          "quantitySetsOf": null,
+          "minOrderQuantity": null
+        },
+        {
+          "itemNo": "60611639",
+          "quantity": 1,
+          "price": {
+            "unitPrice": {
+              "current": {
+                "inclTax": 149,
+                "exclTax": 125.21,
+                "tax": 23.79,
+                "validFromDate": null,
+                "validToDate": null
+              },
+              "base": null,
+              "upsell": null,
+              "isFamilyItem": false,
+              "priceType": null,
+              "lowestPreviousPrice": null,
+              "previousSalesPrice": null
+            },
+            "reference": {
+              "regular": {
+                "perItem": {
+                  "current": {
+                    "inclTax": 149,
+                    "exclTax": 125.21,
+                    "tax": 23.79
+                  },
+                  "previous": null,
+                  "lowestPrevious": null
+                },
+                "perUnit": null,
+                "changeType": null,
+                "constraints": null
+              },
+              "family": null,
+              "preferences": {
+                "unitPrice": false
+              }
+            },
+            "subtotal": {
+              "current": {
+                "inclTax": 149,
+                "exclTax": 125.21,
+                "tax": 23.79
+              },
+              "upsell": null,
+              "base": null,
+              "savings": null,
+              "discounts": null
+            }
+          },
+          "source_name": "F\u00c5GELFJ\u00c4LLET",
+          "quantitySetsOf": null,
+          "minOrderQuantity": null
+        },
+        {
+          "itemNo": "70477334",
+          "quantity": 1,
+          "price": {
+            "unitPrice": {
+              "current": {
+                "inclTax": 44.99,
+                "exclTax": 37.81,
+                "tax": 7.18,
+                "validFromDate": "2026-09-30",
+                "validToDate": "2027-08-31"
+              },
+              "base": {
+                "inclTax": 54.99,
+                "exclTax": 46.21,
+                "tax": 8.78
+              },
+              "upsell": null,
+              "isFamilyItem": false,
+              "priceType": "NEW_LOWER_PRICE",
+              "lowestPreviousPrice": null,
+              "previousSalesPrice": {
+                "inclTax": 54.99,
+                "exclTax": 46.21,
+                "tax": 8.78
+              }
+            },
+            "reference": {
+              "regular": {
+                "perItem": {
+                  "current": {
+                    "inclTax": 44.99,
+                    "exclTax": 37.81,
+                    "tax": 7.18
+                  },
+                  "previous": {
+                    "inclTax": 54.99,
+                    "exclTax": 46.21,
+                    "tax": 8.78
+                  },
+                  "lowestPrevious": null
+                },
+                "perUnit": null,
+                "changeType": "NEW_LOWER_PRICE",
+                "constraints": {
+                  "validFromDate": "2026-10-01",
+                  "validToDate": "2027-08-31"
+                }
+              },
+              "family": null,
+              "preferences": {
+                "unitPrice": false
+              }
+            },
+            "subtotal": {
+              "current": {
+                "inclTax": 44.99,
+                "exclTax": 37.81,
+                "tax": 7.18
+              },
+              "upsell": null,
+              "base": {
+                "inclTax": 54.99,
+                "exclTax": 46.21,
+                "tax": 8.78
+              },
+              "savings": null,
+              "discounts": null
+            }
+          },
+          "source_name": "BILLY",
+          "quantitySetsOf": null,
+          "minOrderQuantity": null
+        },
+        {
+          "itemNo": "70583966",
+          "quantity": 1,
+          "price": {
+            "unitPrice": {
+              "current": {
+                "inclTax": 2.99,
+                "exclTax": 2.51,
+                "tax": 0.48,
+                "validFromDate": null,
+                "validToDate": null
+              },
+              "base": null,
+              "upsell": null,
+              "isFamilyItem": false,
+              "priceType": null,
+              "lowestPreviousPrice": null,
+              "previousSalesPrice": null
+            },
+            "reference": {
+              "regular": {
+                "perItem": {
+                  "current": {
+                    "inclTax": 2.99,
+                    "exclTax": 2.51,
+                    "tax": 0.48
+                  },
+                  "previous": null,
+                  "lowestPrevious": null
+                },
+                "perUnit": null,
+                "changeType": null,
+                "constraints": null
+              },
+              "family": null,
+              "preferences": {
+                "unitPrice": false
+              }
+            },
+            "subtotal": {
+              "current": {
+                "inclTax": 2.99,
+                "exclTax": 2.51,
+                "tax": 0.48
+              },
+              "upsell": null,
+              "base": null,
+              "savings": null,
+              "discounts": null
+            }
+          },
+          "source_name": "SOLHETTA",
+          "quantitySetsOf": null,
+          "minOrderQuantity": null
+        },
+        {
+          "itemNo": "70609914",
+          "quantity": 1,
+          "price": {
+            "unitPrice": {
+              "current": {
+                "inclTax": 99,
+                "exclTax": 83.19,
+                "tax": 15.81,
+                "validFromDate": null,
+                "validToDate": null
+              },
+              "base": null,
+              "upsell": null,
+              "isFamilyItem": false,
+              "priceType": null,
+              "lowestPreviousPrice": null,
+              "previousSalesPrice": null
+            },
+            "reference": {
+              "regular": {
+                "perItem": {
+                  "current": {
+                    "inclTax": 99,
+                    "exclTax": 83.19,
+                    "tax": 15.81
+                  },
+                  "previous": null,
+                  "lowestPrevious": null
+                },
+                "perUnit": null,
+                "changeType": null,
+                "constraints": null
+              },
+              "family": null,
+              "preferences": {
+                "unitPrice": false
+              }
+            },
+            "subtotal": {
+              "current": {
+                "inclTax": 99,
+                "exclTax": 83.19,
+                "tax": 15.81
+              },
+              "upsell": null,
+              "base": null,
+              "savings": null,
+              "discounts": null
+            }
+          },
+          "source_name": "KILBERGET",
+          "quantitySetsOf": null,
+          "minOrderQuantity": null
+        },
+        {
+          "itemNo": "80263832",
+          "quantity": 1,
+          "price": {
+            "unitPrice": {
+              "current": {
+                "inclTax": 29.99,
+                "exclTax": 25.2,
+                "tax": 4.79,
+                "validFromDate": null,
+                "validToDate": null
+              },
+              "base": null,
+              "upsell": null,
+              "isFamilyItem": false,
+              "priceType": null,
+              "lowestPreviousPrice": null,
+              "previousSalesPrice": null
+            },
+            "reference": {
+              "regular": {
+                "perItem": {
+                  "current": {
+                    "inclTax": 29.99,
+                    "exclTax": 25.2,
+                    "tax": 4.79
+                  },
+                  "previous": null,
+                  "lowestPrevious": null
+                },
+                "perUnit": null,
+                "changeType": null,
+                "constraints": null
+              },
+              "family": null,
+              "preferences": {
+                "unitPrice": false
+              }
+            },
+            "subtotal": {
+              "current": {
+                "inclTax": 29.99,
+                "exclTax": 25.2,
+                "tax": 4.79
+              },
+              "upsell": null,
+              "base": null,
+              "savings": null,
+              "discounts": null
+            }
+          },
+          "source_name": "BILLY",
+          "quantitySetsOf": null,
+          "minOrderQuantity": null
+        },
+        {
+          "itemNo": "80508641",
+          "quantity": 1,
+          "price": {
+            "unitPrice": {
+              "current": {
+                "inclTax": 44.99,
+                "exclTax": 37.81,
+                "tax": 7.18,
+                "validFromDate": "2026-09-30",
+                "validToDate": "2027-08-31"
+              },
+              "base": {
+                "inclTax": 54.99,
+                "exclTax": 46.21,
+                "tax": 8.78
+              },
+              "upsell": null,
+              "isFamilyItem": false,
+              "priceType": "NEW_LOWER_PRICE",
+              "lowestPreviousPrice": null,
+              "previousSalesPrice": {
+                "inclTax": 54.99,
+                "exclTax": 46.21,
+                "tax": 8.78
+              }
+            },
+            "reference": {
+              "regular": {
+                "perItem": {
+                  "current": {
+                    "inclTax": 44.99,
+                    "exclTax": 37.81,
+                    "tax": 7.18
+                  },
+                  "previous": {
+                    "inclTax": 54.99,
+                    "exclTax": 46.21,
+                    "tax": 8.78
+                  },
+                  "lowestPrevious": null
+                },
+                "perUnit": null,
+                "changeType": "NEW_LOWER_PRICE",
+                "constraints": {
+                  "validFromDate": "2026-10-01",
+                  "validToDate": "2027-08-31"
+                }
+              },
+              "family": null,
+              "preferences": {
+                "unitPrice": false
+              }
+            },
+            "subtotal": {
+              "current": {
+                "inclTax": 44.99,
+                "exclTax": 37.81,
+                "tax": 7.18
+              },
+              "upsell": null,
+              "base": {
+                "inclTax": 54.99,
+                "exclTax": 46.21,
+                "tax": 8.78
+              },
+              "savings": null,
+              "discounts": null
+            }
+          },
+          "source_name": "BILLY",
+          "quantitySetsOf": null,
+          "minOrderQuantity": null
+        },
+        {
+          "itemNo": "80624645",
+          "quantity": 1,
+          "price": {
+            "unitPrice": {
+              "current": {
+                "inclTax": 14.99,
+                "exclTax": 12.6,
+                "tax": 2.39,
+                "validFromDate": null,
+                "validToDate": null
+              },
+              "base": null,
+              "upsell": null,
+              "isFamilyItem": false,
+              "priceType": null,
+              "lowestPreviousPrice": null,
+              "previousSalesPrice": null
+            },
+            "reference": {
+              "regular": {
+                "perItem": {
+                  "current": {
+                    "inclTax": 14.99,
+                    "exclTax": 12.6,
+                    "tax": 2.39
+                  },
+                  "previous": null,
+                  "lowestPrevious": null
+                },
+                "perUnit": null,
+                "changeType": null,
+                "constraints": null
+              },
+              "family": null,
+              "preferences": {
+                "unitPrice": false
+              }
+            },
+            "subtotal": {
+              "current": {
+                "inclTax": 14.99,
+                "exclTax": 12.6,
+                "tax": 2.39
+              },
+              "upsell": null,
+              "base": null,
+              "savings": null,
+              "discounts": null
+            }
+          },
+          "source_name": "VASSK\u00c4R",
+          "quantitySetsOf": null,
+          "minOrderQuantity": null
+        }
+      ],
+      "missing": [],
+      "duplicates": []
+    },
+    {
+      "source_url": "https://prod.cart.caas.selling.ingka.com/api/v1/de/items",
+      "method": "POST",
+      "status": 201,
+      "observed_at": "2026-12-17T00:00:33.721Z",
+      "response_sha256": "sha256:998026dd1228b8363ff2cb505716c5bcdb43710c85587894cedcc29e14952742",
+      "bytes": 1915886,
+      "requested": [
+        {
+          "itemNo": "80627149",
+          "quantity": 1
+        },
+        {
+          "itemNo": "80653322",
+          "quantity": 1
+        },
+        {
+          "itemNo": "90256893",
+          "quantity": 1
+        },
+        {
+          "itemNo": "90309245",
+          "quantity": 1
+        },
+        {
+          "itemNo": "90477385",
+          "quantity": 1
+        },
+        {
+          "itemNo": "90585894",
+          "quantity": 1
+        },
+        {
+          "itemNo": "90653326",
+          "quantity": 1
+        }
+      ],
+      "retry_after": null,
+      "scope": "Native anonymous website price metadata; no checkout, booking, purchase, tokens, headers or cart identifiers retained.",
+      "complete": true,
+      "currency": "EUR",
+      "items": [
+        {
+          "itemNo": "80627149",
+          "quantity": 1,
+          "price": {
+            "unitPrice": {
+              "current": {
+                "inclTax": 129,
+                "exclTax": 108.4,
+                "tax": 20.6,
+                "validFromDate": null,
+                "validToDate": null
+              },
+              "base": null,
+              "upsell": null,
+              "isFamilyItem": false,
+              "priceType": null,
+              "lowestPreviousPrice": null,
+              "previousSalesPrice": null
+            },
+            "reference": {
+              "regular": {
+                "perItem": {
+                  "current": {
+                    "inclTax": 129,
+                    "exclTax": 108.4,
+                    "tax": 20.6
+                  },
+                  "previous": null,
+                  "lowestPrevious": null
+                },
+                "perUnit": null,
+                "changeType": null,
+                "constraints": null
+              },
+              "family": null,
+              "preferences": {
+                "unitPrice": false
+              }
+            },
+            "subtotal": {
+              "current": {
+                "inclTax": 129,
+                "exclTax": 108.4,
+                "tax": 20.6
+              },
+              "upsell": null,
+              "base": null,
+              "savings": null,
+              "discounts": null
+            }
+          },
+          "source_name": "ANKARUDDEN",
+          "quantitySetsOf": null,
+          "minOrderQuantity": null
+        },
+        {
+          "itemNo": "80653322",
+          "quantity": 1,
+          "price": {
+            "unitPrice": {
+              "current": {
+                "inclTax": 44.99,
+                "exclTax": 37.81,
+                "tax": 7.18,
+                "validFromDate": "2026-08-31",
+                "validToDate": "2027-08-31"
+              },
+              "base": {
+                "inclTax": 54.99,
+                "exclTax": 46.21,
+                "tax": 8.78
+              },
+              "upsell": null,
+              "isFamilyItem": false,
+              "priceType": "NEW_LOWER_PRICE",
+              "lowestPreviousPrice": null,
+              "previousSalesPrice": {
+                "inclTax": 54.99,
+                "exclTax": 46.21,
+                "tax": 8.78
+              }
+            },
+            "reference": {
+              "regular": {
+                "perItem": {
+                  "current": {
+                    "inclTax": 44.99,
+                    "exclTax": 37.81,
+                    "tax": 7.18
+                  },
+                  "previous": {
+                    "inclTax": 54.99,
+                    "exclTax": 46.21,
+                    "tax": 8.78
+                  },
+                  "lowestPrevious": null
+                },
+                "perUnit": null,
+                "changeType": "NEW_LOWER_PRICE",
+                "constraints": {
+                  "validFromDate": "2026-09-01",
+                  "validToDate": "2027-08-31"
+                }
+              },
+              "family": null,
+              "preferences": {
+                "unitPrice": false
+              }
+            },
+            "subtotal": {
+              "current": {
+                "inclTax": 44.99,
+                "exclTax": 37.81,
+                "tax": 7.18
+              },
+              "upsell": null,
+              "base": {
+                "inclTax": 54.99,
+                "exclTax": 46.21,
+                "tax": 8.78
+              },
+              "savings": null,
+              "discounts": null
+            }
+          },
+          "source_name": "KALLAX",
+          "quantitySetsOf": null,
+          "minOrderQuantity": null
+        },
+        {
+          "itemNo": "90256893",
+          "quantity": 1,
+          "price": {
+            "unitPrice": {
+              "current": {
+                "inclTax": 5,
+                "exclTax": 4.2,
+                "tax": 0.8,
+                "validFromDate": null,
+                "validToDate": null
+              },
+              "base": null,
+              "upsell": null,
+              "isFamilyItem": false,
+              "priceType": null,
+              "lowestPreviousPrice": null,
+              "previousSalesPrice": null
+            },
+            "reference": {
+              "regular": {
+                "perItem": {
+                  "current": {
+                    "inclTax": 5,
+                    "exclTax": 4.2,
+                    "tax": 0.8
+                  },
+                  "previous": null,
+                  "lowestPrevious": null
+                },
+                "perUnit": null,
+                "changeType": null,
+                "constraints": null
+              },
+              "family": null,
+              "preferences": {
+                "unitPrice": false
+              }
+            },
+            "subtotal": {
+              "current": {
+                "inclTax": 5,
+                "exclTax": 4.2,
+                "tax": 0.8
+              },
+              "upsell": null,
+              "base": null,
+              "savings": null,
+              "discounts": null
+            }
+          },
+          "source_name": "KOMPLEMENT",
+          "quantitySetsOf": null,
+          "minOrderQuantity": null
+        },
+        {
+          "itemNo": "90309245",
+          "quantity": 1,
+          "price": {
+            "unitPrice": {
+              "current": {
+                "inclTax": 99,
+                "exclTax": 83.19,
+                "tax": 15.81,
+                "validFromDate": null,
+                "validToDate": null
+              },
+              "base": null,
+              "upsell": null,
+              "isFamilyItem": false,
+              "priceType": null,
+              "lowestPreviousPrice": null,
+              "previousSalesPrice": null
+            },
+            "reference": {
+              "regular": {
+                "perItem": {
+                  "current": {
+                    "inclTax": 99,
+                    "exclTax": 83.19,
+                    "tax": 15.81
+                  },
+                  "previous": null,
+                  "lowestPrevious": null
+                },
+                "perUnit": null,
+                "changeType": null,
+                "constraints": null
+              },
+              "family": null,
+              "preferences": {
+                "unitPrice": false
+              }
+            },
+            "subtotal": {
+              "current": {
+                "inclTax": 99,
+                "exclTax": 83.19,
+                "tax": 15.81
+              },
+              "upsell": null,
+              "base": null,
+              "savings": null,
+              "discounts": null
+            }
+          },
+          "source_name": "KULLEN",
+          "quantitySetsOf": null,
+          "minOrderQuantity": null
+        },
+        {
+          "itemNo": "90477385",
+          "quantity": 1,
+          "price": {
+            "unitPrice": {
+              "current": {
+                "inclTax": 44.99,
+                "exclTax": 37.81,
+                "tax": 7.18,
+                "validFromDate": "2026-09-30",
+                "validToDate": "2027-08-31"
+              },
+              "base": {
+                "inclTax": 54.99,
+                "exclTax": 46.21,
+                "tax": 8.78
+              },
+              "upsell": null,
+              "isFamilyItem": false,
+              "priceType": "NEW_LOWER_PRICE",
+              "lowestPreviousPrice": null,
+              "previousSalesPrice": {
+                "inclTax": 54.99,
+                "exclTax": 46.21,
+                "tax": 8.78
+              }
+            },
+            "reference": {
+              "regular": {
+                "perItem": {
+                  "current": {
+                    "inclTax": 44.99,
+                    "exclTax": 37.81,
+                    "tax": 7.18
+                  },
+                  "previous": {
+                    "inclTax": 54.99,
+                    "exclTax": 46.21,
+                    "tax": 8.78
+                  },
+                  "lowestPrevious": null
+                },
+                "perUnit": null,
+                "changeType": "NEW_LOWER_PRICE",
+                "constraints": {
+                  "validFromDate": "2026-10-01",
+                  "validToDate": "2027-08-31"
+                }
+              },
+              "family": null,
+              "preferences": {
+                "unitPrice": false
+              }
+            },
+            "subtotal": {
+              "current": {
+                "inclTax": 44.99,
+                "exclTax": 37.81,
+                "tax": 7.18
+              },
+              "upsell": null,
+              "base": {
+                "inclTax": 54.99,
+                "exclTax": 46.21,
+                "tax": 8.78
+              },
+              "savings": null,
+              "discounts": null
+            }
+          },
+          "source_name": "BILLY",
+          "quantitySetsOf": null,
+          "minOrderQuantity": null
+        },
+        {
+          "itemNo": "90585894",
+          "quantity": 1,
+          "price": {
+            "unitPrice": {
+              "current": {
+                "inclTax": 29.99,
+                "exclTax": 25.2,
+                "tax": 4.79,
+                "validFromDate": null,
+                "validToDate": null
+              },
+              "base": null,
+              "upsell": null,
+              "isFamilyItem": false,
+              "priceType": null,
+              "lowestPreviousPrice": null,
+              "previousSalesPrice": null
+            },
+            "reference": {
+              "regular": {
+                "perItem": {
+                  "current": {
+                    "inclTax": 29.99,
+                    "exclTax": 25.2,
+                    "tax": 4.79
+                  },
+                  "previous": null,
+                  "lowestPrevious": null
+                },
+                "perUnit": null,
+                "changeType": null,
+                "constraints": null
+              },
+              "family": null,
+              "preferences": {
+                "unitPrice": false
+              }
+            },
+            "subtotal": {
+              "current": {
+                "inclTax": 29.99,
+                "exclTax": 25.2,
+                "tax": 4.79
+              },
+              "upsell": null,
+              "base": null,
+              "savings": null,
+              "discounts": null
+            }
+          },
+          "source_name": "\u00c4LGAN\u00c4S",
+          "quantitySetsOf": null,
+          "minOrderQuantity": null
+        },
+        {
+          "itemNo": "90653326",
+          "quantity": 1,
+          "price": {
+            "unitPrice": {
+              "current": {
+                "inclTax": 59.99,
+                "exclTax": 50.41,
+                "tax": 9.58,
+                "validFromDate": "2026-08-31",
+                "validToDate": "2027-08-31"
+              },
+              "base": {
+                "inclTax": 74.99,
+                "exclTax": 63.02,
+                "tax": 11.97
+              },
+              "upsell": null,
+              "isFamilyItem": false,
+              "priceType": "NEW_LOWER_PRICE",
+              "lowestPreviousPrice": null,
+              "previousSalesPrice": {
+                "inclTax": 74.99,
+                "exclTax": 63.02,
+                "tax": 11.97
+              }
+            },
+            "reference": {
+              "regular": {
+                "perItem": {
+                  "current": {
+                    "inclTax": 59.99,
+                    "exclTax": 50.41,
+                    "tax": 9.58
+                  },
+                  "previous": {
+                    "inclTax": 74.99,
+                    "exclTax": 63.02,
+                    "tax": 11.97
+                  },
+                  "lowestPrevious": null
+                },
+                "perUnit": null,
+                "changeType": "NEW_LOWER_PRICE",
+                "constraints": {
+                  "validFromDate": "2026-09-01",
+                  "validToDate": "2027-08-31"
+                }
+              },
+              "family": null,
+              "preferences": {
+                "unitPrice": false
+              }
+            },
+            "subtotal": {
+              "current": {
+                "inclTax": 59.99,
+                "exclTax": 50.41,
+                "tax": 9.58
+              },
+              "upsell": null,
+              "base": {
+                "inclTax": 74.99,
+                "exclTax": 63.02,
+                "tax": 11.97
+              },
+              "savings": null,
+              "discounts": null
+            }
+          },
+          "source_name": "KALLAX",
+          "quantitySetsOf": null,
+          "minOrderQuantity": null
+        }
+      ],
+      "missing": [],
+      "duplicates": []
+    }
+  ]
+}

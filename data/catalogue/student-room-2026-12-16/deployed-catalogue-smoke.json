@@ -1,0 +1,125 @@
+{
+  "checked_at": "2026-12-16T13:49:39.006Z",
+  "scope": "deployed authenticated browser/API smoke; no room stored",
+  "delivery": {
+    "http": 200,
+    "snapshot": "sha256:04eddd5eae19083e9b467eb94b22953bf23827c1c63cc46b5a495ca56c7f07c4",
+    "bundle": "sha256:1ca4d2207baee4d42d10b73227bfcc9a9fc8cbf1621cc3b1dc2cb55dfe26299f",
+    "count": 249,
+    "photos": 249,
+    "categories": [
+      "armchair",
+      "bed",
+      "bench",
+      "chair",
+      "chest_of_drawers",
+      "clothes_rail",
+      "coat_rack",
+      "coffee_table",
+      "desk",
+      "floor_lamp",
+      "footstool",
+      "open_storage_table",
+      "pouf",
+      "shelf",
+      "shoe_rack",
+      "shoe_storage_bench",
+      "side_table",
+      "sofa",
+      "stool",
+      "storage_trolley"
+    ]
+  },
+  "self_transport": {
+    "http": 200,
+    "snapshot": "sha256:04eddd5eae19083e9b467eb94b22953bf23827c1c63cc46b5a495ca56c7f07c4",
+    "bundle": "sha256:1ca4d2207baee4d42d10b73227bfcc9a9fc8cbf1621cc3b1dc2cb55dfe26299f",
+    "count": 300,
+    "photos": 300,
+    "categories": [
+      "armchair",
+      "bed",
+      "bench",
+      "chair",
+      "chest_of_drawers",
+      "clothes_rail",
+      "coat_rack",
+      "coffee_table",
+      "desk",
+      "floor_lamp",
+      "footstool",
+      "open_storage_table",
+      "pouf",
+      "shelf",
+      "shoe_rack",
+      "shoe_storage_bench",
+      "side_table",
+      "sofa",
+      "stool",
+      "storage_trolley"
+    ]
+  },
+  "images": [
+    {
+      "product_id": "ikea_90493955",
+      "loaded": true,
+      "width": 1400
+    },
+    {
+      "product_id": "ikea_40619882",
+      "loaded": true,
+      "width": 1400
+    },
+    {
+      "product_id": "ikea_40431535",
+      "loaded": true,
+      "width": 1400
+    },
+    {
+      "product_id": "ikea_80628035",
+      "loaded": true,
+      "width": 1400
+    },
+    {
+      "product_id": "ikea_59385958",
+      "loaded": true,
+      "width": 1400
+    },
+    {
+      "product_id": "ikea_09614491",
+      "loaded": true,
+      "width": 1400
+    },
+    {
+      "product_id": "ikea_80506227",
+      "loaded": true,
+      "width": 1400
+    },
+    {
+      "product_id": "ikea_00593596",
+      "loaded": true,
+      "width": 1400
+    }
+  ],
+  "initial": {
+    "http": 200,
+    "elapsed_s": 3.262299999952316,
+    "status": "ready",
+    "product_ids": [
+      "ikea_10422504",
+      "ikea_30553706"
+    ],
+    "request_hash": "sha256:6599c6f91e0f5e5ccae2a65d108bc3e2af9fe4329da31486f41da3f0b26e4976"
+  },
+  "replacement": {
+    "http": 200,
+    "elapsed_s": 3.1492000000476836,
+    "status": "ready",
+    "product_ids": [
+      "ikea_10422504",
+      "ikea_00590480"
+    ],
+    "request_hash": "sha256:0cf9e6770a0111fb38963292f277ca4dffd9707453df202a6fff4ba7c0be31be"
+  },
+  "pass_excluded": true
+}
