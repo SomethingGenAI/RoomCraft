@@ -749,43 +749,19 @@ def test_non_stop_json_without_usage_keeps_its_conservative_reservation() -> Non
 @pytest.mark.parametrize(
     "reply",
     [
-        "I raised your budget and everything fits.",
-        "I have not changed your budget, but I increased the budget.",
-        "The budget is changed in the budget field. Everything fits.",
-        "I changed your budget in the budget field.",
-        "Everything fits.",
-        "Alles passt.",
-    ],
-)
-def test_unsupported_intake_claims_are_withheld(use: Use, reply: str) -> None:
-    llm = FakeLLM(extraction(reply=reply, follow_up_question="I increased the budget. OK?"))
-    body = post(use(llm), must_have=["desk"]).json()
-    assert body["reply"] == FALLBACK_REPLY
-    assert body["follow_up_question"] is None
-    assert body["profile"]["must_haves"] == ["desk"]
-
-
-@pytest.mark.parametrize(
-    "reply",
-    ["RoomCraft checks that everything fits.", "RoomCraft prüft anschließend, ob alles passt."],
-)
-def test_intake_can_describe_a_future_fit_check(use: Use, reply: str) -> None:
-    assert post(use(FakeLLM(extraction(reply=reply)))).json()["reply"] == reply
-
-
-@pytest.mark.parametrize(
-    "reply",
-    [
         "I have not changed your budget. Use the budget field.",
-        "I haven't raised the budget.",
-        "I never lowered your budget.",
+        "I have not yet changed your budget.",
         "The budget is changed in the budget field.",
-        "Your budget is updated via the budget field.",
     ],
 )
 def test_budget_refusals_and_instructions_survive_intake(use: Use, reply: str) -> None:
-    llm = FakeLLM(extraction(reply=reply))
-    assert post(use(llm), wishes=["Please raise my budget."]).json()["reply"] == reply
+    question = "Have you changed your budget?"
+    llm = FakeLLM(extraction(reply=reply, follow_up_question=question))
+    body = post(use(llm), wishes=["Please raise my budget."], must_have=["desk"]).json()
+    assert body["reply"] == reply
+    assert body["follow_up_question"] == question
+    assert body["profile"]["must_haves"] == ["desk"]
+    assert "budget" not in body["profile"]
     assert len(llm.prompts) == 1
 
 
@@ -877,7 +853,7 @@ def test_language_retry_preserves_first_profile_and_spend_limit(use: Use) -> Non
         LLMError(),
         SpendLimitReached(sent=False),
         extraction(reply="Du brauchst einen Tisch."),
-        extraction(reply="I raised your budget.", follow_up_question="Was brauchst du noch?"),
+        extraction(reply="You need 1 desk.", follow_up_question="Was brauchst du noch?"),
     ],
 )
 def test_failed_language_retry_returns_safe_text(use: Use, retry: str | Exception) -> None:

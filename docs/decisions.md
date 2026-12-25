@@ -1,5 +1,12 @@
 # Decisions
 
+## 25 December 2026 — Intake wording ([ROO-158](https://linear.app/roomcraft/issue/ROO-158))
+
+Remove the budget and fit phrase filter introduced on 24 December. It discarded
+valid refusals and questions such as “Have you changed your budget?” Keep the
+digit and language checks. The development evaluation still flags unsupported
+claims. Intake text cannot change the budget or verify a plan.
+
 ## 24 December 2026 — Bedrock configuration and intake review ([ROO-158](https://linear.app/roomcraft/issue/ROO-158))
 
 Use `BEDROCK_REGION` (default `eu-central-1`) for model discovery, inference
