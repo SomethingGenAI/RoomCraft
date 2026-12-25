@@ -435,7 +435,7 @@ def test_legacy_fields_keep_input_hashes_but_use_the_new_checker(
     assert report.complete and report.passed
     assert not report.input_issues and not report.violations
     assert report.total_cents == 11000
-    assert report.checker_version == "independent-0.8.0"
+    assert report.checker_version == "independent-0.8.1"
     assert report.input_hash == (
         "sha256:1d5f3d649a5e37cba06c3bf1b9a727005963607c76c76376fede08d637c92e43"
     )

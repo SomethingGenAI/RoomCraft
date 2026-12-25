@@ -281,11 +281,13 @@ def test_committed_example_preserves_source_facts_but_requires_a_fresh_check() -
     }
     assert all(snapshot == current[product_id] for product_id, snapshot in context.products.items())
     assert result.status == "verified" and result.plan.total_cents() == 30494
-    # Preserve the recorded evidence. The wall-policy change advanced the checker
-    # version, so its historical acceptance cannot authorise displaying a plan now.
+    # Preserve the recorded evidence. Later checker changes advanced the version,
+    # so its historical acceptance cannot authorise displaying a plan now.
     assert result.report.checker_version == "independent-0.7.0"
     assert result.report.complete and result.report.passed
     assert not report_is_current(result.report, room, result.plan, context)
     fresh = verify_plan(room, result.plan, context)
+    assert result.report.input_hash == fresh.input_hash
+    assert result.report.context_hash == fresh.context_hash
     assert fresh.complete and fresh.passed
     assert report_is_current(fresh, room, result.plan, context)

@@ -157,6 +157,11 @@
           "exclusiveMinimum": 0,
           "type": "integer"
         },
+        "require_walkway": {
+          "default": true,
+          "description": "Require a route from the entrance to each required furniture side.",
+          "type": "boolean"
+        },
         "standing_headroom_cm": {
           "anyOf": [
             {

@@ -1,5 +1,10 @@
 # RoomCraft — shared agent instructions
 
+For the minimal #79/#86 integration approved by Nam on 25 December 2026, the app's
+server policy disables strict walkway connectivity. Other verification gates remain
+mandatory. Keep the reachability checker available for enabled policies, and state
+the access limitation when describing app verification or KPI evidence. See decisions.
+
 RoomCraft is a web app that turns one measured room, the user's taste and a budget into a
 furnishing plan of real products that is verified to fit. Target users: students, trainees and
 early employees furnishing one room in Munich. Out of scope this semester: 3D/AR, multiple rooms
