@@ -1,5 +1,21 @@
 # Decisions
 
+## 25 December 2026 — Minimal door/window and Furnish integration
+
+Nam approved merging PRs #79 and #86 with strict walkway enforcement disabled and the
+optional AI layout review disabled by default. Keep #79's `require_walkway` switch and
+existing checker available: omitted policies still require reachability. The app explicitly
+sets it to false; fit, operating clearance, protected placements and budget remain mandatory.
+This policy does not guarantee an entrance-to-furniture route. It is an explicit deviation
+from proposal section 5, not implementation of Luis's requested replacement access check.
+Evaluation must state its policy; earlier walkway-enabled results do not establish this
+relaxed app's access performance. No new standing-zone or route algorithm is included.
+
+Preserve current main's placement scoring, provider interfaces and UI. Resolve integration
+defects before merging #86; keep its extra verified-layout review opt-in. Proposed boundary
+owners are Thanh/Nam (solver/backend) and Dennis/Zishan (UI); fresh reviewer approval is
+separate from Nam's authorization to integrate and merge.
+
 ## 25 December 2026 — Claude in the example configuration ([ROO-158](https://linear.app/roomcraft/issue/ROO-158))
 
 Following the [team decision](https://github.com/SomethingGenAI/RoomCraft/pull/102#issuecomment-8067151725),
