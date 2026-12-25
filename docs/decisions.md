@@ -1,5 +1,21 @@
 # Decisions
 
+## 25 December 2026 — Minimal door/window and Furnish integration
+
+Nam approved merging PRs #79 and #86 with strict walkway enforcement disabled and the
+optional AI layout review disabled by default. Keep #79's `require_walkway` switch and
+existing checker available: omitted policies still require reachability. The app explicitly
+sets it to false; fit, operating clearance, protected placements and budget remain mandatory.
+This policy does not guarantee an entrance-to-furniture route. It is an explicit deviation
+from proposal section 5, not implementation of Luis's requested replacement access check.
+Evaluation must state its policy; earlier walkway-enabled results do not establish this
+relaxed app's access performance. No new standing-zone or route algorithm is included.
+
+Preserve current main's placement scoring, provider interfaces and UI. Resolve integration
+defects before merging #86; keep its extra verified-layout review opt-in. Proposed boundary
+owners are Thanh/Nam (solver/backend) and Dennis/Zishan (UI); fresh reviewer approval is
+separate from Nam's authorization to integrate and merge.
+
 ## 25 December 2026 — Claude in the example configuration ([ROO-158](https://linear.app/roomcraft/issue/ROO-158))
 
 Following the [team decision](https://github.com/SomethingGenAI/RoomCraft/pull/102#issuecomment-8067151725),
@@ -1656,6 +1672,26 @@ could run: `API_USD_TO_EUR=0.9236` (ECB, 3 Dec), `LLM_ATTEMPT_RESERVE_EUR=0.04` 
 3 December boundary review) and Gemini Flash EUR prices 0.6927/3.4635 per million tokens
 (valid until 31 December). Review the rate and prices in January.
 
+### Door and window checks, and optional walking connectivity (11 December 2026)
+
+The app's planning policy has `require_walkway: false`. In that mode the independent
+checker and solver skip entrance-to-furniture reachability and its grid limits. They
+still enforce room boundaries, protected placements, collision and operating
+clearances, relevant standing headroom, and budget. Policies that omit the new flag
+retain their original connectivity requirements and context hashes.
+
+An inward door reserves a 90° sector for furniture and fixed obstacles. The checker
+also rejects a wall that cuts through that sector. Axis-aligned solver constraints
+match the sector on the integer placement grid. Diagonal solver constraints stay
+inside the sector and any remaining collisions are rejected independently before a
+plan can be released.
+
+Window operation is optional. For a known, single inward-hinged leaf the checker tests
+fixed obstacles above sill height against its 90° sweep. Outward-hinged, sliding,
+fixed and untyped windows add no inward obstacle check. The existing furniture/window
+clearance remains a separate rule. Frontend input for measured window operation
+needs the Group B handoff. Human boundary review is pending.
+
 ## 12 December 2026 - restore editor UI (Dennis request)
 
 Frontend-only changes restore the simpler Plan properties, remove the extra owned-furniture
@@ -1797,3 +1833,11 @@ Merge #96 into main first; then retarget/update/recheck #97 against main before 
 Neither merge is performed by this consolidation. The live 390-product publication, active
 image-only vectors and inactive enriched vectors are unchanged. No database or paid call
 is required. Thanh retains retrieval lead; suggested B checks remain optional.
+
+## 25 December 2026 — catalogue backend merged with optional walkways
+
+Merging current main into #96 combines the ordinary-wall policy with the optional-walkway
+change. Policy v2 keeps `require_walkway: false`, so the app's walkway behaviour matches main.
+The combined checker is `independent-0.8.1`, newer than both main's 0.7.4 and #96's 0.8.0,
+so reports from either earlier checker are not current. Recorded evidence keeps its original
+checker versions.
