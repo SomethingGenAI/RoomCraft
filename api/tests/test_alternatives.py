@@ -82,8 +82,8 @@ def _setup(catalogue: CatalogueFile, *, keep_other: bool = True) -> Scenario:
     pin = ItemPlacement(item="kept", x_cm=200, y_cm=100, rotation=0)
     context = VerificationContext(
         policy=CheckPolicy(
-            id="synthetic",
             walkway_width_cm=60,
+            id="synthetic",
             window_clearance_cm=60,
             radiator_clearance_cm=10,
             allowed_rotations=[0, 90, 180, 270],

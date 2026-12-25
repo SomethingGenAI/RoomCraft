@@ -527,3 +527,28 @@ def test_display_gate_requires_the_exact_trusted_context(
     else:
         context.products["test_product"].price_cents += 1
     assert not can_show_plan(result.plan, room, context)
+
+
+def test_search_deadline_still_verifies_the_best_feasible_candidate(
+    room: Room, plan: Plan, context: VerificationContext, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    now = 0.0
+    real_solver = cp_model.CpSolver
+
+    class FeasibleAtDeadline(real_solver):
+        def solve(self, model: cp_model.CpModel) -> cp_model.CpSolverStatus:
+            nonlocal now
+            assert self.parameters.max_time_in_seconds == 2
+            assert super().solve(model) in (cp_model.OPTIMAL, cp_model.FEASIBLE)
+            now = 2.001
+            return cp_model.FEASIBLE
+
+    monkeypatch.setattr("roomcraft_solver.placement.monotonic", lambda: now)
+    monkeypatch.setattr(cp_model, "CpSolver", FeasibleAtDeadline)
+    limits = SolveLimits(time_limit_s=None, search_time_limit_s=2, max_candidates=30)
+
+    result = solve_layout(room, plan, context, limits)
+
+    assert result.status == "verified"
+    assert result.plan is not None
+    assert verify_plan(room, result.plan, context).passed

@@ -32,6 +32,11 @@ export function PieceForm({ mock = false, compact = false, room, selection, meas
 
   function applyEdit(event: React.FormEvent<HTMLFormElement>) {
     const target = event.target as HTMLInputElement
+    if (owned && target.name === 'owned_placement') {
+      const mode = target.value === 'place_anywhere' ? 'place_anywhere' : 'fixed'
+      onSave({ ...room, owned_items: room.owned_items.map(item => item.id === owned.id ? { ...item, mode } : item) })
+      return
+    }
     if (!form.current) return
     const changed = target.name
     const fields = Array.from(form.current.elements).filter((item): item is HTMLInputElement => item instanceof HTMLInputElement)
@@ -47,6 +52,12 @@ export function PieceForm({ mock = false, compact = false, room, selection, meas
       <div><h3>{label}</h3><small>{mock ? 'Mock furniture · No price' : owned ? 'Existing furniture' : 'Room element'}</small></div>
     </div>}
     {!opening && <label className="field">Name<input name="label" maxLength={80} defaultValue={label} required /></label>}
+    {owned && !compact && owned.mode !== 'replace' && owned.placement && <label className="field">Placement in Furnish
+      <select name="owned_placement" value={owned.mode}>
+        <option value="fixed">Keep in place</option>
+        <option value="place_anywhere">Allow moving</option>
+      </select>
+    </label>}
 
     {shape && <div className="field"><span>Shape</span><input type="hidden" name="shape" value={shape} /><div className="shape-choices" role="group" aria-label="Shape">
       {(['rectangle', 'rounded', 'oval'] as const).map(value => <button key={value} type="button" aria-pressed={shape === value} onClick={() => onSave({ ...room, piece_shapes: { ...room.piece_shapes, [selection.id!]: value } })}>

@@ -104,6 +104,28 @@ def test_closed_dimensions_and_untrusted_prose_do_not_supply_motion_or_human_num
     assert result.snapshot.front_clearance_cm == 118
 
 
+def test_planning_retains_sourced_motion_and_explicit_side_clearance(
+    catalogue: CatalogueFile,
+) -> None:
+    make_motion_catalogue(catalogue, "58.1", "cm", 60)
+    product = catalogue.products[0]
+    product.clearance.other_sides_cm = {"left": 7, "right": 9}
+    product.clearance.side_heuristic_ids = {"back": "human_use"}
+    approve_record(product)
+    assessment = validate_catalogue(
+        catalogue, postal_code="80331", as_of=NOW, include_catalogue_use_clearance=False
+    ).assessments[0]
+    assert assessment.eligible, assessment.issues
+    snapshot = assessment.snapshot
+    assert (
+        snapshot.front_clearance_cm,
+        snapshot.left_clearance_cm,
+        snapshot.back_clearance_cm,
+        snapshot.right_clearance_cm,
+    ) == (59, 7, 0, 9)
+    assert assessment.clearance.front_cm == 119
+
+
 def test_all_directional_requirements_and_assumed_side_identity_are_preserved(
     catalogue: CatalogueFile,
 ) -> None:

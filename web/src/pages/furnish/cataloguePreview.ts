@@ -2,9 +2,9 @@ import type { CatalogueProductView, ItemPlacement, ManualCatalogueItem, OwnedIte
 import type { RoomDraft } from '../plan/model/room'
 
 /** Visual adapter only. Catalogue pieces are never serialized into Room.owned_items. */
-export type CataloguePiece = Pick<ManualCatalogueItem, 'id' | 'product_id'> & { placement?: Omit<ItemPlacement, 'item'> }
+export type CataloguePiece = Pick<ManualCatalogueItem, 'id' | 'product_id'> & { placement?: Omit<ItemPlacement, 'item'>; manuallyAdded?: true }
 // Provenance belongs to this visual adapter and is stripped with the catalogue overlay.
-export type CataloguePreviewItem = OwnedItem & { product_id: string; clearance_source?: 'plan_snapshot' | 'catalogue_policy' }
+export type CataloguePreviewItem = OwnedItem & { product_id: string; clearance_source?: 'plan_snapshot' | 'catalogue_policy'; manuallyAdded?: true }
 export const clearanceFields = ['front_clearance_cm', 'left_clearance_cm', 'back_clearance_cm', 'right_clearance_cm'] as const
 export function hasClearances(item: OwnedItem | ProductSnapshot): boolean {
   return clearanceFields.every(field => Number.isInteger(item[field]) && item[field]! >= 0)
@@ -25,6 +25,21 @@ export function measuredRoom(room: RoomDraft): Room {
   const { piece_shapes: _shapes, owned_item_info: _info, radiator_walls: _walls, origin_offset: _origin, window_clearance_depths: _depths, ...measured } = room
   return measured
 }
+/** Reuse the solver's poses for movable owned items without changing the measured room. */
+export function ownedWithPlanPositions(room: RoomDraft, plan?: Plan | null): OwnedItem[] {
+  if (!plan?.verification?.passed || plan.room_id !== room.id || plan.room_revision !== room.revision) return room.owned_items
+  const positions = new Map((plan.placements ?? []).map(placement => [placement.item, placement]))
+  const ownedPositions = new Map(plan.items.flatMap(item => {
+    const placement = positions.get(item.id)
+    if (item.source !== 'owned' || !placement) return []
+    const { x_cm, y_cm, rotation } = placement
+    return [[item.owned_item_id, { x_cm, y_cm, rotation }] as const]
+  }))
+  return room.owned_items.map(item => {
+    const placement = ownedPositions.get(item.id)
+    return item.mode === 'place_anywhere' && placement ? { ...item, placement } : item
+  })
+}
 export function previewRoom(room: RoomDraft, pieces: CataloguePiece[], products: CatalogueProductView[], plan?: Plan | null, catalogueSnapshot?: string): RoomDraft {
   const currentPlan = plan?.room_id === room.id && plan.room_revision === room.revision && plan.catalogue_snapshot === catalogueSnapshot &&
     plan.verification?.passed && plan.verification.context_hash && !plan.verification.violations?.length ? plan : null
@@ -40,15 +55,17 @@ export function previewRoom(room: RoomDraft, pieces: CataloguePiece[], products:
       product ? { w_cm: product.facts.width_cm, d_cm: product.facts.depth_cm, height_cm: product.facts.height_cm } : null
     const clearance = source && hasClearances(source) ? { ...Object.fromEntries(clearanceFields.map(field => [field, source[field]])),
       clearance_source: snapshot?.source === 'catalogue' ? 'plan_snapshot' as const : 'catalogue_policy' as const } : {}
-    return size ? [{ id: piece.id, product_id: piece.product_id, label: product?.title.split(' - ')[0] ?? piece.product_id, ...size, ...clearance, mode: 'fixed' as const, placement: piece.placement }] : []
+    return size ? [{ id: piece.id, product_id: piece.product_id, label: product?.title.split(' - ')[0] ?? piece.product_id, ...size, ...clearance, mode: 'fixed' as const, placement: piece.placement,
+      ...(piece.manuallyAdded ? { manuallyAdded: true as const } : {}) }] : []
   })
   return { ...room, owned_items: [...room.owned_items, ...catalogue] }
 }
-export function piecesFromPlan(plan: Plan): CataloguePiece[] {
+export function piecesFromPlan(plan: Plan, manuallyAdded: ReadonlySet<string> = new Set()): CataloguePiece[] {
   return plan.items.flatMap(item => {
     if (item.source !== 'catalogue') return []
     const placed = plan.placements?.find(placement => placement.item === item.id)
     if (!placed) return []
-    return [{ id: item.id, product_id: item.product_id, placement: { x_cm: placed.x_cm, y_cm: placed.y_cm, rotation: placed.rotation } }]
+    return [{ id: item.id, product_id: item.product_id, placement: { x_cm: placed.x_cm, y_cm: placed.y_cm, rotation: placed.rotation },
+      ...(manuallyAdded.has(item.product_id) ? { manuallyAdded: true as const } : {}) }]
   })
 }

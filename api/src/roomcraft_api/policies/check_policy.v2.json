@@ -1,8 +1,9 @@
 {
-  "_note": "Server-owned policy. Ordinary supported wall sections are assumed suitable for fixing; openings and permanent installed space are still checked. Walkway connectivity is optional; the remaining fit, operating clearance and budget constraints still apply.",
+  "_note": "Server-owned policy for fit, operating clearance, and budget checks. Ordinary supported wall sections are assumed suitable for fixing; openings and permanent installed space are still checked. Walkway connectivity is optional.",
   "id": "check_policy_v2",
   "require_walkway": false,
   "walkway_width_cm": 60,
+  "include_catalogue_use_clearance": false,
   "standing_headroom_cm": 200,
   "window_clearance_cm": 60,
   "radiator_clearance_cm": 10,

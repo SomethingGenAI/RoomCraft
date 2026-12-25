@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from collections import Counter
 from collections.abc import Mapping, Sequence
+from math import inf
 from time import monotonic
 
 from ortools.sat.python import cp_model
@@ -214,8 +215,12 @@ def solve_layout(
         and walls[door.wall][0].x_cm != walls[door.wall][1].x_cm
         and walls[door.wall][0].y_cm != walls[door.wall][1].y_cm
     }
+    deadline = started + limits.time_limit_s if limits.time_limit_s is not None else inf
+    search_deadline = deadline
+    if limits.search_time_limit_s is not None:
+        search_deadline = min(search_deadline, monotonic() + limits.search_time_limit_s)
     while attempts < limits.max_candidates:
-        remaining = limits.time_limit_s - (monotonic() - started)
+        remaining = search_deadline - monotonic()
         if remaining <= 0:
             return outcome("timeout", "Placement time budget exhausted.")
         solver = cp_model.CpSolver()
@@ -227,7 +232,8 @@ def solve_layout(
             and search_model.has_objective()
             and not model.has_movement_preference
         )
-        solver.parameters.max_time_in_seconds = remaining / 4 if scored_retry else remaining
+        if remaining != inf:
+            solver.parameters.max_time_in_seconds = remaining / 4 if scored_retry else remaining
         solver.parameters.num_search_workers = limits.num_workers
         solver.parameters.random_seed = limits.random_seed
         if search_model is not model.model:
@@ -262,7 +268,7 @@ def solve_layout(
         ]
         candidate = Plan.model_validate(data)
         report = verify_plan(room, candidate, context)
-        if monotonic() - started >= limits.time_limit_s:
+        if monotonic() >= deadline:
             return outcome("timeout", "Time budget exhausted before verified completion.")
         if not report.complete:
             if report.input_issues and all(i.code == "GRID_LIMIT" for i in report.input_issues):

@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from collections.abc import Callable, Mapping, Sequence
+from math import inf
 from time import monotonic
 
 from pydantic import ValidationError
@@ -81,6 +82,7 @@ def solve_with_recovery(
     attempts: list[RevisionAttempt] = []
     used_candidates = 0
     total_candidates = limits.max_candidates + limits.max_recovery_candidates
+    deadline = started + limits.time_limit_s if limits.time_limit_s is not None else inf
 
     def feedback(reason: str | None = None) -> RecoveryFeedback:
         result = attempts[-1].result
@@ -95,7 +97,7 @@ def solve_with_recovery(
             input_issues=report.input_issues if report else [],
             protected_item_ids=sorted(protected),
             removable_item_ids=[i.id for i in _optional(selection, protected)],
-            remaining_time_s=max(0, limits.time_limit_s - (monotonic() - started)),
+            remaining_time_s=max(0, deadline - monotonic()) if deadline != inf else None,
             remaining_candidates=max(0, total_candidates - used_candidates),
         )
 
@@ -111,7 +113,7 @@ def solve_with_recovery(
     source = "initial"
     removed = None
     for revision in range(MAX_REVISION_ROUNDS + 1):
-        remaining = limits.time_limit_s - (monotonic() - started)
+        remaining = deadline - monotonic()
         candidates = (
             limits.max_candidates if revision == 0 else total_candidates
         ) - used_candidates
@@ -139,13 +141,13 @@ def solve_with_recovery(
                     selection,
                     delivery_resolver,
                     remaining,
-                    started + limits.time_limit_s,
+                    deadline,
                     context.delivery,
                 )
                 if failure is None:
                     attempt_context = context.model_copy(deep=True)
                     attempt_context.delivery = delivery
-                    remaining = limits.time_limit_s - (monotonic() - started)
+                    remaining = deadline - monotonic()
             if failure is not None:
                 result = failure
             elif remaining <= 0:
@@ -156,8 +158,8 @@ def solve_with_recovery(
                     elapsed_s=0,
                 )
             else:
-                solve_time = remaining
-                if limits.recovery_round_candidates is not None:
+                solve_time = remaining if deadline != inf else None
+                if solve_time is not None and limits.recovery_round_candidates is not None:
                     solve_time /= MAX_REVISION_ROUNDS - revision + 1
                 # Preserve the initial candidate allowance; scheduled rounds share
                 # time and revisions cannot consume candidates reserved for later rounds.
@@ -211,7 +213,7 @@ def solve_with_recovery(
             for v in result.conflicts
         ):
             return finish("stopped", result.reason)
-        if feedback().remaining_time_s <= 0 or feedback().remaining_candidates <= 0:
+        if monotonic() >= deadline or used_candidates >= total_candidates:
             return finish("stopped", "Request resource budget exhausted before revision.")
         if revision == MAX_REVISION_ROUNDS:
             return finish("revision_limit")
@@ -224,16 +226,19 @@ def solve_with_recovery(
             if substitute is None:
                 return finish("needs_substitution" if result.status == "infeasible" else "stopped")
             facts = feedback()
-            if facts.remaining_time_s <= 0 or facts.remaining_candidates <= 0:
+            if monotonic() >= deadline or facts.remaining_candidates <= 0:
                 return finish("stopped", "Request resource budget exhausted before substitution.")
             if limits.recovery_round_candidates is not None:
-                facts.remaining_time_s /= 2
+                if facts.remaining_time_s is not None:
+                    facts.remaining_time_s /= 2
                 facts.remaining_candidates = min(
                     facts.remaining_candidates, limits.recovery_round_candidates[revision]
                 )
-            substitution_deadline = monotonic() + facts.remaining_time_s
+            substitution_deadline = (
+                monotonic() + facts.remaining_time_s if facts.remaining_time_s is not None else inf
+            )
             proposed = substitute(selection.model_copy(deep=True), facts.model_copy(deep=True))
-            if monotonic() >= min(started + limits.time_limit_s, substitution_deadline):
+            if monotonic() >= min(deadline, substitution_deadline):
                 late = SolveResult(
                     status="timeout",
                     reason="Substitution exceeded its time allowance.",
