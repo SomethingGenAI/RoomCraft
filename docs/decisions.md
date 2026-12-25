@@ -1756,3 +1756,37 @@ Dennis approved restoring the Furnish verification status beside the left-aligne
 ### PR55 integration follow-up (2026-12-14, Dennis request)
 
 Integrate the earlier manual-editor audit with the current live-catalogue flow and PR52's updated base. Use catalogue overlay identity for reservation recovery; backend manual checks remain mandatory. Furnish history tracks the combined draft content because overlay edits do not increment the measured room revision. Current pins still gate history restores; deleted pin identities stay local for Undo and never become absent-item pins in backend requests. Radiator wall and origin metadata are stripped alongside other editor metadata before API serialization. Physical obstacle overlap blocks navigation, including two radiators; exact edge contact remains allowed. Retain main's UUID element IDs so rapid additions cannot share an ID and bypass pair checks. This is implemented draft validation, not new solver or UAT evidence.
+
+## 17 December 2026 — catalogue backend review consolidation
+
+Nam requested two review PRs for the completed catalogue work: backend support first,
+catalogue/data/evidence second. The backend combines collection and English-source tools,
+category/schema/retrieval support and ordinary-wall planning from PRs #91, #92 and #94.
+The second combines #93 and #95; historical 300-product artifacts remain available.
+The original branches and discussions are retained. No PR merge is part of this pass.
+
+The backend assumes suitable fixing/drilling on ordinary supported wall sections and
+excludes separately purchased small wall screws/plugs from budget, as Nam agreed. It
+retains wall-relative placement, openings/obstacles, permanent installed envelopes,
+access/headroom and complete furniture/required-component/delivery costs. Legacy wall
+confirmation fields are accepted without requiring or fabricating confirmation. Policy
+v2 and independent checker 0.8.0 invalidate older verification. B does not need a new
+confirmation control. Backend deployment and human boundary review remain pending.
+
+The English image-plus-text reader preserves recipe/input identity and does not activate
+the stored enriched vectors. Thanh retains retrieval lead. No frontend code, provider,
+agent tool, catalogue publication or held-out evaluation changes.
+
+## 25 December 2026 — catalogue backend merged with optional walkways
+
+Merging current main into #96 combines the ordinary-wall policy with the optional-walkway
+change. Policy v2 keeps `require_walkway: false`, so the app's walkway behaviour matches main.
+The combined checker is `independent-0.8.1`, newer than both main's 0.7.4 and #96's 0.8.0,
+so reports from either earlier checker are not current. Recorded evidence keeps its original
+checker versions.
+
+Merging #86 (69ae4d2) afterwards: main had independently added its own `check_policy_v2`.
+The combined v2 keeps main's settings (`require_walkway: false`,
+`include_catalogue_use_clearance: false`) with a note covering the ordinary-wall assumption.
+Policy loading stays in main's `planning_policy.py`. The new installation hash test pins the
+ordinary-wall room, which has no wall-anchor permission entry.

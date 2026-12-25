@@ -19,7 +19,6 @@ from roomcraft_schema import (
     Room,
     VerificationContext,
     WallAnchoring,
-    WallAnchorPermission,
 )
 
 from .feng_shui import HEADBOARD_GAP_CM, LOCAL_SIDE, OBJECTIVE_SCALE, RULE_WEIGHTS, target_issue
@@ -118,16 +117,7 @@ class PlacementModel:
             self.items[item.id] = variables
             height = data.height_cm
             if data.wall_anchoring is not None:
-                permissions = [
-                    p
-                    for p in room.wall_anchor_permissions
-                    if (
-                        p.product_id == item.product_id
-                        if isinstance(item, CatalogueItem)
-                        else p.owned_item_id == item.owned_item_id
-                    )
-                ]
-                variables.occupied = self._anchor(room, variables, data.wall_anchoring, permissions)
+                variables.occupied = self._anchor(room, variables, data.wall_anchoring)
                 if data.wall_anchoring.clearance_above_cm is not None:
                     height += data.wall_anchoring.clearance_above_cm
             self._contain(variables.occupied, outside)
@@ -317,9 +307,8 @@ class PlacementModel:
         room: Room,
         item: ItemVariables,
         requirement: WallAnchoring,
-        permissions: list[WallAnchorPermission],
     ) -> Box:
-        """Choose one confirmed wall span; reserve the full side-to-wall envelope."""
+        """Choose an ordinary solid wall section; reserve the side-to-wall envelope."""
         envelope = tuple(
             self.model.new_int_var(0, bound, self._name("anchor_edge"))
             for bound in (self.width, self.depth, self.width, self.depth)
@@ -327,9 +316,10 @@ class PlacementModel:
         x0, y0, x1, y1 = item.box
         local = {"front": 0, "left": 90, "back": 180, "right": 270}[requirement.side]
         choices = []
-        for permission in permissions:
-            a = room.outline[permission.wall]
-            b = room.outline[(permission.wall + 1) % len(room.outline)]
+        for wall, (a, b) in enumerate(room.walls()):
+            if a.x_cm != b.x_cm and a.y_cm != b.y_cm:
+                continue
+            length = abs(b.x_cm - a.x_cm) + abs(b.y_cm - a.y_cm)
             if b.x_cm > a.x_cm:
                 direction, gap = 180, y0 - a.y_cm
                 lo, hi = x0 - a.x_cm, x1 - a.x_cm
@@ -352,15 +342,15 @@ class PlacementModel:
                 item.rotation == (direction - local) % 360,
                 gap >= requirement.min_gap_cm,
                 gap <= requirement.max_gap_cm,
-                lo >= permission.offset_cm,
-                hi <= permission.offset_cm + permission.width_cm,
+                lo >= 0,
+                hi <= length,
             ):
                 self.model.add(condition).only_enforce_if(active)
             for variable, value in zip(envelope, edges, strict=True):
                 self.model.add(variable == value).only_enforce_if(active)
             # Sill height/outward swing do not make an opening a mounting surface.
             for opening in room.openings:
-                if opening.wall != permission.wall:
+                if opening.wall != wall:
                     continue
                 before = self.model.new_bool_var(self._name("anchor_opening"))
                 self.model.add(hi <= opening.offset_cm).only_enforce_if([active, before])

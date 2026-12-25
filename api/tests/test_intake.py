@@ -310,7 +310,7 @@ def test_catalogue_terms_use_the_given_snapshot_categories() -> None:
 
 
 def test_mapping_covers_every_category_with_valid_catalogue_ids() -> None:
-    assert set(CATEGORY_TO_CATALOGUE) == set(get_args(Category))
+    assert set(CATEGORY_TO_CATALOGUE) == set(get_args(Category.__value__))
     assert set(DISLIKE_TO_ATTRIBUTE_TAGS) <= set(get_args(StyleTag))
     for targets in CATEGORY_TO_CATALOGUE.values():
         assert targets and all(re.fullmatch(r"[a-z][a-z_ ]*", target) for target in targets)

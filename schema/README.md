@@ -32,7 +32,7 @@ roomcraft_schema/   Pydantic models (edit these)
   checking.py       trusted verification context, policy and independent reports
   solving.py        bounded placement/recovery outcomes and structured feedback
   commerce.py       trusted purchase lines, delivery rules and order summaries
-  installation.py   quantified wall anchors and user-confirmed permitted wall spans
+  installation.py   quantified wall anchors and legacy wall-permission fields
   catalogue.py      source evidence, review policy, eligibility and complete assembly recipes
 json/               generated JSON Schema (room, plan, bundle)
 ts/roomcraft.ts     generated TypeScript types for the frontend
@@ -83,8 +83,9 @@ and user intake. It is never supplied by a model as evidence that its own select
 search and errors release no plan. `RecoveryResult` records at most three revisions.
 `SolveLimits.max_candidates` remains the complete initial/standalone allowance.
 Optional `max_recovery_candidates` defaults to 0 and adds a shared revision-only pool;
-the total request bound is their sum, with one unchanged deadline. The application
-configures five extra candidates; the development CLI exposes the setting explicitly.
+the total request bound is their sum, with one unchanged deadline. The application configures
+200 initial candidates and 800 revision candidates, with revision caps of 200/300/300; the
+development CLI exposes the settings explicitly.
 Boundary reviewers: Nam/Luis (A), Zishan/Ishani (B); combined policy review is pending.
 `SolveResult.conflicts` is optional for existing callers and holds proven selection/fixed
 placement violations only on an infeasible outcome. Its `report` instead describes the
@@ -93,8 +94,11 @@ Recovery prefers proven conflict facts when assembling `feedback.violations`.
 
 Product snapshots and owned furniture carry four local directional clearances, rotated with
 the footprint. Each access side is explicit. Optional standing headroom applies to the entire
-walking/use envelope. Required wall anchoring needs quantified gaps and matching user-confirmed
-permission spans; an omitted extra installed-headroom value is distinct from a sourced zero.
+walking/use envelope. Under the ordinary-wall planning policy, required anchoring needs a
+suitable horizontal/vertical wall relationship and quantified installed gaps. Separate drilling
+permission and wall-suitability confirmation are not required; legacy fields remain readable.
+Openings, obstacles and headroom stay checked. An omitted extra installed-headroom value is
+distinct from a sourced zero.
 Polygons may be concave, but cannot self-intersect, contain holes or curves. Sloped zones and
 full-side anchors currently require horizontal/vertical walls even inside diagonal rooms.
 

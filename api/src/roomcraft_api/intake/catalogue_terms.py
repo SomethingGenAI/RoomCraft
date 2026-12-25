@@ -23,6 +23,12 @@ CATEGORY_TO_CATALOGUE: dict[Category, tuple[str, ...]] = {
     "wardrobe": ("wardrobe",),
     "shelving": ("shelf",),
     "lighting": ("floor_lamp",),
+    "chest_of_drawers": ("chest_of_drawers",),
+    "cabinet": ("cabinet",),
+    "side_table": ("side_table",),
+    "coffee_table": ("coffee_table",),
+    "armchair": ("armchair",),
+    "clothes_rail": ("clothes_rail",),
 }
 
 CATEGORY_ALTERNATIVES: dict[Category, tuple[str, ...]] = {"wardrobe": ("clothes_rail",)}

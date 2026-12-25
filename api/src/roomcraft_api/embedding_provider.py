@@ -30,7 +30,12 @@ from roomcraft_schema.media import ProductMedia
 
 from .api_cost import ApiCostLimit, CostReservation, PlanCostLedger
 from .config import Settings, get_settings
-from .embedding_profiles import IMAGE_RECIPE_ID, PROFILE_RECIPE_ID, product_embedding_input
+from .embedding_profiles import (
+    ENGLISH_PROFILE_RECIPE_ID,
+    IMAGE_RECIPE_ID,
+    PROFILE_RECIPE_ID,
+    product_embedding_input,
+)
 from .embeddings import ImageEmbeddingCache, content_hash
 from .prompts import PROMPT_DIR
 
@@ -79,7 +84,7 @@ class GeminiEmbeddingProducer:
         """``deadline`` is the planning request's time budget (a ``time.monotonic()`` value).
         With it, every call's timeout is cut to the time left, and running out of that time
         fails with ``REQUEST_DEADLINE`` rather than the per-call ``DEADLINE`` (K6)."""
-        if recipe_id not in {IMAGE_RECIPE_ID, PROFILE_RECIPE_ID}:
+        if recipe_id not in {IMAGE_RECIPE_ID, PROFILE_RECIPE_ID, ENGLISH_PROFILE_RECIPE_ID}:
             raise EmbeddingFailure("UNSUPPORTED_RECIPE")
         if settings.gemini_api_key is None or not settings.gemini_api_key.get_secret_value():
             raise EmbeddingFailure("MISSING_CREDENTIAL")
@@ -140,10 +145,10 @@ class GeminiEmbeddingProducer:
         self, data: bytes, product: CatalogueProduct, media: ProductMedia | None = None
     ) -> EmbeddingVector:
         """Aggregate exactly one image and one sourced descriptor in one Content."""
-        if self.space.recipe_id != PROFILE_RECIPE_ID:
+        if self.space.recipe_id not in {PROFILE_RECIPE_ID, ENGLISH_PROFILE_RECIPE_ID}:
             raise EmbeddingFailure("PROFILE_RECIPE_REQUIRED")
         try:
-            provenance = product_embedding_input(product, media)
+            provenance = product_embedding_input(product, media, recipe_id=self.space.recipe_id)
         except ValueError:
             raise EmbeddingFailure("INVALID_PRODUCT_DESCRIPTOR") from None
         mime_type = self._image_type(data, provenance.image_hash)

@@ -26,7 +26,7 @@ from roomcraft_schema.embeddings import (
 from roomcraft_schema.media import ProductMedia
 
 from .catalogue import catalogue_snapshot_id
-from .embedding_profiles import PROFILE_RECIPE_ID, product_vector_issue
+from .embedding_profiles import ENGLISH_PROFILE_RECIPE_ID, PROFILE_RECIPE_ID, product_vector_issue
 
 
 def content_hash(content: bytes) -> str:
@@ -67,7 +67,11 @@ class ImageEmbeddingCache:
             vector.space != space
             or vector.source_hash != image_hash
             or vector.input_kind
-            != ("image_text" if space.recipe_id == PROFILE_RECIPE_ID else "image")
+            != (
+                "image_text"
+                if space.recipe_id in {PROFILE_RECIPE_ID, ENGLISH_PROFILE_RECIPE_ID}
+                else "image"
+            )
         ):
             raise ValueError("embedding cache provenance does not match its key")
         return vector
@@ -76,7 +80,11 @@ class ImageEmbeddingCache:
         vector = EmbeddingVector.model_validate(vector.model_dump())
         if vector.input_kind not in {"image", "image_text"}:
             raise ValueError("only catalogue image vectors may be persisted in this cache")
-        expected_kind = "image_text" if vector.space.recipe_id == PROFILE_RECIPE_ID else "image"
+        expected_kind = (
+            "image_text"
+            if vector.space.recipe_id in {PROFILE_RECIPE_ID, ENGLISH_PROFILE_RECIPE_ID}
+            else "image"
+        )
         if vector.input_kind != expected_kind:
             raise ValueError("catalogue vector kind must match its preprocessing recipe")
         existing = self.get(vector.space, vector.source_hash)

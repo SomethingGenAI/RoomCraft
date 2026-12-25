@@ -50,6 +50,24 @@
       "title": "CatalogueItem",
       "type": "object"
     },
+    "Category": {
+      "enum": [
+        "bed",
+        "desk",
+        "chair",
+        "wardrobe",
+        "shelving",
+        "sofa",
+        "lighting",
+        "chest_of_drawers",
+        "cabinet",
+        "side_table",
+        "coffee_table",
+        "armchair",
+        "clothes_rail"
+      ],
+      "type": "string"
+    },
     "DeliveryOrder": {
       "additionalProperties": false,
       "properties": {
@@ -1659,48 +1677,21 @@
         },
         "must_haves": {
           "items": {
-            "enum": [
-              "bed",
-              "desk",
-              "chair",
-              "wardrobe",
-              "shelving",
-              "sofa",
-              "lighting"
-            ],
-            "type": "string"
+            "$ref": "#/$defs/Category"
           },
           "maxItems": 7,
           "type": "array"
         },
         "nice_to_haves": {
           "items": {
-            "enum": [
-              "bed",
-              "desk",
-              "chair",
-              "wardrobe",
-              "shelving",
-              "sofa",
-              "lighting"
-            ],
-            "type": "string"
+            "$ref": "#/$defs/Category"
           },
           "maxItems": 7,
           "type": "array"
         },
         "owned_items": {
           "items": {
-            "enum": [
-              "bed",
-              "desk",
-              "chair",
-              "wardrobe",
-              "shelving",
-              "sofa",
-              "lighting"
-            ],
-            "type": "string"
+            "$ref": "#/$defs/Category"
           },
           "maxItems": 7,
           "type": "array"
