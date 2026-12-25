@@ -1,5 +1,13 @@
 # Decisions
 
+## 25 December 2026 — Claude in the example configuration ([ROO-158](https://linear.app/roomcraft/issue/ROO-158))
+
+Following the [team decision](https://github.com/SomethingGenAI/RoomCraft/pull/102#issuecomment-8067151725),
+`.env.example` matches the production settings of `LLM_FAMILY=claude` and
+`LLM_TIER=balanced`. Intake and planning use Sonnet. Existing installations
+that omit `LLM_FAMILY` keep Gemini. Catalogue search still needs `GEMINI_API_KEY`
+for embeddings. A fresh live comparison with Gemini remains outstanding.
+
 ## 25 December 2026 — Intake wording ([ROO-158](https://linear.app/roomcraft/issue/ROO-158))
 
 Remove the budget and fit phrase filter introduced on 24 December. It discarded

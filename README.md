@@ -77,7 +77,8 @@ requirements, checkout integrity and the explicit disposable test database.
 
 Prerequisites: [uv](https://docs.astral.sh/uv/), Node.js 22+ and Docker. The base app starts without
 model credentials using the local Docker defaults. Real catalogue browsing requires an imported
-bundle; style and planning calls also require the configured Gemini access.
+bundle. Live style search needs Gemini access. For planning, also configure the
+[text provider and spend limits](#switching-text-models).
 
 ```bash
 uv sync                         # Python 3.13 venv with api, solver and pytest
@@ -113,14 +114,15 @@ resets the database.
 
 ### Switching text models
 
-Copy [`.env.example`](.env.example) to `.env` for a new setup. Configure credentials once.
+Copy [`.env.example`](.env.example) to `.env` for a new setup. The example selects
+Claude Sonnet for intake and planning. Set the Bedrock and Gemini keys below.
 **Change only `LLM_FAMILY` and restart the API** to switch text generation.
 
 | `LLM_FAMILY` | Text provider | Key for text generation |
 | --- | --- | --- |
 | `claude` | Amazon Bedrock, EU | `AWS_BEARER_TOKEN_BEDROCK` |
 | `gpt` | Amazon Bedrock, global | `AWS_BEARER_TOKEN_BEDROCK` |
-| `gemini` (current default) | Google, 3.8 Flash | `GEMINI_API_KEY` |
+| `gemini` (default when `LLM_FAMILY` is unset) | Google, 3.8 Flash | `GEMINI_API_KEY` |
 
 Live catalogue embeddings still use `GEMINI_API_KEY` with every text provider.
 `uv run python -m roomcraft_api.check_llm` lists text and embedding availability

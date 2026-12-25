@@ -73,9 +73,11 @@ def test_example_switches_both_tasks_by_family_alone(
 ) -> None:
     for key in ("LLM_FAMILY", "LLM_TIER", "LLM_INTAKE_TIER", "LLM_PLANNING_TIER", "LLM_MODEL"):
         monkeypatch.delenv(key, raising=False)
-    if family != "gemini":
+    if family != "claude":
         monkeypatch.setenv("LLM_FAMILY", family)
     settings = Settings(_env_file=REPO_ROOT / ".env.example")
+    assert settings.llm_family == family
+    assert settings.llm_tier == "balanced"
     assert settings.models_for("planning").primary == expected
     assert settings.models_for("intake").primary == expected
 
