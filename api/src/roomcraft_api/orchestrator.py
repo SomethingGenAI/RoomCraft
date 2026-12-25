@@ -341,7 +341,7 @@ class _Planner:
             state.violation_codes = frozenset(codes)
         prompt = load_prompt("agent_system", self.settings.agent_prompt_version)
         values: dict[str, object] = {
-            "room": _room_summary(self.inputs, include_geometry=prompt.version == 5),
+            "room": _room_summary(self.inputs, include_geometry=prompt.version == 7),
             "selection_state": _selection_state(plan) + self.inputs.earlier_products,
             "budget": format_eur(self.inputs.original.budget_cents),
             "user_wish": self.inputs.user_wish,
@@ -525,6 +525,7 @@ def plan_room(
         substitute=planner.substitute,
         delivery_resolver=lambda plan, _remaining: resolve_delivery(plan, planner.validation()),
         previous_placements=previous_placements(inputs, candidate),
+        product_categories={p.id: p.category for p in inputs.catalogue.products},
     )
     final = recovery.attempts[-1].result
     if recovery.status != "verified" or final.plan is None or final.report is None:
@@ -560,7 +561,7 @@ def plan_room(
         )
     released_plan = final.plan
     review_values: dict[str, object] = {}
-    if settings.preview_review_layout and settings.agent_prompt_version == 5:
+    if settings.preview_review_layout and settings.agent_prompt_version == 7:
         review = review_verified_layout(
             client,
             inputs.room,

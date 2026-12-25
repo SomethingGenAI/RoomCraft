@@ -27,6 +27,9 @@ from roomcraft_schema import (
 )
 from roomcraft_schema.plan import ItemPlacement
 
+# End-to-end planning flow (real catalogue + solver); deselect with -m 'not slow'.
+pytestmark = pytest.mark.slow
+
 
 @lru_cache(maxsize=1)
 def base() -> Plan:
@@ -46,7 +49,7 @@ def http(monkeypatch: pytest.MonkeyPatch) -> TestClient:
     def forbidden(*args: object, **kwargs: object) -> object:
         raise AssertionError("manual check must not construct/call model or embedding providers")
 
-    monkeypatch.setattr("roomcraft_api.llm_client.genai.Client", forbidden)
+    monkeypatch.setattr("roomcraft_api.llm_gemini.genai.Client", forbidden)
     app.dependency_overrides[get_settings] = lambda: Settings(_env_file=None)
     app.dependency_overrides[get_plan_client] = forbidden
     app.dependency_overrides[get_producer_factory] = forbidden
@@ -64,6 +67,43 @@ def check(http: TestClient, plan: Plan, **changes: object) -> PlanResponse:
     )
     assert reply.status_code == 200, reply.text
     return PlanResponse.model_validate(reply.json())
+
+
+@pytest.mark.parametrize(
+    "wishes,allowed",
+    [
+        (["Bed access: left."], False),
+        (["Bed access: right."], True),
+        (["Bed access: either."], True),
+        (["Bed access: both."], False),
+        (["Bed access: either.", "Actually, I need access on both sides of the bed."], False),
+        (["Bed access: right.", "Please leave both sides of the bed accessible."], False),
+        (["Bed access: either.", "Actually, I need access on both sides."], False),
+        (["Bed access: right.", "I'm not sure about bed access anymore."], False),
+        (["Bed access: right.", "Put the bed against the left wall."], True),
+    ],
+)
+def test_manual_bed_access_rechecks_exact_pose(
+    http: TestClient, wishes: list[str], allowed: bool
+) -> None:
+    plan = candidate("item_bed")
+    plan.placements[0].x_cm = 0  # At rotation zero only the right side is accessible.
+    request = body(
+        profile={"must_haves": ["bed"]},
+        wishes=wishes,
+        destination={"postal_code": "80331"},
+    )
+    reply = http.post(
+        "/api/plans/check", json={"request": request, "candidate": plan.model_dump(mode="json")}
+    )
+    result = PlanResponse.model_validate(reply.json())
+    assert (result.status == "verified") == allowed
+    if allowed:
+        assert result.plan and result.plan.placements == plan.placements
+        bed = result.plan.items[0].snapshot
+        assert (bed.left_clearance_cm, bed.right_clearance_cm) == (0, 80)
+    else:
+        assert result.plan is None and result.reason == "CLEARANCE_BLOCKED"
 
 
 def test_valid_manual_positions_are_held_exactly_without_model_configuration(

@@ -8,6 +8,7 @@ import json
 from pathlib import Path
 
 import pytest
+from catalogue_fixtures import REPO_CATEGORIES
 from google.genai import types
 from pydantic import TypeAdapter
 
@@ -24,6 +25,8 @@ from roomcraft_api.agent_tools import (
 )
 from roomcraft_api.intake.catalogue_terms import catalogue_terms
 from roomcraft_api.intake.models import WishProfile
+from roomcraft_api.llm_gemini import gemini_config, gemini_contents
+from roomcraft_api.llm_messages import Message, ToolCall
 from roomcraft_api.prompts import load_prompt
 from roomcraft_schema.common import Id
 from roomcraft_schema.plan import Preference
@@ -74,14 +77,16 @@ def test_prompt_and_code_name_the_same_tools() -> None:
 
 def test_schemas_are_flat_and_forbid_extra_fields() -> None:
     for decl in tool_declarations():
-        text = json.dumps(decl.parameters_json_schema)
+        text = json.dumps(decl.parameters)
         assert "$ref" not in text and "$defs" not in text, decl.name
-        assert decl.parameters_json_schema["additionalProperties"] is False
+        assert decl.parameters["additionalProperties"] is False
 
 
 def test_config_forces_a_call_to_an_allowed_tool() -> None:
     config = agent_generate_config("system prompt")
-    fcc = config.tool_config.function_calling_config
+    assert set(config.force_tools) == ALLOWED_AGENT_TOOLS
+    # Gemini translation: function calling mode ANY, limited to the four tools.
+    fcc = gemini_config(config).tool_config.function_calling_config
     assert fcc.mode == types.FunctionCallingConfigMode.ANY
     assert set(fcc.allowed_function_names) == ALLOWED_AGENT_TOOLS
 
@@ -198,7 +203,10 @@ def prefs(d: ToolDispatcher, *items: dict[str, object]) -> dict[str, object]:
     return d.dispatch("set_layout_preferences", {"preferences": list(items)})
 
 
-ROOM = {"room_feature_ids": frozenset({"window-1", "door-1"})}
+ROOM = {
+    "room_feature_ids": frozenset({"window-1", "door-1"}),
+    "window_ids": frozenset({"window-1"}),
+}
 
 
 def test_preferences_need_a_selection_and_selected_products() -> None:
@@ -233,7 +241,6 @@ def test_first_selection_does_not_mention_preferences() -> None:
 
 
 def test_preference_shape_matches_the_shared_schema() -> None:
-    # Proposed ROO-16 schema: type near/far_from/facing/against_wall, item, target id, weight.
     d = searched(**ROOM, owned_item_ids=frozenset({"owned-bed"}))
     select(d, ("desk-1", 1))
     accepted = prefs(
@@ -242,6 +249,10 @@ def test_preference_shape_matches_the_shared_schema() -> None:
         {"type": "against_wall", "item": "owned-bed", "target": None, "weight": 5},
         {"type": "far_from", "item": "desk-1", "target": "door-1", "weight": 2},
         {"type": "facing", "item": "owned-bed", "target": "desk-1", "weight": 1},
+        {"type": "in_corner", "item": "desk-1", "target": None, "weight": 4.0},
+        {"type": "beside_left", "item": "desk-1", "target": "owned-bed", "weight": 5},
+        {"type": "long_side_against_wall", "item": "owned-bed", "target": None, "weight": 5},
+        {"type": "side_light", "item": "desk-1", "target": "window-1", "weight": 5},
     )
     assert accepted["status"] == "received"
 
@@ -250,7 +261,14 @@ def test_preference_shape_matches_the_shared_schema() -> None:
     "pref",
     [
         {"type": "against_wall", "item": "desk-1", "target": "window-1", "weight": 3},
+        {"type": "against_wall", "item": "desk-1", "wall_side": "northwest", "weight": 3},
+        {"type": "in_corner", "item": "desk-1", "wall_side": "right", "weight": 3},
+        {"type": "in_corner", "item": "desk-1", "target": "window-1", "weight": 3},
+        {"type": "in_corner", "item": "desk-1", "x_cm": 0, "weight": 3},
         {"type": "near", "item": "desk-1", "target": None, "weight": 3},
+        {"type": "beside_right", "item": "desk-1", "target": None, "weight": 3},
+        {"type": "side_light", "item": "desk-1", "target": None, "weight": 3},
+        {"type": "long_side_against_wall", "item": "desk-1", "target": "window-1", "weight": 3},
         {"type": "away_from", "item": "desk-1", "target": "door-1", "weight": 3},
         {"type": "near", "item": "desk-1", "target": "window-1", "weight": 9},
     ],
@@ -266,6 +284,14 @@ def test_preference_rules_are_enforced(pref: dict[str, object]) -> None:
     [
         ({"type": "near", "item": "desk-1", "target": "balcony-9", "weight": 3}, "unknown_target"),
         ({"type": "near", "item": "desk-1", "target": "desk-1", "weight": 3}, "own_target"),
+        (
+            {"type": "side_light", "item": "desk-1", "target": "door-1", "weight": 3},
+            "unknown_target",
+        ),
+        (
+            {"type": "beside_left", "item": "desk-1", "target": "window-1", "weight": 3},
+            "unknown_target",
+        ),
     ],
 )
 def test_preference_targets_must_exist(pref: dict[str, object], reason: str) -> None:
@@ -285,12 +311,14 @@ def test_conflict_code_must_come_from_solver_feedback() -> None:
 # --- SDK round trip -----------------------------------------------------------------------
 
 
-def test_function_response_part_keeps_call_id_and_json_result() -> None:
-    call = types.FunctionCall(id="call-1", name="run_solver", args={})
-    part = dispatcher().function_response_part(call)
-    assert part.function_response.id == "call-1"
-    assert part.function_response.name == "run_solver"
-    assert part.function_response.response["reason"] == "tool_not_authorized"
+def test_tool_result_keeps_call_id_and_json_result() -> None:
+    result = dispatcher().tool_result(ToolCall(id="call-1", name="run_solver", args={}))
+    assert result.id == "call-1"
+    assert result.name == "run_solver"
+    assert result.response["reason"] == "tool_not_authorized"
+    # Gemini translation keeps the id for the next model turn.
+    (content,) = gemini_contents([Message(role="user", tool_results=(result,))])
+    assert content.parts[0].function_response.id == "call-1"
 
 
 # --- must-haves (AGENTS.md: never remove must-have, owned or pinned items) -----------------
@@ -388,7 +416,12 @@ def test_turn_state_from_intake_and_schema_room() -> None:
     profile = WishProfile(
         must_haves=["desk", "shelving"], owned_items=["bed"], dislikes=["dark_colours"]
     )
-    state = turn_state_for(profile, catalogue_terms(profile), room)
+    state = turn_state_for(
+        profile,
+        catalogue_terms(profile, available=REPO_CATEGORIES),
+        room,
+        catalogue_categories=REPO_CATEGORIES,
+    )
     assert state.must_have_categories == {"desk", "shelving"}
     assert state.unsupported_must_have_categories == {"shelving"}
     assert state.owned_categories == frozenset()  # model prose is not measured ownership

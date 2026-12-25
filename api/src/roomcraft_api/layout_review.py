@@ -97,6 +97,11 @@ def review_verified_layout(
     *,
     deadline: float | None = None,
 ) -> ReviewedLayout:
+    # This optional reviewer only compares its original four relationships.
+    # Keep main's newer preferences intact rather than guessing a different score.
+    supported = {"against_wall", "near", "far_from", "facing"}
+    if any(p.type not in supported or p.wall_side is not None for p in plan.preferences):
+        return ReviewedLayout(plan, report)
     products = {product.id: product for product in catalogue.products}
     owned = {item.id: item for item in room.owned_items}
     furniture: list[dict[str, object]] = []
@@ -149,6 +154,8 @@ def review_verified_layout(
         return ReviewedLayout(plan, report, review.rationale, generation)
 
     preference = Preference.model_validate(review.preference.model_dump() | {"weight": 3})
+    if preference.type not in supported or preference.wall_side is not None:
+        return fallback
     targets = sizes.keys() | {feature.id for feature in [*room.openings, *room.obstacles]}
     if (
         preference.item not in movable_ids
@@ -181,7 +188,14 @@ def review_verified_layout(
             return fallback
         limits = limits.model_copy(update={"time_limit_s": remaining})
 
-    revised = solve_layout(room, proposed, context, limits, previous_placements=plan.placements)
+    revised = solve_layout(
+        room,
+        proposed,
+        context,
+        limits,
+        previous_placements=plan.placements,
+        product_categories={product.id: product.category for product in catalogue.products},
+    )
     if (
         revised.status != "verified"
         or revised.plan is None

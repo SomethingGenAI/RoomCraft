@@ -55,6 +55,7 @@ export interface InputIssue {
     | "MISSING_ACCESS_SIDE"
     | "MISSING_ANCHOR_PERMISSION"
     | "INVALID_ENTRANCE"
+    | "GRID_LIMIT"
     | "DELIVERY_MISMATCH";
   item?: string | null;
   detail: string;
@@ -77,6 +78,7 @@ export interface Violation {
     | "CEILING_TOO_LOW"
     | "ANCHOR_WALL_UNAVAILABLE"
     | "INSTALLATION_CLEARANCE_BLOCKED"
+    | "NO_WALKWAY"
     | "OVER_BUDGET"
     | "MISSING_MUST_HAVE"
     | "UNPLACED_ITEM";
@@ -156,6 +158,10 @@ export interface SolveResult {
    * Proven selection or fixed-placement conflicts, independent of an arbitrary trial. Empty when no measured cause was established; report describes checked placements.
    */
   conflicts?: Violation[];
+  /**
+   * A bounded grid-aligned feasibility search followed a failed walkway check.
+   */
+  grid_search_attempted?: boolean;
   rejected_candidates?: number;
   first_candidate_rejection?: CheckReport | null;
   candidate_rejection_codes?: {
@@ -410,15 +416,31 @@ export interface OwnedRef {
  * via the `definition` "Preference".
  */
 export interface Preference {
-  type: "near" | "far_from" | "facing" | "against_wall";
+  /**
+   * Soft spatial relation. beside_left and beside_right place the item alongside the target from the perspective of someone facing in the target's front direction.
+   */
+  type:
+    | "near"
+    | "far_from"
+    | "facing"
+    | "against_wall"
+    | "in_corner"
+    | "beside_left"
+    | "beside_right"
+    | "long_side_against_wall"
+    | "side_light";
   /**
    * Plan item the preference is about.
    */
   item: string;
   /**
-   * Plan item, opening or obstacle id. Required for near/far_from/facing; empty for against_wall.
+   * Another plan item for beside_left or beside_right. A plan item, opening or obstacle for near, far_from or facing. A window for side_light. Empty for against_wall, long_side_against_wall and in_corner.
    */
   target?: string | null;
+  /**
+   * Requested room side on the floor plan, only for wall preferences.
+   */
+  wall_side?: ("left" | "right" | "top" | "bottom") | null;
   weight: number;
 }
 /**
@@ -475,7 +497,7 @@ export interface FengShuiReport {
   profile: "spatial-bedroom-v1";
   input_hash: string;
   context_hash: string;
-  objective_mode: "spatial_soft_objective" | "recheck_only";
+  objective_mode: "spatial_soft_objective" | "grid_feasibility_without_soft_objective" | "recheck_only";
   rules: FengShuiRuleResult[];
   satisfied: number;
   unsatisfied: number;
@@ -522,7 +544,7 @@ export interface FengShuiRoomReport {
   profile?: "spatial-room-v2";
   input_hash: string;
   context_hash: string;
-  objective_mode: "spatial_soft_objective" | "recheck_only";
+  objective_mode: "spatial_soft_objective" | "grid_feasibility_without_soft_objective" | "recheck_only";
   policy: FengShuiRoomPolicy;
   rules: FengShuiRoomRuleResult[];
   satisfied: number;
@@ -672,11 +694,16 @@ export interface CheckPolicy {
    */
   id: string;
   /**
-   * Include assumed use allowances alongside sourced operating clearance.
+   * Length in whole centimetres, > 0.
    */
+  walkway_width_cm: number;
+  /**
+   * Require a route from the entrance to each required furniture side.
+   */
+  require_walkway?: boolean;
   include_catalogue_use_clearance?: boolean;
   /**
-   * Minimum upright height across reserved use rectangles on required access sides. None preserves legacy checks without standing headroom.
+   * Minimum upright height across walking envelopes and reserved use rectangles on required access sides. None preserves legacy checks without standing headroom.
    */
   standing_headroom_cm?: number | null;
   grid_cm?: 5;
@@ -692,6 +719,7 @@ export interface CheckPolicy {
    * @minItems 1
    */
   allowed_rotations: [0 | 90 | 180 | 270, ...(0 | 90 | 180 | 270)[]];
+  max_grid_nodes?: number;
 }
 /**
  * Backend-owned tariffs and product grouping, never supplied by an agent.

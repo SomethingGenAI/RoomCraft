@@ -33,6 +33,21 @@ def limits() -> SolveLimits:
     return SolveLimits(time_limit_s=5, max_candidates=30)
 
 
+def test_grid_trial_preserves_exact_off_grid_pin(
+    room: Room, plan: Plan, context: VerificationContext
+) -> None:
+    context.pinned_placements = [ItemPlacement(item="cabinet", x_cm=101, y_cm=103, rotation=0)]
+    context.pinned_product_ids = {"cabinet": "test_product"}
+    plan.items[0].pinned = True
+    model = PlacementModel(room, plan, context)
+    trial = model.grid_trial({"cabinet"}, 5)
+    solver = cp_model.CpSolver()
+    solver.parameters.max_time_in_seconds = 1
+    assert solver.solve(trial) in (cp_model.OPTIMAL, cp_model.FEASIBLE)
+    assert solver.value(model.items["cabinet"].x) == 101
+    assert solver.value(model.items["cabinet"].y) == 103
+
+
 def _resize(plan: Plan, context: VerificationContext, **values: int) -> None:
     snapshot = context.products["test_product"].model_copy(update=values)
     context.products["test_product"] = snapshot
@@ -48,7 +63,8 @@ def _pin(plan: Plan, context: VerificationContext, x: int, y: int, rotation: int
 
 
 def _geometry_agrees(room: Room, plan: Plan, context: VerificationContext, valid: bool) -> None:
-    """Use fixed candidates to compare independent geometry, with trusted fixed positions."""
+    """Use fixed candidates to compare independent geometry, excluding walkway policy."""
+    context.policy.walkway_width_cm = 1
     model = PlacementModel(room, plan, context)
     solver = cp_model.CpSolver()
     solver.parameters.max_time_in_seconds = 2
@@ -57,7 +73,7 @@ def _geometry_agrees(room: Room, plan: Plan, context: VerificationContext, valid
     assert result in ((cp_model.OPTIMAL, cp_model.FEASIBLE) if valid else (cp_model.INFEASIBLE,))
     report = verify_plan(room, plan, context)
     assert not report.input_issues
-    assert (not report.violations) == valid
+    assert (not [v for v in report.violations if v.code != "NO_WALKWAY"]) == valid
 
 
 def test_places_and_verifies_without_mutating_proposal(
@@ -224,17 +240,22 @@ def test_fractional_roof_threshold_rounds_up(
     _geometry_agrees(room, plan, context, valid)
 
 
-@pytest.mark.parametrize("valid", [True, False])
-def test_concave_outline_excludes_missing_corner(
-    room: Room, plan: Plan, context: VerificationContext, valid: bool
-) -> None:
+@pytest.fixture
+def l_room(room: Room) -> Room:
     room.outline = [
         Point(x_cm=x, y_cm=y)
         for x, y in [(0, 0), (300, 0), (300, 150), (150, 150), (150, 300), (0, 300)]
     ]
     room.openings[0].wall = 5
+    return room
+
+
+@pytest.mark.parametrize("valid", [True, False])
+def test_concave_outline_excludes_missing_corner(
+    l_room: Room, plan: Plan, context: VerificationContext, valid: bool
+) -> None:
     _pin(plan, context, 100 if valid else 101, 160)
-    _geometry_agrees(room, plan, context, valid)
+    _geometry_agrees(l_room, plan, context, valid)
 
 
 @pytest.mark.parametrize(
@@ -271,6 +292,32 @@ def test_budget_failure_precedes_placement(
     assert any(v.code == "OVER_BUDGET" and v.amount_cents == 1 for v in result.report.violations)
 
 
+def test_no_walkway_candidate_is_excluded(
+    room: Room, plan: Plan, context: VerificationContext, limits: SolveLimits
+) -> None:
+    # Local access exists, but a full-height room divider disconnects it from the door.
+    _pin(plan, context, 180, 100)
+    room.obstacles = [
+        Obstacle(id="divider", kind="pillar", x_cm=100, y_cm=0, w_cm=10, d_cm=300, height_cm=250)
+    ]
+    result = solve_layout(room, plan, context, limits)
+    assert result.status == "infeasible", result
+    assert result.attempts == 1
+    assert {v.code for v in result.report.violations} == {"NO_WALKWAY"}
+
+
+def test_candidate_limit_is_not_infeasibility(
+    room: Room, plan: Plan, context: VerificationContext, limits: SolveLimits
+) -> None:
+    _pin(plan, context, 180, 100)
+    room.obstacles = [
+        Obstacle(id="divider", kind="pillar", x_cm=100, y_cm=0, w_cm=10, d_cm=300, height_cm=250)
+    ]
+    limits.max_candidates = 1
+    result = solve_layout(room, plan, context, limits)
+    assert result.status == "search_limit" and result.plan is None
+
+
 def test_timeout_is_not_infeasibility(
     room: Room, plan: Plan, context: VerificationContext, limits: SolveLimits
 ) -> None:
@@ -279,29 +326,12 @@ def test_timeout_is_not_infeasibility(
     assert result.status == "timeout" and result.plan is None
 
 
-def test_search_deadline_still_verifies_the_best_feasible_candidate(
-    room: Room, plan: Plan, context: VerificationContext, monkeypatch: pytest.MonkeyPatch
+def test_verifier_resource_limit_blocks_release(
+    room: Room, plan: Plan, context: VerificationContext, limits: SolveLimits
 ) -> None:
-    now = 0.0
-    real_solver = cp_model.CpSolver
-
-    class FeasibleAtDeadline(real_solver):
-        def solve(self, model: cp_model.CpModel) -> cp_model.CpSolverStatus:
-            nonlocal now
-            assert self.parameters.max_time_in_seconds == 2
-            assert super().solve(model) in (cp_model.OPTIMAL, cp_model.FEASIBLE)
-            now = 2.001
-            return cp_model.FEASIBLE
-
-    monkeypatch.setattr("roomcraft_solver.placement.monotonic", lambda: now)
-    monkeypatch.setattr(cp_model, "CpSolver", FeasibleAtDeadline)
-    limits = SolveLimits(time_limit_s=None, search_time_limit_s=2, max_candidates=30)
-
+    context.policy.max_grid_nodes = 1
     result = solve_layout(room, plan, context, limits)
-
-    assert result.status == "verified"
-    assert result.plan is not None
-    assert verify_plan(room, result.plan, context).passed
+    assert result.status == "search_limit" and result.plan is None
 
 
 def test_fixed_owned_and_trusted_pins_override_proposal_positions(
@@ -329,15 +359,101 @@ def test_fixed_owned_and_trusted_pins_override_proposal_positions(
     assert actual["own_ref"] == ItemPlacement(item="own_ref", x_cm=200, y_cm=0, rotation=0)
 
 
-@pytest.mark.parametrize("kind", ["near", "far_from", "facing", "against_wall"])
+@pytest.mark.parametrize("kind", ["near", "far_from", "facing", "against_wall", "in_corner"])
 def test_preferences_are_soft_and_solve_to_independent_validity(
     room: Room, plan: Plan, context: VerificationContext, limits: SolveLimits, kind: str
 ) -> None:
-    target = None if kind == "against_wall" else "entry"
+    target = None if kind in ("against_wall", "in_corner") else "entry"
     plan.preferences = [Preference(type=kind, item="cabinet", target=target, weight=5)]
     result = solve_layout(room, plan, context, limits)
     assert result.status == "verified", result
     assert verify_plan(room, result.plan, context).passed
+
+
+@pytest.mark.parametrize(
+    "x,y,expected_cm", [(0, 0, 0), (100, 0, 100), (100, 100, 150), (250, 100, 0)]
+)
+def test_corner_scores_real_convex_vertices_and_respects_pins(
+    l_room: Room, plan: Plan, context: VerificationContext, x: int, y: int, expected_cm: int
+) -> None:
+    # The missing bottom right of this L creates a reflex vertex at (150, 150).
+    _pin(plan, context, x, y, rotation=0 if y == 0 else 180)
+    plan.preferences = [Preference(type="in_corner", item="cabinet", weight=1)]
+    model = PlacementModel(l_room, plan, context)
+    solver = cp_model.CpSolver()
+    solver.parameters.num_search_workers = 1
+    assert solver.solve(model.model) == cp_model.OPTIMAL
+    assert solver.objective_value == 2 * expected_cm
+
+
+@pytest.mark.parametrize("side", ["left", "right", "top", "bottom"])
+@pytest.mark.parametrize("kind", ["against_wall", "long_side_against_wall"])
+def test_requested_outer_wall_in_l_room(
+    l_room: Room,
+    plan: Plan,
+    context: VerificationContext,
+    limits: SolveLimits,
+    kind: str,
+    side: str,
+) -> None:
+    if side == "bottom":
+        l_room.openings[0].wall = 0  # Leave the short bottom leg clear of the door swing.
+    _resize(plan, context, w_cm=100, d_cm=50)
+    plan.preferences = [Preference(type=kind, item="cabinet", weight=5, wall_side=side)]
+    result = solve_layout(l_room, plan, context, limits)
+    assert result.plan and verify_plan(l_room, result.plan, context).passed
+    (pose,) = result.plan.placements
+    w, d = (100, 50) if pose.rotation % 180 == 0 else (50, 100)
+    gaps = {
+        "left": pose.x_cm,
+        "right": 300 - pose.x_cm - w,
+        "top": pose.y_cm,
+        "bottom": 300 - pose.y_cm - d,
+    }
+    assert gaps[side] == 0
+    if kind == "long_side_against_wall":
+        assert (w > d) == (side in ("top", "bottom"))
+
+
+def test_requested_wall_never_overrides_pin(
+    room: Room, plan: Plan, context: VerificationContext, limits: SolveLimits
+) -> None:
+    _pin(plan, context, 0, 80)
+    plan.preferences = [
+        Preference(type="against_wall", item="cabinet", weight=5, wall_side="right")
+    ]
+    result = solve_layout(room, plan, context, limits)
+    assert result.plan and result.plan.placements == context.pinned_placements
+
+
+@pytest.mark.parametrize("rotation,expected_cm", [(0, 100), (270, 0)])
+def test_long_edge_distinguishes_which_side_touches_the_wall(
+    room: Room, plan: Plan, context: VerificationContext, rotation: int, expected_cm: int
+) -> None:
+    _resize(plan, context, w_cm=100, d_cm=50)
+    _pin(plan, context, x=0, y=100, rotation=rotation)
+    plan.preferences = [Preference(type="long_side_against_wall", item="cabinet", weight=1)]
+    model = PlacementModel(room, plan, context)
+    solver = cp_model.CpSolver()
+    assert solver.solve(model.model) == cp_model.OPTIMAL
+    assert solver.objective_value == 2 * expected_cm
+
+
+@pytest.mark.parametrize("wall", [0, 1, 2, 3])
+def test_side_light_favors_a_seat_facing_along_the_window_wall(
+    room: Room, plan: Plan, context: VerificationContext, limits: SolveLimits, wall: int
+) -> None:
+    room.openings.append(
+        WindowOpening(
+            id="win", kind="window", wall=wall, offset_cm=130, width_cm=80, sill_height_cm=100
+        )
+    )
+    plan.preferences = [Preference(type="side_light", item="cabinet", target="win", weight=5)]
+    result = solve_layout(room, plan, context, limits)
+    assert result.plan and verify_plan(room, result.plan, context).passed
+    seat = result.plan.placements[0]
+    assert seat.rotation % 180 == (90 if wall in (0, 2) else 0)
+    assert (seat.y_cm, 250 - seat.x_cm, 250 - seat.y_cm, seat.x_cm)[wall] == 0
 
 
 def test_weight_changes_preferred_location(
@@ -402,7 +518,7 @@ def test_display_gate_requires_the_exact_trusted_context(
     assert not can_show_plan(result.plan, room)
     assert can_show_plan(result.plan, room, context)
     if change == "policy":
-        context.policy.window_clearance_cm += 1
+        context.policy.walkway_width_cm += 1
     elif change == "pins":
         context.pinned_placements = [result.plan.placements[0]]
         context.pinned_product_ids = {"cabinet": "test_product"}
@@ -411,3 +527,28 @@ def test_display_gate_requires_the_exact_trusted_context(
     else:
         context.products["test_product"].price_cents += 1
     assert not can_show_plan(result.plan, room, context)
+
+
+def test_search_deadline_still_verifies_the_best_feasible_candidate(
+    room: Room, plan: Plan, context: VerificationContext, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    now = 0.0
+    real_solver = cp_model.CpSolver
+
+    class FeasibleAtDeadline(real_solver):
+        def solve(self, model: cp_model.CpModel) -> cp_model.CpSolverStatus:
+            nonlocal now
+            assert self.parameters.max_time_in_seconds == 2
+            assert super().solve(model) in (cp_model.OPTIMAL, cp_model.FEASIBLE)
+            now = 2.001
+            return cp_model.FEASIBLE
+
+    monkeypatch.setattr("roomcraft_solver.placement.monotonic", lambda: now)
+    monkeypatch.setattr(cp_model, "CpSolver", FeasibleAtDeadline)
+    limits = SolveLimits(time_limit_s=None, search_time_limit_s=2, max_candidates=30)
+
+    result = solve_layout(room, plan, context, limits)
+
+    assert result.status == "verified"
+    assert result.plan is not None
+    assert verify_plan(room, result.plan, context).passed

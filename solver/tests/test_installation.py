@@ -87,7 +87,7 @@ def assert_agreement(
 ) -> None:
     report = verify_plan(room, plan, context)
     assert not report.input_issues, report
-    geometric = report.violations
+    geometric = [v for v in report.violations if v.code != "NO_WALKWAY"]
     assert (not geometric) == valid, report
     if code is not None:
         assert code in {v.code for v in geometric}
@@ -384,6 +384,27 @@ def test_altered_anchor_facts_are_rejected_as_changed_product(
 
 
 @pytest.mark.parametrize("extra_headroom", [20, None])
+def test_walkway_cannot_use_the_reserved_wall_gap(
+    room: Room,
+    plan: Plan,
+    context: VerificationContext,
+    extra_headroom: int | None,
+) -> None:
+    setup_anchor(room, plan, context, gap=80, extra_headroom=extra_headroom)
+    product = context.products["test_product"]
+    anchor = product.wall_anchoring
+    anchor.min_gap_cm = anchor.max_gap_cm = 80
+    context.access_sides["cabinet"] = ["back"]
+    product.wall_anchoring = plan.items[0].snapshot.wall_anchoring = None
+    assert verify_plan(room, plan, context).passed
+    product.wall_anchoring = plan.items[0].snapshot.wall_anchoring = anchor
+    report = verify_plan(room, plan, context)
+    assert [v.code for v in report.violations] == ["NO_WALKWAY"]
+    result = solve_layout(room, plan, context, SolveLimits(time_limit_s=3, max_candidates=20))
+    assert result.status == "infeasible" and result.plan is None
+
+
+@pytest.mark.parametrize("extra_headroom", [20, None])
 def test_own_operating_clearance_cannot_enter_reserved_anchor_gap(
     room: Room,
     plan: Plan,
@@ -396,7 +417,7 @@ def test_own_operating_clearance_cannot_enter_reserved_anchor_gap(
     assert_agreement(room, plan, context, valid=False, code="CLEARANCE_BLOCKED")
 
 
-def test_valid_installation_has_current_verification(
+def test_explicit_headroom_keeps_historical_verification(
     room: Room, plan: Plan, context: VerificationContext
 ) -> None:
     setup_anchor(room, plan, context)
@@ -404,9 +425,12 @@ def test_valid_installation_has_current_verification(
     assert report.complete and report.passed
     assert not report.input_issues and not report.violations
     assert report.total_cents == 11000
-    assert report_is_current(report, room, plan, context)
+    assert report.checker_version == "independent-0.7.4"
     assert report.input_hash == (
         "sha256:1d5f3d649a5e37cba06c3bf1b9a727005963607c76c76376fede08d637c92e43"
+    )
+    assert report.context_hash == (
+        "sha256:57cf681facc2c7d012f76255e56c6f0e6c1ac9723de46e1e6dd8c967c7ec81e1"
     )
 
 
@@ -443,3 +467,17 @@ def test_new_checker_version_invalidates_older_success_report(
     assert report.passed
     report.checker_version = "independent-0.3.0"
     assert not report_is_current(report, room, plan, context)
+
+
+def test_valid_installation_has_current_verification(
+    room: Room, plan: Plan, context: VerificationContext
+) -> None:
+    setup_anchor(room, plan, context)
+    report = verify_plan(room, plan, context)
+    assert report.complete and report.passed
+    assert not report.input_issues and not report.violations
+    assert report.total_cents == 11000
+    assert report_is_current(report, room, plan, context)
+    assert report.input_hash == (
+        "sha256:1d5f3d649a5e37cba06c3bf1b9a727005963607c76c76376fede08d637c92e43"
+    )

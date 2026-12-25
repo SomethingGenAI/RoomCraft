@@ -1530,9 +1530,18 @@
           "pattern": "^[a-z][a-z0-9_-]{0,63}$",
           "type": "string"
         },
+        "walkway_width_cm": {
+          "description": "Length in whole centimetres, > 0.",
+          "exclusiveMinimum": 0,
+          "type": "integer"
+        },
+        "require_walkway": {
+          "default": true,
+          "description": "Require a route from the entrance to each required furniture side.",
+          "type": "boolean"
+        },
         "include_catalogue_use_clearance": {
           "default": true,
-          "description": "Include assumed use allowances alongside sourced operating clearance.",
           "type": "boolean"
         },
         "standing_headroom_cm": {
@@ -1547,7 +1556,7 @@
             }
           ],
           "default": null,
-          "description": "Minimum upright height across reserved use rectangles on required access sides. None preserves legacy checks without standing headroom."
+          "description": "Minimum upright height across walking envelopes and reserved use rectangles on required access sides. None preserves legacy checks without standing headroom."
         },
         "grid_cm": {
           "const": 5,
@@ -1577,10 +1586,16 @@
           },
           "minItems": 1,
           "type": "array"
+        },
+        "max_grid_nodes": {
+          "default": 250000,
+          "minimum": 1,
+          "type": "integer"
         }
       },
       "required": [
         "id",
+        "walkway_width_cm",
         "window_clearance_cm",
         "radiator_clearance_cm",
         "allowed_rotations"
@@ -3035,6 +3050,7 @@
         "objective_mode": {
           "enum": [
             "spatial_soft_objective",
+            "grid_feasibility_without_soft_objective",
             "recheck_only"
           ],
           "type": "string"
@@ -3305,6 +3321,7 @@
         "objective_mode": {
           "enum": [
             "spatial_soft_objective",
+            "grid_feasibility_without_soft_objective",
             "recheck_only"
           ],
           "type": "string"
@@ -3983,6 +4000,7 @@
             "MISSING_ACCESS_SIDE",
             "MISSING_ANCHOR_PERMISSION",
             "INVALID_ENTRANCE",
+            "GRID_LIMIT",
             "DELIVERY_MISMATCH"
           ],
           "type": "string"
@@ -5140,11 +5158,17 @@
       "additionalProperties": false,
       "properties": {
         "type": {
+          "description": "Soft spatial relation. beside_left and beside_right place the item alongside the target from the perspective of someone facing in the target's front direction.",
           "enum": [
             "near",
             "far_from",
             "facing",
-            "against_wall"
+            "against_wall",
+            "in_corner",
+            "beside_left",
+            "beside_right",
+            "long_side_against_wall",
+            "side_light"
           ],
           "type": "string"
         },
@@ -5165,7 +5189,25 @@
             }
           ],
           "default": null,
-          "description": "Plan item, opening or obstacle id. Required for near/far_from/facing; empty for against_wall."
+          "description": "Another plan item for beside_left or beside_right. A plan item, opening or obstacle for near, far_from or facing. A window for side_light. Empty for against_wall, long_side_against_wall and in_corner."
+        },
+        "wall_side": {
+          "anyOf": [
+            {
+              "enum": [
+                "left",
+                "right",
+                "top",
+                "bottom"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Requested room side on the floor plan, only for wall preferences."
         },
         "weight": {
           "maximum": 5,
@@ -6250,6 +6292,11 @@
           },
           "type": "array"
         },
+        "grid_search_attempted": {
+          "default": false,
+          "description": "A bounded grid-aligned feasibility search followed a failed walkway check.",
+          "type": "boolean"
+        },
         "rejected_candidates": {
           "default": 0,
           "minimum": 0,
@@ -6283,6 +6330,7 @@
               "CEILING_TOO_LOW",
               "ANCHOR_WALL_UNAVAILABLE",
               "INSTALLATION_CLEARANCE_BLOCKED",
+              "NO_WALKWAY",
               "OVER_BUDGET",
               "MISSING_MUST_HAVE",
               "UNPLACED_ITEM"
@@ -6711,6 +6759,7 @@
             "CEILING_TOO_LOW",
             "ANCHOR_WALL_UNAVAILABLE",
             "INSTALLATION_CLEARANCE_BLOCKED",
+            "NO_WALKWAY",
             "OVER_BUDGET",
             "MISSING_MUST_HAVE",
             "UNPLACED_ITEM"

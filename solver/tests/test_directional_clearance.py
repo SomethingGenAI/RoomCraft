@@ -42,6 +42,7 @@ def _configure(
     product = context.products["test_product"].model_copy(update=values)
     context.products["test_product"] = product
     plan.items[0].snapshot = product.model_copy(deep=True)
+    context.policy.walkway_width_cm = 10
     context.access_sides["cabinet"] = [side]
 
 

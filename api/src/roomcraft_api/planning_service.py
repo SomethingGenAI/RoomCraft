@@ -486,7 +486,7 @@ def _cheaper_edit(
                 categories,
                 data.owned_item_categories,
                 previous.pinned_item_ids,
-                runtime.recommender.catalogue_categories,
+                addable_categories=runtime.recommender.catalogue_categories,
             ),
             deadline=deadline,
         )
@@ -681,7 +681,7 @@ def run_planning(
 ) -> PlanningResult:
     """Run one planning request end to end. Only a verified outcome carries a plan.
 
-    ``client`` must offer ``with_ledger`` (``GeminiClient`` does): every agent call and every
+    ``client`` must offer ``with_ledger`` (``LLMClient`` does): every agent call and every
     style embedding of this request is charged to one ledger.
 
     ``time_limit_s`` (default ``plan_time_limit_s``) starts here and covers every model and

@@ -1,31 +1,34 @@
-"""The existing intake endpoint reads configured source categories before model calls."""
+"""The intake endpoint reads source categories from the database catalogue before model calls."""
 
 from pathlib import Path
 
-import pytest
+from fastapi import HTTPException
 from fastapi.testclient import TestClient
 from test_intake import FakeLLM, extraction, post
 
+from roomcraft_api.catalogue_routes import get_current_catalogue
 from roomcraft_api.config import Settings, get_settings
 from roomcraft_api.llm import get_llm
 from roomcraft_api.main import app
 from roomcraft_schema import CatalogueFile
 
 
-def client(path: Path, llm: FakeLLM) -> TestClient:
-    app.dependency_overrides[get_settings] = lambda: Settings(_env_file=None, catalogue_path=path)
+def client(llm: FakeLLM, current: object) -> TestClient:
+    # A missing catalogue file, as on Vercel, where only api/ is deployed (ROO-133).
+    settings = Settings(_env_file=None, catalogue_path=Path("/nonexistent/catalogue.json"))
+    app.dependency_overrides[get_settings] = lambda: settings
     app.dependency_overrides[get_llm] = lambda: llm
+    app.dependency_overrides[get_current_catalogue] = current
     return TestClient(app)
 
 
-def test_endpoint_uses_actual_configured_categories(
-    tmp_path: Path, catalogue: CatalogueFile
+def test_endpoint_uses_database_categories_without_catalogue_file(
+    catalogue: CatalogueFile,
 ) -> None:
-    path = tmp_path / "catalogue.json"
-    path.write_text(catalogue.model_dump_json())  # synthetic storage-only source catalogue
     llm = FakeLLM(extraction(must_haves=["desk"]))
     try:
-        with client(path, llm) as api:
+        # Synthetic storage-only catalogue stands in for the database snapshot.
+        with client(llm, lambda: (catalogue, None)) as api:
             response = post(api, must_have=["desk"])
         assert response.status_code == 200
         assert response.json()["catalogue"]["categories"] == []
@@ -35,17 +38,15 @@ def test_endpoint_uses_actual_configured_categories(
         app.dependency_overrides.clear()
 
 
-@pytest.mark.parametrize("invalid_json", [False, True])
-def test_unavailable_catalogue_blocks_before_model(tmp_path: Path, invalid_json: bool) -> None:
-    path = tmp_path / "missing.json"
-    if invalid_json:
-        path.write_text("{}")
+def test_unavailable_catalogue_blocks_before_model() -> None:
+    def unavailable() -> object:
+        raise HTTPException(503, "The furniture catalogue is unavailable. Try again later.")
+
     llm = FakeLLM(extraction())
     try:
-        with client(path, llm) as api:
+        with client(llm, unavailable) as api:
             response = post(api)
         assert response.status_code == 503
-        assert response.json()["detail"] == "The catalogue is unavailable. Try again later."
         assert llm.prompts == []
     finally:
         app.dependency_overrides.clear()

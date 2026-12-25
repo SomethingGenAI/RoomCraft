@@ -98,6 +98,7 @@ def find_similar_for_less(
     ):
         return finish("invalid_input", "Catalogue changed; refresh the original plan first.")
     products = {product.id: product for product in catalogue.products}
+    product_categories = {key: product.category for key, product in products.items()}
     eligible = {item.product_id: item.snapshot for item in validation.assessments if item.eligible}
     assessed_access = {item.product_id: item.access_sides for item in validation.assessments}
     access = dict(context.access_sides)
@@ -189,15 +190,20 @@ def find_similar_for_less(
             }
         )
         tried_products += 1
-        if require_lower_item_price:
-            # The replacement has a different identity; retain only the other poses
-            # as soft movement preferences, while preserving original hard pins.
-            advisory = [pose for pose in source.placements if pose.item != target.id]
-            result = solve_layout(
-                room, candidate, candidate_context, solve_limits, previous_placements=advisory
-            )
-        else:
-            result = solve_layout(room, candidate, candidate_context, solve_limits)
+        # Only a targeted cheaper edit retains prior poses for unchanged products.
+        advisory = (
+            [pose for pose in source.placements if pose.item != target.id]
+            if require_lower_item_price
+            else []
+        )
+        result = solve_layout(
+            room,
+            candidate,
+            candidate_context,
+            solve_limits,
+            previous_placements=advisory,
+            product_categories=product_categories,
+        )
         used_solver_candidates += result.attempts
         attempts.append(
             AlternativeAttempt(

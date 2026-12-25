@@ -12,7 +12,9 @@ FengShuiProfile = Literal["spatial-bedroom-v1"]
 FengShuiRuleId = Literal[
     "solid_headboard_support", "avoid_headboard_window", "avoid_foot_door_alignment"
 ]
-FengShuiObjectiveMode = Literal["spatial_soft_objective", "recheck_only"]
+FengShuiObjectiveMode = Literal[
+    "spatial_soft_objective", "grid_feasibility_without_soft_objective", "recheck_only"
+]
 
 
 class FengShuiBed(StrictModel):

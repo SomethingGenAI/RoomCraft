@@ -1,5 +1,11 @@
 # RoomCraft — shared agent instructions
 
+Current app policy: strict walkway connectivity is disabled, as approved by Nam for the
+minimal #79/#86 integration (25 December 2026; see docs/decisions.md). All other verification
+gates remain mandatory. Keep the independent reachability checker available for enabled
+policies; never describe disabled access checks as passed or as meeting the proposal's route
+guarantee. The extra AI layout review is opt-in and off by default.
+
 RoomCraft is a web app that turns one measured room, the user's taste and a budget into a
 furnishing plan of real products that is verified to fit. Target users: students, trainees and
 early employees furnishing one room in Munich. Out of scope this semester: 3D/AR, multiple rooms
@@ -135,7 +141,9 @@ styling. Browser tests do not replace testing with real users.
   `git diff --check`, `python3 -m json.tool .claude/settings.json`, `uv run pytest`,
   `uv run ruff check`, `uv run ruff format --check`, `npm run build`, `npm run lint` and
   `npm test` (`uv run pytest` includes `schema/tests`); after schema changes, also the
-  regeneration commands in `schema/README.md`.
+  regeneration commands in `schema/README.md`. `uv run pytest` runs in parallel (`-n0` for
+  serial); `-m "not slow"` skips the end-to-end planning tests for a quick loop while
+  iterating, but run the full suite before finishing.
 - Record consequential decisions in [decisions](docs/decisions.md).
 - After each substantial AI-assisted task, add one row to the [AI usage log](docs/ai-usage.md):
   operator and model, work done, checks the agent ran, and human review as a separate column.

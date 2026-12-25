@@ -4,7 +4,17 @@ from types import SimpleNamespace
 
 import pytest
 from google.genai import types
-from test_agent_loop import PREFS, SEARCH, SELECT, CountingSearch, ScriptedModel, call, run
+from test_agent_loop import (
+    PREFS,
+    SEARCH,
+    SELECT,
+    CountingSearch,
+    ScriptedModel,
+    call,
+    gemini_result,
+    neutral,
+    run,
+)
 from test_orchestrator import SETTINGS, proposal, setup
 
 from roomcraft_api.agent_loop import run_agent_round
@@ -69,8 +79,8 @@ def test_oversized_max_tokens_batch_never_executes_a_paid_search_prefix() -> Non
 
 def test_capped_batch_cannot_complete_using_stale_incoming_proposals() -> None:
     dispatcher = ToolDispatcher(TurnState(seen_product_ids={"desk-1"}), search=CountingSearch())
-    dispatcher.function_response_part(SELECT)
-    dispatcher.function_response_part(PREFS)
+    dispatcher.tool_result(neutral(SELECT))
+    dispatcher.tool_result(neutral(PREFS))
     result = run_agent_round(
         ScriptedModel([[SEARCH]], finish="MAX_TOKENS"),
         dispatcher,
@@ -87,7 +97,7 @@ def test_capped_response_calls_must_match_the_chosen_candidate_content() -> None
             result.response.candidates = [
                 SimpleNamespace(content=types.Content(role="model", parts=[]))
             ]
-            return result
+            return gemini_result(result.response, self.finish)
 
     dispatcher = ToolDispatcher(TurnState(seen_product_ids={"desk-1"}))
     result = run_agent_round(

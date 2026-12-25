@@ -920,7 +920,7 @@ def test_same_seal_supports_existing_engine_and_final_comparisons(fixture: Fixtu
 
 
 def test_comparison_cannot_diverge_from_sealed_engine_authority(fixture: Fixture) -> None:
-    fixture.expected.requests[0].case.context.policy.window_clearance_cm = 61
+    fixture.expected.requests[0].case.context.policy.walkway_width_cm = 61
     fixture.save_expected()
     _, evidence = fixture.generate()
     assert evidence["summary"]["registered_outcomes"] == {"invalid_frozen_input": 3}

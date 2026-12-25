@@ -61,6 +61,10 @@ class SolveResult(StrictModel):
             "Empty when no measured cause was established; report describes checked placements."
         ),
     )
+    grid_search_attempted: bool = Field(
+        default=False,
+        description="A bounded grid-aligned feasibility search followed a failed walkway check.",
+    )
     rejected_candidates: Annotated[StrictInt, Field(ge=0)] = 0
     first_candidate_rejection: CheckReport | None = None
     candidate_rejection_codes: dict[ViolationCode, Annotated[StrictInt, Field(ge=1)]] = Field(

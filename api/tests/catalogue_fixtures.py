@@ -123,3 +123,15 @@ def make_catalogue() -> CatalogueFile:
     return CatalogueFile(
         schema_version="1.0", policy=policy, products=[product], delivery_rules=[tariff]
     )
+
+
+def repo_catalogue() -> tuple[CatalogueFile, None]:
+    """The checked-in catalogue file, standing in for the database catalogue in tests."""
+    from roomcraft_api.config import REPO_ROOT, Settings
+
+    path = REPO_ROOT / Settings(_env_file=None).catalogue_path
+    return CatalogueFile.model_validate_json(path.read_bytes()), None
+
+
+# Production passes the database catalogue's categories; there is no file fallback (ROO-134).
+REPO_CATEGORIES = frozenset(product.category for product in repo_catalogue()[0].products)

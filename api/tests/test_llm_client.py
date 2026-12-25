@@ -11,8 +11,6 @@ from google.genai import _extra_utils, errors, types
 from roomcraft_api.api_cost import PlanCostLedger
 from roomcraft_api.config import Settings
 from roomcraft_api.llm_client import (
-    MIN_ATTEMPT_S,
-    GeminiClient,
     LLMConfigError,
     LLMDeadlineError,
     LLMRequestError,
@@ -20,6 +18,7 @@ from roomcraft_api.llm_client import (
     LLMUnavailableError,
     plan_cost_ledger,
 )
+from roomcraft_api.llm_gemini import GeminiClient
 
 PRIMARY = "gemini-3.8-flash"
 FALLBACK = "gemini-3.1-flash-lite"
@@ -487,60 +486,34 @@ def sent_timeout_ms(config: object) -> int | None:
     return None if options is None else options.timeout
 
 
-def test_far_deadline_keeps_the_client_timeout() -> None:
-    clock = Clock()
-    client, models = make({PRIMARY: [ok("hi")]}, clock=clock)
-    client.generate("hello", purpose="agent", deadline=clock.now + 100)
-    assert sent_timeout_ms(models.configs[0]) == 30_000
-
-
-@pytest.mark.parametrize(("keep_llm_timeout", "milliseconds"), [(False, None), (True, 30_000)])
-def test_preview_can_keep_the_gemini_timeout_without_an_overall_deadline(
-    monkeypatch: pytest.MonkeyPatch, keep_llm_timeout: bool, milliseconds: int | None
-) -> None:
-    client, models = make({PRIMARY: [ok("hi")]})
-    preview = Settings(
-        _env_file=None,
-        gemini_api_key="test-key",
-        llm_model=PRIMARY,
-        preview_disable_time_limits=True,
-        preview_keep_llm_timeout=keep_llm_timeout,
-    )
-
-    def fake_sdk(*, api_key: str, http_options: types.HttpOptions) -> object:
-        assert api_key == "test-key"
-        assert http_options.timeout == milliseconds
-        assert http_options.headers is None
-        return client.client
-
-    monkeypatch.setattr("roomcraft_api.llm_client.genai.Client", fake_sdk)
-
-    assert GeminiClient(preview).generate("hello", purpose="agent").text == "hi"
-    assert sent_timeout_ms(models.configs[0]) == milliseconds
-
-
-@pytest.mark.parametrize(("remaining_s", "timeout_ms"), [(12.5, 12_500), (10, 10_000)])
-def test_near_deadline_cuts_the_call_timeout_to_the_time_left(
+@pytest.mark.parametrize(
+    ("remaining_s", "timeout_ms"), [(100, 30_000), (12.5, 12_500), (10, 10_000)]
+)
+def test_usable_window_sends_immediately_with_bounded_timeout(
     remaining_s: float, timeout_ms: int
 ) -> None:
     clock = Clock()
     client, models = make({PRIMARY: [ok("hi")]}, clock=clock)
-    client.generate("hello", purpose="agent", deadline=clock.now + remaining_s)
-    assert client.settings.llm_timeout_s == 30
-    assert sent_timeout_ms(models.configs[0]) == timeout_ms
-    assert models.configs[0].http_options.headers is None
+    spend = ledger("1")
+    priced(client).generate(
+        "hello", purpose="agent", ledger=spend, deadline=clock.now + remaining_s
+    )
+    assert models.calls == [PRIMARY] and len(spend.entries) == 1
+    assert sent_timeout_ms(models.configs[0]) == timeout_ms and not clock.sleeps
 
 
-def test_too_little_time_left_sends_and_reserves_nothing() -> None:
+@pytest.mark.parametrize("remaining_s", [3.0, 9.999])
+def test_too_little_time_left_sends_and_reserves_nothing(remaining_s: float) -> None:
     clock = Clock()
     client, models = make({PRIMARY: [ok("hi")]}, clock=clock)
     spend = ledger("1")
     with pytest.raises(LLMDeadlineError) as caught:
         priced(client).generate(
-            "hello", purpose="agent", ledger=spend, deadline=clock.now + MIN_ATTEMPT_S / 2
+            "hello", purpose="agent", ledger=spend, deadline=clock.now + remaining_s
         )
     assert caught.value.requests_sent == 0
-    assert models.calls == [] and not spend.entries
+    assert models.calls == [] and not spend.entries and spend.accounted_eur == 0
+    assert clock.sleeps == []
 
 
 def test_cut_short_timeout_stops_without_fallback_or_cooldown() -> None:
@@ -550,31 +523,35 @@ def test_cut_short_timeout_stops_without_fallback_or_cooldown() -> None:
         {PRIMARY: [httpx.ReadTimeout("slow")], FALLBACK: [ok("unused")]}, clock=clock
     )
     with pytest.raises(LLMDeadlineError) as caught:
-        client.generate("hello", purpose="agent", deadline=clock.now + 12)
+        client.generate("hello", purpose="agent", deadline=clock.now + 15)
     assert caught.value.requests_sent == 1
     assert models.calls == [PRIMARY]
     assert not client.is_cooling_down(PRIMARY)
 
 
-def test_full_length_timeout_still_switches_to_the_fallback() -> None:
+@pytest.mark.parametrize("caller_ms", [None, 10_000])
+def test_full_length_timeout_still_switches_to_the_fallback(caller_ms: int | None) -> None:
     clock = Clock()
     client, models = make(
         {PRIMARY: [httpx.ReadTimeout("slow")], FALLBACK: [ok("from lite")]}, clock=clock
     )
-    result = client.generate("hello", purpose="agent", deadline=clock.now + 100)
+    config = types.GenerateContentConfig(http_options=types.HttpOptions(timeout=caller_ms))
+    result = client.generate("hello", purpose="agent", config=config, deadline=clock.now + 100)
     assert (models.calls, result.used_fallback) == ([PRIMARY, FALLBACK], True)
-    assert sent_timeout_ms(models.configs[1]) == 30_000
+    assert [sent_timeout_ms(c) for c in models.configs] == [caller_ms or 30_000] * 2
 
 
 def test_busy_retry_backoff_does_not_run_past_the_deadline() -> None:
     clock = Clock()
     busy = api_error(503, "UNAVAILABLE")
     client, models = make({PRIMARY: [busy, ok("late")], FALLBACK: [ok("unused")]}, clock=clock)
+    spend = ledger("1")
     with pytest.raises(LLMDeadlineError) as caught:
-        # The first attempt runs, but a one-second backoff would leave only 9.5 seconds.
-        client.generate("hello", purpose="agent", deadline=clock.now + 10.5)
+        # A first attempt fits, but a 1-second backoff would leave only 9.5 seconds.
+        priced(client).generate("hello", purpose="agent", ledger=spend, deadline=clock.now + 10.5)
     assert caught.value.requests_sent == 1
-    assert models.calls == [PRIMARY]
+    assert models.calls == [PRIMARY] and clock.sleeps == []
+    assert len(spend.entries) == 1 and spend.accounted_eur == Decimal("0.01")
 
 
 def test_caller_http_options_are_kept_when_the_timeout_is_cut() -> None:
@@ -585,8 +562,7 @@ def test_caller_http_options_are_kept_when_the_timeout_is_cut() -> None:
     )
     client.generate("hello", purpose="agent", config=config, deadline=clock.now + 18)
     sent = models.configs[0]
-    assert sent.http_options.timeout == 18_000
-    assert sent.http_options.headers == {"x-test": "1"}
+    assert sent.http_options.timeout == 18_000 and sent.http_options.headers == {"x-test": "1"}
     assert sent.temperature == 0.2
     assert config.http_options.timeout is None  # the caller's config is not changed
 

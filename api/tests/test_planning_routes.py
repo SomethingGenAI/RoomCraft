@@ -26,9 +26,13 @@ from roomcraft_api.planning_routes import (
     get_clock,
     get_plan_client,
     get_producer_factory,
+    request_data,
 )
-from roomcraft_schema import CatalogueItem, PlanResponse, SolveLimits, SolveResult
+from roomcraft_schema import CatalogueItem, PlanRequest, PlanResponse, SolveLimits, SolveResult
 from roomcraft_solver.placement import solve_layout
+
+# End-to-end planning flow (real catalogue + solver); deselect with -m 'not slow'.
+pytestmark = pytest.mark.slow
 
 SETTINGS = Settings(
     _env_file=None,
@@ -58,6 +62,40 @@ def body(**changes: object) -> dict[str, object]:
     }
     data.update(changes)
     return data
+
+
+@pytest.mark.parametrize(
+    "wish,profile",
+    [
+        ("I want a desk and a bed with access only on the left side.", "single_left"),
+        ("I need access to the bed from the right.", "single_right"),
+        ("I only need access to one side of my bed.", "single_left"),
+        ("Put the bed on the right wall.", "catalogue_default"),
+        ("Don't change bed access to left.", "catalogue_default"),
+        ("Is bed access: left possible?", "catalogue_default"),
+    ],
+)
+def test_only_explicit_bed_access_selects_a_profile(wish: str, profile: str) -> None:
+    request = PlanRequest.model_validate(body(wishes=[wish], destination={"postal_code": "80331"}))
+    assert request_data(request, check_policy()).destination.bed_access_profile == profile
+
+
+def test_bed_access_edit_and_explicit_destination_precedence() -> None:
+    _, plan, _ = make_real_candidate()
+    request = PlanRequest.model_validate(
+        body(
+            wishes=["Bed access: left."],
+            destination={"postal_code": "80331"},
+            previous={"plan": plan, "change_request": "Bed access: right."},
+        )
+    )
+    assert request_data(request, check_policy()).destination.bed_access_profile == "single_right"
+    request.previous.change_request = "Bed access: both."
+    assert (
+        request_data(request, check_policy()).destination.bed_access_profile == "catalogue_default"
+    )
+    request.destination.bed_access_profile = "single_right"
+    assert request_data(request, check_policy()).destination.bed_access_profile == "single_right"
 
 
 @pytest.fixture
@@ -116,7 +154,7 @@ def test_furnish_releases_rationale_without_discretionary_clearance(
 ) -> None:
     http, model = client
     app.dependency_overrides[get_settings] = lambda: SETTINGS.model_copy(
-        update={"agent_prompt_version": 5}
+        update={"agent_prompt_version": 7}
     )
     rationale = "Pair the desk with its own work area to leave the sleeping area separate."
     if with_rationale:
@@ -153,7 +191,7 @@ def test_preview_reviews_the_verified_layout_once(
 ) -> None:
     http, model = client
     app.dependency_overrides[get_settings] = lambda: SETTINGS.model_copy(
-        update={"agent_prompt_version": 5, "preview_review_layout": True}
+        update={"agent_prompt_version": 7, "preview_review_layout": True}
     )
     _, initial, _ = make_real_candidate()
     bed, desk, *_ = [item.product_id for item in initial.items if isinstance(item, CatalogueItem)]
@@ -287,7 +325,7 @@ class RecordingLedgerModel(LedgerModel):
 
     def generate(self, contents: object, **kwargs: object) -> LLMResult:
         config = kwargs.get("config")
-        self.system_prompts.append(str(getattr(config, "system_instruction", "")))
+        self.system_prompts.append(str(getattr(config, "system", "")))
         return super().generate(contents, **kwargs)
 
 
@@ -342,6 +380,40 @@ def test_new_plan_keeps_explicit_products_without_pinning_their_positions(
         for item in result.plan.items
         if isinstance(item, CatalogueItem)
     )
+
+
+def test_either_side_keeps_a_pinned_right_access_bed(
+    client: tuple[TestClient, LedgerModel],
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    policy = check_policy().model_copy(update={"include_catalogue_use_clearance": True})
+    monkeypatch.setattr("roomcraft_api.planning_routes.check_policy", lambda: policy)
+    http, _ = client
+    destination = {
+        "postal_code": "80331",
+        "fulfilment_mode": "self_transport",
+        "pickup_store_id": "ikea_de_066",
+    }
+    request = body(destination=destination, wishes=["Bed access: right."])
+    plan = PlanResponse.model_validate(http.post("/api/plans", json=request).json()).plan
+    assert plan
+    items = [i for i in plan.items if isinstance(i, CatalogueItem)]
+    bed = next(
+        i for i in items if i.snapshot.right_clearance_cm == 80 and not i.snapshot.left_clearance_cm
+    )
+    rescript([i.product_id for i in items], search=False)
+    result = PlanResponse.model_validate(
+        edit(
+            http,
+            plan.model_dump(mode="json"),
+            [bed.id],
+            destination=destination,
+            wishes=["Bed access: either."],
+        )
+    )
+    assert result.plan
+    pinned = next(i for i in result.plan.items if i.id == bed.id)
+    assert isinstance(pinned, CatalogueItem) and pinned.pinned and pinned.snapshot == bed.snapshot
 
 
 def test_edit_takes_prices_from_the_catalogue_not_from_the_browser(
@@ -433,7 +505,10 @@ def test_preview_plans_without_a_roomcraft_deadline(client: tuple[TestClient, Le
 
 @pytest.mark.parametrize(
     ("during_revision", "expected"),
-    [(False, "Gemini rejected the initial planning request"), (True, "The solver ran out of time")],
+    [
+        (False, "The model rejected the initial planning request"),
+        (True, "The solver ran out of time"),
+    ],
 )
 def test_gemini_request_error_explains_which_stage_failed(
     client: tuple[TestClient, LedgerModel],
@@ -467,6 +542,79 @@ def test_gemini_request_error_explains_which_stage_failed(
     assert result.plan is None and result.explanation is not None
     assert expected in result.explanation.message
     assert "provider-only details" not in reply.text
+
+
+@pytest.mark.parametrize(
+    ("edit_limit", "expected_status", "attempts_ms"),
+    [(25, "not_verified", [25_000]), (None, "agent_unavailable", [30_000, 22_500])],
+    ids=["short-window-skips-substitution", "default-window-sends-substitution"],
+)
+def test_timed_out_edit_only_sends_substitution_with_a_usable_window(
+    client: tuple[TestClient, LedgerModel],
+    monkeypatch: pytest.MonkeyPatch,
+    edit_limit: int | None,
+    expected_status: str,
+    attempts_ms: list[int],
+) -> None:
+    from types import SimpleNamespace
+    from unittest.mock import Mock
+
+    from google.genai import types
+    from test_llm_client import PRIMARY, Clock, api_error, make, priced
+
+    from roomcraft_api import agent_loop, orchestrator, planning_service
+    from roomcraft_schema import Plan, SolveResult
+    from roomcraft_solver import placement, recovery
+
+    http, _ = client
+    plan = first_plan(http)
+    required = [
+        i.product_id
+        for i in Plan.model_validate(plan).items
+        if isinstance(i, CatalogueItem) and i.role == "must_have"
+    ]
+    clock = Clock()
+    if edit_limit is not None:
+        settings = SETTINGS.model_copy(update={"plan_edit_time_limit_s": edit_limit})
+        monkeypatch.setitem(app.dependency_overrides, get_settings, lambda: settings)
+    for module in (planning_service, orchestrator, agent_loop):
+        monkeypatch.setattr(module, "time", SimpleNamespace(monotonic=clock))
+    monkeypatch.setattr(recovery, "monotonic", clock)
+
+    # The initial solve consumes its scheduled slice; only must-haves remain to substitute.
+    def timeout(
+        room: object, selection: Plan, context: object, limits: SolveLimits, **kwargs: object
+    ) -> SolveResult:
+        clock.now += limits.time_limit_s
+        return SolveResult(
+            status="timeout", reason="Search timed out.", attempts=1, elapsed_s=limits.time_limit_s
+        )
+
+    monkeypatch.setattr(placement, "solve_layout", timeout)
+    calls = proposal(required, search=False)[0]
+    content = types.Content(role="model", parts=[types.Part(function_call=c) for c in calls])
+    answer = types.GenerateContentResponse(
+        candidates=[types.Candidate(content=content, finish_reason=types.FinishReason.STOP)]
+    )
+    model, sdk = make({PRIMARY: [answer, api_error(400, "INVALID_ARGUMENT")]}, clock=clock)
+    priced(model)
+    generate = Mock(wraps=model.generate)
+    monkeypatch.setattr(model, "generate", generate)
+    monkeypatch.setitem(app.dependency_overrides, get_plan_client, lambda: model)
+
+    result = PlanResponse.model_validate(edit(http, plan, []))
+    assert (result.status, result.plan, result.verified_against) == (expected_status, None, None)
+    assert result.explanation is not None and result.explanation.state == "timeout"
+    assert "unknown" in result.explanation.message
+    assert generate.call_count == 2  # initial proposal and the actual recovery adapter
+    if edit_limit is None:
+        assert result.reason == "LLMRequestError"
+    else:
+        assert 0 < generate.call_args.kwargs["deadline"] - clock.now < 10
+    ledger = generate.call_args.kwargs["ledger"]
+    assert [cfg.http_options.timeout for cfg in sdk.configs] == attempts_ms
+    assert len(ledger.entries) == len(attempts_ms)
+    assert ledger.accounted_eur == Decimal("0.01") * len(attempts_ms)
 
 
 def test_planning_catalogue_comes_from_the_current_database_bundle() -> None:
@@ -506,7 +654,7 @@ def test_real_client_dependency_builds_a_gemini_client(monkeypatch: pytest.Monke
     from pydantic import SecretStr
 
     from roomcraft_api import planning_routes
-    from roomcraft_api.llm_client import GeminiClient
+    from roomcraft_api.llm_gemini import GeminiClient
 
     settings = SETTINGS.model_copy(update={"gemini_api_key": SecretStr("test-key")})
     application = FastAPI()
@@ -552,6 +700,43 @@ class CheaperDeskInterpreter:
             used_fallback=False,
             finish_reason="STOP",
         )
+
+
+def test_cheaper_desk_preserves_unpinned_bed_access_after_manual_check(
+    client: tuple[TestClient, LedgerModel],
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    policy = check_policy().model_copy(update={"include_catalogue_use_clearance": True})
+    monkeypatch.setattr("roomcraft_api.planning_routes.check_policy", lambda: policy)
+    http, _ = client
+    request = body(wishes=["Bed access: either."], destination={"postal_code": "80331"})
+    _, source, _ = make_real_candidate()
+    draft = source.model_dump(include={"id", "room_id", "room_revision"})
+    draft["items"] = [
+        dict(id="bed", source="catalogue", product_id="ikea_40395245", priority=1),
+        dict(id="desk", source="catalogue", product_id="ikea_69416884", priority=2),
+    ]
+    draft["placements"] = [
+        dict(item="bed", x_cm=0, y_cm=135, rotation=0),
+        dict(item="desk", x_cm=280, y_cm=40, rotation=0),
+    ]
+    checked = http.post("/api/plans/check", json={"request": request, "candidate": draft})
+    before = PlanResponse.model_validate(checked.json()).plan
+    assert before
+    bed = next(i for i in before.items if i.id == "bed")
+    assert isinstance(bed, CatalogueItem) and not bed.pinned
+    assert (bed.snapshot.left_clearance_cm, bed.snapshot.right_clearance_cm) == (0, 80)
+
+    app.dependency_overrides[get_plan_client] = lambda: CheaperDeskInterpreter("desk")
+    request["previous"] = {
+        "plan": before.model_dump(mode="json"),
+        "change_request": "a cheaper desk",
+    }
+    result = PlanResponse.model_validate(http.post("/api/plans", json=request).json())
+    assert result.status == "verified" and result.plan, result.reason
+    after = {i.id: i for i in result.plan.items if isinstance(i, CatalogueItem)}
+    assert after["bed"] == bed
+    assert after["desk"].product_id == "ikea_90493955"
 
 
 @pytest.mark.parametrize("blocked", [None, "pinned", "passed", "forged_price", "wrong_item"])

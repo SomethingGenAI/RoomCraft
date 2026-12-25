@@ -18,12 +18,16 @@ from roomcraft_api import planning_service
 from roomcraft_api.catalogue import validate_catalogue
 from roomcraft_api.catalogue_quotes import resolve_delivery
 from roomcraft_api.config import get_settings
-from roomcraft_api.llm_client import GeminiClient, LLMResult
+from roomcraft_api.llm_client import LLMResult
+from roomcraft_api.llm_gemini import GeminiClient
 from roomcraft_api.main import app
 from roomcraft_api.planning_routes import get_catalogue, get_clock, get_plan_client
 from roomcraft_schema import Plan, SolveLimits, VerificationContext
 from roomcraft_solver.costing import quote_delivery
 from roomcraft_solver.placement import solve_layout
+
+# End-to-end planning flow (real catalogue + solver); deselect with -m 'not slow'.
+pytestmark = pytest.mark.slow
 
 
 @pytest.fixture(scope="module")
@@ -181,7 +185,7 @@ def test_expired_catalogue_preflight_starts_no_model_call(
 
     def slow_validation(*args: object, **kwargs: object) -> object:
         result = validate(*args, **kwargs)
-        clock.now += 30
+        clock.now += SETTINGS.plan_edit_time_limit_s + 1
         return result
 
     monkeypatch.setattr(planning_service, "validate_catalogue", slow_validation)

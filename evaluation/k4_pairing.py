@@ -505,7 +505,7 @@ def _present(case: BaselineCase, selection: Plan, limits: SolveLimits) -> dict:
             != result.report.model_dump(exclude={"checked_at"})
             or not exact
             or result.plan.preferences != selection.preferences
-            or (limits.time_limit_s is not None and result.elapsed_s > limits.time_limit_s)
+            or result.elapsed_s > limits.time_limit_s
         ):
             row["state"] = "audit_failed"
     return row

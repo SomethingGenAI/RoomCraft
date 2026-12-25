@@ -219,10 +219,13 @@ def test_checker_and_solver_agree_on_space_outside_door_arc(
         assert result.plan.placements == [pose]
 
 
-def test_narrow_entrance_keeps_fit_and_budget_checks(
+def test_walkway_opt_out_skips_entrance_and_grid_but_keeps_budget_and_fit(
     room: Room, plan: Plan, context: VerificationContext
 ) -> None:
     room.openings[0].width_cm = 59
+    assert "NO_WALKWAY" in _codes(room, plan, context)
+    context.policy.require_walkway = False
+    context.policy.max_grid_nodes = 1
     assert verify_plan(room, plan, context).passed
     result = solve_layout(room, plan, context, SolveLimits(time_limit_s=2, max_candidates=10))
     assert result.status == "verified", result.reason
@@ -230,15 +233,6 @@ def test_narrow_entrance_keeps_fit_and_budget_checks(
     plan.budget_cents = context.budget_cents = 10999
     plan.placements[0].x_cm = 260
     assert _codes(room, plan, context) == {"OUT_OF_ROOM", "OVER_BUDGET", "CLEARANCE_BLOCKED"}
-
-
-def test_retired_access_fields_do_not_change_the_current_policy(
-    context: VerificationContext,
-) -> None:
-    legacy = context.model_dump()
-    legacy["policy"].update(walkway_width_cm=60, require_walkway=True, max_grid_nodes=1)
-    restored = VerificationContext.model_validate(legacy)
-    assert restored.model_dump() == context.model_dump()
 
 
 @pytest.mark.parametrize("overrun", [0, 1])
@@ -431,6 +425,43 @@ def test_concave_room_uses_outline_not_bounding_box(
     assert ("OUT_OF_ROOM" in _codes(room, plan, context)) == invalid
 
 
+@pytest.mark.parametrize("gap,passes", [(60, True), (59, False)])
+def test_exact_walkway_width_and_one_cm_too_narrow(
+    room: Room, plan: Plan, context: VerificationContext, gap: int, passes: bool
+) -> None:
+    room.openings[0].offset_cm = 110
+    room.obstacles = [
+        Obstacle(id="top", kind="pillar", x_cm=100, y_cm=0, w_cm=20, d_cm=180 - gap, height_cm=100),
+        Obstacle(id="bottom", kind="pillar", x_cm=100, y_cm=180, w_cm=20, d_cm=120, height_cm=100),
+    ]
+    _resize(plan, context, w_cm=30, d_cm=30, front_clearance_cm=0)
+    plan.placements[0].x_cm, plan.placements[0].y_cm = 220, 135
+    report = verify_plan(room, plan, context)
+    assert report.passed == passes
+    assert ("NO_WALKWAY" in {v.code for v in report.violations}) != passes
+
+
+@pytest.mark.parametrize("door_width,passes", [(60, True), (59, False)])
+def test_entrance_width_boundary(
+    room: Room, plan: Plan, context: VerificationContext, door_width: int, passes: bool
+) -> None:
+    room.openings[0].width_cm = door_width
+    assert verify_plan(room, plan, context).passed == passes
+
+
+def test_access_side_rotates_and_every_required_side_is_checked(
+    room: Room, plan: Plan, context: VerificationContext
+) -> None:
+    _resize(plan, context, front_clearance_cm=0)
+    plan.placements[0].x_cm = 0
+    context.access_sides["cabinet"] = ["front", "left"]
+    assert "NO_WALKWAY" in _codes(room, plan, context)
+    context.access_sides["cabinet"] = ["front"]
+    assert verify_plan(room, plan, context).passed
+    plan.placements[0].rotation = 90
+    assert "NO_WALKWAY" in _codes(room, plan, context)
+
+
 @pytest.mark.parametrize(
     "change,code",
     [
@@ -443,6 +474,7 @@ def test_concave_room_uses_outline_not_bounding_box(
         ("pin", "PIN_CHANGED"),
         ("access", "MISSING_ACCESS_SIDE"),
         ("entrance", "INVALID_ENTRANCE"),
+        ("grid", "GRID_LIMIT"),
         ("rotation", "ROTATION_NOT_ALLOWED"),
     ],
 )
@@ -467,6 +499,8 @@ def test_candidate_cannot_rewrite_trusted_constraints(
         context.access_sides = {}
     elif change == "entrance":
         context.entrance_id = "missing"
+    elif change == "grid":
+        context.policy.max_grid_nodes = 10
     else:
         context.policy.allowed_rotations = [0]
         plan.placements[0].rotation = 90
@@ -509,9 +543,9 @@ def test_current_report_includes_policy_and_original_pins(
     room: Room, plan: Plan, context: VerificationContext
 ) -> None:
     report = verify_plan(room, plan, context)
-    context.policy.window_clearance_cm += 1
+    context.policy.walkway_width_cm += 1
     assert not report_is_current(report, room, plan, context)
-    context.policy.window_clearance_cm -= 1
+    context.policy.walkway_width_cm -= 1
     context.pinned_placements = [plan.placements[0].model_copy(deep=True)]
     context.pinned_product_ids = {"cabinet": "test_product"}
     assert not report_is_current(report, room, plan, context)
@@ -737,6 +771,26 @@ def test_unplaced_selection_is_incomplete(
     assert [v.code for v in report.violations] == ["UNPLACED_ITEM"]
 
 
+def test_grid_edges_cannot_jump_a_thin_barrier(
+    room: Room, plan: Plan, context: VerificationContext
+) -> None:
+    context.policy.walkway_width_cm = 2
+    room.obstacles = [
+        Obstacle(
+            id="thin_wall",
+            kind="pillar",
+            x_cm=102,
+            y_cm=0,
+            w_cm=1,
+            d_cm=300,
+            height_cm=200,
+        )
+    ]
+    plan.placements[0].x_cm = 200
+    # Nodes at x=100 and x=105 are individually free; their connecting edge is not.
+    assert "NO_WALKWAY" in _codes(room, plan, context)
+
+
 def test_clearance_must_remain_inside_the_room(
     room: Room, plan: Plan, context: VerificationContext
 ) -> None:
@@ -745,9 +799,45 @@ def test_clearance_must_remain_inside_the_room(
     assert "CLEARANCE_BLOCKED" in _codes(room, plan, context)
 
 
+def test_zero_operational_clearance_does_not_remove_access_requirement(
+    room: Room, plan: Plan, context: VerificationContext
+) -> None:
+    _resize(plan, context, front_clearance_cm=0)
+    plan.placements[0].y_cm = 250
+    report = verify_plan(room, plan, context)
+    assert "NO_WALKWAY" in {v.code for v in report.violations}
+    assert "CLEARANCE_BLOCKED" not in {v.code for v in report.violations}
+
+
+def test_narrow_entrance_keeps_fit_and_budget_checks(
+    room: Room, plan: Plan, context: VerificationContext
+) -> None:
+    context.policy.require_walkway = False
+    room.openings[0].width_cm = 59
+    assert verify_plan(room, plan, context).passed
+    result = solve_layout(room, plan, context, SolveLimits(time_limit_s=2, max_candidates=10))
+    assert result.status == "verified", result.reason
+
+    plan.budget_cents = context.budget_cents = 10999
+    plan.placements[0].x_cm = 260
+    assert _codes(room, plan, context) == {"OUT_OF_ROOM", "OVER_BUDGET", "CLEARANCE_BLOCKED"}
+
+
+def test_explicit_access_policy_fields_are_preserved(
+    context: VerificationContext,
+) -> None:
+    legacy = context.model_dump()
+    legacy["policy"].update(walkway_width_cm=60, require_walkway=True, max_grid_nodes=1)
+    restored = VerificationContext.model_validate(legacy)
+    assert restored.policy.require_walkway
+    assert restored.policy.walkway_width_cm == 60
+    assert restored.policy.max_grid_nodes == 1
+
+
 def test_item_at_wall_without_operating_clearance_passes(
     room: Room, plan: Plan, context: VerificationContext
 ) -> None:
+    context.policy.require_walkway = False
     _resize(plan, context, front_clearance_cm=0)
     plan.placements[0].y_cm = 250
     report = verify_plan(room, plan, context)

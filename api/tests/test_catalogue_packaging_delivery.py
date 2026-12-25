@@ -82,6 +82,7 @@ def test_extracted_cylinder_box_bounds_survive_normalization_quote_and_independe
     )
     context = VerificationContext(
         policy=CheckPolicy(
+            walkway_width_cm=60,
             id="synthetic_policy",
             window_clearance_cm=60,
             radiator_clearance_cm=10,

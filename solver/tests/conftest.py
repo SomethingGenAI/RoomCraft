@@ -44,6 +44,7 @@ def context() -> VerificationContext:
     return VerificationContext(
         policy=CheckPolicy(
             id="test_policy",
+            walkway_width_cm=60,
             window_clearance_cm=60,
             radiator_clearance_cm=10,
             allowed_rotations=[0, 90, 180, 270],

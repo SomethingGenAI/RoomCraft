@@ -9,13 +9,14 @@ from __future__ import annotations
 
 import hashlib
 import json
-from typing import Literal
+from typing import Annotated, Literal
 
 from pydantic import (
     AwareDatetime,
     Field,
     SerializerFunctionWrapHandler,
     StrictBool,
+    StrictInt,
     model_serializer,
     model_validator,
 )
@@ -32,14 +33,16 @@ class CheckPolicy(StrictModel):
     """Explicit, versioned domain choices; no implicit production defaults."""
 
     id: Id
-    include_catalogue_use_clearance: StrictBool = Field(
+    walkway_width_cm: PositiveCm
+    require_walkway: StrictBool = Field(
         default=True,
-        description="Include assumed use allowances alongside sourced operating clearance.",
+        description="Require a route from the entrance to each required furniture side.",
     )
+    include_catalogue_use_clearance: StrictBool = True
     standing_headroom_cm: PositiveCm | None = Field(
         default=None,
         description=(
-            "Minimum upright height across reserved use rectangles on "
+            "Minimum upright height across walking envelopes and reserved use rectangles on "
             "required access sides. None preserves legacy checks without standing headroom."
         ),
     )
@@ -47,23 +50,15 @@ class CheckPolicy(StrictModel):
     window_clearance_cm: PositiveCm
     radiator_clearance_cm: Cm
     allowed_rotations: list[Rotation] = Field(min_length=1)
+    max_grid_nodes: Annotated[StrictInt, Field(ge=1)] = 250_000
 
     @model_serializer(mode="wrap")
-    def _preserve_constraint_defaults(self, handler: SerializerFunctionWrapHandler) -> dict:
+    def _preserve_walkway_default(self, handler: SerializerFunctionWrapHandler) -> dict:
         value = handler(self)
+        if value.get("require_walkway") is True:
+            value.pop("require_walkway")
         if value.get("include_catalogue_use_clearance") is True:
             value.pop("include_catalogue_use_clearance")
-        return value
-
-    @model_validator(mode="before")
-    @classmethod
-    def _discard_retired_access_settings(cls, value: object) -> object:
-        if isinstance(value, dict):
-            return {
-                key: field
-                for key, field in value.items()
-                if key not in {"walkway_width_cm", "require_walkway", "max_grid_nodes"}
-            }
         return value
 
     @model_validator(mode="after")
@@ -139,6 +134,7 @@ class InputIssue(StrictModel):
         "MISSING_ACCESS_SIDE",
         "MISSING_ANCHOR_PERMISSION",
         "INVALID_ENTRANCE",
+        "GRID_LIMIT",
         "DELIVERY_MISMATCH",
     ]
     item: Id | None = None

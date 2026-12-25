@@ -63,8 +63,9 @@ export function usePlanPointer(room: RoomDraft, saved: RoomDraft, selected: stri
       drag.current = { room, layout, start: { x: event.clientX, y: event.clientY }, origin, pan: { x: view.x, y: view.y } }
       return
     }
-    const handle = furnitureOnly ? undefined : resizeHandles(room, selected).find(handle => Math.hypot(at.x - handle.x, at.y - handle.y) < 10 / layout.scale)
     const item = elementAt(room, at.x, at.y, 7 / layout.scale)
+    const handle = furnitureOnly ? undefined : resizeHandles(room, selected).find(handle =>
+      !(item && handle.wall !== undefined) && Math.hypot(at.x - handle.x, at.y - handle.y) < 10 / layout.scale)
     if (furnitureOnly && !room.owned_items.some(owned => owned.id === (handle?.id ?? item?.id))) { onSelect(''); return }
     if (!handle && !item) {
       onSelect('')
@@ -101,7 +102,7 @@ export function usePlanPointer(room: RoomDraft, saved: RoomDraft, selected: stri
     } else if (handle?.id) {
       previewPiece(source, handle.id, handle.corner, dx, dy)
     } else if (item) {
-      const snapped = snapToWalls(source, item, item.x_cm + dx, item.y_cm + dy, 8 / current.layout.scale)
+      const snapped = snapToWalls(source, item, item.x_cm + dx, item.y_cm + dy, 5)
       preview(moveItem(source, item.id, snapped.x, snapped.y))
     }
   }

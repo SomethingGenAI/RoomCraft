@@ -74,7 +74,7 @@ def test_input_parity_rejects_non_mode_differences(cases: list[BenchmarkCase], f
     elif field == "product":
         b.context.products["test_bed"].height_cm += 1
     elif field == "policy":
-        b.context.policy.window_clearance_cm += 5
+        b.context.policy.walkway_width_cm += 5
     elif field == "pin":
         b.context.pinned_product_ids["bed"] = "test_bed"
     else:

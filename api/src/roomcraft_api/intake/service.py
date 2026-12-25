@@ -1,4 +1,4 @@
-"""Wish intake: one model call turns free text into a WishProfile; code checks the result.
+"""Wish intake: the model turns free text into a WishProfile and code checks the result.
 
 The model handles language only. It never sees or returns a budget, and code enforces the
 rules below regardless of what the prompt says.
@@ -33,7 +33,47 @@ _SUPPORTED = {
 
 # Shown instead of model text that breaks a rule, so the user still gets a sensible answer.
 FALLBACK_REPLY = "Thanks, I noted your wishes. You can add more or adjust your preferences."
+_GERMAN_FALLBACK = "Danke, ich habe deine Wünsche notiert. Du kannst sie ergänzen oder ändern."
+
 _DIGIT = re.compile(r"\d")
+
+# Only flag clear English/German conflicts. Shared style names and place names
+# give no evidence about the user's language.
+_ENGLISH = frozenset(
+    "i you your my the and with for to would like need want please thanks what which do have "
+    "room desk bed chair furniture".split()
+)
+_GERMAN = frozenset(
+    "ich du dein deine mein meine der die das ein eine einen und mit für möchte möchtest "
+    "brauche brauchst bitte danke welche welchen hast zimmer schreibtisch bett stuhl".split()
+)
+
+
+def _language(text: str) -> str | None:
+    words = set(re.findall(r"\w+", text.casefold()))
+    english, german = words & _ENGLISH, words & _GERMAN
+    # For instance, "du" also occurs in French and "die" in English.
+    if len(german) == 1 and german <= {"du", "die", "der", "mit"}:
+        return None
+    if english and not german:
+        return "en"
+    if german and not english:
+        return "de"
+    return None
+
+
+def _language_mismatch(text: str | None, language: str | None) -> bool:
+    return bool(language and text and _language(text) not in (None, language))
+
+
+def _wish_language(request: IntakeRequest) -> str | None:
+    # Only a fragment such as "Minimal." can inherit the previous language.
+    for wish in reversed(request.wishes):
+        if language := _language(wish):
+            return language
+        if len(wish.split()) > 1:
+            break
+    return None
 
 
 class IntakeFailed(Exception):
@@ -76,6 +116,9 @@ def render_prompt(request: IntakeRequest, template: Template) -> str:
         user_wishes=wishes,
         selected_style=request.style or "not chosen",
         selected_must_haves=", ".join(request.must_have) or "none chosen",
+        reply_language={"en": "English", "de": "German"}.get(
+            _wish_language(request), "the language of the latest wish"
+        ),
     )
 
 
@@ -94,7 +137,9 @@ def check_extraction(
     reasons: list[str],
     version: str,
     selected: list[Category] | None = None,
-    available_categories: Collection[str] | None = None,
+    *,
+    available_categories: Collection[str],
+    language: str | None = None,
 ) -> IntakeResponse:
     """Code-side rules; each correction is recorded as a rejection reason for the logs.
 
@@ -103,11 +148,13 @@ def check_extraction(
     """
     reply, question = extraction.reply.strip(), extraction.follow_up_question
     question = question.strip() or None if question else None
-    if not reply or _DIGIT.search(reply):
-        reasons.append("reply_replaced")
-        reply = FALLBACK_REPLY
-    if question and _DIGIT.search(question):
-        reasons.append("question_dropped")
+    wrong_language = _language_mismatch(reply, language)
+    if not reply or wrong_language or _DIGIT.search(reply):
+        reasons.append("reply_language_mismatch" if wrong_language else "reply_replaced")
+        reply = _GERMAN_FALLBACK if language == "de" else FALLBACK_REPLY
+    wrong_question = _language_mismatch(question, language)
+    if question and (wrong_question or _DIGIT.search(question)):
+        reasons.append("question_language_mismatch" if wrong_question else "question_dropped")
         question = None
 
     chosen = _unique(list(selected or []))
@@ -144,7 +191,7 @@ def run_intake(
     llm: JsonLLM,
     settings: Settings,
     *,
-    available_categories: Collection[str] | None = None,
+    available_categories: Collection[str],
     ledger: PlanCostLedger | None = None,
 ) -> IntakeResponse:
     """One intake turn. With ``ledger``, every model attempt reserves from it first."""
@@ -153,33 +200,64 @@ def run_intake(
     schema = response_schema()
     reasons: list[str] = []
     calls: list[LLMResult] = []
-    # Requests sent to Gemini: the client's busy retries and fallback included, and failed
-    # calls too (their count comes with the error). A refused attempt sent nothing.
+    language = _wish_language(request)
     requests, failure, started = 0, None, time.monotonic()
+
+    def generate(text: str) -> WishExtraction:
+        # Count transport retries too. A refused reservation sends no request.
+        nonlocal requests
+        try:
+            result = llm.generate_json(text, schema, ledger=ledger)
+        except LLMError as error:
+            requests += error.requests_sent
+            raise
+        requests += result.requests
+        calls.append(result)
+        return WishExtraction.model_validate_json(result.text)
+
+    max_calls = 1 + settings.llm_max_malformed_retries
     try:
-        for _ in range(1 + settings.llm_max_malformed_retries):
+        for _ in range(max_calls):
             try:
-                calls.append(llm.generate_json(prompt, schema, ledger=ledger))
-            except SpendLimitReached as error:
-                failure = "spend_limit"
-                requests += error.requests_sent
-                raise
-            except LLMError as error:
-                failure = f"llm_error:{type(error.__cause__ or error).__name__}"
-                requests += error.requests_sent
-                raise
-            requests += calls[-1].requests
-            try:
-                extraction = WishExtraction.model_validate_json(calls[-1].text)
+                extraction = generate(prompt)
                 break
             except ValidationError:
                 reasons.append("malformed_output")
         else:
             failure = "malformed_output_exhausted"
             raise IntakeFailed
+        # Use at most one remaining validation retry for text. The first valid
+        # profile is authoritative even if the language repair extracts different fields.
+        if (
+            version == "v2"
+            and len(calls) < max_calls
+            and _language_mismatch(extraction.reply, language)
+        ):
+            reasons.append("language_retry_v5")
+            repair = render_prompt(request, load_prompt("v5"))
+            try:
+                corrected = generate(repair)
+                extraction = extraction.model_copy(
+                    update=corrected.model_dump(include={"reply", "follow_up_question"})
+                )
+            except ValidationError:
+                reasons.append("malformed_language_retry")
+            except LLMError:
+                reasons.append("language_retry_unavailable")
         return check_extraction(
-            extraction, reasons, version, request.must_have, available_categories
+            extraction,
+            reasons,
+            version,
+            request.must_have,
+            available_categories=available_categories,
+            language=language,
         )
+    except SpendLimitReached:
+        failure = "spend_limit"
+        raise
+    except LLMError as error:
+        failure = f"llm_error:{type(error.__cause__ or error).__name__}"
+        raise
     finally:
         elapsed_ms = round((time.monotonic() - started) * 1000)
         _log(version, calls, requests, elapsed_ms, reasons, failure, settings, ledger)
@@ -214,7 +292,7 @@ def _log(
     record = {
         "event": "wish_intake",
         "prompt_version": version,
-        "model": calls[-1].model if calls else settings.llm_model,
+        "model": calls[-1].model if calls else settings.models_for("intake").primary,
         "model_calls": requests,
         "latency_ms": elapsed_ms,
         "model_latency_ms": sum(call.latency_ms for call in calls),

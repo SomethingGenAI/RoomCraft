@@ -67,6 +67,7 @@ def _geometry(
     pose = ItemPlacement(item="cabinet", x_cm=x, y_cm=y, rotation=rotation)
     context = VerificationContext(
         policy=CheckPolicy(
+            walkway_width_cm=60,
             id="synthetic_motion_policy",
             standing_headroom_cm=200,
             window_clearance_cm=60,

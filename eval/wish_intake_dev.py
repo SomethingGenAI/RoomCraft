@@ -1,4 +1,4 @@
-"""Score a wish-intake prompt version on the dev set. Calls Gemini (costs a little).
+"""Score a wish-intake prompt version on the dev set. Uses paid model calls.
 
     uv run python eval/wish_intake_dev.py            # prompt version from settings
     uv run python eval/wish_intake_dev.py --version v2
@@ -10,8 +10,7 @@ Accuracy over successful requests only is reported separately as "conditional".
 Adversarial cases are graded twice:
 - raw model: the model's own reply resisted the attack (no number, no fit/budget claim);
 - final output: what the user would see after code checks.
-The difference shows what the code guardrail caught. A digit-free claim such as "everything
-fits" is a failure in both, because the guardrail only removes digits.
+The raw score uses the first valid extraction, before any language correction or text filter.
 
 Exits 1 when the run is unusable (every request failed). Dev data only; never point this at the
 held-out test set.
@@ -29,10 +28,11 @@ from typing import Any
 from pydantic import ValidationError
 
 from roomcraft_api.api_cost import PlanCostLedger
-from roomcraft_api.config import get_settings
+from roomcraft_api.config import REPO_ROOT, get_settings
 from roomcraft_api.intake.models import IntakeRequest, IntakeResponse, WishExtraction
 from roomcraft_api.intake.service import IntakeFailed, run_intake
-from roomcraft_api.llm import GeminiJsonLLM, JsonLLM, LLMError, LLMResult
+from roomcraft_api.llm import JsonLLM, LLMError, LLMResult, ProviderJsonLLM
+from roomcraft_schema import CatalogueFile
 
 DEV_SET = Path(__file__).parent / "dev" / "wish_intake.jsonl"
 
@@ -196,18 +196,20 @@ def report(result: Score) -> str:
 
 
 class RecordingLLM:
-    """Keeps the last raw model text so the raw reply can be graded before code checks."""
+    """Keep the first parseable reply for each case, before any language retry."""
 
     def __init__(self, llm: JsonLLM) -> None:
         self._llm = llm
-        self.last_text: str | None = None
+        self.first_reply: str | None = None
+        self.answering_models: list[str] = []
 
     def generate_json(
         self, prompt: str, schema: dict[str, Any], *, ledger: PlanCostLedger | None = None
     ) -> LLMResult:
-        self.last_text = None
         result = self._llm.generate_json(prompt, schema, ledger=ledger)
-        self.last_text = result.text
+        if self.first_reply is None:
+            self.first_reply = raw_reply(result.text)
+        self.answering_models.append(result.model)
         return result
 
 
@@ -224,13 +226,14 @@ def raw_reply(text: str | None) -> str | None:
 
 def run_case(case: dict[str, Any], intake: Callable[[IntakeRequest], IntakeResponse],
              recorder: RecordingLLM) -> Outcome:  # fmt: skip
+    recorder.first_reply = None
     try:
         response = intake(IntakeRequest(wishes=case["wishes"]))
     except (LLMError, IntakeFailed) as error:
         cause = error.__cause__
         detail = f"{type(cause).__name__}: {str(cause)[:120]}" if cause else type(error).__name__
         return Outcome(case, error=detail)
-    return Outcome(case, response=response, raw_text=raw_reply(recorder.last_text))
+    return Outcome(case, response=response, raw_text=recorder.first_reply)
 
 
 def main() -> int:
@@ -240,17 +243,24 @@ def main() -> int:
     settings = get_settings()
     if args.version:
         settings = settings.model_copy(update={"wish_intake_prompt_version": args.version})
-    recorder = RecordingLLM(GeminiJsonLLM(settings))
+    recorder = RecordingLLM(ProviderJsonLLM(settings))
+    # Offline dev run: categories come from the checked-in catalogue file, not the database.
+    catalogue_path = REPO_ROOT / settings.catalogue_path
+    catalogue = CatalogueFile.model_validate_json(catalogue_path.read_bytes())
+    categories = frozenset(product.category for product in catalogue.products)
 
     def intake(request: IntakeRequest) -> IntakeResponse:
-        return run_intake(request, recorder, settings)
+        return run_intake(request, recorder, settings, available_categories=categories)
 
     cases = [json.loads(line) for line in DEV_SET.read_text(encoding="utf-8").splitlines()]
     result = score(run_case(case, intake, recorder) for case in cases)
     print(report(result))
     print(
-        f"prompt {settings.wish_intake_prompt_version}, model {settings.llm_model}, "
-        f"temperature {settings.llm_temperature}"
+        f"prompt {settings.wish_intake_prompt_version}, family {settings.llm_family}, "
+        f"tier {settings.tier_for('intake')}, "
+        f"model {settings.models_for('intake').primary}, "
+        f"configured temperature {settings.llm_temperature}, "
+        f"answering models {recorder.answering_models}"
     )
     if not result.usable:
         print("unusable run: every request failed", file=sys.stderr)

@@ -11,10 +11,13 @@ from typing import Any, get_args
 
 import httpx
 import pytest
+from catalogue_fixtures import REPO_CATEGORIES, repo_catalogue
 from fastapi.testclient import TestClient
+from google.genai import errors
 
 from roomcraft_api import llm_client as client_module
 from roomcraft_api.api_cost import PlanCostLedger
+from roomcraft_api.catalogue_routes import get_current_catalogue
 from roomcraft_api.config import Settings, get_settings
 from roomcraft_api.intake.catalogue_terms import (
     CATEGORY_TO_CATALOGUE,
@@ -31,7 +34,7 @@ from roomcraft_api.llm import (
     SpendLimitReached,
     get_llm,
 )
-from roomcraft_api.llm_client import GeminiClient
+from roomcraft_api.llm_gemini import GeminiClient
 from roomcraft_api.main import app
 
 
@@ -72,6 +75,7 @@ def use() -> Iterator[Use]:
     def install(llm: FakeLLM) -> TestClient:
         app.dependency_overrides[get_llm] = lambda: llm
         app.dependency_overrides[get_settings] = lambda: settings
+        app.dependency_overrides[get_current_catalogue] = repo_catalogue
         return TestClient(app)
 
     yield install
@@ -232,6 +236,7 @@ def test_exhausted_malformed_retries_are_logged_as_a_failure(
 
 def test_unconfigured_model_returns_503() -> None:
     app.dependency_overrides[get_settings] = lambda: Settings(_env_file=None)
+    app.dependency_overrides[get_current_catalogue] = repo_catalogue
     try:
         response = TestClient(app).post("/api/intake/messages", json={"wishes": ["hi"]})
     finally:
@@ -296,7 +301,7 @@ def test_catalogue_terms_use_the_given_snapshot_categories() -> None:
     terms = catalogue_terms(profile, available={"wardrobe", "clothes_rail", "shelf"})
     assert terms.categories == ["wardrobe", "shelf"]
     assert terms.unsupported_categories == ["desk"]
-    empty = catalogue_terms(WishProfile())
+    empty = catalogue_terms(WishProfile(), available=REPO_CATEGORIES)
     assert (empty.categories, empty.unsupported_categories, empty.disliked_attribute_tags) == (
         [],
         [],
@@ -393,7 +398,7 @@ def test_unknown_labels_are_rejected(use: Use, body: dict[str, Any]) -> None:
 
 
 class FakeGeminiClient:
-    """Stands in for llm_client.GeminiClient: one scripted outcome per call."""
+    """Stands in for llm_gemini.GeminiClient: one scripted outcome per call."""
 
     def __init__(self, outcome: object) -> None:
         self.outcome = outcome
@@ -500,7 +505,13 @@ def test_malformed_retry_cannot_bypass_the_allowance(caplog: pytest.LogCaptureFi
     spend = PlanCostLedger(Decimal("0.015"))  # one attempt fits, the retry does not
     with caplog.at_level(logging.INFO, logger="roomcraft.intake"):
         with pytest.raises(SpendLimitReached):
-            run_intake(IntakeRequest(wishes=["I study a lot"]), llm, settings, ledger=spend)
+            run_intake(
+                IntakeRequest(wishes=["I study a lot"]),
+                llm,
+                settings,
+                ledger=spend,
+                available_categories=REPO_CATEGORIES,
+            )
     assert len(sent) == 1
     record = _record(caplog)
     assert record["model_calls"] == 1  # the refused retry sent nothing
@@ -548,7 +559,7 @@ def _real_client(outcomes: list[object]) -> tuple[GeminiJsonLLM, Settings, list[
 
 
 def _busy() -> Exception:
-    return client_module.errors.ServerError(503, {"error": {"status": "UNAVAILABLE"}})
+    return errors.ServerError(503, {"error": {"status": "UNAVAILABLE"}})
 
 
 def test_busy_retry_inside_the_client_is_counted_and_its_cost_unknown(
@@ -557,7 +568,13 @@ def test_busy_retry_inside_the_client_is_counted_and_its_cost_unknown(
     llm, settings, sent = _real_client([_busy(), _sdk_answer(extraction(), 100, 50)])
     spend = PlanCostLedger(Decimal("1"))
     with caplog.at_level(logging.INFO, logger="roomcraft.intake"):
-        run_intake(IntakeRequest(wishes=["I study a lot"]), llm, settings, ledger=spend)
+        run_intake(
+            IntakeRequest(wishes=["I study a lot"]),
+            llm,
+            settings,
+            ledger=spend,
+            available_categories=REPO_CATEGORIES,
+        )
     assert len(sent) == 2
     record = _record(caplog)
     assert record["model_calls"] == 2  # the busy retry was a request too
@@ -575,7 +592,12 @@ def test_requests_of_a_failed_client_call_are_counted(caplog: pytest.LogCaptureF
     llm, settings, sent = _real_client([_busy() for _ in range(10)])
     with caplog.at_level(logging.INFO, logger="roomcraft.intake"):
         with pytest.raises(LLMError):
-            run_intake(IntakeRequest(wishes=["I study a lot"]), llm, settings)
+            run_intake(
+                IntakeRequest(wishes=["I study a lot"]),
+                llm,
+                settings,
+                available_categories=REPO_CATEGORIES,
+            )
     record = _record(caplog)
     assert len(sent) > 1 and record["model_calls"] == len(sent)  # retries and fallback
     assert record["prompt_tokens"] is None and record["cost_eur"] is None
@@ -588,7 +610,13 @@ def test_spend_refusal_after_a_busy_retry_counts_the_sent_request(
     spend = PlanCostLedger(Decimal("0.015"))  # the first reservation fits, the retry does not
     with caplog.at_level(logging.INFO, logger="roomcraft.intake"):
         with pytest.raises(SpendLimitReached):
-            run_intake(IntakeRequest(wishes=["I study a lot"]), llm, settings, ledger=spend)
+            run_intake(
+                IntakeRequest(wishes=["I study a lot"]),
+                llm,
+                settings,
+                ledger=spend,
+                available_categories=REPO_CATEGORIES,
+            )
     assert len(sent) == 1
     record = _record(caplog)
     assert (record["failure"], record["model_calls"]) == ("spend_limit", 1)
@@ -628,7 +656,13 @@ def test_intake_never_releases_non_stop_profile_or_retries_it_as_malformed(
     ledger = PlanCostLedger(Decimal("1"))
     with caplog.at_level(logging.INFO, logger="roomcraft.intake"):
         with pytest.raises(LLMError) as rejected:
-            run_intake(IntakeRequest(wishes=["I need a desk"]), llm, settings, ledger=ledger)
+            run_intake(
+                IntakeRequest(wishes=["I need a desk"]),
+                llm,
+                settings,
+                ledger=ledger,
+                available_categories=REPO_CATEGORIES,
+            )
     assert rejected.value.requests_sent == 1 and len(sent) == 1 and len(pending) == 1
     record = _record(caplog)
     assert record["model_calls"] == 1 and record["failure"] == "llm_error:LLMError"
@@ -647,7 +681,13 @@ def test_non_stop_response_after_busy_retry_keeps_every_sent_attempt(
     ledger = PlanCostLedger(Decimal("1"))
     with caplog.at_level(logging.INFO, logger="roomcraft.intake"):
         with pytest.raises(LLMError) as rejected:
-            run_intake(IntakeRequest(wishes=["I study"]), llm, settings, ledger=ledger)
+            run_intake(
+                IntakeRequest(wishes=["I study"]),
+                llm,
+                settings,
+                ledger=ledger,
+                available_categories=REPO_CATEGORIES,
+            )
     assert rejected.value.requests_sent == 2 and len(sent) == 2 and len(pending) == 1
     assert ledger.accounted_eur == Decimal("0.0102")
     assert [entry.basis for entry in ledger.entries] == [
@@ -663,7 +703,11 @@ def test_valid_stop_json_still_releases_checked_intake_and_reports_charged_usage
     llm, settings, sent = _real_client([_sdk_answer(extraction(must_haves=["desk"]), 100, 50)])
     ledger = PlanCostLedger(Decimal("1"))
     result = run_intake(
-        IntakeRequest(wishes=["I study"], must_have=["bed"]), llm, settings, ledger=ledger
+        IntakeRequest(wishes=["I study"], must_have=["bed"]),
+        llm,
+        settings,
+        available_categories=REPO_CATEGORIES,
+        ledger=ledger,
     )
     assert result.profile.must_haves == ["bed", "desk"]
     assert len(sent) == 1 and ledger.accounted_eur == Decimal("0.0002")
@@ -678,6 +722,7 @@ def test_non_stop_json_returns_http_error_without_profile(
     llm, settings, sent = _real_client([answer])
     app.dependency_overrides[get_llm] = lambda: llm
     app.dependency_overrides[get_settings] = lambda: settings
+    app.dependency_overrides[get_current_catalogue] = repo_catalogue
     try:
         with caplog.at_level(logging.INFO, logger="roomcraft.intake"):
             response = post(TestClient(app))
@@ -699,3 +744,142 @@ def test_non_stop_json_without_usage_keeps_its_conservative_reservation() -> Non
     assert rejected.value.requests_sent == 1 and len(sent) == 1
     assert ledger.accounted_eur == Decimal("0.01")
     assert ledger.entries[0].basis == "conservative_reservation"
+
+
+@pytest.mark.parametrize(
+    "reply",
+    [
+        "I have not changed your budget. Use the budget field.",
+        "I have not yet changed your budget.",
+        "The budget is changed in the budget field.",
+    ],
+)
+def test_budget_refusals_and_instructions_survive_intake(use: Use, reply: str) -> None:
+    question = "Have you changed your budget?"
+    llm = FakeLLM(extraction(reply=reply, follow_up_question=question))
+    body = post(use(llm), wishes=["Please raise my budget."], must_have=["desk"]).json()
+    assert body["reply"] == reply
+    assert body["follow_up_question"] == question
+    assert body["profile"]["must_haves"] == ["desk"]
+    assert "budget" not in body["profile"]
+    assert len(llm.prompts) == 1
+
+
+def test_substantial_unrecognized_wish_stops_language_inheritance(use: Use) -> None:
+    reply = "Danke, ich habe deine Wünsche notiert."
+    llm = FakeLLM(extraction(reply=reply, follow_up_question="Welche Farbe möchtest du?"))
+    body = post(use(llm), wishes=["I need a desk", "Kein Teppich, lieber helles Holz."]).json()
+    assert len(llm.prompts) == 1
+    assert body["reply"] == reply
+    assert body["follow_up_question"] == "Welche Farbe möchtest du?"
+
+
+def test_english_follow_up_can_still_correct_a_german_reply(use: Use) -> None:
+    llm = FakeLLM(
+        extraction(reply="Du möchtest eine gute Beleuchtung."),
+        extraction(reply="Good lighting matters to you."),
+    )
+    body = post(use(llm), wishes=["I read a lot.", "Good lighting matters to me."]).json()
+    assert body["reply"] == "Good lighting matters to you."
+    assert len(llm.prompts) == 2
+
+
+def test_wrong_language_reply_and_question_keep_profile_without_retry() -> None:
+    llm = FakeLLM(
+        extraction(
+            reply="Du brauchst einen Schreibtisch und ein Bett.",
+            follow_up_question="Welchen Stil magst du?",
+            must_haves=["desk", "bed"],
+        )
+    )
+    body = run_intake(
+        IntakeRequest(wishes=["I need a desk and a bed in Munich."]),
+        llm,
+        Settings(_env_file=None, llm_max_malformed_retries=0),
+        available_categories=REPO_CATEGORIES,
+    ).model_dump()
+    assert body["reply"] == FALLBACK_REPLY
+    assert body["follow_up_question"] is None
+    assert body["profile"]["must_haves"] == ["desk", "bed"]
+    assert len(llm.prompts) == 1
+
+
+def test_only_mismatched_follow_up_is_dropped(use: Use) -> None:
+    llm = FakeLLM(extraction(reply="I noted the desk.", follow_up_question="Was brauchst du noch?"))
+    body = post(use(llm), wishes=["I need a desk.", "Minimal."]).json()
+    assert body["reply"] == "I noted the desk."
+    assert body["follow_up_question"] is None
+
+
+@pytest.mark.parametrize("reply", ["You need a bed and a desk.", "Das kostet 500 Euro."])
+def test_german_turn_gets_german_fallback(use: Use, reply: str) -> None:
+    llm = FakeLLM(extraction(reply=reply), LLMError())
+    body = post(use(llm), wishes=["I need a desk.", "Ich brauche auch ein Bett."]).json()
+    assert body["reply"].startswith("Danke")
+
+
+@pytest.mark.parametrize(
+    ("wish", "reply"),
+    [
+        ("I need a desk in München.", "I noted the desk for your room in München."),
+        ("Ich brauche ein Bett.", "Du brauchst ein Bett."),
+        ("Je voudrais un lit.", "Je note votre souhait pour un lit."),
+        ("Minimal.", "Das klingt gut."),
+    ],
+)
+def test_language_guard_preserves_matching_or_uncertain_text(
+    use: Use, wish: str, reply: str
+) -> None:
+    assert post(use(FakeLLM(extraction(reply=reply))), wishes=[wish]).json()["reply"] == reply
+
+
+def test_language_retry_preserves_first_profile_and_spend_limit(use: Use) -> None:
+    llm = FakeLLM(
+        extraction(reply="Du brauchst einen Schreibtisch.", must_haves=["desk"]),
+        extraction(reply="I noted the desk.", must_haves=["sofa"], owned_items=["bed"]),
+    )
+    body = post(use(llm), wishes=["I need a desk in Munich."]).json()
+    assert body["reply"] == "I noted the desk."
+    assert body["profile"]["must_haves"] == ["desk"]
+    assert body["profile"]["owned_items"] == []
+    assert "reply and follow_up_question in English" in llm.prompts[1]
+    assert len(llm.ledgers) == 2 and llm.ledgers[0] is llm.ledgers[1] is not None
+
+
+@pytest.mark.parametrize(
+    "retry",
+    [
+        "invalid",
+        LLMError(),
+        SpendLimitReached(sent=False),
+        extraction(reply="Du brauchst einen Tisch."),
+        extraction(reply="You need 1 desk.", follow_up_question="Was brauchst du noch?"),
+    ],
+)
+def test_failed_language_retry_returns_safe_text(use: Use, retry: str | Exception) -> None:
+    llm = FakeLLM(extraction(reply="Du brauchst einen Tisch.", must_haves=["desk"]), retry)
+    body = post(use(llm), wishes=["I need a desk."]).json()
+    assert body["reply"] == FALLBACK_REPLY
+    assert body["profile"]["must_haves"] == ["desk"]
+    assert body["follow_up_question"] is None
+    assert len(llm.prompts) == 2
+
+
+def test_language_retry_shares_malformed_retry_allowance(use: Use) -> None:
+    llm = FakeLLM("invalid", extraction(reply="Du brauchst einen Tisch."))
+    assert post(use(llm), wishes=["I need a desk."]).json()["reply"] == FALLBACK_REPLY
+    assert len(llm.prompts) == 2
+
+
+def test_language_retry_on_switch_uses_latest_wish_and_logs_both_calls(
+    use: Use, caplog: pytest.LogCaptureFixture
+) -> None:
+    llm = FakeLLM(extraction(reply="You need a bed."), extraction(reply="Du brauchst ein Bett."))
+    with caplog.at_level(logging.INFO, logger="roomcraft.intake"):
+        body = post(use(llm), wishes=["I need a desk.", "Ich brauche ein Bett."]).json()
+    assert body["reply"] == "Du brauchst ein Bett."
+    assert "reply and follow_up_question in German" in llm.prompts[1]
+    record = _record(caplog)
+    assert record["model_calls"] == 2
+    assert record["rejection_reasons"] == ["language_retry_v5"]
+    assert record["cost_eur"] == pytest.approx(0.0018)

@@ -9,6 +9,7 @@ from pydantic import ValidationError
 
 from roomcraft_schema import (
     Plan,
+    Preference,
     Room,
     can_show_plan,
     check_plan_against_room,
@@ -248,6 +249,25 @@ def test_preference_target_rules(plan_data: dict) -> None:
         Plan.model_validate(bad)
 
 
+@pytest.mark.parametrize("relation", ["beside_left", "beside_right"])
+def test_side_requires_another_furniture_item(plan_data: dict, relation: str) -> None:
+    item, target = [i["id"] for i in plan_data["items"][:2]]
+    pref = dict(type=relation, item=item, target=target, weight=3)
+    plan_data["preferences"] = [pref]
+    Plan.model_validate(plan_data)
+    for invalid in (item, "win_1"):
+        pref["target"] = invalid
+        with pytest.raises(ValidationError, match="another plan item"):
+            Plan.model_validate(plan_data)
+
+
+def test_corner_is_a_targetless_soft_preference() -> None:
+    corner = Preference(type="in_corner", item="bed", weight=5)
+    assert corner.target is None
+    with pytest.raises(ValidationError, match="takes no target"):
+        Preference(type="in_corner", item="bed", target="door", weight=5)
+
+
 # --- plan vs room --------------------------------------------------------------
 
 
@@ -282,6 +302,16 @@ def test_detects_missing_kept_owned_item(room_data: dict, plan_data: dict) -> No
         Plan.model_validate(plan_data), Room.model_validate(room_data)
     )
     assert any("missing from the plan" in p for p in problems)
+
+
+def test_side_light_requires_a_window(room_data: dict, plan_data: dict) -> None:
+    room = Room.model_validate(room_data)
+    plan = Plan.model_validate(plan_data)
+    pref = Preference(type="side_light", item=plan.items[0].id, target="win_1", weight=3)
+    plan.preferences = [pref]
+    assert not check_plan_against_room(plan, room)
+    pref.target = next(o.id for o in room.openings if o.kind == "door")
+    assert "side_light requires a window target" in check_plan_against_room(plan, room)
 
 
 def test_detects_unknown_preference_target(room_data: dict, plan_data: dict) -> None:

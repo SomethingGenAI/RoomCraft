@@ -1,0 +1,38 @@
+{
+  "region": "eu-central-1",
+  "date": "2026-12-24",
+  "api": "Bedrock Runtime Converse",
+  "max_output_tokens": 512,
+  "usd_to_eur": 0.97,
+  "budget_eur": 0.5,
+  "estimated_total_eur": "0.0252417571",
+  "attempts": 18,
+  "successful_handoffs": 8,
+  "method": "Toy pair of tools. The primary called lookup with the unique integer from 1 to 105 with remainders 3, 4, 2 modulo 5, 7, 3 respectively (53). Kept the original system, complete user and assistant turns and tool call ID. Added a JSON result with value silver_tulip. Switched model IDs for the second call and checked report returned that exact value, with a valid tool ID. No deliberate service failures or production data. toolChoice per registry except the high-effort Haiku auto control.",
+  "usage_columns": [
+    "uncached_input",
+    "output",
+    "cache_read",
+    "cache_write"
+  ],
+  "models": {
+    "haiku": "eu.anthropic.claude-haiku-5-5",
+    "sonnet": "eu.anthropic.claude-sonnet-5-5",
+    "opus": "eu.anthropic.claude-opus-5-5",
+    "luna": "global.openai.gpt-5.6-luna",
+    "terra": "global.openai.gpt-5.6-terra",
+    "sol": "global.openai.gpt-5.6-sol"
+  },
+  "records": [
+    {"pair":["sonnet","haiku"],"effort":"low","choice":["auto","any"],"first_blocks":["text","toolUse"],"reasoning":"absent","lookup_ok":true,"report_ok":true,"scope":"default","http":[200,200],"stop":["tool_use","tool_use"],"usage":[[558,177,0,0],[873,40,0,0]],"estimated_eur":"0.0031938511"},
+    {"pair":["terra","luna"],"effort":"low","choice":["any","any"],"first_blocks":["reasoningContent","toolUse"],"reasoning":"redacted","lookup_ok":true,"report_ok":true,"scope":"default","http":[200,200],"stop":["tool_use","tool_use"],"usage":[[149,148,0,0],[184,19,0,0]],"estimated_eur":"0.0020695920"},
+    {"pair":["haiku","sonnet"],"effort":"low","choice":["any","auto"],"first_blocks":["toolUse"],"reasoning":"absent","lookup_ok":true,"report_ok":true,"scope":"default","http":[200,200],"stop":["tool_use","tool_use"],"usage":[[678,37,0,0],[623,50,0,0]],"estimated_eur":"0.0019550641"},
+    {"pair":["luna","terra"],"effort":"low","choice":["any","any"],"first_blocks":["reasoningContent","toolUse"],"reasoning":"redacted","lookup_ok":true,"report_ok":true,"scope":"default","http":[200,200],"stop":["tool_use","tool_use"],"usage":[[149,99,0,0],[267,19,0,0]],"estimated_eur":"0.0008832820"},
+    {"pair":["opus","sonnet"],"effort":"low","choice":["auto","auto"],"first_blocks":["reasoningContent","toolUse"],"reasoning":"signed","lookup_ok":true,"report_ok":true,"scope":"default","http":[200,200],"stop":["tool_use","tool_use"],"usage":[[558,160,0,0],[623,50,0,0]],"estimated_eur":"0.0076589260"},
+    {"pair":["sol","terra"],"effort":"low","choice":["any","any"],"first_blocks":["reasoningContent","toolUse"],"reasoning":"redacted","lookup_ok":true,"report_ok":true,"scope":"default","http":[200,200],"stop":["tool_use","tool_use"],"usage":[[149,73,0,0],[184,19,0,0]],"estimated_eur":"0.0034250700"},
+    {"pair":["sonnet","haiku"],"effort":"medium","choice":["auto","any"],"first_blocks":["reasoningContent","toolUse"],"reasoning":"signed","lookup_ok":true,"report_ok":true,"scope":"reasoning probe","http":[200,200],"stop":["tool_use","tool_use"],"usage":[[558,178,0,0],[743,40,0,0]],"estimated_eur":"0.0031906501"},
+    {"pair":["haiku","sonnet"],"effort":"medium","choice":["any"],"first_blocks":["toolUse"],"reasoning":"absent","lookup_ok":true,"report_ok":null,"scope":"reasoning probe","http":[200],"stop":["tool_use"],"usage":[[678,37,0,0]],"estimated_eur":"0.0000920821"},
+    {"pair":["haiku","sonnet"],"effort":"high","choice":["any"],"first_blocks":["toolUse"],"reasoning":"absent","lookup_ok":true,"report_ok":null,"scope":"reasoning probe","http":[200],"stop":["tool_use"],"usage":[[678,37,0,0]],"estimated_eur":"0.0000920821"},
+    {"pair":["haiku","sonnet"],"effort":"high","choice":["auto","auto"],"first_blocks":["reasoningContent","toolUse"],"reasoning":"signed","lookup_ok":true,"report_ok":true,"scope":"auto control","http":[200,200],"stop":["tool_use","tool_use"],"usage":[[558,322,0,0],[898,50,0,0]],"estimated_eur":"0.0026811576"}
+  ]
+}

@@ -158,7 +158,7 @@ def _room_rules(
     ) -> None:
         result.append(_Rule(item_id, rule_id, None if issue else truth, good, bad, facts, issue))
 
-    entry_depth = policy.entry_depth_cm
+    entry_depth = max(policy.entry_depth_cm, context.policy.walkway_width_cm)
     for item in plan.items:
         role = targets[item.id].role if item.id in targets else None
         add(
@@ -167,7 +167,7 @@ def _room_rules(
             logic.negate(_opening_hit(logic, room, poses[item.id].box, entrance, entry_depth)),
             f"The footprint leaves the entrance's {entry_depth} cm preferred inward buffer clear.",
             f"Move this item outside the entrance's {entry_depth} cm preferred inward buffer; "
-            f"the existing fit checks still passed.",
+            f"the configured fit checks still passed.",
             FengShuiRoomFacts(role=role, opening_ids=[entrance.id], maximum_gap_cm=entry_depth),
         )
         if item.id not in targets:
@@ -570,10 +570,13 @@ def score_room_feng_shui(
         "Furniture footprints remain disjoint; the desk-chair relation does not model tucking "
         "a chair under a desk.",
         "Soft wall support never establishes structural support or permission to anchor furniture.",
-        "Clear entrance is a local footprint buffer, not a hard fit guarantee.",
+        "Clear entrance is a local footprint buffer, not an additional global walkway-width "
+        "guarantee.",
         "Fit, required access sides, roof headroom, pins, owned furniture and budget remain "
         "mandatory independent checks.",
     ]
+    if objective_mode == "grid_feasibility_without_soft_objective":
+        limitations.append("The accepted grid feasibility search cleared every soft objective.")
     return FengShuiRoomReport(
         input_hash=report.input_hash,
         context_hash=report.context_hash,

@@ -1,9 +1,11 @@
 """Authored roof/access boundaries, not physical usability or measured-room evidence."""
 
 import pytest
+from ortools.sat.python import cp_model
 from pydantic import ValidationError
 
 from roomcraft_schema import (
+    Obstacle,
     Plan,
     Point,
     Room,
@@ -18,6 +20,7 @@ from roomcraft_solver.checker import (
     verify_plan,
 )
 from roomcraft_solver.placement import solve_layout
+from roomcraft_solver.placement_model import PlacementModel
 
 
 def configure(
@@ -52,14 +55,16 @@ def solve_expected(room: Room, plan: Plan, context: VerificationContext, *, pass
     assert [v.model_dump() for v in (room, plan, context)] == before
 
 
-@pytest.mark.parametrize("height", [200, 199])
+@pytest.mark.parametrize("height,passes", [(200, True), (199, False)])
 @pytest.mark.parametrize("clearance", [0, 60])
 def test_flat_standing_height_boundary(
-    room: Room, plan: Plan, context: VerificationContext, height: int, clearance: int
+    room: Room, plan: Plan, context: VerificationContext, height: int, passes: bool, clearance: int
 ) -> None:
     configure(plan, context, x=100, y=100, clearance=clearance)
     room.ceiling_height_cm = height
-    solve_expected(room, plan, context, passes=(clearance == 0 or height >= 200))
+    solve_expected(room, plan, context, passes=passes)
+    if not passes:
+        assert "NO_WALKWAY" in {v.code for v in verify_plan(room, plan, context).violations}
 
 
 @pytest.mark.parametrize("angle", [0, 90, 180, 270])
@@ -87,7 +92,65 @@ def test_low_furniture_and_rotated_standing_access_are_distinct(
     assert ("CLEARANCE_BLOCKED" in {v.code for v in report.violations}) == (
         not passes and clearance > 0
     )
-    solve_expected(room, plan, context, passes=(passes or clearance == 0))
+    solve_expected(room, plan, context, passes=passes)
+
+
+@pytest.mark.parametrize("open_high_route", [False, True])
+def test_route_must_go_through_a_continuously_high_passage(
+    room: Room, plan: Plan, context: VerificationContext, open_high_route: bool
+) -> None:
+    configure(plan, context, x=220, y=180, width=30, depth=30)
+    room.ceiling_height_cm = 350
+    room.sloped_zones = [SlopedZone(id="roof", wall=0, low_height_cm=50, full_height_at_cm=300)]
+    bottom_start = 210 if open_high_route else 180
+    room.obstacles = [
+        Obstacle(id="top", kind="pillar", x_cm=100, y_cm=0, w_cm=20, d_cm=120, height_cm=100),
+        Obstacle(
+            id="bottom",
+            kind="pillar",
+            x_cm=100,
+            y_cm=bottom_start,
+            w_cm=20,
+            d_cm=300 - bottom_start,
+            height_cm=100,
+        ),
+    ]
+    # Local standing access is clear on the far side. Only the connecting passage fails.
+    model = PlacementModel(room, plan, context)
+    assert cp_model.CpSolver().solve(model.model) in (cp_model.OPTIMAL, cp_model.FEASIBLE)
+    solve_expected(room, plan, context, passes=open_high_route)
+    if not open_high_route:
+        assert [v.code for v in verify_plan(room, plan, context).violations] == ["NO_WALKWAY"]
+        result = solve_layout(room, plan, context, SolveLimits(time_limit_s=3, max_candidates=1))
+        assert result.status == "search_limit"
+        assert result.rejected_candidates == 1
+        assert result.candidate_rejection_codes == {"NO_WALKWAY": 1}
+        assert result.plan is None
+
+
+@pytest.mark.parametrize("low,passes", [(200, True), (199, False)])
+def test_entrance_threshold_has_standing_headroom(
+    room: Room, plan: Plan, context: VerificationContext, low: int, passes: bool
+) -> None:
+    configure(plan, context, x=100, y=100)
+    room.sloped_zones = [
+        SlopedZone(id="entrance_roof", wall=3, low_height_cm=low, full_height_at_cm=1)
+    ]
+    # Every interior grid centre is high enough; the threshold sweep reaches the wall.
+    solve_expected(room, plan, context, passes=passes)
+
+
+@pytest.mark.parametrize("depth,passes", [(40, True), (41, False)])
+def test_opposed_slopes_both_constrain_the_whole_approach(
+    room: Room, plan: Plan, context: VerificationContext, depth: int, passes: bool
+) -> None:
+    configure(plan, context, x=200, y=100, width=30, depth=depth)
+    room.openings[0].offset_cm = 110
+    room.sloped_zones = [
+        SlopedZone(id="north", wall=0, low_height_cm=100, full_height_at_cm=150),
+        SlopedZone(id="south", wall=2, low_height_cm=100, full_height_at_cm=150),
+    ]
+    solve_expected(room, plan, context, passes=passes)
 
 
 def test_internal_slope_band_between_rectangle_corners_is_not_missed(

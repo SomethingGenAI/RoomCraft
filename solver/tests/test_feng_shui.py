@@ -333,12 +333,11 @@ def test_pins_keep_valid_unmet_preferences_and_budget_hard(
     assert rejected.plan is rejected.feng_shui is None
 
 
-def test_soft_preferences_do_not_relax_operating_clearance(
+def test_soft_preferences_do_not_relax_access(
     room: Room, plan: Plan, enabled: VerificationContext
 ) -> None:
     _pin(plan, enabled, 100, 0)
-    enabled.products["test_product"].back_clearance_cm = 20
-    plan.items[0].snapshot.back_clearance_cm = 20
+    enabled.access_sides["cabinet"] = ["back"]
     result = solve_layout(room, plan, enabled, SolveLimits(time_limit_s=5, max_candidates=30))
     assert result.status == "infeasible"
     assert result.plan is result.feng_shui is None
@@ -447,6 +446,34 @@ def test_rule_scores_and_objective_survive_rotation_and_reflection(
     _model_agrees(room, plan, enabled)
 
 
+def test_grid_fallback_reports_that_final_objective_was_cleared(
+    room: Room, plan: Plan, enabled: VerificationContext, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    from roomcraft_schema import CheckReport, Violation
+
+    rejected_once = False
+
+    def reject_first_candidate(
+        room: Room, candidate: Plan, context: VerificationContext
+    ) -> CheckReport:
+        nonlocal rejected_once
+        report = verify_plan(room, candidate, context)
+        if candidate.placements and not rejected_once:
+            rejected_once = True
+            # Fault injection exercises the real grid fallback and final scoring path.
+            report.passed = False
+            report.violations.append(Violation(code="NO_WALKWAY", items=["cabinet"]))
+        return report
+
+    monkeypatch.setattr("roomcraft_solver.placement.verify_plan", reject_first_candidate)
+    result = solve_layout(room, plan, enabled, SolveLimits(time_limit_s=5, max_candidates=30))
+    assert result.status == "verified"
+    assert result.grid_search_attempted
+    assert result.feng_shui.objective_mode == "grid_feasibility_without_soft_objective"
+    assert any("cleared every soft objective" in line for line in result.feng_shui.limitations)
+    assert result.feng_shui.rules == _score(room, result.plan, enabled).rules
+
+
 def test_recovery_substitution_does_not_inherit_bed_confirmation(
     room: Room, plan: Plan, enabled: VerificationContext
 ) -> None:
@@ -515,3 +542,49 @@ def test_solve_result_rejects_mismatched_or_failed_spatial_report(
     data["plan"] = None
     with pytest.raises(ValidationError, match="verified final layout"):
         SolveResult.model_validate(data)
+
+
+def test_failed_grid_trial_does_not_claim_final_objective_was_cleared(
+    room: Room, plan: Plan, enabled: VerificationContext, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    from roomcraft_schema import CheckReport, Violation
+
+    rejected_once = False
+    original_grid = PlacementModel.grid_trial
+
+    def reject_first_candidate(
+        room: Room, candidate: Plan, context: VerificationContext
+    ) -> CheckReport:
+        nonlocal rejected_once
+        report = verify_plan(room, candidate, context)
+        if candidate.placements and not rejected_once:
+            rejected_once = True
+            report.passed = False
+            report.violations.append(Violation(code="NO_WALKWAY", items=["cabinet"]))
+        return report
+
+    def impossible_grid(
+        self: PlacementModel, fixed_item_ids: set[str], grid_cm: int
+    ) -> cp_model.CpModel:
+        trial = original_grid(self, fixed_item_ids, grid_cm)
+        trial.add_bool_or([])
+        return trial
+
+    monkeypatch.setattr("roomcraft_solver.placement.verify_plan", reject_first_candidate)
+    monkeypatch.setattr(PlacementModel, "grid_trial", impossible_grid)
+    result = solve_layout(room, plan, enabled, SolveLimits(time_limit_s=5, max_candidates=30))
+    assert result.status == "verified"
+    assert result.grid_search_attempted
+    assert result.feng_shui.objective_mode == "spatial_soft_objective"
+    assert not any("cleared every soft objective" in line for line in result.feng_shui.limitations)
+
+
+def test_soft_preferences_do_not_relax_operating_clearance(
+    room: Room, plan: Plan, enabled: VerificationContext
+) -> None:
+    _pin(plan, enabled, 100, 0)
+    enabled.products["test_product"].back_clearance_cm = 20
+    plan.items[0].snapshot.back_clearance_cm = 20
+    result = solve_layout(room, plan, enabled, SolveLimits(time_limit_s=5, max_candidates=30))
+    assert result.status == "infeasible"
+    assert result.plan is result.feng_shui is None

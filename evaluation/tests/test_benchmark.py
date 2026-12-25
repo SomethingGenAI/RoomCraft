@@ -94,7 +94,7 @@ def test_all_development_slopes_leave_full_door_approaches_at_standing_height() 
                     door.wall,
                     door.offset_cm,
                     door.width_cm,
-                    60,
+                    case.context.policy.walkway_width_cm,
                 )
                 assert not _headroom_deficits(case.room, approach, 200), case.id
 
@@ -154,12 +154,43 @@ def test_no_safe_slope_wall_is_explicitly_labelled_without_changing_source() -> 
 
 
 @pytest.mark.parametrize("room_id", ["hf_gen003715", "hf_gen001198", "hf_gen000840"])
-def test_development_rooms_still_release_verified_plans(room_id: str) -> None:
+def test_grid_fallback_resolves_measured_development_failures(room_id: str) -> None:
     case = next(c for c in _cases() if c.room.id == room_id and c.context.budget_cents == 25000)
     before = case.selection.model_dump()
     result = evaluate_case(case)
     assert result.outcome == "verified" and result.recheck_passed, result
+    assert result.recovery.attempts[-1].result.grid_search_attempted
+    solved = result.recovery.attempts[-1].result
+    assert solved.rejected_candidates >= 1
+    assert not solved.first_candidate_rejection.passed
+    assert solved.candidate_rejection_codes["NO_WALKWAY"] >= 1
     assert case.selection.model_dump() == before
+
+
+def test_infeasible_grid_trial_does_not_claim_unrestricted_infeasibility(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    from ortools.sat.python import cp_model
+
+    from roomcraft_solver.placement import solve_layout
+    from roomcraft_solver.placement_model import PlacementModel
+
+    case = next(
+        c for c in _cases() if c.room.id == "hf_gen003715" and c.context.budget_cents == 50000
+    )
+    case.limits.max_candidates = 2
+
+    def impossible_trial(*args: object) -> cp_model.CpModel:
+        model = cp_model.CpModel()
+        model.add_bool_or([])
+        return model
+
+    monkeypatch.setattr(PlacementModel, "grid_trial", impossible_trial)
+    # Test the unrestricted solve itself. Recovery may legitimately find a plan
+    # after removing optional furniture, which does not establish infeasibility.
+    result = solve_layout(case.room, case.selection, case.context, case.limits)
+    assert result.status == "search_limit"
+    assert result.grid_search_attempted
 
 
 def test_summary_keeps_errors_timeouts_and_missing_plans_in_denominator() -> None:

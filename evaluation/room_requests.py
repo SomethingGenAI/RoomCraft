@@ -12,6 +12,7 @@ from .synthetic_scenarios import BUDGETS, PreparedRoom
 
 POLICY = CheckPolicy(
     id="beta_60cm_200cm_v1",
+    walkway_width_cm=60,
     standing_headroom_cm=200,
     window_clearance_cm=60,
     radiator_clearance_cm=10,

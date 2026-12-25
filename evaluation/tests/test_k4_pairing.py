@@ -886,7 +886,7 @@ def test_saved_failed_report_must_match_fresh_findings(study: Study, tamper: str
     if tamper == "complete":
         report["complete"] = False
     elif tamper == "input_issues":
-        report["input_issues"].append({"code": "PRODUCT_CHANGED", "detail": "forged finding"})
+        report["input_issues"].append({"code": "GRID_LIMIT", "detail": "forged finding"})
     elif tamper == "violations":
         report["violations"][0]["amount_cm"] = 123
     else:

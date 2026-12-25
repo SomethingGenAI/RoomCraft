@@ -210,6 +210,8 @@ def score_feng_shui(
         "The 5 cm support gap and 3/2/1 weights are application policy, not universal rules.",
         "Soft preferences cannot guarantee improvement or override fit, access, pins or budget.",
     ]
+    if objective_mode == "grid_feasibility_without_soft_objective":
+        limitations.append("The accepted grid feasibility search cleared every soft objective.")
     if not context.feng_shui.beds:
         limitations.append("No explicit bed targets were supplied; no rules were assessed.")
     return FengShuiReport(

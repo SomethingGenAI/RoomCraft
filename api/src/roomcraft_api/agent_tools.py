@@ -28,10 +28,9 @@ import copy
 import logging
 from collections.abc import Callable, Collection, Mapping
 from dataclasses import dataclass, field
-from typing import Literal, Self
+from typing import Literal
 
-from google.genai import types
-from pydantic import BaseModel, ConfigDict, Field, TypeAdapter, ValidationError, model_validator
+from pydantic import BaseModel, ConfigDict, Field, TypeAdapter, ValidationError
 
 from roomcraft_schema.common import Id
 from roomcraft_schema.plan import Preference
@@ -42,9 +41,9 @@ from .embedding_provider import EmbeddingFailure
 from .intake.catalogue_terms import (
     CATEGORY_ALTERNATIVES,
     CATEGORY_TO_CATALOGUE,
-    read_catalogue_categories,
 )
 from .intake.models import CatalogueTerms, WishProfile
+from .llm_messages import GenerationConfig, ToolCall, ToolResult, ToolSpec
 
 # Same as roomcraft_schema.common.Id (a test keeps them equal). Written out because Gemini
 # needs the plain pattern in the function declarations.
@@ -137,16 +136,10 @@ class ProposeSelectionArgs(_Args):
     )
 
 
-class LayoutPreference(_Args):
-    """Argument form of ``roomcraft_schema.plan.Preference``; accepted ones are converted to it.
+class LayoutPreference(Preference):
+    """One soft relationship between an item and the room or another item."""
 
-    Not the schema class itself: Gemini sends numbers as floats (3.0), which the schema's strict
-    integers would reject.
-    """
-
-    type: Literal["near", "far_from", "facing", "against_wall"] = Field(
-        description="Soft spatial relation. against_wall takes no target."
-    )
+    model_config = ConfigDict(str_strip_whitespace=True)
     item: str = _product_id("A product_id from the current selection, or an owned item id.")
     target: str | None = Field(
         default=None,
@@ -154,17 +147,13 @@ class LayoutPreference(_Args):
         max_length=64,
         pattern=_ID_PATTERN,
         description=(
-            "Id of a selected product, an owned item, or a door, window or obstacle from the "
-            "room. Required for near, far_from and facing; null for against_wall."
+            "Selected product or owned item ID for beside_left and beside_right. "
+            "For near, far_from and facing a door, window or obstacle ID is also valid. "
+            "Window ID for side_light. Null for against_wall, long_side_against_wall and in_corner."
         ),
     )
+    # Gemini may send integer weights as 3.0. Convert before building the strict plan.
     weight: int = Field(ge=1, le=5, description="Importance from 1 (nice to have) to 5.")
-
-    @model_validator(mode="after")
-    def _target_matches_type(self) -> Self:
-        if (self.type == "against_wall") != (self.target is None):
-            raise ValueError("against_wall takes no target; the other types need one")
-        return self
 
 
 class SetLayoutPreferencesArgs(_Args):
@@ -285,6 +274,7 @@ class TurnState:
     owned_categories: frozenset[str] = frozenset()
     owned_item_ids: frozenset[str] = frozenset()
     room_feature_ids: frozenset[str] = frozenset()  # door, window and obstacle ids
+    window_ids: frozenset[str] = frozenset()
     disliked_attribute_tags: frozenset[str] = frozenset()  # from intake, filtered by search
     excluded_product_ids: frozenset[str] = frozenset()  # e.g. Picks the user passed on
     seen_product_ids: set[str] = field(default_factory=set)
@@ -314,15 +304,15 @@ def _inline_refs(schema: dict[str, object]) -> dict[str, object]:
     return result
 
 
-def tool_declarations(*, require_design_rationale: bool = False) -> list[types.FunctionDeclaration]:
+def tool_declarations(*, require_design_rationale: bool = False) -> list[ToolSpec]:
     models = TOOL_ARGS.copy()
     if require_design_rationale:
         models["set_layout_preferences"] = SetLayoutPreferencesWithRationaleArgs
     return [
-        types.FunctionDeclaration(
+        ToolSpec(
             name=name,
             description=TOOL_DESCRIPTIONS[name],
-            parameters_json_schema=_inline_refs(model.model_json_schema()),
+            parameters=_inline_refs(model.model_json_schema()),
         )
         for name, model in models.items()
     ]
@@ -330,23 +320,12 @@ def tool_declarations(*, require_design_rationale: bool = False) -> list[types.F
 
 def agent_generate_config(
     system_instruction: str, *, require_design_rationale: bool = False
-) -> types.GenerateContentConfig:
-    """Config for agent calls: the four tools, and the model must answer with a tool call."""
-    return types.GenerateContentConfig(
-        system_instruction=system_instruction,
-        tools=[
-            types.Tool(
-                function_declarations=tool_declarations(
-                    require_design_rationale=require_design_rationale
-                )
-            )
-        ],
-        tool_config=types.ToolConfig(
-            function_calling_config=types.FunctionCallingConfig(
-                mode=types.FunctionCallingConfigMode.ANY,
-                allowed_function_names=sorted(ALLOWED_AGENT_TOOLS),
-            )
-        ),
+) -> GenerationConfig:
+    """Require a call to one of the four agent tools."""
+    return GenerationConfig(
+        system=system_instruction,
+        tools=tuple(tool_declarations(require_design_rationale=require_design_rationale)),
+        force_tools=tuple(sorted(ALLOWED_AGENT_TOOLS)),
     )
 
 
@@ -362,7 +341,7 @@ def turn_state_for(
     pinned_product_ids: frozenset[str] = frozenset(),
     excluded_product_ids: frozenset[str] = frozenset(),
     owned_item_categories: Mapping[str, str] | None = None,
-    catalogue_categories: Collection[str] | None = None,
+    catalogue_categories: Collection[str],
 ) -> TurnState:
     """Turn state from the checked wish intake and the measured room (shared schema).
 
@@ -385,8 +364,6 @@ def turn_state_for(
         known = {c for values in CATEGORY_TO_CATALOGUE.values() for c in values}
         known.update(c for values in CATEGORY_ALTERNATIVES.values() for c in values)
         if not set(categories.values()).issubset(known):
-            if catalogue_categories is None:
-                catalogue_categories = read_catalogue_categories()
             known.update(catalogue_categories)
         if not set(categories.values()).issubset(known):
             raise TurnStateError("invalid_owned_category_mapping")
@@ -400,6 +377,7 @@ def turn_state_for(
         owned_categories=owned,
         owned_item_ids=owned_ids,
         room_feature_ids=frozenset([o.id for o in room.openings] + [o.id for o in room.obstacles]),
+        window_ids=frozenset(o.id for o in room.openings if o.kind == "window"),
         disliked_attribute_tags=frozenset(terms.disliked_attribute_tags),
         excluded_product_ids=excluded_product_ids,
     )
@@ -453,7 +431,7 @@ class ToolDispatcher:
             )
         return None
 
-    def dispatch(self, name: str | None, args: Mapping[str, object] | None) -> dict[str, object]:
+    def dispatch(self, name: str | None, args: object) -> dict[str, object]:
         tool = str(name or "")
         if tool not in TOOL_ARGS:
             return _rejected(tool, "tool_not_authorized")
@@ -471,13 +449,9 @@ class ToolDispatcher:
         handler = getattr(self, f"_{tool}")
         return handler(parsed)
 
-    def function_response_part(self, call: types.FunctionCall) -> types.Part:
-        """Dispatch one SDK function call and wrap the JSON result for the next model turn."""
-        result = self.dispatch(call.name, call.args)
-        part = types.Part.from_function_response(name=call.name or "", response=result)
-        if call.id and part.function_response is not None:
-            part.function_response.id = call.id
-        return part
+    def tool_result(self, call: ToolCall) -> ToolResult:
+        """Dispatch one proposed call and wrap the JSON result for the next model turn."""
+        return ToolResult(name=call.name, response=self.dispatch(call.name, call.args), id=call.id)
 
     def _search_catalog(self, args: SearchCatalogArgs) -> dict[str, object]:
         query = CatalogQuery(
@@ -631,9 +605,15 @@ class ToolDispatcher:
         if unknown:
             return _rejected("set_layout_preferences", "item_not_in_plan", ids=unknown)
         targets = items | self.state.room_feature_ids
-        bad = sorted({p.target for p in args.preferences if p.target is not None} - targets)
+        bad = set()
+        for pref in args.preferences:
+            allowed = items if pref.requires_item_target else targets
+            if pref.type == "side_light":
+                allowed = self.state.window_ids
+            if pref.target is not None and pref.target not in allowed:
+                bad.add(pref.target)
         if bad:
-            return _rejected("set_layout_preferences", "unknown_target", ids=bad)
+            return _rejected("set_layout_preferences", "unknown_target", ids=sorted(bad))
         if any(p.item == p.target for p in args.preferences):
             return _rejected("set_layout_preferences", "item_is_its_own_target")
         self.state.preferences = [
