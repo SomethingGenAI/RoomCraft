@@ -1,5 +1,35 @@
 # Decisions
 
+## 25 December 2026 — Studio pilot, pending team review
+
+Nam requested a working alternative at `/?studio` for comparison. The normal entry
+point stays at `/`. Both use the same classroom login, catalogue and planning API.
+The approved proposal remains unchanged. The following differences matter for evaluation.
+
+- **One editor.** The measured room stays on screen while the user changes wishes,
+  furniture and finishes. A scaled SVG replaces the HTML canvas in Studio so the same
+  elements can be selected with a pointer or keyboard. Catalogue drawings illustrate
+  a finish and footprint. A side panel shows the actual product photo when available.
+  Optional Like and Pass buttons collect the same feedback without requiring a swipe.
+- **Access and layout.** Strict route checking remains off in the app. A desk chair
+  can sit near its desk without a person-sized gap between them. On new rectangular
+  layouts, the solver prefers a wall behind the bed or storage and a local standing
+  space on a usable side. A bed can use either long side. A standing spot can be cut
+  off from the door, and a tight room can still pass without one. This does **not**
+  establish the proposal's route guarantee or implement a mandatory accessibility
+  check. Shared solver changes also affect the existing app. Measure both under the
+  same policy and keep strict-policy results separate.
+- **Precise edits.** Simple wall moves try one piece while the rest stay in place.
+  A cheaper bed suggestion requires the same listed sleeping dimensions. The user
+  reviews the price and size before accepting. Price alone does not establish visual
+  similarity. These edits use the manual verification endpoint instead of asking the
+  model to select a whole room again. The server still checks the exact candidate.
+  Other requests use the existing intake, solver, recovery and release checks.
+
+No new model, tool, prompt version, data store or image provider is enabled. The
+optional generated room impression is deferred pending provider access, cost bounds,
+image permissions and a fidelity test. No KPI target or acceptance threshold changed.
+
 ## 25 December 2026 — Minimal door/window and Furnish integration
 
 Nam subsequently requested a documentation-only draft for the deferred access work:

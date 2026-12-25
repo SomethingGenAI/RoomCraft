@@ -6,6 +6,7 @@ from ortools.sat.python import cp_model
 from roomcraft_schema import (
     CheckReport,
     ItemPlacement,
+    Obstacle,
     Plan,
     Preference,
     Room,
@@ -266,3 +267,73 @@ def test_blocked_side_yields_to_a_pin(
     result = solve_layout(room, workstation, context, LIMITS)
     assert result.plan and verify_plan(room, result.plan, context).passed
     assert anchor in result.plan.placements
+
+
+@pytest.mark.parametrize("explicit", [False, True])
+def test_compact_desk_pair_respects_product_clearance(
+    room: Room, workstation: Plan, context: VerificationContext, explicit: bool
+) -> None:
+    context.policy.require_walkway = False
+    if not explicit:
+        workstation.preferences = []
+    desk = ItemPlacement(item="cabinet", x_cm=100, y_cm=0, rotation=0)
+    context.pinned_placements = [desk]
+    context.pinned_product_ids = {"cabinet": "test_product"}
+    workstation.items[0].pinned = True
+    result = solve_layout(room, workstation, context, LIMITS, product_categories=CATEGORIES)
+    assert result.plan and verify_plan(room, result.plan, context).passed
+    poses = {p.item: p for p in result.plan.placements}
+    chair = poses["seat"]
+    assert chair.rotation == 180
+    assert chair.y_cm == 70  # 50 cm desk + mandatory 20 cm product clearance
+    assert abs(chair.x_cm + 20 - 150) <= 1
+
+
+@pytest.mark.parametrize("category", ["bed", "wardrobe"])
+def test_prefer_back_to_wall_without_explicit_preferences(
+    room: Room, plan: Plan, context: VerificationContext, category: str
+) -> None:
+    context.policy.require_walkway = False
+    context.policy.allowed_rotations = [0]
+    plan.placements = []
+    result = solve_layout(
+        room, plan, context, LIMITS, product_categories={"test_product": category}
+    )
+    assert result.plan and verify_plan(room, result.plan, context).passed
+    assert result.plan.placements[0].y_cm == 0
+
+
+def test_standing_space_is_soft_and_does_not_certify_reachability(
+    room: Room, plan: Plan, context: VerificationContext
+) -> None:
+    context.policy.require_walkway = False
+    plan.items[0].pinned = True
+    context.pinned_product_ids = {"cabinet": "test_product"}
+    context.pinned_placements = [ItemPlacement(item="cabinet", x_cm=180, y_cm=230, rotation=0)]
+    plan.placements = []
+    result = solve_layout(
+        room, plan, context, LIMITS, product_categories={"test_product": "wardrobe"}
+    )
+    assert result.plan and verify_plan(room, result.plan, context).passed
+    context.policy.require_walkway = True
+    assert "NO_WALKWAY" in {v.code for v in verify_plan(room, result.plan, context).violations}
+
+
+def test_storage_prefers_a_usable_front_even_if_clearance_alone_fits(
+    room: Room, plan: Plan, context: VerificationContext
+) -> None:
+    context.policy.require_walkway = False
+    context.policy.allowed_rotations = [0]
+    # The upper left satisfies the 20 cm operating clearance, but a person
+    # cannot stand there. The upper right permits a 60 cm square.
+    room.obstacles = [
+        Obstacle(id="low", kind="pillar", x_cm=0, y_cm=80, w_cm=180, d_cm=10, height_cm=50)
+    ]
+    plan.placements = []
+    result = solve_layout(
+        room, plan, context, LIMITS, product_categories={"test_product": "wardrobe"}
+    )
+    assert result.plan and verify_plan(room, result.plan, context).passed
+    pose = result.plan.placements[0]
+    assert pose.y_cm == 0
+    assert pose.x_cm + 50 >= 180 + 30

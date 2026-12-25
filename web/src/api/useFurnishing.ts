@@ -65,7 +65,7 @@ export function useFurnishing(room: RoomDraft | null, wishes: WishesDraft, catal
           (wishes.messages.length || profileCache.current?.sourceKey === historyKey) && !cached ? 'Use Let AI choose to interpret the current Ideas wishes before checking manual selections.' : ''
     const remembered = lastVerified.current?.response.plan
     const previous = remembered?.room_id === room.id && remembered.room_revision === room.revision ? remembered : null
-    if (!previous && queued.before.pins.length) problem = 'Review pins after changing room measurements. Choose Allow moving before checking.'
+    if (!previous && queued.pins.length) problem = 'Review pins after changing room measurements. Choose Allow moving before checking.'
     if (problem) { update({ ...current.current, response: null, pending: false, message: 'Unverified draft. ' + problem, inputKey: identity }); return }
     const controller = new AbortController(), version = ++sequence.current, key = identity
     pending.current?.abort(); pending.current = controller
@@ -87,7 +87,9 @@ export function useFurnishing(room: RoomDraft | null, wishes: WishesDraft, catal
         if (version !== sequence.current || latestIdentity.current !== key || controller.signal.aborted) return
         manualQueue.current = null
         const plan = response.plan
-        if (response.status === 'verified' && plan && plan.verification?.passed && response.total_cents != null &&
+        if (response.status === 'verified' && plan && plan.verification?.passed && plan.verification.context_hash &&
+          !plan.verification.violations?.length && response.total_cents != null && response.total_cents <= budget! &&
+          response.total_cents === plan.verification.total_cents &&
           plan.room_id === room.id && plan.room_revision === room.revision && plan.budget_cents === budget &&
           plan.catalogue_snapshot === catalogue.catalogue_snapshot && matchesInput(response.verified_against, measuredRoom(room)) &&
           plan.items.length === candidate.items.length && candidate.items.every(item => plan.items.some(actual => actual.id === item.id && actual.source === item.source &&
@@ -175,6 +177,8 @@ export function useFurnishing(room: RoomDraft | null, wishes: WishesDraft, catal
       const message = notice.text, details = notice.details || undefined
       if (response.status === 'verified') {
         if (!response.plan || !response.plan.verification?.passed || !response.verified_against ||
+            !response.plan.verification.context_hash || response.plan.verification.violations?.length ||
+            response.total_cents !== response.plan.verification.total_cents || response.total_cents > budget ||
             response.plan.room_id !== room.id || response.plan.room_revision !== room.revision ||
             response.plan.budget_cents !== budget || response.plan.catalogue_snapshot !== catalogue.catalogue_snapshot ||
             !matchesInput(response.verified_against, measuredRoom(room)) || response.total_cents == null ||

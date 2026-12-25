@@ -7,6 +7,7 @@ import { Measurement } from './Measurement'
 import type { ElementSelection as Selection } from '../model/elements'
 
 type Props = {
+  wallControls?: boolean
   mock?: boolean
   compact?: boolean
   room: RoomDraft; selection: Selection; measurements: boolean
@@ -15,20 +16,20 @@ type Props = {
 }
 
 /** Properties update immediately; dragging keeps the same fields in sync. */
-export function PieceForm({ mock = false, compact = false, room, selection, measurements, onSave, onClose, onRotate }: Props) {
+export function PieceForm({ wallControls = false, mock = false, compact = false, room, selection, measurements, onSave, onClose, onRotate }: Props) {
   const form = useRef<HTMLFormElement>(null)
   const [error, setError] = useState('')
-  const { opening, owned, label, width, depth, height, x, y, right, bottom } = pieceDetails(room, selection)
+  const { opening, owned, label, offset, wall, width, depth, height, x, y, right, bottom } = pieceDetails(room, selection)
   const kind = selection.kind
   const onWall = kind === 'door' || kind === 'window' || kind === 'radiator'
   const shape = room.piece_shapes?.[selection.id ?? '']
 
   useEffect(() => {
-    for (const [name, value] of Object.entries({ width, depth, height, x, y, right, bottom })) {
+    for (const [name, value] of Object.entries({ width, depth, height, x, y, right, bottom, offset })) {
       const input = form.current?.elements.namedItem(name) as HTMLInputElement | null
       if (input) input.value = String(value)
     }
-  }, [width, depth, height, x, y, right, bottom])
+  }, [width, depth, height, x, y, right, bottom, offset])
 
   function applyEdit(event: React.FormEvent<HTMLFormElement>) {
     const target = event.target as HTMLInputElement
@@ -53,7 +54,7 @@ export function PieceForm({ mock = false, compact = false, room, selection, meas
     </div>}
     {!opening && <label className="field">Name<input name="label" maxLength={80} defaultValue={label} required /></label>}
     {owned && !compact && owned.mode !== 'replace' && owned.placement && <label className="field">Placement in Furnish
-      <select name="owned_placement" value={owned.mode}>
+      <select name="owned_placement" defaultValue={owned.mode} key={owned.mode}>
         <option value="fixed">Keep in place</option>
         <option value="place_anywhere">Allow moving</option>
       </select>
@@ -64,6 +65,12 @@ export function PieceForm({ mock = false, compact = false, room, selection, meas
         <svg viewBox="0 0 24 18" aria-hidden="true">{value === 'oval' ? <ellipse cx="12" cy="9" rx="10" ry="6" /> : <rect x="2" y="3" width="20" height="12" rx={value === 'rounded' ? 3.5 : .6} />}</svg>{value[0].toUpperCase() + value.slice(1)}
       </button>)}
     </div></div>}
+    {wallControls && onWall && <>
+      <label>Wall<select name="wall" key={wall} defaultValue={wall}>
+        {['Top', 'Right', 'Bottom', 'Left'].map((name, i) => <option value={i} key={i}>{name}</option>)}
+      </select></label>
+      <Measurement name="offset" label={['From left', 'From top', 'From right', 'From bottom'][wall]} value={offset} />
+    </>}
     <fieldset className="property-section"><legend>Dimensions</legend><div className="feature-fields">
       <Measurement name="width" label="Width" min={1} value={width} />
       {kind !== 'door' && <Measurement name="depth" label={kind === 'window' ? 'Keep-clear depth' : 'Depth'} min={kind === 'window' ? 0 : 1} value={depth} />}

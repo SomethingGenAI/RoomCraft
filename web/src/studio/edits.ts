@@ -1,0 +1,77 @@
+import type { CatalogueProductView as Product } from '../../../schema/ts/roomcraft'
+import { addFurniture, type FurniturePreset } from '../pages/plan/model/furniture'
+import { furnishIssue } from '../pages/furnish/draftRules'
+import { moveItem, ownedRects, rotateItem, roomSize, wallRect, type RoomDraft } from '../pages/plan/model/room'
+
+/** Only handle complete, unambiguous commands here. Compound wishes go through intake. */
+export function simpleEdit(text: string) {
+  const clean = text.trim().toLowerCase().replace(/^please /, '').replace(/[.!?]$/, '')
+  const move = /^move (?:my |the )?(bed|desk|chair|wardrobe|shelf) (?:to (?:the )?)?(left|right)(?: wall| side(?: of the room)?)?$/.exec(clean)
+  if (move) return { category: move[1], action: move[2] as 'left' | 'right' }
+  const cheaper = /^(?:find|show|get)(?: me)? a cheaper (bed|desk|chair|wardrobe|shelf)$/.exec(clean)
+  if (cheaper) return { category: cheaper[1], action: 'cheaper' as const }
+  return null
+}
+
+// Frame outside dimensions differ from the sleeping surface. Do not infer the
+// latter from the former or recommend an unknown size as an equivalent bed.
+function mattress(product: Product) {
+  return product.title.match(/\b(\d{2,3})\s*[x×]\s*(\d{3})\s*cm\b/i)?.slice(1).join('x')
+}
+
+export function lowerPrice(current: Product, products: Product[]) {
+  const size = mattress(current)
+  return products.filter(p => p.facts.category === current.facts.category &&
+    p.facts.merchandise_cents < current.facts.merchandise_cents &&
+    (current.facts.category !== 'bed' || (size && mattress(p) === size)))
+    .sort((a,b) => a.facts.merchandise_cents - b.facts.merchandise_cents)[0]
+}
+
+/** Keep all other poses. Try a headboard at the requested wall, then the
+ * original orientation. Local candidates still require a server check. */
+export function atWall(scene: RoomDraft, id: string, side: 'left'|'right', pins: string[]) {
+  const item = scene.owned_items.find(i => i.id === id)
+  if (!item?.placement || pins.includes(id)) return null
+  const [width, depth] = roomSize(scene)
+  const pose = item.placement
+  const centre = pose.y_cm + (pose.rotation % 180 ? item.w_cm : item.d_cm) / 2
+  for (const rotation of new Set([side === 'left' ? 270 as const : 90 as const, pose.rotation])) {
+    const w = rotation % 180 ? item.d_cm : item.w_cm
+    const d = rotation % 180 ? item.w_cm : item.d_cm
+    if (w > width || d > depth) continue
+    const x = side === 'left' ? 0 : width-w
+    const neighbours = ownedRects(scene).filter(r => r.id !== id && r.x_cm < x+w && r.x_cm+r.w_cm > x)
+    const distance = (y:number) => {
+      const roomToMove = neighbours.every(r => y+d+30 <= r.y_cm || y >= r.y_cm+r.d_cm+30)
+      return Math.abs(y + d/2 - centre) + (roomToMove ? 0 : 35)
+    }
+    const offsets = Array.from({length:depth-d+1}, (_,i) => i).sort((a,b) => distance(a)-distance(b))
+    for (const y of offsets) {
+      const draft = moveItem(scene,id,x,y)
+      draft.owned_items.find(i => i.id === id)!.placement!.rotation = rotation
+      if (!furnishIssue(scene,draft,pins)) return draft
+    }
+  }
+  return null
+}
+
+// Use the v2 window depth as an initial placement hint only. These extra
+// rectangles never become measured obstacles or override the server policy.
+export function insertPiece(room: RoomDraft, preset: FurniturePreset, prefix='') {
+  const hints = room.openings.flatMap(o => o.kind === 'window' && preset.height > o.sill_height_cm
+    ? [{...wallRect(room,o.wall,o.offset_cm,o.width_cm,60),id:o.id+'_hint'}] : [])
+  const draft = {...room, keep_free_zones:[...room.keep_free_zones,...hints]}
+  const added = addFurniture(draft,preset,undefined,prefix)
+  return {...added, room:{...added.room,keep_free_zones:room.keep_free_zones}}
+}
+
+/** A turn against a wall should slide just far enough to stay inside the room. */
+export function turnInside(room: RoomDraft, id: string, direction: 1|-1) {
+  const rotated = rotateItem(room,id,direction)
+  const rect = ownedRects(rotated).find(r=>r.id===id)
+  if (!rect) return rotated
+  const [width,depth] = roomSize(room)
+  const x = Math.max(0, Math.min(rect.x_cm,width-rect.w_cm))
+  const y = Math.max(0, Math.min(rect.y_cm,depth-rect.d_cm))
+  return moveItem(rotated,id,x,y)
+}

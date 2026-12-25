@@ -181,6 +181,23 @@ class PlacementModel:
         if context.policy.require_walkway:
             self._access_approaches(room, context, outside)
         preferences = self._preferences(room, plan, context, product_categories or {})
+        # Break ties on new, rectangular layouts only. Do not trade a requested
+        # wall, an existing pose or an explicit spatial rule for a style default.
+        if (
+            product_categories
+            and not previous_placements
+            and not context.policy.require_walkway
+            and context.feng_shui is None
+            and self.polygon is None
+            and len(walls) == 4
+        ):
+            defaults = self._room_defaults(room, plan, context, product_categories)
+            if defaults:
+                preferences = preferences * (sum(limit for _, limit in defaults) + 1) + sum(
+                    cost for cost, _ in defaults
+                )
+                self.has_soft_preferences = True
+                self.score_first_grid_candidate = True
         movement, movement_bound = self._movement(
             previous_placements, fixed.keys(), context.policy.grid_cm
         )
@@ -445,8 +462,114 @@ class PlacementModel:
                 return None
         return chair, desk
 
+    def _room_defaults(
+        self,
+        room: Room,
+        plan: Plan,
+        context: VerificationContext,
+        categories: Mapping[str, str | None],
+    ) -> list[tuple[Expr, int]]:
+        """Bounded tie breakers. A local standing spot never certifies a route."""
+        roles = {
+            i.id: categories.get(i.product_id) for i in plan.items if isinstance(i, CatalogueItem)
+        }
+        pair = self._workstation(plan, context, roles)
+        costs: list[tuple[Expr, int]] = []
+        if pair and not any(
+            p.type in {"near", "facing"} and {p.item, p.target} == set(pair)
+            for p in plan.preferences
+        ):
+            chair, desk = pair
+            bound = 4 * (self.width + self.depth)
+            costs.append(
+                (
+                    self._workstation_penalty(
+                        self.items[chair], self.items[desk], bound, 5, compact=True
+                    ),
+                    3 * bound + 10,
+                )
+            )
+        for key, role in roles.items():
+            if role not in {"bed", "shelf", "wardrobe", "cabinet", "desk", "chest_of_drawers"}:
+                continue
+            item = self.items[key]
+            x, y, right, bottom = item.box
+            # A bed touching only at the foot used to tie with a headboard at the wall.
+            raised = self.model.new_bool_var(self._name("away_from_wall"))
+            for angle, gap in (
+                (0, y),
+                (90, self.width - right),
+                (180, self.depth - bottom),
+                (270, x),
+            ):
+                self.model.add(gap == 0).only_enforce_if(
+                    [self._truth(item.rotation == angle), raised.Not()]
+                )
+            costs.append((raised, 1))
+            if role == "desk" and pair:
+                continue  # The chair belongs at the working side.
+            # A bed can be used from either side. For storage, prefer each
+            # requested side. No forced gap along the entire length of a wall.
+            sides = context.access_sides[key]
+            if role == "bed":
+                costs.append((self._standing_cost(key, ["left", "right"], room, context), 1))
+            else:
+                for side in sides:
+                    costs.append((self._standing_cost(key, [side], room, context), 1))
+        return costs
+
+    def _standing_cost(
+        self, key: str, sides: list[str], room: Room, context: VerificationContext
+    ) -> cp_model.IntVar:
+        """Prefer space at one usable point, without making tight rooms infeasible."""
+        size = context.policy.walkway_width_cm
+        x = self.model.new_int_var(0, self.width, self._name("standing_x"))
+        y = self.model.new_int_var(0, self.depth, self._name("standing_y"))
+        skip = self.model.new_bool_var(self._name("no_standing_spot"))
+        self.model.add(x + size <= self.width).only_enforce_if(skip.Not())
+        self.model.add(y + size <= self.depth).only_enforce_if(skip.Not())
+        others = [v.occupied for k, v in self.items.items() if k != key]
+        others.extend((o.x_cm, o.y_cm, o.x_cm + o.w_cm, o.y_cm + o.d_cm) for o in room.obstacles)
+        for left, top, right, bottom in others:
+            self.model.add_bool_or(
+                [
+                    skip,
+                    self._truth(x + size <= left),
+                    self._truth(y + size <= top),
+                    self._truth(x >= right),
+                    self._truth(y >= bottom),
+                ]
+            )
+        item = self.items[key]
+        a, b, c, d = item.box
+        choices = [skip]
+        for side in sides:
+            for angle in context.policy.allowed_rotations:
+                active = self.model.new_bool_var(self._name("standing_side"))
+                choices.append(active)
+                self.model.add(item.rotation == angle).only_enforce_if(active)
+                direction = (angle + 90 * ("front", "left", "back", "right").index(side)) % 360
+                if direction in (0, 180):
+                    self.model.add(y == (d if direction == 0 else b - size)).only_enforce_if(active)
+                    along, start, end = x, a, c
+                else:
+                    self.model.add(x == (a - size if direction == 90 else c)).only_enforce_if(
+                        active
+                    )
+                    along, start, end = y, b, d
+                self.model.add(2 * along + size >= 2 * start).only_enforce_if(active)
+                self.model.add(2 * along + size <= 2 * end).only_enforce_if(active)
+        self.model.add_exactly_one(choices)
+        return skip
+
     def _workstation_penalty(
-        self, chair: ItemVariables, desk: ItemVariables, bound: int, approach_cm: int
+        self,
+        chair: ItemVariables,
+        desk: ItemVariables,
+        bound: int,
+        approach_cm: int,
+        *,
+        compact: bool = False,
     ) -> Expr:
         """Soft distance to a centred seat facing the desk across the access gap."""
         offset = self.model.new_int_var(0, bound, self._name("seat_offset"))
@@ -461,7 +584,7 @@ class PlacementModel:
             self.model.add(offset >= -delta).only_enforce_if(active)
             self.model.add(distance >= approach_cm - gap).only_enforce_if(active)
             self.model.add(
-                distance >= gap - max(approach_cm, DESK_CHAIR_MAX_GAP_CM)
+                distance >= gap - (20 if compact else max(approach_cm, DESK_CHAIR_MAX_GAP_CM))
             ).only_enforce_if(active)
             self.model.add(chair.rotation == (angle + 180) % 360).only_enforce_if(
                 [active, turned.Not()]
@@ -670,7 +793,11 @@ class PlacementModel:
             self.score_first_grid_candidate = True
             chair, desk = pair
             cost = self._workstation_penalty(
-                self.items[chair], self.items[desk], bound, approach_cm
+                self.items[chair],
+                self.items[desk],
+                bound,
+                approach_cm if context.policy.require_walkway else 5,
+                compact=not context.policy.require_walkway,
             )
             penalties.append(pair_weight * cost)
         # #22 Feng Shui costs join explicit preferences, above advisory movement.

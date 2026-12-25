@@ -55,13 +55,15 @@ test('Let AI choose retains explicit products without pinning their positions', 
   expect(result.current.pieces[0].manuallyAdded).toBe(true)
 })
 
-test.each(['budget', 'room', 'catalogue', 'certificate'])('rejects a verified response with mismatched %s facts', async kind => {
+test.each(['budget', 'room', 'catalogue', 'certificate', 'total', 'context'])('rejects a verified response with mismatched %s facts', async kind => {
   vi.mocked(planRoom).mockImplementation(async request => {
     const response = verified(request)
     if (kind === 'budget') response.plan!.budget_cents++
     if (kind === 'room') response.verified_against = { ...request.room, ceiling_height_cm: 999 }
     if (kind === 'catalogue') response.plan!.catalogue_snapshot = 'sha256:' + 'b'.repeat(64)
     if (kind === 'certificate') response.plan!.verification!.passed = false
+    if (kind === 'total') response.total_cents!++
+    if (kind === 'context') response.plan!.verification!.context_hash = ''
     return response
   })
   const { result } = hook(); await act(() => result.current.generate())
@@ -231,7 +233,7 @@ test('a verified plan and a verified follow-up answer as RoomCraft in user langu
   const { result } = hook()
   let reply: Reply | null = null
   await act(async () => { reply = await result.current.generate() })
-  expect(reply).toEqual({ kind: 'assistant', text: 'Here’s your plan. Every piece fits your room, the walkways stay clear and the total is within your budget.' })
+  expect(reply).toEqual({ kind: 'assistant', text: 'Here’s your plan. Every piece fits your room and the total is within your budget.' })
   expect(result.current.message).toBe(reply!.text)
   expect(result.current.details).toBeUndefined()
   await act(async () => { reply = await result.current.generate('Move the desk to the window') })
@@ -257,7 +259,7 @@ test('a manual edit that blocks the door swing shows the verifier’s explanatio
   const before = result.current.pieces
   act(() => result.current.draft(before.map(piece => ({ ...piece, placement: { x_cm: 0, y_cm: 0, rotation: 90 } }))))
   await waitFor(() => expect(result.current.pending).toBe(false))
-  expect(result.current.message).toBe('Your layout did not pass the fit, walkway and budget checks. Furniture blocks the reserved door swing. Your last edit was not applied.')
+  expect(result.current.message).toBe('Your layout did not pass the fit and budget checks. Furniture blocks the reserved door swing. Your last edit was not applied.')
   expect(result.current.details).toBe('not_verified · DOOR_SWING_BLOCKED')
   act(() => result.current.invalidate())
   expect(result.current.details).toBeUndefined()

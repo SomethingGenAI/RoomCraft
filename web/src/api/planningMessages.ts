@@ -30,14 +30,14 @@ const NOTHING_CHANGED = 'Your furniture hasn’t changed.'
 
 /** What each status means, used when neither the reason nor verifier facts explain it. */
 const STATUS_TEXT: Record<Status, string> = {
-  verified: 'The plan passed every fit, walkway and budget check for the current inputs.',
+  verified: 'The plan passed every fit and budget check for the current inputs.',
   agent_incomplete: 'The planner stopped before it proposed a complete selection and layout, so nothing could be checked.',
   user_action_required: 'Planning needs a decision from you before it can continue.',
   agent_unavailable: 'The planner could not complete this request. No layout was verified.',
   spend_limit: 'This request reached its API cost limit, so planning stopped. Your furniture budget was not changed.',
   selection_rejected: 'The proposed furniture broke one of your requirements, so it was rejected before placement.',
   invalid_input: 'The request sent to the planner was inconsistent, so nothing was planned.',
-  not_verified: 'No layout passed the fit, walkway and budget checks, so none is shown.',
+  not_verified: 'No layout passed the fit and budget checks, so none is shown.',
   release_check_failed: 'A layout was found, but the final independent re-check did not pass, so it is not shown.',
 }
 
@@ -55,10 +55,10 @@ const STATUS_HINT: Partial<Record<Status, string>> = {
  * log string; the verified panel shows the code-inserted total, delivery and facts.
  */
 const VERIFIED_TEXT = {
-  plan: 'Here’s your plan. Every piece fits your room, the walkways stay clear and the total is within your budget.',
-  edit: 'Done. Your updated plan still fits your room, keeps the walkways clear and stays within your budget.',
-  cheaper: 'Done. I found a cheaper piece, and your plan still fits your room, keeps the walkways clear and stays within your budget.',
-  manual: 'Your layout works. Everything fits, the walkways stay clear and the total is within your budget.',
+  plan: 'Here’s your plan. Every piece fits your room and the total is within your budget.',
+  edit: 'Done. Your updated plan still fits your room and stays within your budget.',
+  cheaper: 'Done. I found a cheaper piece, and your plan still fits your room and stays within your budget.',
+  manual: 'Your layout works. Everything fits and the total is within your budget.',
 }
 
 function verifiedText(reason: string, edit: boolean, manual: boolean): string {
@@ -67,7 +67,7 @@ function verifiedText(reason: string, edit: boolean, manual: boolean): string {
   return edit ? VERIFIED_TEXT.edit : VERIFIED_TEXT.plan
 }
 
-const MANUAL_FAILED = 'Your layout did not pass the fit, walkway and budget checks.'
+const MANUAL_FAILED = 'Your layout did not pass the fit and budget checks.'
 const MANUAL_HINT = 'Move or rotate the piece and check again.'
 
 const EDIT_TIMED_OUT = `The planner ran out of time before it could verify your edit. ${NOTHING_CHANGED} Try again.`
