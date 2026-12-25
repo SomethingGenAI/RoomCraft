@@ -115,6 +115,46 @@ def client() -> Iterator[tuple[TestClient, LedgerModel]]:
     app.dependency_overrides.clear()
 
 
+def test_doorless_generation_and_manual_verification_keep_the_room_exact(
+    client: tuple[TestClient, LedgerModel],
+) -> None:
+    http, _ = client
+    room, _, _ = make_real_candidate()
+    room.openings = []
+    request = body(room=room.model_dump(mode="json"))
+    del request["entrance_id"]
+    reply = http.post("/api/plans", json=request)
+    assert reply.status_code == 200, reply.text
+    result = PlanResponse.model_validate(reply.json())
+    assert result.status == "verified", result.reason
+    assert result.verified_against == room and result.plan is not None
+
+    draft = result.plan.model_dump(include={"id", "room_id", "room_revision", "placements"})
+    draft["items"] = [
+        item.model_dump(include={"id", "source", "product_id", "priority"})
+        for item in result.plan.items
+    ]
+    checked = http.post("/api/plans/check", json={"request": request, "candidate": draft})
+    assert checked.status_code == 200, checked.text
+    manual = PlanResponse.model_validate(checked.json())
+    assert manual.status == "verified", manual.reason
+    assert manual.verified_against == room
+
+
+def test_strict_route_rejects_a_doorless_request(
+    client: tuple[TestClient, LedgerModel], monkeypatch: pytest.MonkeyPatch
+) -> None:
+    http, _ = client
+    strict = check_policy().model_copy(update={"require_walkway": True})
+    monkeypatch.setattr("roomcraft_api.planning_routes.check_policy", lambda: strict)
+    room, _, _ = make_real_candidate()
+    room.openings = []
+    request = body(room=room.model_dump(mode="json"), entrance_id=None)
+    reply = http.post("/api/plans", json=request)
+    assert reply.status_code == 422
+    assert "walking route" in reply.json()["detail"]
+
+
 def test_verified_plan_comes_with_measurements_shopping_list_and_code_facts(
     client: tuple[TestClient, LedgerModel],
 ) -> None:

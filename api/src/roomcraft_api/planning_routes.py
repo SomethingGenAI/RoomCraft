@@ -120,7 +120,11 @@ def request_data(request: PlanRequest, policy: CheckPolicy) -> PlanRequestData:
     wish = "\n".join(request.wishes)
     if previous is not None and previous.change_request:
         wish += "\nChange to the current plan: " + previous.change_request
-    entrance = request.entrance_id or next(o.id for o in request.room.openings if o.kind == "door")
+    entrance = request.entrance_id or next(
+        (o.id for o in request.room.openings if o.kind == "door"), None
+    )
+    if entrance is None and policy.require_walkway:
+        raise HTTPException(422, "Add a door to check a walking route from the entrance.")
     style = request.style if request.style != "no_preference" else ""
     style_text = style or " ".join(request.profile.style_tags) or "simple furniture"
     return PlanRequestData(

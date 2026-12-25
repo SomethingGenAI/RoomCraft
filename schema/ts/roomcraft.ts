@@ -696,9 +696,9 @@ export interface VerificationContext {
     [k: string]: ("front" | "left" | "back" | "right")[];
   };
   /**
-   * Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.
+   * Null only for a room with no measured doors and no entrance-dependent checks.
    */
-  entrance_id: string;
+  entrance_id: string | null;
   feng_shui?: FengShuiConfig | FengShuiRoomConfig | null;
 }
 /**
@@ -3843,7 +3843,7 @@ export interface PlanRequest {
   budget_cents: number;
   destination: PlanDestination;
   /**
-   * The entrance door; may be omitted with one door.
+   * Identify the entrance if several doors are drawn. Route checks need a door.
    */
   entrance_id?: string | null;
   /**

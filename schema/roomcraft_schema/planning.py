@@ -100,7 +100,8 @@ class PlanRequest(StrictModel):
     budget_cents: Annotated[StrictInt, Field(gt=0, description="Budget in whole euro cents.")]
     destination: PlanDestination
     entrance_id: Id | None = Field(
-        default=None, description="The entrance door; may be omitted with one door."
+        default=None,
+        description="Identify the entrance if several doors are drawn. Route checks need a door.",
     )
     feedback: list[ProductFeedback] = Field(
         default_factory=list, max_length=500, description="Like/Pass votes from Picks."
@@ -120,8 +121,8 @@ class PlanRequest(StrictModel):
     @model_validator(mode="after")
     def _references(self) -> PlanRequest:
         doors = [o.id for o in self.room.openings if o.kind == "door"]
-        if self.entrance_id is None and len(doors) != 1:
-            raise ValueError("entrance_id is required unless the room has exactly one door")
+        if self.entrance_id is None and len(doors) > 1:
+            raise ValueError("entrance_id is required when the room has multiple doors")
         if self.entrance_id is not None and self.entrance_id not in doors:
             raise ValueError("entrance_id must be a door of the room")
         retained = {o.id for o in self.room.owned_items if o.mode != "replace"}

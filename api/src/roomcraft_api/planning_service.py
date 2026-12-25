@@ -210,7 +210,7 @@ class PlanRequestData:
     style_text: str
     budget_cents: int
     policy: CheckPolicy
-    entrance_id: str
+    entrance_id: str | None
     destination: Destination
     plan_id: str = "plan"
     feedback: list[ProductFeedback] = field(default_factory=list)
@@ -218,6 +218,19 @@ class PlanRequestData:
     owned_access_sides: Mapping[str, list[AccessSide]] = field(default_factory=dict)
     previous: PreviousPlan | None = None
     retained_product_ids: tuple[str, ...] = ()
+
+    @property
+    def movement_reference(self) -> Plan | None:
+        """A redesign keeps pins through start_plan, without preferring the other old poses."""
+        if self.previous is None:
+            return None
+        if (
+            self.previous.pinned_item_ids
+            and not self.previous.change_request
+            and not self.retained_product_ids
+        ):
+            return None
+        return self.previous.plan
 
 
 @dataclass
@@ -871,7 +884,7 @@ def run_planning(
                     bed_access_profile=data.destination.bed_access_profile,
                     include_catalogue_use_clearance=data.policy.include_catalogue_use_clearance,
                 ),
-                previous_plan=data.previous.plan if data.previous is not None else None,
+                previous_plan=data.movement_reference,
             )
             outcome = plan_room(
                 bound_client,

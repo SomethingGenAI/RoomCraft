@@ -132,6 +132,32 @@ def test_agent_cannot_remove_original_must_have_or_pin(index: int) -> None:
         selection_from_agent(state, original, catalogue, validation)
 
 
+@pytest.mark.parametrize(
+    "blocked",
+    ["pin", "retained", "without_budget_error", "category", "access", "more_expensive", "pass"],
+)
+def test_retry_cannot_relabel_a_required_item_or_evade_user_choices(blocked: str) -> None:
+    _, original, _, state, catalogue, validation = flow()
+    desk = original.items[1]
+    new = {
+        "category": "ikea_10605424",  # cheaper chair
+        "more_expensive": "ikea_10571532",
+    }.get(blocked, "ikea_90493955")
+    state.selection.items[1].product_id = new
+    state.seen_product_ids = state.seen_product_ids | {new}
+    if blocked == "pin":
+        desk.pinned = True
+    elif blocked == "retained":
+        state.retained_product_ids = frozenset({desk.product_id})
+    elif blocked == "access":
+        next(a for a in validation.assessments if a.product_id == new).access_sides = ["left"]
+    elif blocked == "pass":
+        state.excluded_product_ids = frozenset({new})
+    allowed = frozenset() if blocked == "without_budget_error" else frozenset({desk.id})
+    with pytest.raises(ValueError, match="pinned or must-have|excluded product"):
+        selection_from_agent(state, original, catalogue, validation, budget_retry_slots=allowed)
+
+
 def test_agent_selection_cannot_bypass_expired_facts() -> None:
     _, original, _, state, catalogue, validation = flow()
     validation = validate_catalogue(

@@ -387,3 +387,15 @@ def test_edit_offers_only_earlier_products_a_search_could_return_now() -> None:
     assert expired.product_id not in state.seen_product_ids
     assert disliked.product_id not in state.seen_product_ids
     assert state.product_style_tags[kept.product_id] is not None
+
+    # A full redesign may select the same eligible items, but does not reward
+    # restoring their old poses. A targeted edit still prefers stable positions.
+    pinned = frozenset({kept.id})
+    data.previous = PreviousPlan(original, pinned)
+    assert data.movement_reference is None
+    assert offer_earlier_products(TurnState(), data, catalogue, validation)
+    data.previous = PreviousPlan(original, pinned, "Move the desk")
+    assert data.movement_reference is original
+    data.previous = PreviousPlan(original, pinned)
+    data.retained_product_ids = (kept.product_id,)
+    assert data.movement_reference is original

@@ -30,6 +30,9 @@ Box = tuple[Expr, Expr, Expr, Expr]
 
 # Provisional seated-use preference from spatial-room-v2, never an access clearance.
 DESK_CHAIR_MAX_GAP_CM = 80
+# Local use preferences only. Neither implies an accessible route.
+CHAIR_PULLBACK_CM = 35
+STORAGE_FRONT_CM = 45
 # Provisional design preference for adjacent furniture, separate from hard clearances.
 NEAR_MIN_GAP_CM = 10
 NEAR_MAX_GAP_CM = 30
@@ -59,6 +62,7 @@ class PlacementModel:
         *,
         previous_placements: Sequence[ItemPlacement] = (),
         product_categories: Mapping[str, str | None] | None = None,
+        owned_categories: Mapping[str, str] | None = None,
     ) -> None:
         self.model = cp_model.CpModel()
         self.items: dict[str, ItemVariables] = {}
@@ -180,18 +184,25 @@ class PlacementModel:
                 self._separate(clearance, a.occupied)
         if context.policy.require_walkway:
             self._access_approaches(room, context, outside)
-        preferences = self._preferences(room, plan, context, product_categories or {})
+        products, owned = product_categories or {}, owned_categories or {}
+        roles = {
+            i.id: products.get(i.product_id)
+            if isinstance(i, CatalogueItem)
+            else owned.get(i.owned_item_id)
+            for i in plan.items
+        }
+        preferences = self._preferences(room, plan, context, roles)
         # Break ties on new, rectangular layouts only. Do not trade a requested
         # wall, an existing pose or an explicit spatial rule for a style default.
         if (
-            product_categories
+            (product_categories or owned_categories)
             and not previous_placements
             and not context.policy.require_walkway
             and context.feng_shui is None
             and self.polygon is None
             and len(walls) == 4
         ):
-            defaults = self._room_defaults(room, plan, context, product_categories)
+            defaults = self._room_defaults(room, plan, context, roles)
             if defaults:
                 preferences = preferences * (sum(limit for _, limit in defaults) + 1) + sum(
                     cost for cost, _ in defaults
@@ -447,7 +458,7 @@ class PlacementModel:
     def _workstation(
         plan: Plan, context: VerificationContext, roles: Mapping[str, str | None]
     ) -> tuple[str, str] | None:
-        """Pair only one unambiguous catalogue chair and desk with known front access."""
+        """Pair only one unambiguous chair and desk with known front access."""
         chairs = [key for key, category in roles.items() if category == "chair"]
         desks = [key for key, category in roles.items() if category == "desk"]
         if len(chairs) != 1 or len(desks) != 1:
@@ -467,14 +478,22 @@ class PlacementModel:
         room: Room,
         plan: Plan,
         context: VerificationContext,
-        categories: Mapping[str, str | None],
+        roles: Mapping[str, str | None],
     ) -> list[tuple[Expr, int]]:
         """Bounded tie breakers. A local standing spot never certifies a route."""
-        roles = {
-            i.id: categories.get(i.product_id) for i in plan.items if isinstance(i, CatalogueItem)
-        }
         pair = self._workstation(plan, context, roles)
         costs: list[tuple[Expr, int]] = []
+        beds = [key for key, role in roles.items() if role == "bed"]
+        sofas = [key for key, role in roles.items() if role == "sofa"]
+        tables = [key for key, role in roles.items() if role == "coffee_table"]
+        if len(sofas) == len(tables) == 1:
+            costs.append((self._coffee_table_cost(tables[0], sofas[0]), 1))
+        if len(beds) == 1 and not any(role in {"sofa", "armchair"} for role in roles.values()):
+            for key, role in roles.items():
+                if role == "side_table":
+                    costs.append((self._bedside_cost(key, beds[0]), 1))
+        if pair:
+            costs.append((self._use_space_cost(pair[0], room, CHAIR_PULLBACK_CM, behind=True), 1))
         if pair and not any(
             p.type in {"near", "facing"} and {p.item, p.target} == set(pair)
             for p in plan.preferences
@@ -490,7 +509,16 @@ class PlacementModel:
                 )
             )
         for key, role in roles.items():
-            if role not in {"bed", "shelf", "wardrobe", "cabinet", "desk", "chest_of_drawers"}:
+            if role not in {
+                "bed",
+                "shelf",
+                "wardrobe",
+                "cabinet",
+                "desk",
+                "chest_of_drawers",
+                "sofa",
+                "armchair",
+            }:
                 continue
             item = self.items[key]
             x, y, right, bottom = item.box
@@ -505,7 +533,9 @@ class PlacementModel:
                 self.model.add(gap == 0).only_enforce_if(
                     [self._truth(item.rotation == angle), raised.Not()]
                 )
-            costs.append((raised, 1))
+            # Do not float the bed into the middle to gain space behind a chair.
+            weight = 3 if role in {"bed", "sofa"} else 1
+            costs.append((weight * raised, weight))
             if role == "desk" and pair:
                 continue  # The chair belongs at the working side.
             # A bed can be used from either side. For storage, prefer each
@@ -516,7 +546,73 @@ class PlacementModel:
             else:
                 for side in sides:
                     costs.append((self._standing_cost(key, [side], room, context), 1))
+                # One free standing spot can still leave half the doors blocked
+                # by a bed. Prefer space across the front when the room allows it.
+                if role in {"wardrobe", "cabinet", "chest_of_drawers"} and "front" in sides:
+                    costs.append((self._use_space_cost(key, room, STORAGE_FRONT_CM), 1))
         return costs
+
+    def _coffee_table_cost(self, table_id: str, sofa_id: str) -> cp_model.IntVar:
+        """A table facing the arm of a sofa is less useful than one in front of the seats."""
+        table, sofa = self.items[table_id], self.items[sofa_id]
+        skip = self.model.new_bool_var(self._name("table_away_from_seats"))
+        for angle in (0, 90, 180, 270):
+            active = [self._truth(sofa.rotation == angle), skip.Not()]
+            gap = side_gap(table.box, sofa.box, angle)
+            self.model.add_linear_constraint(gap, 30, 50).only_enforce_if(active)
+            # Centre the table to within 5 cm, using doubled coordinates.
+            axis = 0 if angle in (0, 180) else 1
+            delta = table.box[axis] + table.box[axis + 2] - sofa.box[axis] - sofa.box[axis + 2]
+            self.model.add_linear_constraint(delta, -10, 10).only_enforce_if(active)
+        return skip
+
+    def _bedside_cost(self, table_id: str, bed_id: str) -> cp_model.IntVar:
+        """Prefer a table within reach of the head, on either side of one bed."""
+        table, bed = self.items[table_id], self.items[bed_id]
+        skip = self.model.new_bool_var(self._name("away_from_head"))
+        first = self.model.new_bool_var(self._name("bedside_first"))
+        self.model.add(table.rotation == bed.rotation).only_enforce_if(skip.Not())
+        for angle, edge in ((0, 1), (90, 2), (180, 3), (270, 0)):
+            active = [skip.Not(), self._truth(bed.rotation == angle)]
+            difference = table.box[edge] - bed.box[edge]
+            self.model.add_linear_constraint(difference, -20, 20).only_enforce_if(active)
+            for turn, side in ((90, first), (270, first.Not())):
+                gap = side_gap(table.box, bed.box, (angle + turn) % 360)
+                self.model.add_linear_constraint(gap, 0, NEAR_MAX_GAP_CM).only_enforce_if(
+                    [*active, side]
+                )
+        return skip
+
+    def _use_space_cost(
+        self, key: str, room: Room, gap: int, *, behind: bool = False
+    ) -> cp_model.IntVar:
+        """Prefer room behind a desk chair or in front of storage. Never block a fit."""
+        item = self.items[key]
+        x, y, right, bottom = item.box
+        # Extend only one edge. The rotation describes where the front faces.
+        a = x - gap * self._truth(item.rotation == (270 if behind else 90))
+        b = y - gap * self._truth(item.rotation == (0 if behind else 180))
+        c = right + gap * self._truth(item.rotation == (90 if behind else 270))
+        d = bottom + gap * self._truth(item.rotation == (180 if behind else 0))
+        skip = self.model.new_bool_var(self._name("use_space_blocked"))
+        for constraint in (a >= 0, b >= 0, c <= self.width, d <= self.depth):
+            self.model.add(constraint).only_enforce_if(skip.Not())
+        others = [v.occupied for k, v in self.items.items() if k != key]
+        others.extend(
+            (o.x_cm, o.y_cm, o.x_cm + o.w_cm, o.y_cm + o.d_cm)
+            for o in (*room.obstacles, *room.keep_free_zones)
+        )
+        for left, top, end_x, end_y in others:
+            self.model.add_bool_or(
+                [
+                    skip,
+                    self._truth(c <= left),
+                    self._truth(d <= top),
+                    self._truth(a >= end_x),
+                    self._truth(b >= end_y),
+                ]
+            )
+        return skip
 
     def _standing_cost(
         self, key: str, sides: list[str], room: Room, context: VerificationContext
@@ -748,15 +844,12 @@ class PlacementModel:
         room: Room,
         plan: Plan,
         context: VerificationContext,
-        categories: Mapping[str, str | None],
+        roles: Mapping[str, str | None],
     ) -> Expr:
         # All penalties use twice-centimetres, including centre-to-centre distances.
         bound = 4 * (self.width + self.depth)
         targets = self._target_centres(room)
         approach_cm = context.policy.walkway_width_cm
-        roles = {
-            i.id: categories.get(i.product_id) for i in plan.items if isinstance(i, CatalogueItem)
-        }
         pair = self._workstation(plan, context, roles) if context.feng_shui is None else None
         self.score_first_grid_candidate = False
         pair_weight = 0

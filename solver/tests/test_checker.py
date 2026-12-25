@@ -219,6 +219,36 @@ def test_checker_and_solver_agree_on_space_outside_door_arc(
         assert result.plan.placements == [pose]
 
 
+def test_doorless_checks_require_an_explicitly_disabled_route(
+    room: Room, plan: Plan, context: VerificationContext
+) -> None:
+    room.openings = []
+    context.entrance_id = None
+    report = verify_plan(room, plan, context)
+    assert not report.passed and not report.complete
+    assert {issue.code for issue in report.input_issues} == {"INVALID_ENTRANCE"}
+    limits = SolveLimits(time_limit_s=2, max_candidates=10)
+    assert solve_layout(room, plan, context, limits).plan is None
+
+    context.policy.require_walkway = False
+    assert verify_plan(room, plan, context).passed
+    assert solve_layout(room, plan, context, limits).status == "verified"
+    plan.placements[0].x_cm = 260
+    plan.budget_cents = context.budget_cents = 10999
+    assert {"OUT_OF_ROOM", "OVER_BUDGET"} <= _codes(room, plan, context)
+
+
+def test_disabled_route_does_not_allow_a_missing_or_invented_entrance(
+    room: Room, plan: Plan, context: VerificationContext
+) -> None:
+    context.policy.require_walkway = False
+    for opening_id in (None, "not_a_door"):
+        context.entrance_id = opening_id
+        report = verify_plan(room, plan, context)
+        assert not report.passed and not report.complete
+        assert {issue.code for issue in report.input_issues} == {"INVALID_ENTRANCE"}
+
+
 def test_walkway_opt_out_skips_entrance_and_grid_but_keeps_budget_and_fit(
     room: Room, plan: Plan, context: VerificationContext
 ) -> None:
