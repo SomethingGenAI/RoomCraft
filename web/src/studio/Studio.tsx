@@ -1,32 +1,38 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useEffectEvent, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import type { CatalogueProductView as Product } from '../../../schema/ts/roomcraft'
+import { furnitureOnly } from '../api/fulfilment'
 import { useCataloguePicks } from '../api/useCataloguePicks'
 import { useFurnishing } from '../api/useFurnishing'
+import { ConfirmDialog } from '../components/ConfirmDialog'
+import { RoomCraftBrand } from '../components/RoomCraftBrand'
 import { previewRoom, type CataloguePiece } from '../pages/furnish/cataloguePreview'
 import { furnishIssue } from '../pages/furnish/draftRules'
 import { compatibleVariants, euro } from '../pages/furnish/products'
-import { budgetCents, emptyWishes, MAX_WISH_LENGTH, wishCategories } from '../pages/ideas/wishes'
-import PicksPage from '../pages/picks/PicksPage'
+import { budgetCents, emptyWishes, MAX_WISH_LENGTH, type WishesDraft } from '../pages/ideas/wishes'
+import { Wishes } from './Wishes'
 import { PlanIcon } from '../pages/plan/components/PlanIcon'
 import { roomElementList } from '../pages/plan/model/elements'
-import { roomSize, type RoomDraft } from '../pages/plan/model/room'
+import { newElementId, roomSize, type RoomDraft } from '../pages/plan/model/room'
 import { createRoom } from '../pages/plan/model/sample'
 import { roomIssue } from '../pages/plan/model/validation'
+import { Palette, type PaletteProps } from './Palette'
 import { PlanCanvas } from './PlanCanvas'
 import { RoomTools } from './RoomTools'
-import { Browse, Compare, ProductRow, Shopping } from './Products'
+import { Browse, Compare, Finishes, ProductDetails, ProductRow } from './Products'
+import { Review } from './Review'
 import { canShop } from './shopping'
-import { atWall, insertPiece, lowerPrice, simpleEdit, turnInside } from './edits'
+import { estimateDelivery } from './delivery'
+import { briefInputs, measuredSize, type BriefInputs } from './brief'
+import { alternatives } from './alternatives'
+import { atWall, backToWall, insertPiece, lowerPrice, replacement, simpleEdit, turnInside } from './edits'
 import './studio.css'
 
-type Panel = 'Room'|'Wishes'|'Furniture'|'Picks'|'Shop'|'Browse'|'Swap'
+type Panel = 'Room'|'Wishes'|'Furniture'|'Shop'|'Browse'|'Swap'
 type History = {room:RoomDraft; pieces:CataloguePiece[]; pins:string[]}
 
 function starter() {
   const room=createRoom(false)
-  room.name='My bedroom'
   room.openings=[
-    {id:'entry',kind:'door',wall:2,offset_cm:32,width_cm:80,swing:'inward',hinge:'start'},
     {id:'daylight',kind:'window',wall:0,offset_cm:68,width_cm:120,sill_height_cm:95},
   ]
   room.window_clearance_depths={daylight:0}
@@ -43,52 +49,81 @@ function Elapsed() {
   return <span aria-hidden> · {seconds}s</span>
 }
 
-export default function Studio(){
+export default function Studio({ onHome, palette }: { onHome?: () => void; palette?: PaletteProps }) {
   const [room, setRoom] = useState(starter)
-  const [wishes, setWishes] = useState(() => ({...emptyWishes(), budget: '750'}))
+  const [wishes, setWishes] = useState<WishesDraft>(() => ({...emptyWishes(), budget: '750'}))
   const [panel, setPanel] = useState<Panel>('Room')
   const [selected, setSelected] = useState('')
   const [compare, setCompare] = useState('')
+  const body = useRef<HTMLFieldSetElement>(null)
+  const fromRow = useRef<HTMLElement | null>(null)
+  const comparing = !!compare
+  useLayoutEffect(() => {
+    if (comparing) {
+      if (body.current) body.current.scrollTop = 0
+      body.current?.querySelector('button')?.focus({ preventScroll: true })
+    } else if (fromRow.current?.isConnected) {
+      fromRow.current.focus()
+      fromRow.current.scrollIntoView?.({ block: 'center' })
+    }
+    if (!comparing) fromRow.current = null
+  }, [comparing])
+  const search = useRef<AbortController | null>(null)
+  const [suggestion, setSuggestion] = useState<{ pending: boolean; cheaper: boolean; passed: Product[]; problem?: string }>()
+  useEffect(() => () => search.current?.abort(), [])
   const [request, setRequest] = useState('')
+  const [brief, setBrief] = useState<BriefInputs>()
+  const confirmed = useRef('')
   const [notice, setNotice] = useState('')
   const [history, setHistory] = useState<History[]>([])
-  const [cool, setCool] = useState(false)
+  const [localCool, setLocalCool] = useState(false)
+  const { cool, setCool } = palette ?? { cool: localCool, setCool: setLocalCool }
   const [planning, setPlanning] = useState(false)
-  const [minimal, setMinimal] = useState(false)
+  const [confirm, setConfirm] = useState<'redesign'|'undo'|'reset'>()
+  const [collapsed, setCollapsed] = useState(false)
   const [dragging, setDragging] = useState(false)
   const [editingSize, setEditingSize] = useState(false)
 
-  // Rank only on entering Picks. Typing a wish should not start paid requests.
+  // Rank only when Style match opens. Typing should not start paid requests.
   const [ranking, setRanking] = useState(wishes)
-  const catalogue = useCataloguePicks(ranking, true)
-  const products = catalogue.catalogue?.products ?? []
+  const catalogue = useCataloguePicks(ranking, true, 'deck', furnitureOnly)
+  const products = useMemo(() => catalogue.catalogue?.products ?? [], [catalogue.catalogue])
   const product = (id?: string) => products.find(p => p.facts.product_id === id)
   const planner = useFurnishing(
-    room, wishes, catalogue.catalogue, catalogue.feedback, catalogue.preferenceRevision,
-    catalogue.picks.filter(p => p.vote === 'like').map(p => p.variantId),
+    // Loading a new page of photos does not change the votes or the verified room.
+    room, wishes, catalogue.catalogue, catalogue.feedback, catalogue.feedback.length,
+    catalogue.feedback.filter(v => v.vote === 'like').slice(-8).map(v => v.product_id), furnitureOnly,
   )
   const { pieces, pins, response, pending } = planner
-  const scene = previewRoom(
+  const scene = useMemo(() => previewRoom(
     {...room, owned_items: planner.ownedItems}, pieces, products,
     response?.plan, catalogue.catalogue?.catalogue_snapshot,
-  )
+  ), [room, planner.ownedItems, pieces, products, response?.plan, catalogue.catalogue?.catalogue_snapshot])
   const finishes = new Map(pieces.map(p => [p.id, product(p.product_id)]))
   const owned = roomElementList(room).find(x => x.id === selected)
   const piece = pieces.find(p => p.id === selected)
   const active = product(piece?.product_id)
+  const anchored = active?.planning_snapshot?.wall_anchoring?.side === 'back'
   const option = product(compare)
   const pinned = pins.includes(selected)
+  const required = response?.plan?.items.some(item =>
+    item.id === selected && item.source === 'catalogue' && item.role === 'must_have')
   const [width, depth] = roomSize(room)
-  const issue = roomIssue(room) || (!room.openings.some(o => o.kind === 'door')
-    ? 'Add an entrance door under Room to start planning.' : '')
+  const badSlope = room.sloped_zones.some(z => z.low_height_cm >= room.ceiling_height_cm || z.full_height_at_cm > (z.wall % 2 ? width : depth))
+  const issue = roomIssue(room) || (badSlope ? 'Review the sloped ceilings after changing room dimensions.' : '')
   const shop = !dragging && !editingSize && canShop(response)
+  const estimate = shop && response ? estimateDelivery(response, products) : null
   const budget = budgetCents(wishes.budget)
   const subtotal = pieces.reduce((n,p) => n + (product(p.product_id)?.facts.merchandise_cents ?? 0), 0)
   const total = response?.total_cents ?? subtotal
   const busy = pending || catalogue.loading
   const canPlan = !busy && !editingSize && !dragging && !issue && !!budget && !!catalogue.catalogue
 
-  function open(next: Panel, id = '') {
+  function open(next: Panel, id = '', showInspector = true) {
+    if (editingSize && next === 'Room' && !id) return
+    search.current?.abort()
+    setSuggestion(undefined)
+    if (showInspector) setCollapsed(false)
     setCompare('')
     setSelected(id)
     setPanel(next)
@@ -97,8 +132,9 @@ export default function Studio(){
   }
 
   function select(id: string) {
-    if (id) open(pieces.some(item => item.id === id) ? 'Furniture' : 'Room', id)
-    else open(panel === 'Room' ? 'Room' : 'Furniture')
+    // Resizing the canvas on pointer-down would shift the piece under the cursor.
+    if (id) open(pieces.some(item => item.id === id) ? 'Furniture' : 'Room', id, false)
+    else open(panel === 'Room' ? 'Room' : 'Furniture', '', false)
   }
 
   function remember() {
@@ -112,11 +148,12 @@ export default function Studio(){
     setNotice('')
   }
 
-  function undo() {
+  function undo(confirmedRemoval = false) {
     const last = history.at(-1)
     if (!last || pending) return
     const removesOwned = room.owned_items.some(item => !last.room.owned_items.some(p => p.id === item.id))
-    if (removesOwned && !window.confirm('Undoing will remove owned furniture. Continue?')) return
+    if (removesOwned && !confirmedRemoval) return setConfirm('undo')
+    setConfirm(undefined)
     setHistory(history.slice(0,-1))
     open(last.room === room ? 'Furniture' : 'Room')
     if (last.room !== room) setRoom({...last.room, revision: room.revision + 1})
@@ -131,9 +168,12 @@ export default function Studio(){
       setNotice('Change rejected. ' + error)
       return
     }
-    remember()
-    planner.draft(next, locks)
-    open('Furniture')
+    const focus = next.find(p => p.id === selected)?.id ?? next.find(p => !pieces.some(old => old.id === p.id))?.id
+    setNotice('')
+    planner.draft(next, locks, () => {
+      remember()
+      open('Furniture', focus, false)
+    })
   }
 
   function commit(draft: RoomDraft, id: string) {
@@ -143,6 +183,10 @@ export default function Studio(){
       if (placement) submit(pieces.map(p => p.id === id ? {...p, placement} : p))
       return
     }
+    if (pins.length) {
+      setNotice('Unpin furniture before changing the room or an owned piece.')
+      return
+    }
     // Never copy catalogue overlays or incidental solver poses into the measured room.
     save({...draft, owned_items: room.owned_items.map(p => p.id === id && moved ? moved : p)})
   }
@@ -150,15 +194,58 @@ export default function Studio(){
   function applyProduct(q: Product) {
     const f = q.facts
     if (panel === 'Swap' && piece) {
-      if (pinned) return
-      submit(pieces.map(p => p.id === piece.id ? {...p, product_id: f.product_id, manuallyAdded: true} : p))
+      if (pinned || !active || active.facts.category !== f.category) return
+      const next = replacement(scene, piece, q)
+      if (!next) return setNotice('That piece is too large for this position. Choose a smaller one.')
+      submit(pieces.map(p => p.id === piece.id ? next : p))
       return
     }
-    const added = insertPiece(scene, {
+    const anchor = q.planning_snapshot?.wall_anchoring
+    const preferWall = anchor || ['bed','desk','sofa','wardrobe','shelf'].includes(f.category)
+    let placement = preferWall ? backToWall(scene, q) : undefined
+    if (!placement && anchor) return setNotice('This piece needs a clear stretch of wall. Try a narrower piece or move another item.')
+    if (!placement) placement = insertPiece(scene, {
       name: 'product', width: f.width_cm, depth: f.depth_cm, height: f.height_cm,
-    }, 'catalogue_')
-    const placement = added.room.owned_items.at(-1)?.placement
-    if (placement) submit([...pieces, {id: added.id, product_id: f.product_id, placement, manuallyAdded: true}])
+    }).room.owned_items.at(-1)?.placement ?? undefined
+    if (placement) submit([...pieces, {id: newElementId('catalogue_product'), product_id: f.product_id, placement, manuallyAdded: true}])
+  }
+
+  async function pickAnother(target: CataloguePiece, cheaper = false, skip?: Product) {
+    const current = product(target.product_id)
+    if (!current || !catalogue.catalogue || pins.includes(target.id) || !budget || pending) return
+    const passed = skip ? [...(suggestion?.passed ?? []), skip] : cheaper ? [] : [current]
+    open('Swap', target.id)
+    const controller = new AbortController()
+    search.current = controller
+    setSuggestion({ pending: true, cheaper, passed })
+    try {
+      const ranked = await alternatives({
+        source: catalogue.catalogue, current, cheaper, passed,
+        style: [wishes.style, ...(planner.styleTags ?? []), wishes.message].join(' '),
+        feedback: catalogue.feedback, revision: catalogue.preferenceRevision,
+        available: budget - (subtotal - current.facts.merchandise_cents),
+        signal: controller.signal,
+      })
+      if (controller.signal.aborted) return
+      const candidate = ranked.find(q => {
+        const next = replacement(scene, target, q)
+        if (!next) return false
+        const draft = pieces.map(p => p.id === target.id ? next : p)
+        const changed = previewRoom({...room, owned_items: planner.ownedItems}, draft, products)
+        return !furnishIssue(scene, changed, pins)
+      })
+      if (candidate) {
+        setCompare(candidate.facts.product_id)
+        setSuggestion({ pending: false, cheaper, passed })
+      } else {
+        const sameSize = current.facts.category === 'bed' ? ' with the same listed mattress size' : ''
+        const problem = 'No more ' + (cheaper ? 'lower-priced ' : '') + 'matches' + sameSize + ' for this spot. You can compare other options yourself.'
+        setSuggestion({ pending: false, cheaper, passed, problem })
+      }
+    } catch {
+      if (!controller.signal.aborted) setSuggestion({ pending: false, cheaper, passed,
+        problem: 'Style search is unavailable. Try again or choose a replacement yourself.' })
+    }
   }
 
   function preciseEdit(command: NonNullable<ReturnType<typeof simpleEdit>>) {
@@ -182,12 +269,11 @@ export default function Studio(){
           : 'No cheaper match in this catalogue.')
         return
       }
-      open('Swap', target.id)
-      setCompare(cheaper.facts.product_id)
+      void pickAnother(target, true)
     } else {
       const candidate = atWall(scene, target.id, command.action, pins)
       if (!candidate) {
-        setNotice('There is no clear space on that wall. Move another piece first.')
+        setNotice('I couldn’t place it on that wall without moving another piece.')
         return
       }
       commit(candidate, target.id)
@@ -195,14 +281,54 @@ export default function Studio(){
     setRequest('')
   }
 
-  async function generate(edit?: string) {
+  function send() {
+    const text = request.trim()
+    if (!text || busy || editingSize || dragging || issue) return
+    const changes = briefInputs(text, room, wishes.budget)
+    if (typeof changes === 'string') {
+      setNotice(changes)
+      return
+    }
+    if (changes) {
+      if ((changes.width !== width || changes.depth !== depth) && pins.length) {
+        setNotice('Unpin furniture before changing the room size.')
+        return
+      }
+      setBrief(changes)
+      return
+    }
+    void generate(text)
+  }
+
+  function acceptBrief(inputs: BriefInputs) {
+    setBrief(undefined)
+    setNotice('')
+    if (inputs.width !== width || inputs.depth !== depth) {
+      save(measuredSize(room, inputs.width, inputs.depth))
+    }
+    if (inputs.budget !== wishes.budget) setWishes({ ...wishes, budget: inputs.budget })
+    confirmed.current = request.trim()
+  }
+
+  // The planner must see the confirmed measurements and limit in its identity.
+  // Wait for that render instead of planning with values from the previous one.
+  const submitConfirmed = useEffectEvent(() => {
+    const text = confirmed.current
+    confirmed.current = ''
+    if (text && canPlan) void generate(text)
+  })
+  useEffect(() => { submitConfirmed() }, [room, wishes])
+
+  async function generate(edit?: string, fresh = false) {
     if (!canPlan) return
     setNotice('')
     const command = edit && response && simpleEdit(edit)
     if (command) return preciseEdit(command)
 
+    search.current?.abort()
+    setSuggestion(undefined)
     setPlanning(true)
-    const reply = await planner.generate(edit)
+    const reply = await planner.generate(edit, fresh ? 'redesign' : 'standard')
     setPlanning(false)
     if (!reply) return
     if (reply.kind === 'assistant') {
@@ -213,7 +339,7 @@ export default function Studio(){
   }
 
   function reset() {
-    if (!window.confirm('Start over? This clears the current room, including your own furniture.')) return
+    setConfirm(undefined)
     planner.reset()
     catalogue.reset()
     setHistory([])
@@ -233,8 +359,7 @@ export default function Studio(){
     if (pending) return planning ? 'Selecting furniture and checking the layout…' : 'Checking the current plan…'
     if (response) return 'Fit and budget checked. Walking route unchecked.'
     if (planner.message.startsWith('Inputs changed')) {
-      return pieces.length ? 'Draft only. Recheck placement in Furniture or try another layout.'
-        : 'Check the measurements, then describe your room or choose your wishes.'
+      return pieces.length ? 'Draft only. Check the placement again or redesign your room.' : ''
     }
     return planner.message.replaceAll('Ideas','Wishes').replace('in Plan','under Room')
       .replace('Let AI choose','Furnish room').replace('Allow moving','Unpin')
@@ -244,113 +369,176 @@ export default function Studio(){
     .find(kind => kind && ['bed','desk','chair','wardrobe','shelf'].includes(kind))
   const hint = firstKind ? `Try “Move the ${firstKind} left”` : pieces.length ? 'Ask for a change…' : 'Describe your ideal room…'
 
+  function rotateSelected() {
+    if (!piece?.placement || pinned) return
+    if (!anchored || !active) return commit(turnInside(scene, selected, 1), selected)
+    const current = piece.placement.rotation/90
+    const next = [1,2,3].map(step => (current+step)%4)
+    const placement = next.map(wall => backToWall(scene, active, selected, [wall])).find(Boolean)
+    if (!placement) return setNotice('No other clear wall fits this piece.')
+    submit(pieces.map(p => p.id === selected ? {...p,placement} : p))
+  }
+
+  function togglePin() {
+    if (piece) submit(pieces, pinned ? pins.filter(id => id !== selected) : [...pins, selected])
+  }
+
   function furniture(){
     if(piece&&active)return <>
       <button onClick={()=>open('Furniture')}><PlanIcon name="back"/>In this room</button>
-      <ProductRow product={active} choose={()=>open('Furniture')} pinned={pinned}/>
-      {active.image_url&&<div className="rc-image"><img src={active.image_url} alt={active.image_alt} referrerPolicy="no-referrer"/></div>}
-      <p>{active.colour_label} · {active.facts.width_cm} × {active.facts.depth_cm} × {active.facts.height_cm} cm</p>
-      <p>Illustration on plan · Drag to move or use arrow keys. Shift moves 10 cm.</p>
+      <ProductDetails product={active}/>
       <div className="rc-pairs">
-        <button disabled={pinned} onClick={()=>commit(turnInside(scene,selected,1),selected)}><PlanIcon name="rotateRight"/>Rotate</button>
-        <button onClick={()=>submit(pieces,pinned?pins.filter(id=>id!==selected):[...pins,selected])}>{pinned?'Unpin':'Pin in place'}</button>
+        <button disabled={pinned} onClick={rotateSelected}><PlanIcon name="rotateRight"/>{anchored?'Next wall':'Rotate'}</button>
+        <button onClick={togglePin}>{pinned?'Unpin':'Pin in place'}</button>
         <button disabled={pinned} onClick={()=>open('Swap',selected)}>Swap</button>
-        <button disabled={pinned} onClick={()=>submit(pieces.filter(p=>p.id!==selected))}>Remove</button>
+        <button disabled={pinned || required} onClick={()=>submit(pieces.filter(p=>p.id!==selected))}>Remove</button>
       </div>
-      {compatibleVariants(active,products).length===1&&<p>No other finish listed. Swap to compare similar products.</p>}
-      {compatibleVariants(active,products).length>1&&<><h3>Available finishes</h3>
-        {compatibleVariants(active,products).map(q=><button className="rc-line" key={q.facts.product_id} disabled={pinned||q===active}
-          onClick={()=>{open('Swap',selected);setCompare(q.facts.product_id)}}>{q.colour_label??q.title} · {euro(q.facts.merchandise_cents)}</button>)}</>}
+      <button className="rc-soft rc-another" disabled={pinned || !budget || busy}
+        onClick={() => void pickAnother(piece)}><PlanIcon name="spark"/>Pick another for me</button>
+      {pinned && <p>Unpin this piece to move, swap or remove it.</p>}
+      {anchored && !pinned && <p>Keep its back against a solid wall. Drag along the wall or choose Next wall.</p>}
+      {!pinned && required && <p>This piece is required. Swap it or change your must-haves under Wishes.</p>}
+      {compatibleVariants(active,products).length === 1
+        ? <p>No other finish listed. Swap to compare similar products.</p>
+        : <Finishes product={active} products={products} locked={pinned} choose={q => {
+            open('Swap',selected)
+            setCompare(q.facts.product_id)
+          }}/>}
+      <p>Illustration on plan · Drag to move or use arrow keys. Shift moves 10 cm.</p>
     </>
     return <>
-      <button className="rc-soft" disabled={!catalogue.catalogue||busy} onClick={()=>open('Browse')}><PlanIcon name="plus"/>Browse catalogue</button>
+      <button className="rc-soft" disabled={!catalogue.catalogue||busy} onClick={()=>open('Browse')}><PlanIcon name="plus"/>Browse furniture</button>
       {pieces.length===0&&<p>No purchases yet. Add a piece or ask RoomCraft to furnish the room.</p>}
       {pieces.map(item=>{
         const q=product(item.product_id)
         return q?<ProductRow product={q} key={item.id} pinned={pins.includes(item.id)} choose={()=>select(item.id)}/>:null
       })}
       {room.owned_items.map(item=><button className="rc-line" key={item.id} onClick={()=>select(item.id)}>{item.label}<small>Owned</small></button>)}
-      {!!pieces.length&&!response&&<button className="rc-soft" onClick={()=>{setNotice('');planner.draft(pieces,pins)}}>Recheck placement</button>}
     </>
   }
 
-  return <div className={`rc-studio ${cool?'rc-cool':''} ${minimal?'rc-compact':''}`}>
+  return <div className={`rc-studio ${cool?'rc-cool':''} ${collapsed?'rc-focus':''}`}>
     <header className="rc-top">
-      <strong><svg width="29" height="29" viewBox="0 0 32 32" fill="currentColor" aria-hidden><path d="M2 8 16 1l14 7v6l-14-7-8 4v10l8 4 8-4v-3l-8 4-5-2.5V13l5-2.5 14 7v7L16 31 2 24Z"/></svg>RoomCraft</strong>
+      <RoomCraftBrand href="#welcome" title="Return to the welcome screen" onClick={event => {
+        if (onHome) { event.preventDefault(); onHome() }
+      }}/>
       <span>Studio</span>
-      <button aria-label="New room" onClick={reset} disabled={busy}><PlanIcon name="plus"/><span>New room</span></button>
-      <details className="rc-settings"><summary aria-label="Appearance and options">◐</summary>
-        <div>
-          <label><input type="checkbox" checked={cool} onChange={()=>setCool(!cool)}/> Harbour palette</label>
-          <label><input type="checkbox" checked={minimal} onChange={()=>setMinimal(!minimal)}/> Floating panel</label>
-          <a href="/">Leave Studio</a>
-        </div>
-      </details>
-      <button className="rc-primary" disabled={!shop} onClick={()=>open('Shop')}>Shopping list</button>
+      <button aria-label="New room" onClick={() => setConfirm('reset')} disabled={busy}><PlanIcon name="plus"/><span>New room</span></button>
+      <Palette cool={cool} setCool={setCool}/>
+      <button className="rc-primary" aria-label="Review plan and costs"
+        title={shop ? 'See measurements, prices, delivery estimates and product links' : 'Available after checking your plan'}
+        disabled={!shop} onClick={() => open('Shop')}>Review<span> plan &amp; costs</span></button>
     </header>
     <div className="rc-desk">
       <div className="rc-stage">
-        <div className="rc-tools"><button aria-label="Undo" disabled={!history.length||busy} onClick={undo}><PlanIcon name="undo"/></button>
-          <button onClick={()=>open('Room')}><PlanIcon name="floorplan"/>Edit room</button></div>
-        <PlanCanvas room={scene} selected={selected} pins={pins} busy={busy} select={select} commit={commit} finishes={finishes} onDrag={setDragging}/>
+        <div className="rc-tools"><button aria-label="Undo" disabled={!history.length||busy||editingSize} onClick={() => undo()}><PlanIcon name="undo"/></button>
+          <button aria-label="Edit room" onClick={()=>open('Room')}><PlanIcon name="floorplan"/><span>Edit room</span></button>
+          <button aria-expanded={!collapsed} aria-controls="rc-panel" disabled={editingSize}
+            aria-label={collapsed?'Show panel':'Hide panel'} title={collapsed?'Show panel':'Hide panel'}
+            onClick={()=>setCollapsed(!collapsed)}><PlanIcon name="compare"/></button>
+        </div>
+        {collapsed && selected && !dragging && <div className="rc-selection" role="group" aria-label="Selected piece">
+          <button onClick={()=>setCollapsed(false)}>{owned?.label ?? 'Details'}</button>
+          {piece && <>
+            <button disabled={busy || pinned} onClick={rotateSelected}><PlanIcon name="rotateRight"/>{anchored?'Next wall':'Rotate'}</button>
+            <button disabled={busy} onClick={togglePin}>{pinned?'Unpin':'Pin'}</button>
+            <button disabled={busy || pinned} onClick={()=>open('Swap',selected)}>Swap</button>
+          </>}
+        </div>}
+        <PlanCanvas room={scene} selected={selected} pins={pins} busy={busy || editingSize} select={select} commit={commit} finishes={finishes} onDrag={setDragging}/>
         <div className="rc-prompt">
-          <div role="status">{status()}{pending&&<Elapsed/>}</div>
-          <form onSubmit={e=>{e.preventDefault();if(request.trim())void generate(request.trim())}}>
+          <div className="rc-status">
+            <span role="status">{status()}{pending && <Elapsed/>}</span>
+            {!!pieces.length && !response && canPlan && <button onClick={() => {
+              setNotice('')
+              planner.draft(pieces, pins)
+            }}>Recheck placement</button>}
+          </div>
+          <form onSubmit={e => {e.preventDefault(); send()}}>
             <PlanIcon name="chat"/>
-            <input aria-label="Ask RoomCraft" disabled={busy} value={request} maxLength={MAX_WISH_LENGTH} onChange={e=>setRequest(e.target.value)}
-              placeholder={hint}/>
+            <textarea aria-label="Ask RoomCraft" rows={1} disabled={busy} value={request}
+              maxLength={MAX_WISH_LENGTH} onChange={e => setRequest(e.target.value)}
+              onKeyDown={e => {
+                if (e.key === 'Enter' && !e.shiftKey && !e.nativeEvent.isComposing) {
+                  e.preventDefault()
+                  send()
+                }
+              }} placeholder={hint}/>
             <button type="submit" className="rc-primary" disabled={!canPlan||!request.trim()} aria-label="Send request"><PlanIcon name="send"/></button>
           </form>
         </div>
       </div>
-      <aside className="rc-panel">
+      <aside className="rc-panel" id="rc-panel" hidden={collapsed}>
         <div className="rc-heading">
           <h1>{room.name}</h1>
           <p>{width} × {depth} cm · {(width*depth/10000).toFixed(1)} m²</p>
           <nav>{(['Room','Wishes','Furniture'] as const).map(tab=>
-            <button key={tab} aria-pressed={tab===panel||tab==='Furniture'&&['Browse','Swap'].includes(panel)||tab==='Wishes'&&panel==='Picks'} onClick={()=>open(tab)}>{tab}</button>)}</nav>
+            <button key={tab} aria-pressed={tab===panel||tab==='Furniture'&&['Browse','Swap'].includes(panel)} onClick={()=>open(tab)}>{tab}</button>)}</nav>
         </div>
-        <fieldset className="rc-body" key={panel+selected+compare} disabled={pending}>
-          {panel==='Room'&&<RoomTools room={room} select={select} selected={owned} save={save} onSizeEdit={setEditingSize}/>}
-          {panel==='Wishes'&&<>
-            <h3>Furniture budget</h3>
-            <label>Maximum spend in euros<input type="number" min={1} max={100000} value={wishes.budget} onChange={e=>{setNotice('');setWishes({...wishes,budget:e.target.value})}}/></label>
-            <h3>Must-haves</h3>
-            <div className="rc-pairs">{wishCategories.map(c=><button key={c.id} aria-pressed={wishes.mustHave.includes(c.id)} onClick={()=>{
-              const mustHave=wishes.mustHave.includes(c.id)?wishes.mustHave.filter(x=>x!==c.id):[...wishes.mustHave,c.id]
-              setWishes({...wishes,mustHave})
-            }}>{wishes.mustHave.includes(c.id)?'✓ ':''}{c.label}</button>)}</div>
-            <h3>What matters to you?</h3>
-            <textarea aria-label="Wishes" maxLength={MAX_WISH_LENGTH} rows={4} value={wishes.message} placeholder="Dark wood, a desk near the window…" onChange={e=>{
-              const message=e.target.value
-              setWishes({...wishes,message,messages:message.trim()?[{id:'brief',text:message}]:[]})
-            }}/>
-            <button className="rc-soft" onClick={()=>{setRanking(wishes);open('Picks')}}>Optional style picks</button>
-          </>}
-          {panel==='Picks'&&<>
-            <button onClick={()=>open('Wishes')}><PlanIcon name="back"/>Back to wishes</button>
-            <PicksPage picks={catalogue.picks} loading={catalogue.loading} error={catalogue.error} onRetry={catalogue.retry} onChange={catalogue.change}/>
-            <button className="rc-soft" onClick={()=>open('Furniture')}>Continue without more votes</button>
-          </>}
+        <fieldset ref={body} className="rc-body" key={panel+selected} disabled={pending}>
+          {panel==='Room' && (pins.length ? <>
+            <h3>Pinned furniture</h3>
+            <p>Pins use the current room measurements. Unpin these pieces before editing the room.</p>
+            {pieces.filter(p => pins.includes(p.id)).map(p => {
+              const q = product(p.product_id)
+              return q && <ProductRow key={p.id} product={q} pinned choose={() => select(p.id)}/>
+            })}
+          </> : <RoomTools room={room} scene={scene} editingSize={editingSize}
+            select={select} selected={owned} save={save} onSizeEdit={setEditingSize}/>)}
+          {panel==='Wishes' && <Wishes source={catalogue} wishes={wishes} required={planner.required}
+            start={setRanking} update={next => { setNotice(''); setWishes(next) }}/>}
           {panel==='Furniture'&&furniture()}
           {(panel==='Browse'||panel==='Swap')&&<>
-            {option?<Compare product={option} previous={active} products={products} choose={q=>setCompare(q.facts.product_id)}
-              apply={()=>applyProduct(option)} back={()=>setCompare('')}/>:
-              <><button onClick={()=>open('Furniture',selected)}><PlanIcon name="back"/>Furniture</button>
-                <Browse replace={active} products={products} choose={q=>setCompare(q.facts.product_id)}/></>}
+            {suggestion?.pending || suggestion?.problem ? <>
+              <button onClick={() => open('Furniture', selected)}><PlanIcon name="back"/>Keep current piece</button>
+              <p role="status">{suggestion.problem || 'Looking for another match for this spot…'}</p>
+              {suggestion.problem && piece && <button className="rc-soft" onClick={() => void pickAnother(piece, suggestion.cheaper)}>Try again</button>}
+              <button className="rc-soft" onClick={() => open('Swap', selected)}>Choose a replacement</button>
+            </> : <>
+              {option && <Compare product={option} previous={active} products={products}
+              choose={q => setCompare(q.facts.product_id)} apply={() => applyProduct(option)}
+              back={() => {setSuggestion(undefined); setCompare(''); setNotice('')}}
+              cancel={() => open('Furniture', selected)}
+              another={suggestion && piece ? () => void pickAnother(piece, suggestion.cheaper, option) : undefined}/>}
+              <div hidden={!!option}>
+                <button onClick={() => open('Furniture', selected)}><PlanIcon name="back"/>{piece ? 'Keep current piece' : 'Furniture'}</button>
+                <Browse replace={active} products={products} choose={q => {
+                  fromRow.current = document.activeElement instanceof HTMLElement ? document.activeElement : null
+                  setCompare(q.facts.product_id)
+                }}/>
+              </div>
+            </>}
           </>}
-          {panel==='Shop'&&response&&shop&&<Shopping response={response}/>}
-          {panel==='Shop'&&!shop&&<p>Recheck the plan for a current shopping list.</p>}
+          {panel==='Shop'&&response&&shop&&<Review response={response} estimate={estimate}/>}
+          {panel==='Shop'&&!shop&&<p>Recheck the plan to see prices and delivery estimates.</p>}
           {panel!=='Room'&&<small>Retailer photos for classroom use only. Rights unconfirmed.</small>}
         </fieldset>
         <div className="rc-bottom">
           {catalogue.error&&<button onClick={catalogue.retry}>Retry catalogue · {catalogue.error}</button>}
-          <button className="rc-line" onClick={()=>open('Wishes')}>{response?'With delivery to 80331':'Before delivery'} <b>{euro(total)} / {budget?euro(budget):'Set budget'}</b></button>
-          <button className="rc-primary" disabled={!canPlan} onClick={()=>void generate()}>
-            {pending?(planning?'Planning…':'Checking…'):catalogue.loading?'Loading furniture…':pieces.length?'Try another layout':'Furnish room'}
+          <button className="rc-line" onClick={()=>open('Wishes')}><span>Furniture budget</span><b>{euro(total)} / {budget?euro(budget):'Set budget'}</b></button>
+          {estimate && <button className="rc-estimate" onClick={() => open('Shop')}>
+            <span>Est. with delivery</span><span>{estimate.from && 'from '}{euro(estimate.total)}</span>
+          </button>}
+          <button className="rc-primary" disabled={!canPlan}
+            onClick={() => pieces.length ? setConfirm('redesign') : void generate()}>
+            {pending ? (planning ? 'Planning…' : 'Checking…') : catalogue.loading ? 'Loading furniture…'
+              : pieces.length ? 'Redesign room' : 'Furnish room'}
           </button>
         </div>
       </aside>
     </div>
+    {brief && <ConfirmDialog title="Use these room settings?" action="Use and furnish"
+      description={`Room size ${brief.width} × ${brief.depth} cm. Furniture budget ${euro(budgetCents(brief.budget) ?? 0)}. Delivery is estimated separately.`}
+      onConfirm={() => acceptBrief(brief)} onCancel={() => setBrief(undefined)}/>}
+    {confirm === 'reset' && <ConfirmDialog title="Start a new room?" action="Start new room"
+      description="This clears the current plan, including your own furniture, wishes and style choices."
+      onCancel={() => setConfirm(undefined)} onConfirm={reset}/>}
+    {confirm === 'undo' && <ConfirmDialog title="Undo adding your furniture?" action="Undo addition"
+      description="This will remove a piece of your own furniture from the room."
+      onCancel={() => setConfirm(undefined)} onConfirm={() => undo(true)}/>}
+    {confirm === 'redesign' && <ConfirmDialog title="Redesign the whole room?" action="Create new layout"
+      description="RoomCraft can replace and move unpinned purchases. Your measurements, owned furniture, pins, wishes and budget stay. You can undo the result."
+      onCancel={() => setConfirm(undefined)}
+      onConfirm={() => { setConfirm(undefined); void generate(undefined, true) }}/>}
   </div>
 }

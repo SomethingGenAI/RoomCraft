@@ -1,3 +1,5 @@
+export const roomStyles = ['Scandinavian', 'Minimal', 'Industrial', 'Cosy', 'No preference'] as const
+
 export const wishCategories = [
   { id: 'bed', label: 'Bed' },
   { id: 'desk', label: 'Desk' },

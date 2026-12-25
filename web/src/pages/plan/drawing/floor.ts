@@ -12,7 +12,8 @@ export function floorLayout(room: RoomDraft, width: number, availableHeight?: nu
 }
 
 /** Draw the draft in centimetres; canvas scaling is presentation only. */
-export function drawFloor(ctx: CanvasRenderingContext2D, room: RoomDraft, width: number, selected?: string, layout = floorLayout(room, width), grid = true, furnitureOnly = false) {
+export function drawFloor(ctx: CanvasRenderingContext2D, room: RoomDraft, width: number, selected?: string, layout = floorLayout(room, width), grid = true, furnitureOnly = false,
+  layers?: { dimensions: boolean }) {
   const [w, d] = roomSize(room)
   const invalid = new Set(roomIssues(room).flatMap(issue => issue.ids))
   const { height, scale: s, left, top } = layout
@@ -96,6 +97,9 @@ export function drawFloor(ctx: CanvasRenderingContext2D, room: RoomDraft, width:
     ctx.setLineDash([])
   }
   for (const item of ownedRects(room)) {
+    // Studio draws the furniture in its interactive SVG layer. The same geometry
+    // still participates in the original clearance and conflict preview above.
+    if (layers) continue
     const original = room.owned_items.find(owned => owned.id === item.id)!, kind = furnitureKind(`${item.id} ${item.label}`)
     ctx.save(); ctx.translate(X(item.x_cm + item.w_cm / 2), Y(item.y_cm + item.d_cm / 2))
     ctx.rotate((original.placement?.rotation ?? 0) * Math.PI / 180); ctx.scale(s, s)
@@ -113,6 +117,7 @@ export function drawFloor(ctx: CanvasRenderingContext2D, room: RoomDraft, width:
     ctx.beginPath(); ctx.roundRect(X(rect.x_cm), Y(rect.y_cm), Math.max(6, rect.w_cm * s), Math.max(6, rect.d_cm * s), 2)
     ctx.fill(); ctx.stroke()
   }
+  if (layers && !layers.dimensions) return
   for (const y of [-30 / s, d + 30 / s]) {
     line(0, y, w, y)
     for (const x of [0, w]) line(x, y - 5 / s, x, y + 5 / s)

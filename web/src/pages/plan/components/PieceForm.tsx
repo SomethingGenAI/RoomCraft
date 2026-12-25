@@ -2,8 +2,10 @@ import { useEffect, useRef, useState } from 'react'
 import { pieceDetails, readPiece } from '../model/pieces'
 import type { RoomDraft } from '../model/room'
 import { PlanIcon } from './PlanIcon'
+import { furnitureIcon } from '../drawing/furniture'
 import { FurniturePreview } from './FurniturePalette'
 import { Measurement } from './Measurement'
+import { InlineChoice, WallChoice } from './InlineChoice'
 import type { ElementSelection as Selection } from '../model/elements'
 
 type Props = {
@@ -22,6 +24,7 @@ export function PieceForm({ wallControls = false, mock = false, compact = false,
   const { opening, owned, label, offset, wall, width, depth, height, x, y, right, bottom } = pieceDetails(room, selection)
   const kind = selection.kind
   const onWall = kind === 'door' || kind === 'window' || kind === 'radiator'
+  const icon = wallControls && owned ? furnitureIcon(room.owned_item_info?.[owned.id]?.category ?? label) : undefined
   const shape = room.piece_shapes?.[selection.id ?? '']
 
   useEffect(() => {
@@ -47,18 +50,21 @@ export function PieceForm({ wallControls = false, mock = false, compact = false,
     else { onSave(next); setError('') }
   }
 
-  return <form ref={form} onSubmit={event => event.preventDefault()} onChange={applyEdit}>
+  return <form ref={form} noValidate={wallControls} onSubmit={event => event.preventDefault()} onChange={applyEdit}>
     {!compact && <div className="selected-head">
-      <span className="selected-thumb">{owned ? <FurniturePreview name={label} width={width} depth={depth} height={height} shape={shape} /> : <PlanIcon name={kind} />}</span>
+      <span className="selected-thumb">{icon ? <img src={icon} alt=""/> : owned ? <FurniturePreview name={label} width={width} depth={depth} height={height} shape={shape} /> : <PlanIcon name={kind} />}</span>
       <div><h3>{label}</h3><small>{mock ? 'Mock furniture · No price' : owned ? 'Existing furniture' : 'Room element'}</small></div>
     </div>}
     {!opening && <label className="field">Name<input name="label" maxLength={80} defaultValue={label} required /></label>}
-    {owned && !compact && owned.mode !== 'replace' && owned.placement && <label className="field">Placement in Furnish
+    {owned && !compact && owned.mode !== 'replace' && owned.placement && (wallControls
+      ? <InlineChoice label="When planning" name="owned_placement" value={owned.mode}
+          options={[[ 'fixed', 'Keep in place' ], [ 'place_anywhere', 'Allow moving' ]]}/>
+      : <label className="field">Placement in Furnish
       <select name="owned_placement" defaultValue={owned.mode} key={owned.mode}>
         <option value="fixed">Keep in place</option>
         <option value="place_anywhere">Allow moving</option>
       </select>
-    </label>}
+    </label>)}
 
     {shape && <div className="field"><span>Shape</span><input type="hidden" name="shape" value={shape} /><div className="shape-choices" role="group" aria-label="Shape">
       {(['rectangle', 'rounded', 'oval'] as const).map(value => <button key={value} type="button" aria-pressed={shape === value} onClick={() => onSave({ ...room, piece_shapes: { ...room.piece_shapes, [selection.id!]: value } })}>
@@ -66,9 +72,7 @@ export function PieceForm({ wallControls = false, mock = false, compact = false,
       </button>)}
     </div></div>}
     {wallControls && onWall && <>
-      <label>Wall<select name="wall" key={wall} defaultValue={wall}>
-        {['Top', 'Right', 'Bottom', 'Left'].map((name, i) => <option value={i} key={i}>{name}</option>)}
-      </select></label>
+      <WallChoice wall={wall}/>
       <Measurement name="offset" label={['From left', 'From top', 'From right', 'From bottom'][wall]} value={offset} />
     </>}
     <fieldset className="property-section"><legend>Dimensions</legend><div className="feature-fields">
@@ -91,7 +95,12 @@ export function PieceForm({ wallControls = false, mock = false, compact = false,
         <output aria-label="Current rotation">{owned.placement?.rotation ?? 0}°</output>
         <button type="button" aria-label="Rotate right 90 degrees" onClick={() => onRotate(1)}><PlanIcon name="rotateRight" /></button>
     </div></div>}
-    {kind === 'door' && <fieldset className="property-section"><legend>Door swing</legend><div className="feature-fields">
+    {opening?.kind === 'door' && wallControls ? <>
+      <InlineChoice label="Hinge" name="hinge" value={opening.hinge}
+        options={[[ 'start', ['Left','Top','Right','Bottom'][wall] ], [ 'end', ['Right','Bottom','Left','Top'][wall] ]]}/>
+      <InlineChoice label="Door swing" name="swing" value={opening.swing}
+        options={[[ 'inward', 'Into room' ], [ 'outward', 'Out of room' ]]}/>
+    </> : kind === 'door' && <fieldset className="property-section"><legend>Door swing</legend><div className="feature-fields">
         <label className="field">Hinge<select name="hinge" defaultValue={opening?.kind === 'door' ? opening.hinge : 'start'}><option value="start">Wall-start side</option><option value="end">Wall-end side</option></select></label>
         <label className="field">Swing<select name="swing" defaultValue={opening?.kind === 'door' ? opening.swing : 'inward'}><option value="inward">Into room</option><option value="outward">Out of room</option></select></label>
     </div></fieldset>}

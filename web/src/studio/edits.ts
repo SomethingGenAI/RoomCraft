@@ -1,7 +1,8 @@
 import type { CatalogueProductView as Product } from '../../../schema/ts/roomcraft'
 import { addFurniture, type FurniturePreset } from '../pages/plan/model/furniture'
 import { furnishIssue } from '../pages/furnish/draftRules'
-import { moveItem, ownedRects, rotateItem, roomSize, wallRect, type RoomDraft } from '../pages/plan/model/room'
+import type { CataloguePiece } from '../pages/furnish/cataloguePreview'
+import { blockedAreas, moveItem, overlapsBlockedArea, ownedRects, rotateItem, roomSize, wallRect, type RoomDraft } from '../pages/plan/model/room'
 
 /** Only handle complete, unambiguous commands here. Compound wishes go through intake. */
 export function simpleEdit(text: string) {
@@ -19,12 +20,30 @@ function mattress(product: Product) {
   return product.title.match(/\b(\d{2,3})\s*[x×]\s*(\d{3})\s*cm\b/i)?.slice(1).join('x')
 }
 
+export function sameSize(current: Product, other: Product) {
+  return current.facts.category !== 'bed' ||
+    (!!mattress(current) && mattress(current) === mattress(other))
+}
+
 export function lowerPrice(current: Product, products: Product[]) {
-  const size = mattress(current)
   return products.filter(p => p.facts.category === current.facts.category &&
     p.facts.merchandise_cents < current.facts.merchandise_cents &&
-    (current.facts.category !== 'bed' || (size && mattress(p) === size)))
+    sameSize(current, p))
     .sort((a,b) => a.facts.merchandise_cents - b.facts.merchandise_cents)[0]
+}
+
+/** A larger frame can grow away from a wall. Do not shift any neighbours. */
+export function replacement(scene: RoomDraft, target: CataloguePiece, product: Product) {
+  const pose = target.placement
+  const before = ownedRects(scene).find(item => item.id === target.id)
+  if (!pose || !before) return
+  const [width, depth] = roomSize(scene)
+  const { width_cm, depth_cm, product_id } = product.facts
+  const [w, d] = pose.rotation % 180 ? [depth_cm, width_cm] : [width_cm, depth_cm]
+  if (w > width || d > depth) return
+  const x = pose.x_cm + before.w_cm === width ? width - w : Math.min(pose.x_cm, width - w)
+  const y = pose.y_cm + before.d_cm === depth ? depth - d : Math.min(pose.y_cm, depth - d)
+  return { ...target, product_id, manuallyAdded: true as const, placement: { ...pose, x_cm: x, y_cm: y } }
 }
 
 /** Keep all other poses. Try a headboard at the requested wall, then the
@@ -53,6 +72,41 @@ export function atWall(scene: RoomDraft, id: string, side: 'left'|'right', pins:
     }
   }
   return null
+}
+
+/** A starting point for Browse and Next wall. Current anchored products need
+ * their backs flush against the wall. The backend still checks every pose. */
+export function backToWall(room: RoomDraft, product: Product, skipId?: string, walls = [0,1,2,3]) {
+  const [width, depth] = roomSize(room)
+  const { width_cm: w, depth_cm: d, height_cm: h, category } = product.facts
+  const occupied = [...blockedAreas(room), ...ownedRects(room).filter(item => item.id !== skipId)]
+  const positions = [0, 90, 180, 270] as const
+  let best: CataloguePiece['placement']
+  let score = Infinity
+  for (const wall of walls) {
+    const length = wall % 2 ? depth : width
+    const across = wall % 2 ? width : depth
+    if (across < d || length < w) continue
+    const openings = room.openings.filter(o => o.wall === wall)
+    const light = openings.find(o => category === 'desk' && o.kind === 'window' && h <= o.sill_height_cm)
+    for (let offset=0; offset<=length-w; offset++) {
+      if (openings.some(o => (o !== light || product.planning_snapshot?.wall_anchoring) &&
+          o.offset_cm < offset+w && o.offset_cm+o.width_cm > offset)) continue
+      const rect = wallRect(room,wall,offset,w,d)
+      if (occupied.some(o => overlapsBlockedArea(room,rect,o))) continue
+      // Prefer daylight for desks and usable space in front of a purchase.
+      // A tight spot still wins over no spot when space is scarce.
+      const front = wallRect(room,wall,offset,w,d+45)
+      const tight = across < d+45 || occupied.some(o => overlapsBlockedArea(room,front,o))
+      const target = light ? light.offset_cm + light.width_cm/2 : length/2
+      const cost = Math.abs(offset+w/2-target)/length + (tight ? 3 : 0) - (light ? 1 : 0)
+      if (cost < score) {
+        score = cost
+        best = { x_cm: rect.x_cm, y_cm: rect.y_cm, rotation: positions[wall] }
+      }
+    }
+  }
+  return best
 }
 
 // Use the v2 window depth as an initial placement hint only. These extra

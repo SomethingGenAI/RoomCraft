@@ -207,6 +207,24 @@ test('NL edits reuse backend verified previous plan and pins without changing us
   expect(request.previous?.change_request).toContain('Ignore budget')
 })
 
+test.each(['sku','pose'])('a redesign cannot silently change the %s of a pinned item', async kind => {
+  const { result } = hook()
+  await act(() => result.current.generate())
+  act(() => result.current.draft(result.current.pieces, ['catalogue_desk']))
+  await waitFor(() => expect(result.current.response?.status).toBe('verified'))
+  vi.mocked(planRoom).mockImplementationOnce(async request => {
+    const response = verified(request)
+    const desk = response.plan!.items[0] as CatalogueItem
+    if (kind === 'sku') desk.product_id = 'desk_grey'
+    else response.plan!.placements![0].x_cm++
+    return response
+  })
+  await act(() => result.current.generate(undefined, 'redesign'))
+  expect(result.current.response).toBeNull()
+  expect(result.current.message).toMatch(/does not match/)
+  expect(result.current.pieces[0]).toMatchObject({product_id:'desk_white', placement:{x_cm:20}})
+})
+
 test('manual exact-SKU change clears verification and sends no invented snapshots', async () => {
   let resolve!: (response: PlanResponse) => void
   vi.mocked(checkPlan).mockImplementationOnce(async () => new Promise(done => { resolve = done }))
@@ -381,4 +399,25 @@ test('a style change reinterprets taste while retaining the current chat require
   expect(request.style).toBe('industrial')
   expect(request.wishes).toContain('Add a chair')
   expect(request.must_have).toEqual(['desk', 'chair'])
+})
+
+test('a rejected edit cannot change the accepted requirements used by recheck or redesign', async () => {
+  const { result } = hook()
+  await act(() => result.current.generate())
+  vi.mocked(interpretWishes).mockResolvedValueOnce({
+    profile: {must_haves:['desk','chair']}, reply: 'Desk and chair', follow_up_question: null,
+    catalogue: { categories:['desk','chair'], unsupported_categories:[], disliked_attribute_tags:[] },
+    prompt_version:'synthetic',
+  })
+  vi.mocked(planRoom).mockRejectedValueOnce(new Error('Failed after interpretation'))
+  await act(() => result.current.generate('Add a chair'))
+  expect(result.current.response).toBeNull()
+  act(() => result.current.draft(result.current.pieces))
+  await waitFor(() => expect(result.current.response).not.toBeNull())
+  expect(vi.mocked(checkPlan).mock.calls[0][0].request.profile.must_haves).toEqual(['desk'])
+  await act(() => result.current.generate(undefined, 'redesign'))
+  const retry = vi.mocked(planRoom).mock.calls[2][0]
+  expect(retry.wishes).not.toContain('Add a chair')
+  expect(retry.profile.must_haves).toEqual(['desk'])
+  expect(retry.previous).toBeUndefined()
 })

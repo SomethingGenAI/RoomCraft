@@ -1,18 +1,38 @@
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
-import { afterEach, beforeEach, expect, test, vi } from 'vitest'
+import { afterAll, afterEach, beforeAll, beforeEach, expect, test, vi } from 'vitest'
 import type { ManualPlanRequest, PlanRequest } from '../../../schema/ts/roomcraft'
-import { catalogue, product, roomFixture, verified } from '../api/planning.fixtures'
+import { catalogue, product, roomFixture, verified as delivered } from '../api/planning.fixtures'
+import { furnitureOnly } from '../api/fulfilment'
 import { checkPlan, interpretWishes, planRoom } from '../api/planning'
 import { addFurniture, furniturePresets } from '../pages/plan/model/furniture'
-import { atWall, insertPiece, lowerPrice, simpleEdit, turnInside } from './edits'
+import { atWall, backToWall, insertPiece, lowerPrice, simpleEdit, turnInside } from './edits'
+import { Review } from './Review'
+import { Artwork } from './Artwork'
 import { canShop } from './shopping'
 import Studio from './Studio'
+import Pilot from './Pilot'
+
+function verified(request: PlanRequest) {
+  const result = delivered(request)
+  result.delivery_cents = 0
+  result.total_cents = 5000
+  result.plan!.verification!.total_cents = result.total_cents
+  result.plan!.delivery = {...furnitureOnly, orders: [], product_subtotal_cents: result.total_cents}
+  const item = result.plan!.items[0]
+  if (item.source === 'catalogue') item.snapshot.delivery_fee_cents = 0
+  return result
+}
 
 vi.mock('../api/catalogue', () => ({ loadCatalogue: async () => catalogue }))
 vi.mock('../api/planning', () => ({
   planRoom: vi.fn(), checkPlan: vi.fn(), interpretWishes: vi.fn(),
 }))
 
+// Native dialog focus and dismissal are also exercised in Chrome.
+beforeAll(() => Object.defineProperty(HTMLDialogElement.prototype, 'showModal', {
+  configurable: true, value: function (this: HTMLDialogElement) { this.setAttribute('open', '') },
+}))
+afterAll(() => { Reflect.deleteProperty(HTMLDialogElement.prototype, 'showModal') })
 afterEach(() => { cleanup(); vi.restoreAllMocks() })
 
 beforeEach(() => {
@@ -37,9 +57,93 @@ const change = (input:Element,value:string) => fireEvent.change(input, {target:{
 async function furnish() {
   render(<Studio/>)
   await waitFor(() => expect(button('Furnish room')).toBeEnabled())
+  click('Wishes')
+  click('Desk')
   click('Furnish room')
-  await waitFor(() => expect(button('Shopping list')).toBeEnabled())
+  await waitFor(() => expect(button('Review plan and costs')).toBeEnabled())
 }
+
+test('the first plan has no preset must-haves and accepts a room without a bed', async () => {
+  render(<Studio/>)
+  await waitFor(() => expect(button('Furnish room')).toBeEnabled())
+  click('Wishes')
+  expect(button('Bed')).toHaveAttribute('aria-pressed', 'false')
+  expect(screen.queryByText(/includes one bed/i)).toBeNull()
+  click('Furnish room')
+  await waitFor(() => expect(button('Review plan and costs')).toBeEnabled())
+  expect(vi.mocked(interpretWishes).mock.calls[0][0].must_have).toEqual([])
+  const request = vi.mocked(planRoom).mock.calls[0][0]
+  expect(request.profile.must_haves).toEqual(['desk'])
+  expect(request.wishes.join(' ')).not.toMatch(/bed|sleep/i)
+})
+
+test('an explicit bed selection reaches intake', async () => {
+  render(<Studio/>)
+  await waitFor(() => expect(button('Furnish room')).toBeEnabled())
+  click('Wishes')
+  click('Bed')
+  click('Furnish room')
+  await waitFor(() => expect(interpretWishes).toHaveBeenCalledTimes(1))
+  expect(vi.mocked(interpretWishes).mock.calls[0][0].must_have).toEqual(['bed'])
+})
+
+test('deselecting a bed leaves only the supplied preferences', async () => {
+  render(<Studio/>)
+  await waitFor(() => expect(button('Furnish room')).toBeEnabled())
+  click('Wishes')
+  click('Bed')
+  click('Bed')
+  change(screen.getByLabelText('Additional preferences'), 'Just a desk.')
+  click('Furnish room')
+  await waitFor(() => expect(button('Review plan and costs')).toBeEnabled())
+  expect(vi.mocked(interpretWishes).mock.calls[0][0].must_have).toEqual([])
+  expect(vi.mocked(planRoom).mock.calls[0][0].profile.must_haves).toEqual(['desk'])
+})
+
+test('diameter-only coffee tables are drawn round without changing the rectangular fit data', () => {
+  const table = product('table', 'black', 1000)
+  Object.assign(table.facts, {category:'coffee_table', width_cm:90, depth_cm:90})
+  const {container, rerender} = render(<Artwork product={{...table, title:'Coffee table - black 90 cm'}}/>)
+  expect(container.querySelector('circle')).toBeInTheDocument()
+  rerender(<Artwork product={{...table, title:'Coffee table - black 90 × 90 cm'}}/>)
+  expect(container.querySelector('circle')).toBeNull()
+  expect(table.facts).toMatchObject({width_cm:90, depth_cm:90})
+})
+
+test('positions use the verified pose for new and movable owned pieces and require every placement', () => {
+  const room = roomFixture()
+  room.owned_items.push({id:'mine', label:'Oak shelf', w_cm:80, d_cm:30, height_cm:120, mode:'place_anywhere'})
+  const response = verified({room,budget_cents:75000} as PlanRequest)
+  const plan = response.plan!
+  expect(canShop(response)).toBe(false)
+  plan.items.push({id:'shelf-ref', source:'owned', owned_item_id:'mine'})
+  expect(canShop(response)).toBe(false)
+  plan.placements!.push({item:'shelf-ref',x_cm:360,y_cm:100,rotation:90})
+  expect(canShop(response)).toBe(true)
+  render(<Review response={response} estimate={null}/>)
+  fireEvent.click(screen.getByText('Furniture positions (2)'))
+  expect(screen.getByText('Oak shelf').closest('p')).toHaveTextContent('Already owned')
+  expect(screen.getByText('80 × 30 × 120 cm (W × D × H)')).toBeVisible()
+  expect(screen.getByText('360 cm from left · 100 cm from top')).toBeVisible()
+  expect(screen.getByText('Front faces left wall · 30 × 80 cm on plan')).toBeVisible()
+  expect(screen.getByText('20 cm from left · 20 cm from top')).toBeVisible()
+  expect(screen.getByText('Front faces bottom wall')).toBeVisible()
+  plan.placements!.push(plan.placements![0])
+  expect(canShop(response)).toBe(false)
+})
+
+test('Browse finds a wall for storage when the top wall is interrupted, and uses daylight for desks', () => {
+  const room = roomFixture()
+  room.openings.push({id:'light',kind:'window',width_cm:200,offset_cm:0,wall:0,sill_height_cm:90})
+  const desk = product('desk','oak',10000)
+  expect(backToWall(room,desk)).toMatchObject({rotation:0,x_cm:70,y_cm:0})
+  const cabinet = product('wardrobe','white',9000)
+  Object.assign(cabinet.facts,{category:'wardrobe',width_cm:120,depth_cm:58,height_cm:202})
+  expect(backToWall(room,cabinet,undefined,[0])).toBeUndefined()
+  expect(backToWall(room,cabinet,undefined,[1])).toMatchObject({rotation:90,x_cm:332})
+  expect(backToWall(room,cabinet,undefined,[2])).toMatchObject({rotation:180,y_cm:267})
+  expect(backToWall(room,cabinet,undefined,[3])).toMatchObject({rotation:270,x_cm:0})
+})
 
 test('wall edit and undo recheck exact poses without another language call', async () => {
   await furnish()
@@ -47,21 +151,21 @@ test('wall edit and undo recheck exact poses without another language call', asy
   click('Send request')
   await waitFor(() => expect(checkPlan).toHaveBeenCalledTimes(1))
   expect(vi.mocked(checkPlan).mock.calls[0][0].candidate.placements?.[0].x_cm).toBe(0)
-  await waitFor(() => expect(button('Shopping list')).toBeEnabled())
+  await waitFor(() => expect(button('Review plan and costs')).toBeEnabled())
   click('Undo')
   await waitFor(() => expect(checkPlan).toHaveBeenCalledTimes(2))
   expect(vi.mocked(checkPlan).mock.calls[1][0].candidate.placements?.[0].x_cm).toBe(20)
   expect(planRoom).toHaveBeenCalledTimes(1)
   expect(interpretWishes).toHaveBeenCalledTimes(1)
-  click('Shopping list')
+  click('Review plan and costs')
   expect(screen.getByRole('link', {name:/desk_white/})).toHaveAttribute('href','https://example.test/desk_white')
   click('Room')
   change(screen.getByLabelText('width'), '310')
-  expect(button('Shopping list')).toBeDisabled()
-  expect(button('Try another layout')).toBeDisabled()
+  expect(button('Review plan and costs')).toBeDisabled()
+  expect(button('Redesign room')).toBeDisabled()
   click('Apply size')
-  expect(button('Shopping list')).toBeDisabled()
-  expect(button('Try another layout')).toBeEnabled()
+  expect(button('Review plan and costs')).toBeDisabled()
+  expect(button('Redesign room')).toBeEnabled()
 })
 
 test('fixed owned shelf uses the catalogue category and keyboard centimetres', async () => {
@@ -70,10 +174,9 @@ test('fixed owned shelf uses the catalogue category and keyboard centimetres', a
   click('Shelf')
   fireEvent.keyDown(button('Shelf'), {key:'ArrowDown',shiftKey:true})
   expect(screen.getByLabelText('From top wall (cm)')).toHaveValue(10)
-  const confirm = vi.spyOn(window, 'confirm').mockReturnValue(false)
   click('Remove Shelf')
-  expect(confirm).toHaveBeenCalled()
-  confirm.mockRestore()
+  expect(screen.getByRole('dialog')).toHaveTextContent('Remove Shelf?')
+  click('Cancel')
   click('Furnish room')
   await waitFor(() => expect(planRoom).toHaveBeenCalled())
   const request = vi.mocked(planRoom).mock.calls[0][0]
@@ -106,6 +209,7 @@ test('cheaper bed compares sleeping dimensions, excluding unknown sizes', () => 
 })
 
 test('a different SKU, missing part, bad certificate or wrong total blocks shopping', () => {
+  expect(canShop(delivered({room:roomFixture(),budget_cents:10000} as PlanRequest))).toBe(false)
   const response = verified({room:roomFixture(),budget_cents:10000} as PlanRequest)
   expect(canShop(response)).toBe(true)
   expect(canShop({...response,delivery_cents:500})).toBe(false)
@@ -135,13 +239,248 @@ test('tall wardrobe avoids the window on insert, a low desk can use that wall', 
   expect(turned.owned_items[0].placement?.rotation).toBe(90)
 })
 
+test('invalid room size, slope and budget stay in the app with field feedback', async () => {
+  render(<Studio/>)
+  await waitFor(() => expect(button('Furnish room')).toBeEnabled())
+  const width = screen.getByLabelText('width')
+  expect(width.closest('form')).toHaveAttribute('novalidate')
+  change(width, '900')
+  click('Apply size')
+  expect(screen.getByRole('alert')).toHaveTextContent('Width must be a whole number from 1 to 850 cm.')
+  expect(width).toHaveFocus()
+  click('Cancel size changes')
+  expect(screen.queryByRole('alert')).toBeNull()
+  fireEvent.click(screen.getByText('Sloped ceilings'))
+  const low = screen.getByLabelText('Height at wall (cm)')
+  expect(low.closest('form')).toHaveAttribute('novalidate')
+  change(low,'250')
+  click('Apply slope')
+  expect(screen.getByRole('alert')).toHaveTextContent('Height at wall must be a whole number from 1 to 249 cm.')
+  change(low,'165')
+  expect(screen.queryByRole('alert')).toBeNull()
+  click('Wishes')
+  change(screen.getByLabelText('Maximum spend in euros'),'0')
+  expect(screen.getByRole('alert')).toHaveTextContent('Enter a whole amount')
+  expect(button('Furnish room')).toBeDisabled()
+  expect(planRoom).not.toHaveBeenCalled()
+})
+
 test('wall offsets and both remaining spans are measured clockwise', async () => {
   render(<Studio/>)
   await waitFor(() => expect(button('Furnish room')).toBeEnabled())
-  click('Door · 80 cm')
+  click('Door')
   change(screen.getByLabelText('From right (cm)'), '42')
   expect(screen.getByText('42 cm from the right · 268 cm from the left')).toBeInTheDocument()
   click('Furnish room')
   await waitFor(() => expect(planRoom).toHaveBeenCalled())
-  expect(vi.mocked(planRoom).mock.calls[0][0].room.openings![0].offset_cm).toBe(42)
+  expect(vi.mocked(planRoom).mock.calls[0][0].room.openings?.find(o => o.kind === 'door')?.offset_cm).toBe(42)
+})
+
+test('chat alone can confirm measured settings without mistaking a mattress or an item price for the room', async () => {
+  render(<Studio/>)
+  await waitFor(() => expect(button('Furnish room')).toBeEnabled())
+  const message = 'A 4 x 3.4 m bedroom with a 140 × 200 cm bed and a desk under €90. Total budget €700.'
+  change(screen.getByLabelText('Ask RoomCraft'), message)
+  click('Send request')
+  expect(screen.getByRole('dialog')).toHaveTextContent('400 × 340 cm')
+  click('Cancel')
+  expect(screen.getByLabelText('width')).toHaveValue(390)
+  expect(planRoom).not.toHaveBeenCalled()
+  expect(interpretWishes).not.toHaveBeenCalled()
+  click('Send request')
+  click('Use and furnish')
+  await waitFor(() => expect(button('Review plan and costs')).toBeEnabled())
+  const request = vi.mocked(planRoom).mock.calls[0][0]
+  expect(request.wishes).toContain(message)
+  expect(request.room.outline[2]).toMatchObject({ x_cm: 400, y_cm: 340 })
+  expect(request.budget_cents).toBe(70000)
+  expect(request.room.openings?.some(o => o.kind === 'door')).toBe(false)
+  expect(planRoom).toHaveBeenCalledTimes(1)
+})
+
+test('the cover palette follows the room, including a return trip through the brand', async () => {
+  render(<Pilot/>)
+  function palette(name: string) {
+    fireEvent.click(screen.getByLabelText('Appearance and options'))
+    click(name)
+  }
+  palette('Harbour')
+  click('Create my room')
+  await waitFor(() => expect(button('Furnish room')).toBeEnabled())
+  expect(document.querySelector('.rc-studio')).toHaveClass('rc-cool')
+  click('Hide panel')
+  expect(screen.queryByRole('button', { name: 'Wishes' })).toBeNull()
+  click('Show panel')
+  change(screen.getByLabelText('width'), '444')
+  click('Apply size')
+  fireEvent.click(screen.getByTitle('Return to the welcome screen'))
+  expect(document.querySelector('.rc-cover')).toHaveClass('rc-cool')
+  fireEvent.click(document.querySelector('.rc-cover summary')!)
+  click('Classic')
+  click('Continue my room')
+  expect(screen.getByLabelText('width')).toHaveValue(444)
+  expect(document.querySelector('.rc-studio')).not.toHaveClass('rc-cool')
+})
+
+test('Style match is a disclosure. Done keeps the vote for the selected finish', async () => {
+  render(<Studio/>)
+  await waitFor(() => expect(button('Furnish room')).toBeEnabled())
+  click('Wishes')
+  expect(button('Style match')).toHaveAttribute('aria-expanded', 'false')
+  click('Style match')
+  expect(button('Style match')).toHaveAttribute('aria-expanded', 'true')
+  fireEvent.click(screen.getByRole('button', { name: /^Grey/ }))
+  click('Like')
+  click('Done picking')
+  expect(button('Style match')).toHaveFocus()
+  expect(button('Style match')).toHaveAttribute('aria-expanded', 'false')
+  expect(button('Style match')).toHaveTextContent('1 liked · 0 passed')
+  await waitFor(() => expect(button('Furnish room')).toBeEnabled())
+  click('Furnish room')
+  await waitFor(() => expect(planRoom).toHaveBeenCalledTimes(1))
+  expect(vi.mocked(planRoom).mock.calls[0][0].feedback).toEqual([
+    { product_id: 'desk_grey', variant_id: 'sku-desk_grey', vote: 'like' },
+  ])
+})
+
+test('browse preserves filters, variants are previewed, and a swap waits for confirmation', async () => {
+  await furnish()
+  click('Browse furniture')
+  const search = screen.getByRole('searchbox')
+  change(search, 'grÉy')
+  fireEvent.click(screen.getByText('Type · All furniture'))
+  click('Desk')
+  fireEvent.click(screen.getByRole('button', { name: /Synthetic desk_grey/ }))
+  expect(button('Add to room')).toBeEnabled()
+  click('Back to catalogue')
+  expect(screen.getByRole('searchbox')).toHaveValue('grÉy')
+  expect(screen.getByText('Type · Desk')).toBeInTheDocument()
+  fireEvent.click(screen.getByRole('navigation').querySelector('[aria-pressed=true]')!)
+  fireEvent.keyDown(button('Synthetic desk_white'), { key: 'Enter' })
+  click('Swap')
+  fireEvent.click(screen.getByRole('button', {name: /Synthetic desk_grey/}))
+  expect(screen.getByText('In your room')).toBeInTheDocument()
+  expect(checkPlan).not.toHaveBeenCalled()
+  click('Keep current piece')
+  expect(button('Review plan and costs')).toBeEnabled()
+  fireEvent.click(screen.getByRole('button', {name: /^Grey/}))
+  click('Swap and check fit')
+  await waitFor(() => expect(checkPlan).toHaveBeenCalledTimes(1))
+  expect(vi.mocked(checkPlan).mock.calls[0][0].candidate.items[0]).toMatchObject({ product_id: 'desk_grey' })
+  // The fake server returns the previous white SKU. Do not release that mismatched response.
+  await waitFor(() => expect(screen.getByRole('status')).toHaveTextContent('did not match'))
+  expect(button('Review plan and costs')).toBeDisabled()
+})
+
+test('redesign confirms the whole room, keeps pins and starts a fresh search when unpinned', async () => {
+  await furnish()
+  click('Redesign room')
+  click('Cancel')
+  expect(planRoom).toHaveBeenCalledTimes(1)
+  fireEvent.keyDown(button('Synthetic desk_white'), { key: 'Enter' })
+  click('Pin in place')
+  await waitFor(() => expect(button('Review plan and costs')).toBeEnabled())
+  click('Redesign room')
+  click('Create new layout')
+  await waitFor(() => expect(planRoom).toHaveBeenCalledTimes(2))
+  expect(vi.mocked(planRoom).mock.calls[1][0].previous?.pinned_item_ids).toEqual(['catalogue_desk'])
+  fireEvent.keyDown(button('Synthetic desk_white'), { key: 'Enter' })
+  click('Unpin')
+  await waitFor(() => expect(button('Review plan and costs')).toBeEnabled())
+  click('Redesign room')
+  click('Create new layout')
+  await waitFor(() => expect(planRoom).toHaveBeenCalledTimes(3))
+  const request = vi.mocked(planRoom).mock.calls[2][0]
+  expect(request.previous).toBeUndefined()
+  expect(request.retained_product_ids).toBeUndefined()
+  expect(request.profile.must_haves).toEqual(['desk'])
+  expect(request.budget_cents).toBe(75000)
+})
+
+test('changing dimensions can be cancelled and never revives a stale verified review', async () => {
+  await furnish()
+  click('Room')
+  change(screen.getByLabelText('width'), '410')
+  click('Room')
+  expect(button('Review plan and costs')).toBeDisabled()
+  expect(button('Redesign room')).toBeDisabled()
+  click('Cancel size changes')
+  expect(screen.getByLabelText('width')).toHaveValue(390)
+  expect(button('Review plan and costs')).toBeEnabled()
+})
+
+test('camera, measurements and print controls leave verification intact', async () => {
+  await furnish()
+  click('Grid')
+  click('Dimensions')
+  expect(button('Grid')).toHaveAttribute('aria-pressed', 'false')
+  expect(button('Dimensions')).toHaveAttribute('aria-pressed', 'false')
+  click('Zoom in')
+  expect(button('Fit room')).toHaveTextContent('120%')
+  click('Fit room')
+  expect(button('Fit room')).toHaveTextContent('100%')
+  click('Review plan and costs')
+  fireEvent.click(screen.getByText('Verified measurements'))
+  expect(screen.getByText(/390 × 325 cm · 250 cm high/)).toBeInTheDocument()
+  const print = vi.spyOn(window, 'print').mockImplementation(() => {})
+  click('Print or save PDF')
+  expect(print).toHaveBeenCalledOnce()
+  expect(checkPlan).not.toHaveBeenCalled()
+})
+
+test('unpinning is explicit before changes to the measured room', async () => {
+  await furnish()
+  fireEvent.keyDown(button('Synthetic desk_white'), {key:'Enter'})
+  expect(button('Remove')).toBeDisabled()
+  click('Pin in place')
+  await waitFor(() => expect(button('Review plan and costs')).toBeEnabled())
+  click('Room')
+  expect(screen.getByText('Pinned furniture')).toBeInTheDocument()
+  expect(screen.queryByLabelText('width')).toBeNull()
+  click('Wishes')
+  expect(button('Desk')).toHaveAttribute('aria-pressed','true')
+  click('Chair')
+  expect(button('Desk')).toHaveAttribute('aria-pressed','true')
+  expect(button('Chair')).toHaveAttribute('aria-pressed','true')
+  expect(button('Review plan and costs')).toBeDisabled()
+})
+
+test('a newly added owned piece uses free space away from purchases without copying them into the room', async () => {
+  await furnish()
+  click('Room')
+  click('Shelf')
+  // The desk covers the left corner. A tall shelf also needs to clear the window.
+  expect(screen.getByLabelText('From left wall (cm)')).toHaveValue(188)
+  click('Redesign room')
+  click('Create new layout')
+  await waitFor(() => expect(planRoom).toHaveBeenCalledTimes(2))
+  const owned = vi.mocked(planRoom).mock.calls[1][0].room.owned_items
+  expect(owned).toHaveLength(1)
+  expect(owned?.[0].label).toBe('Shelf')
+})
+
+test('removing owned furniture by undo or starting a new room both ask for confirmation', async () => {
+  render(<Studio/>)
+  await waitFor(() => expect(button('Furnish room')).toBeEnabled())
+  click('Shelf')
+  click('Undo')
+  expect(screen.getByRole('dialog')).toHaveTextContent('Undo adding')
+  click('Cancel')
+  expect(button('Remove Shelf')).toBeInTheDocument()
+  click('New room')
+  click('Cancel')
+  expect(button('Remove Shelf')).toBeInTheDocument()
+  click('New room')
+  click('Start new room')
+  expect(screen.queryByText('Remove Shelf')).toBeNull()
+  expect(screen.queryByText(/entrance/i)).toBeNull()
+  await waitFor(() => expect(button('Furnish room')).toBeEnabled())
+  click('Wishes')
+  click('Desk')
+  click('Furnish room')
+  await waitFor(() => expect(button('Review plan and costs')).toBeEnabled())
+  expect(vi.mocked(planRoom).mock.calls[0][0].room.openings).toEqual([])
+  click('Review plan and costs')
+  expect(screen.queryByText('Verified measurements')).toBeNull()
+  expect(screen.getByText(/390 × 325 cm · 250 cm high/)).toBeInTheDocument()
 })

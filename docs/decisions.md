@@ -6,15 +6,46 @@ Nam requested a working alternative at `/?studio` for comparison. The normal ent
 point stays at `/`. Both use the same classroom login, catalogue and planning API.
 The approved proposal remains unchanged. The following differences matter for evaluation.
 
-- **One editor.** The measured room stays on screen while the user changes wishes,
-  furniture and finishes. A scaled SVG replaces the HTML canvas in Studio so the same
-  elements can be selected with a pointer or keyboard. Catalogue drawings illustrate
-  a finish and footprint. A side panel shows the actual product photo when available.
-  Optional Like and Pass buttons collect the same feedback without requiring a swipe.
+- **One editor.** The original cover and room drawing code stay in use. A high-resolution
+  canvas draws the room. An SVG layer lets users move furniture with a pointer or
+  keyboard. Catalogue drawings illustrate finishes and footprints. The product panel
+  shows the real photo. Chat works without completing a sequence of tabs. Users confirm
+  any new room size or budget read from chat. Must-haves start empty.
+  A bed works like any other request. People furnishing a study or a sitting room
+  can use the same flow.
+- **Optional door.** A user may know the room size before measuring the entrance.
+  Studio starts without a door. The shared request and checker now accept a room
+  with no door when strict route checking is off. The checker receives an explicit
+  null entrance in this case. It never assumes a door position. A plan covers only
+  the openings drawn. Drawing a door restores swing checks for it and invalidates
+  the previous result. Strict routes and entrance-based Feng Shui still require a
+  real doorway. For several doors the API still requires an explicit entrance ID.
+  Proposed schema owners are Nam (Group A) and Zishan (Group B).
+- **Style and review.** Like and Pass advance to another family. Votes on a specific
+  finish inform catalogue ranking. Asking for another suggestion skips the current
+  option within that comparison. Only confirmation changes the room. The cost review
+  and print view include the verified dimensions and positions of owned and new pieces.
+- **Furniture budget.** Studio uses the existing Munich self-transport policy to check
+  the furniture subtotal. This avoids ruling out an affordable room based on an
+  uncertain freight charge. For each retailer with new items, the review separately
+  shows one indicative German delivery-to-room rate. It uses [IKEA's non-member
+  band](https://www.ikea.com/de/de/customer-service/services/delivery/) for its own
+  subtotal and [JYSK's published minimum](https://jysk.de/customer-service-category/2784?question=ka0P9000000PjmjIAC).
+  Prices checked on 25 December 2026. Delivery availability, local stock, promotions
+  and the final checkout price remain unverified. The original flow keeps its policy.
 - **Access and layout.** Strict route checking remains off in the app. A desk chair
   can sit near its desk without a person-sized gap between them. On new rectangular
   layouts, the solver prefers a wall behind the bed or storage and a local standing
-  space on a usable side. A bed can use either long side. A standing spot can be cut
+  space on a usable side. In a desktop trial one end of a wardrobe was still close
+  to the bed. The solver now also prefers 45 cm clear across the front of a wardrobe,
+  cabinet or chest. It prefers 35 cm of room to pull back a paired desk chair and a
+  side table near the head of a single unambiguous bed. A living room trial put
+  the coffee table by the arm of a sofa facing the wall. The layout now favours
+  a sofa facing into the room and a single coffee table centred 30–50 cm in front
+  of it. Explicit requests still have priority. The solver gets
+  the user's existing furniture categories separately from catalogue categories.
+  Proposed owners for this internal interface are Nam (backend) and Zishan (UI).
+  A bed can use either long side. A standing spot can be cut
   off from the door, and a tight room can still pass without one. This does **not**
   establish the proposal's route guarantee or implement a mandatory accessibility
   check. Shared solver changes also affect the existing app. Measure both under the
@@ -24,7 +55,11 @@ The approved proposal remains unchanged. The following differences matter for ev
   reviews the price and size before accepting. Price alone does not establish visual
   similarity. These edits use the manual verification endpoint instead of asking the
   model to select a whole room again. The server still checks the exact candidate.
-  Other requests use the existing intake, solver, recovery and release checks.
+  Redesign keeps the pins and stops rewarding the old positions of other pieces.
+  The solver and independent checks still run. After an over-budget result, a retry
+  may suggest a cheaper eligible product for one automatically filled required
+  category with matching access sides. It must keep that requirement. This exception
+  excludes beds, pins and user-selected products. Owned pieces remain protected.
 
 No new model, tool, prompt version, data store or image provider is enabled. The
 optional generated room impression is deferred pending provider access, cost bounds,
