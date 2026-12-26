@@ -1,5 +1,39 @@
 # Decisions
 
+## 26 December 2026 — Studio review, pending team agreement
+
+[Luis's review of #105](https://github.com/SomethingGenAI/RoomCraft/pull/105#pullrequestreview-6511385523)
+showed that the pilot had lost useful ways to edit the drawing. Keep one room visible
+through setup, furnishing and review. Restore direct editing and keep the original
+flow at `/` for comparison. The changes below are in the pilot at `/?studio`.
+
+- **Measure in place.** Drag pieces onto the drawing or add them by button. Change
+  wall lengths, openings and owned furniture directly. Catalogue sizes stay fixed
+  because changing a drawing cannot change the product sold. The pilot adapts
+  Dennis's drawing and 30 m controls (#101, #100), Ishani's slopes and style colours
+  (#41, #90) and Thanh's warnings for reserved space (#65).
+- **Read the drawing.** Shading shows space needed for a radiator, a tall item near
+  a window or an opening part of a product. The blue edge gives the selected side
+  and its nearest measured gap. Choosing an access side alone reserves no floor area.
+  The server checks the actual arrangement. On new rectangular layouts under the
+  relaxed policy, code favours less crowded entrances and a lamp near the head of
+  a single bed when there is no lounge seating. These preferences can yield to
+  other needs. Walking routes remain unchecked under the policy below.
+- **Keep edits specific.** The shared planner adapts Zishan's #68 and #78. Check the
+  requested product change again after recovery. Reject a proven budget shortfall
+  after intake and before starting product selection. Count pins and explicitly
+  kept purchases once. Check a complete fixed layout directly when it already
+  covers every request. An abandoned chat proposal can leave the exact previous
+  checked plan visible. Changed inputs, expired prices, a failed check of the
+  displayed layout or a redesign timeout require a fresh result before review.
+  Proposed owners for this integration are Zishan and Ishani (editor and chat)
+  and Nam (catalogue and solver).
+- **Use photos as a reference.** People can compare a room photo with the drawing
+  while editing it. Files stay in this tab until removed, reset or reloaded.
+  Measurements still come from the user. Automatic photo alignment is deferred
+  because it needs reliable scale and perspective. The original 3D view remains at `/`.
+  [Proposal section 6](proposal.md#6-key-deliverables--kpis) excludes 3D this semester.
+
 ## 25 December 2026 — Studio pilot, pending team review
 
 Nam requested a working alternative at `/?studio` for comparison. The normal entry
