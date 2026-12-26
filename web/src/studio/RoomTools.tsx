@@ -1,7 +1,6 @@
 import { useState } from 'react'
 import { RoomPalette, type PaletteInput } from './RoomPalette'
-import { InlineChoice, WallChoice } from '../pages/plan/components/InlineChoice'
-import type { OwnedItemInfo } from '../../../schema/ts/roomcraft'
+import { WallChoice } from '../pages/plan/components/InlineChoice'
 import { pieceDetails } from '../pages/plan/model/pieces'
 import { PieceForm } from '../pages/plan/components/PieceForm'
 import { PlanIcon } from '../pages/plan/components/PlanIcon'
@@ -41,9 +40,8 @@ function useMeasurementError() {
 export function RoomTools({room, scene, palette, remove, editingSize, selected, select, save, onSizeEdit}: Props) {
   const [w,d]=roomSize(room)
   const size = useMeasurementError()
-  const sides: OwnedItemInfo['access_sides'][number][]=['front','left','right','back']
   if(selected){
-    const id=selected.id, info=room.owned_item_info?.[id]
+    const id=selected.id
     const {opening,offset,wall,width}=pieceDetails(room,selected)
     const space = spaceDescription(room,id)
     const remaining=(wall%2?d:w)-width-offset
@@ -51,13 +49,6 @@ export function RoomTools({room, scene, palette, remove, editingSize, selected, 
       <button onClick={()=>select('')}><PlanIcon name="back"/> Room details</button>
       <PieceForm wallControls key={id} room={room} selection={selected} measurements onSave={save} onClose={()=>select('')} onRotate={dir=>save(turnInside(room,id,dir))}/>
       {opening&&<p>{offset} cm from the {['left','top','right','bottom'][wall]} · {remaining} cm from the {['right','bottom','left','top'][wall]}</p>}
-      {info && <InlineChoice label="Side used for access" name="access"
-        value={info.access_sides?.[0] ?? 'front'} options={sides.map(side => [side, side])}
-        onChoose={value => {
-          const side = sides.find(option => option === value)
-          if (side) save({...room, owned_item_info: {...room.owned_item_info,
-            [id]: {...info, access_sides: [side]}}})
-        }}/>}
       {space && <p className="rc-space-note">{space}</p>}
       <button className="rc-delete" onClick={() => remove(id)}>
         <PlanIcon name="trash"/>Remove {selected.label}

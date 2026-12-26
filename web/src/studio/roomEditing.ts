@@ -20,17 +20,17 @@ export function addToRoom(room: RoomDraft, scene: RoomDraft, tool: Addition, poi
     return addRoomElement(room, tool, tool === 'reserved'
       ? { x: clamp(at.x,40,w-40), y: clamp(at.y,25,d-25) } : at)
   }
-  const added = point ? addFurniture(scene, tool, {
+  const source = { ...scene, owned_item_info: room.owned_item_info, piece_shapes: room.piece_shapes }
+  const added = point ? addFurniture(source, tool, {
     x: clamp(point.x, tool.width/2, w-tool.width/2),
     y: clamp(point.y, tool.depth/2, d-tool.depth/2),
-  }) : insertPiece(scene,tool)
+  }) : insertPiece(source,tool)
   const { id } = added
-  const category = tool.name.toLowerCase().replaceAll(' ', '_')
   const item = added.room.owned_items.at(-1)!
   const next: RoomDraft = {
     ...room,
     owned_items: [...room.owned_items, item],
-    owned_item_info: {...room.owned_item_info, [id]: { category, access_sides: ['front'] }},
+    owned_item_info: added.room.owned_item_info,
     piece_shapes: added.room.piece_shapes,
   }
   return { room: next, id }

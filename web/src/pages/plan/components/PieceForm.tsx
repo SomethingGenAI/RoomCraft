@@ -18,12 +18,15 @@ type Props = {
   onRotate: (direction: -1 | 1) => void
 }
 
+const accessSides = ['front','left','right','back'] as const
+
 /** Properties update immediately; dragging keeps the same fields in sync. */
 export function PieceForm({ wallControls = false, mock = false, compact = false, room, selection, measurements, onSave, onClose, onRotate }: Props) {
   const form = useRef<HTMLFormElement>(null)
   const [error, setError] = useState('')
   const { opening, owned, label, offset, wall, width, depth, height, x, y, right, bottom } = pieceDetails(room, selection)
   const kind = selection.kind
+  const info = owned && room.owned_item_info?.[owned.id]
   const onWall = kind === 'door' || kind === 'window' || kind === 'radiator'
   const icon = wallControls && owned ? furnitureIcon(room.owned_item_info?.[owned.id]?.category ?? label) : undefined
   const shape = room.piece_shapes?.[selection.id ?? '']
@@ -37,6 +40,12 @@ export function PieceForm({ wallControls = false, mock = false, compact = false,
 
   function applyEdit(event: React.FormEvent<HTMLFormElement>) {
     const target = event.target as HTMLInputElement
+    if (owned && info && target.name === 'access') {
+      const side = accessSides.find(value => value === target.value)
+      if (side) onSave({...room, owned_item_info: {...room.owned_item_info,
+        [owned.id]: {...info, access_sides: [side]}}})
+      return
+    }
     if (owned && target.name === 'owned_placement') {
       const mode = target.value === 'place_anywhere' ? 'place_anywhere' : 'fixed'
       onSave({ ...room, owned_items: room.owned_items.map(item => item.id === owned.id ? { ...item, mode } : item) })
@@ -96,6 +105,14 @@ export function PieceForm({ wallControls = false, mock = false, compact = false,
         <output aria-label="Current rotation">{owned.placement?.rotation ?? 0}°</output>
         <button type="button" aria-label="Rotate right 90 degrees" onClick={() => onRotate(1)}><PlanIcon name="rotateRight" /></button>
     </div></div>}
+    {info && !compact && (wallControls
+      ? <InlineChoice label="Side used for access" name="access" value={info.access_sides?.[0] ?? 'front'}
+          options={accessSides.map(side => [side, side])}/>
+      : <label className="field">Side used for access
+          <select name="access" key={info.access_sides?.[0]} defaultValue={info.access_sides?.[0]}>
+            {accessSides.map(side => <option key={side} value={side}>{side}</option>)}
+          </select>
+        </label>)}
     {opening?.kind === 'door' && wallControls ? <>
       <InlineChoice label="Hinge" name="hinge" value={opening.hinge}
         options={[[ 'start', ['Left','Top','Right','Bottom'][wall] ], [ 'end', ['Right','Bottom','Left','Top'][wall] ]]}/>

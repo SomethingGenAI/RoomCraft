@@ -27,7 +27,7 @@ test('palette drag sends exact release coordinates once without also adding by c
   fireEvent.pointerUp(button, { clientX: 310, clientY: 420 })
   expect(document.querySelector('[data-furniture-drag-preview]')).toBeNull()
   fireEvent.click(button)
-  expect(dropped).toHaveBeenCalledExactlyOnceWith({ preset: { name: 'Side table', width: 50, depth: 50, height: 50 }, clientX: 310, clientY: 420 })
+  expect(dropped).toHaveBeenCalledExactlyOnceWith({ preset: { name: 'Side table', category: 'side_table', width: 50, depth: 50, height: 50 }, clientX: 310, clientY: 420 })
   expect(onAdd).not.toHaveBeenCalled()
   fireEvent.pointerDown(button, { button: 0, clientX: 20, clientY: 40 })
   fireEvent.pointerUp(button, { clientX: 20, clientY: 40 })

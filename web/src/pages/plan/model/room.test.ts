@@ -1,11 +1,25 @@
 import { expect, test } from 'vitest'
 import { blockedAreas, moveItem, resizeItem, resizeRoom, wallRect } from './room'
+import { addFurniture, customPiece, furniturePresets } from './furniture'
 import { createRoom } from './sample'
 import { roomIssue } from './validation'
 
 test('the prototype sample is a structurally valid draft', () => {
   expect(roomIssue(createRoom(true))).toBe('')
   expect(blockedAreas(createRoom(true))).toHaveLength(3)
+})
+
+test('the example and each owned preset carry their category and editable access side into planning', () => {
+  const example = createRoom(true)
+  expect(example.owned_items.map(piece => example.owned_item_info?.[piece.id]?.category))
+    .toEqual(['bed', 'side_table', 'wardrobe', 'chest_of_drawers', 'desk', 'chair'])
+  for (const piece of example.owned_items) expect(example.owned_item_info?.[piece.id]?.access_sides).toHaveLength(1)
+  for (const preset of [...furniturePresets, customPiece]) {
+    const {room, id} = addFurniture(createRoom(false), preset)
+    expect(room.owned_item_info?.[id]).toEqual({ category: preset.category, access_sides: ['front'] })
+  }
+  const preview = addFurniture(createRoom(false), {name: 'Bed', width: 30, depth: 40, height: 50})
+  expect(preview.room.owned_item_info).toBeUndefined()
 })
 
 test('rejects fractional and invalid heights; accepts whole centimetres at the limit', () => {

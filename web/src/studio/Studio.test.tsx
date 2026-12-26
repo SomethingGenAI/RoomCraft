@@ -273,11 +273,14 @@ test('fixed owned shelf uses the catalogue category and keyboard centimetres', a
   click('Remove Shelf')
   expect(screen.getByRole('dialog')).toHaveTextContent('Remove Shelf?')
   click('Cancel')
+  change(screen.getByLabelText('Name'), 'Bed')
+  fireEvent.click(screen.getByRole('radio', {name:'right'}))
   click('Furnish room')
   await waitFor(() => expect(planRoom).toHaveBeenCalled())
   const request = vi.mocked(planRoom).mock.calls[0][0]
   const shelf = request.room.owned_items![0]
-  expect(request.owned_items?.[shelf.id].category).toBe('shelf')
+  expect(shelf.label).toBe('Bed')
+  expect(request.owned_items?.[shelf.id]).toMatchObject({category:'shelf', access_sides:['right']})
   expect(shelf.mode).toBe('fixed')
   expect(shelf.placement?.y_cm).toBe(10)
 })
