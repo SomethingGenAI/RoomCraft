@@ -576,6 +576,12 @@ test('browse preserves filters, variants are previewed, and a swap waits for con
   click('Keep current piece')
   expect(button('Review plan and costs')).toBeEnabled()
   fireEvent.click(screen.getByRole('button', {name: /^Grey/}))
+  // Selecting the finish already in the room exits the comparison, just like Keep.
+  fireEvent.click(screen.getByRole('button', {name: /^White/}))
+  expect(screen.queryByText('Your choice')).toBeNull()
+  expect(checkPlan).not.toHaveBeenCalled()
+  expect(button('Review plan and costs')).toBeEnabled()
+  fireEvent.click(screen.getByRole('button', {name: /^Grey/}))
   click('Swap and check fit')
   await waitFor(() => expect(checkPlan).toHaveBeenCalledTimes(1))
   expect(vi.mocked(checkPlan).mock.calls[0][0].candidate.items[0]).toMatchObject({ product_id: 'desk_grey' })

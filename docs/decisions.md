@@ -1,5 +1,19 @@
 # Decisions
 
+## 26 December 2026 — Studio finish drawings, pending team review
+
+An ash LISABO with a two-colour seat appeared black in the room. One colour word had
+overridden every material. Studio now shares top views by furniture type and maps
+colours to the visible parts of the chosen article. The exact photo remains the colour
+reference. Bedding and surface textures are illustrative. No model or image download
+is needed to draw the plan.
+
+Neon keeps the versioned product and media records. [Intake](catalogue-operator.md#check-new-finishes-in-studio)
+can add a two-colour correction tied to one product ID and photo hash. The existing
+bundles remain readable without changes. This affects neither dimensions and prices
+nor the solver, ranking, photo permissions or release checks. Proposed shared schema
+owners are Nam (Group A) and Ishani (Group B), with Dennis for drawing review.
+
 ## 26 December 2026 — Studio review, pending team agreement
 
 [Luis's review of #105](https://github.com/SomethingGenAI/RoomCraft/pull/105#pullrequestreview-6511385523)

@@ -3,14 +3,34 @@ import { useState } from 'react'
 import type { CatalogueProductView as Product } from '../../../schema/ts/roomcraft'
 import { classroomPhotoCredit, compatibleVariants, euro } from '../pages/furnish/products'
 import { PlanIcon } from '../pages/plan/components/PlanIcon'
+import { Artwork } from './Artwork'
 
 const storeName = (product: Product) => product.retailer_id.replace(/_de$/, '').toUpperCase()
 
-function Photo({product}:{product:Product}) {
-  const [failed,setFailed]=useState('')
-  const url=product.image_url
-  return url && failed!==url ? <img src={url} alt={product.image_alt} loading="lazy"
-    referrerPolicy="no-referrer" onError={()=>setFailed(url)}/> : <PlanIcon name="furniture"/>
+function Photo({ product, detail }: { product: Product; detail?: 'product' | 'comparison' }) {
+  const [failed, setFailed] = useState('')
+  const url = product.image_url
+  const { width_cm, depth_cm } = product.facts
+  const photo = url && failed !== url && <img src={url} alt={product.image_alt} loading="lazy"
+    referrerPolicy="no-referrer" onError={() => setFailed(url)}/>
+  const drawing = <svg className="rc-illustration" viewBox={`0 0 ${width_cm} ${depth_cm}`} aria-hidden>
+    <Artwork product={product}/>
+  </svg>
+  if (!detail) return photo || drawing
+  const credit = photo && detail === 'product' && classroomPhotoCredit({
+    ...product, retailer_id: storeName(product),
+  })
+  return <>
+    <div className="rc-image">
+      {photo}
+      <span className="rc-plan-sample" title="Plan illustration with approximate colours">
+        {drawing}
+        <span>{photo ? 'Plan' : 'Plan illustration'}</span>
+      </span>
+    </div>
+    {credit && <small>{credit}</small>}
+    {!photo && <small>{detail === 'comparison' ? 'Photo unavailable' : 'Photo unavailable · Colours are approximate'}</small>}
+  </>
 }
 
 // The retailer image is the colour sample. A guessed CSS colour can misrepresent
@@ -41,10 +61,9 @@ export function Finishes({ product, products, choose, locked = false }: {
 export function ProductDetails({ product }: {product: Product}) {
   const f = product.facts
   return <>
-    <div className="rc-image"><Photo product={product}/></div>
+    <Photo product={product} detail="product"/>
     <h2>{product.title}</h2>
     <p>{f.width_cm} × {f.depth_cm} × {f.height_cm} cm · {euro(f.merchandise_cents)}</p>
-    <small>{classroomPhotoCredit({...product, retailer_id:storeName(product)})}</small>
   </>
 }
 
@@ -114,7 +133,7 @@ function CompareItem({ product, label }: { product: Product; label: string }) {
   const f = product.facts
   return <section>
     <h3>{label}</h3>
-    <div className="rc-image"><Photo product={product}/></div>
+    <Photo product={product} detail="comparison"/>
     <b>{product.title}</b>
     <small>{f.width_cm} × {f.depth_cm} × {f.height_cm} cm</small>
     <strong>{euro(f.merchandise_cents)}</strong>
@@ -143,6 +162,9 @@ export function Compare({ product, previous, products, choose, back, cancel, ano
       {another && <button className="rc-soft rc-another" onClick={another}><PlanIcon name="spark"/>Pick another for me</button>}
       <button className="rc-keep" onClick={cancel}>Keep current piece</button>
     </> : <ProductDetails product={product}/>}
-    <Finishes product={product} products={products} choose={choose}/>
+    <Finishes product={product} products={products} choose={option => {
+      if (option.facts.product_id === previous?.facts.product_id) cancel()
+      else choose(option)
+    }}/>
   </>
 }
