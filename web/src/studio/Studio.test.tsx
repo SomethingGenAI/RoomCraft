@@ -612,6 +612,20 @@ test('redesign confirms the whole room, keeps pins and starts a fresh search whe
   expect(request.budget_cents).toBe(75000)
 })
 
+test('a redesign timeout offers a fresh check of the unchanged layout before showing prices', async () => {
+  await furnish()
+  vi.mocked(planRoom).mockResolvedValueOnce({ status:'agent_incomplete', reason:'time_limit' })
+  click('Redesign room')
+  click('Create new layout')
+  expect(await screen.findByText(/Redesign timed out.*Recheck placement/)).toBeVisible()
+  expect(screen.queryByRole('button', {name:'Review plan and costs'})).toBeNull()
+  expect(screen.getByRole('button', {name:/Est. with delivery/})).toBeDisabled()
+  click('Recheck placement')
+  await waitFor(() => expect(button('Review plan and costs')).toBeEnabled())
+  expect(checkPlan).toHaveBeenCalledOnce()
+  expect(planRoom).toHaveBeenCalledTimes(2)
+})
+
 test('changing dimensions can be cancelled and never revives a stale verified review', async () => {
   await furnish()
   click('Room')

@@ -28,7 +28,14 @@ from roomcraft_api.planning_routes import (
     get_producer_factory,
     request_data,
 )
-from roomcraft_schema import CatalogueItem, PlanRequest, PlanResponse, SolveLimits, SolveResult
+from roomcraft_schema import (
+    CatalogueItem,
+    Plan,
+    PlanRequest,
+    PlanResponse,
+    SolveLimits,
+    SolveResult,
+)
 from roomcraft_solver.placement import solve_layout
 
 # End-to-end planning flow (real catalogue + solver); deselect with -m 'not slow'.
@@ -541,6 +548,28 @@ def test_an_edit_uses_the_edit_time_limit(client: tuple[TestClient, LedgerModel]
     assert "Planning ran out of time" in result["explanation"]["message"]
 
 
+def test_full_redesign_with_a_pin_uses_the_planning_window_only_for_redesign(
+    client: tuple[TestClient, LedgerModel],
+) -> None:
+    http, _ = client
+    prior = first_plan(http)
+    previous = Plan.model_validate(prior)
+    products = [i for i in previous.items if isinstance(i, CatalogueItem)]
+    pin = products[0].id
+    app.dependency_overrides[get_settings] = lambda: SETTINGS.model_copy(
+        update={"plan_edit_time_limit_s": 0.000001}
+    )
+    rescript([i.product_id for i in products], search=False)
+    request = body(previous={"plan": prior, "pinned_item_ids": [pin]})
+    result = PlanResponse.model_validate(http.post("/api/plans", json=request).json())
+    assert result.status == "verified" and result.plan is not None
+    before = next(p for p in previous.placements if p.item == pin)
+    assert next(p for p in result.plan.placements if p.item == pin) == before
+    # An actual change to a pinned plan still has the shorter edit deadline.
+    changed = edit(http, prior, [pin])
+    assert (changed["status"], changed["reason"]) == ("agent_incomplete", "time_limit")
+
+
 def test_preview_plans_without_a_roomcraft_deadline(client: tuple[TestClient, LedgerModel]) -> None:
     http, model = client
     app.dependency_overrides[get_settings] = lambda: SETTINGS.model_copy(
@@ -613,7 +642,6 @@ def test_timed_out_edit_only_sends_substitution_with_a_usable_window(
     from test_llm_client import PRIMARY, Clock, api_error, make, priced
 
     from roomcraft_api import agent_loop, orchestrator, planning_service
-    from roomcraft_schema import Plan, SolveResult
     from roomcraft_solver import placement, recovery
 
     http, _ = client

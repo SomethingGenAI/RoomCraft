@@ -778,8 +778,12 @@ def run_planning(
     runtime = runtime or default_catalogue_runtime()
     ledger = ledger or plan_cost_ledger(settings)
     started = time.monotonic()
+    # A full redesign carries the previous plan only to enforce pins. It still
+    # selects a whole room. Use the same distinction as the movement objective.
     default_limit = (
-        settings.plan_edit_time_limit_s if data.previous is not None else settings.plan_time_limit_s
+        settings.plan_edit_time_limit_s
+        if data.movement_reference is not None
+        else settings.plan_time_limit_s
     )
     limit = default_limit if time_limit_s is None else time_limit_s
     deadline = None if settings.preview_disable_time_limits else started + limit

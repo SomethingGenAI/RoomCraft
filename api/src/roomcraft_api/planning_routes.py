@@ -377,10 +377,5 @@ def create_plan(
         settings=settings,
         producer_factory=producer_factory,
         now=clock,
-        time_limit_s=(
-            settings.plan_edit_time_limit_s
-            if request.previous is not None
-            else settings.plan_time_limit_s
-        ),
     )
     return response(request, result, runtime)

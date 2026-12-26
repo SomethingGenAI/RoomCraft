@@ -284,7 +284,10 @@ export function useFurnishing(room: RoomDraft | null, wishes: WishesDraft, catal
       const response = await planRoom(request, controller.signal)
       if (version !== sequence.current || latestIdentity.current !== key || controller.signal.aborted) return null
       const notice = describePlanOutcome(response, { edit: Boolean(request.previous) })
-      const message = notice.text, details = notice.details || undefined
+      const message = fresh && shown && response.status === 'agent_incomplete' && response.reason === 'time_limit'
+        ? 'Redesign timed out. Recheck placement to review the unchanged room, or try Redesign again.'
+        : notice.text
+      const details = notice.details || undefined
       if (response.status === 'verified') {
         if (!verifiedFor(response, request, catalogue.catalogue_snapshot) ||
             request.retained_product_ids?.some(id => !response.plan?.items.some(item => item.source === 'catalogue' && item.product_id === id))) {
