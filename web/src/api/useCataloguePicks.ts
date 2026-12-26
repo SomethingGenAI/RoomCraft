@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
-import type { CatalogueProductView, CatalogueView, ProductFeedback, StyleRecommendationsRequest, StyleRecommendationsResponse } from '../../../schema/ts/roomcraft'
+import type { CatalogueProductView, CatalogueView, PlanDestination, ProductFeedback, StyleRecommendationsRequest, StyleRecommendationsResponse } from '../../../schema/ts/roomcraft'
 import type { WishesDraft } from '../pages/ideas/wishes'
 import { budgetCents } from '../pages/ideas/wishes'
 import { cataloguePickProduct, type Pick } from '../pages/picks/picks'
@@ -23,7 +23,9 @@ function requestFor(catalogue: CatalogueView, brief: string, feedback: ProductFe
 
 function responsePicks(response: StyleRecommendationsResponse, request: StyleRecommendationsRequest): Pick[] {
   if (response.ranking.catalogue_snapshot !== request.catalogue_snapshot ||
-      response.ranking.preference_revision !== request.preference_revision) {
+      response.ranking.preference_revision !== request.preference_revision ||
+      (request.fulfilment_mode && (response.ranking.fulfilment_mode !== request.fulfilment_mode ||
+        response.ranking.pickup_store_id !== request.pickup_store_id || response.ranking.postal_code !== request.postal_code))) {
     throw new Error('The furniture response is out of date. Try again.')
   }
   return response.ranking.hits.map(hit => {
@@ -41,8 +43,19 @@ function browseProducts(catalogue: CatalogueView, request: StyleRecommendationsR
     product.facts.merchandise_cents <= request.budget_cents)
 }
 
+/** For a sequence of style votes, offer one finish family at a time. */
+function distinctPicks(picks: Pick[], blocked: string[]) {
+  const seen = new Set(blocked)
+  return picks.filter(pick => {
+    if (seen.has(pick.variantId)) return false
+    seen.add(pick.variantId)
+    for (const variant of pick.product.variants) seen.add(variant.id)
+    return true
+  })
+}
+
 /** One room's transient choices. Late responses cannot replace newer preferences or a reset. */
-export function useCataloguePicks(wishes: WishesDraft, enabled: boolean) {
+export function useCataloguePicks(wishes: WishesDraft, enabled: boolean, mode: 'pair' | 'deck' = 'pair', destination?: PlanDestination) {
   const [state, setState] = useState<State>(initial)
   const [reload, setReload] = useState(0)
   const current = useRef(state)
@@ -50,7 +63,7 @@ export function useCataloguePicks(wishes: WishesDraft, enabled: boolean) {
   const pending = useRef<AbortController | null>(null)
   const loadedBrief = useRef('')
   const loadedReload = useRef(-1)
-  const brief = JSON.stringify([wishes.style, wishes.messages.map(message => message.text), wishes.budget])
+  const brief = JSON.stringify([wishes.style, wishes.messages.map(message => message.text), wishes.budget, destination])
   const apply = useCallback((next: State) => {
     const updated = { ...next, preferenceRevision: revision.current }
     current.current = updated; setState(updated)
@@ -69,10 +82,17 @@ export function useCataloguePicks(wishes: WishesDraft, enabled: boolean) {
     apply({ ...current.current, loading: true, error: '', picks: [] })
     async function load() {
       try {
-        const catalogue = await loadCatalogue(controller.signal)
+        const catalogue = await loadCatalogue(controller.signal, destination)
         if (version !== revision.current || controller.signal.aborted) return
         apply({ ...current.current, catalogue })
-        const query = requestFor(catalogue, brief, current.current.feedback, version, 2)
+        const deck = mode === 'deck'
+        const query = { ...requestFor(catalogue, brief, current.current.feedback, version, deck ? 12 : 2), ...destination }
+        if (deck) {
+          const voted = new Set(current.current.feedback.map(vote => vote.product_id))
+          query.exclude_product_ids = [...new Set(catalogue.products
+            .filter(product => voted.has(product.facts.product_id))
+            .flatMap(product => [product.facts.product_id, ...product.compatible_variant_product_ids]))]
+        }
         let picks: Pick[]
         if (query.style_text.trim()) {
           const result = await recommendFurniture(query, controller.signal)
@@ -80,8 +100,18 @@ export function useCataloguePicks(wishes: WishesDraft, enabled: boolean) {
         } else {
           // No style requested: browse real products without inventing a query embedding.
           const products = browseProducts(catalogue, query)
-          picks = products.slice(0, 2).map(product => makePick(product, products, product.compatible_variant_product_ids))
+          if (deck) {
+            // Mix categories on the first unranked cards instead of showing an
+            // alphabetical run of near-identical beds or chairs.
+            const first = new Map<string, CatalogueProductView>()
+            for (const p of products) if (!first.has(p.facts.category)) first.set(p.facts.category, p)
+            const featured = [...new Set([...first.values(), ...products])].slice(0, 40)
+            picks = featured.map(product => makePick(product, products, product.compatible_variant_product_ids))
+          } else {
+            picks = products.slice(0, 2).map(product => makePick(product, products, product.compatible_variant_product_ids))
+          }
         }
+        if (deck) picks = distinctPicks(picks, query.exclude_product_ids ?? []).slice(0, 12)
         if (version !== revision.current || controller.signal.aborted) return
         loadedBrief.current = brief; loadedReload.current = reload
         apply({ ...current.current, catalogue, picks, loading: false, error: '' })
@@ -92,7 +122,7 @@ export function useCataloguePicks(wishes: WishesDraft, enabled: boolean) {
     }
     void load()
     return () => { controller.abort(); pending.current?.abort() }
-  }, [apply, brief, enabled, reload])
+  }, [apply, brief, enabled, reload, mode, destination])
 
   async function replace(index: number) {
     const catalogue = current.current.catalogue
@@ -102,7 +132,7 @@ export function useCataloguePicks(wishes: WishesDraft, enabled: boolean) {
     const version = ++revision.current
     apply({ ...current.current, loading: true, error: '' })
     try {
-      const query = requestFor(catalogue, brief, current.current.feedback, version, 1)
+      const query = { ...requestFor(catalogue, brief, current.current.feedback, version, 1), ...destination }
       query.exclude_product_ids = current.current.picks.filter((_, position) => position !== index).map(pick => pick.variantId)
       let next: Pick | null = null
       if (query.style_text.trim()) {
@@ -135,6 +165,12 @@ export function useCataloguePicks(wishes: WishesDraft, enabled: boolean) {
       return record ? { ...pick, product: cataloguePickProduct(record, pick.product.variants.flatMap(option => option.record ? [option.record] : [])) } : pick
     })
     const passed = next.findIndex((pick, index) => pick.vote === 'pass' && before.picks[index]?.vote !== 'pass')
+    if (mode === 'deck') {
+      // Both votes advance. Keep the vote on the exact SKU after its card leaves.
+      apply({ ...before, picks: next.filter(p => !p.vote), feedback: [...votes.values()] })
+      if (next.length && next.every(p => p.vote)) setReload(value => value + 1)
+      return
+    }
     apply({ ...before, picks: next, feedback: [...votes.values()] })
     if (passed >= 0) void replace(passed)
   }

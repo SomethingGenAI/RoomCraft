@@ -22,6 +22,7 @@ from roomcraft_api.embedding_profiles import PROFILE_RECIPE_ID, product_embeddin
 from roomcraft_api.embedding_provider import EmbeddingFailure
 from roomcraft_api.main import app
 from roomcraft_schema import CatalogueFile, CatalogueProductView, EmbeddingSpace, EmbeddingVector
+from roomcraft_schema.media import PlanFinish, PlanFinishOverride
 
 HttpFixture = tuple[TestClient, list[str], RetrievalBundle]
 
@@ -87,6 +88,38 @@ def test_browse_reads_source_bound_facts_and_honest_photo_status(client: HttpFix
     assert result["products"][0]["planning_snapshot"]["front_clearance_cm"] == 6
     assert result["products"][0]["planning_snapshot"]["left_clearance_cm"] == 0
     assert calls == []
+
+
+def test_plan_finish_round_trip_preserves_photos_facts_and_ranking_inputs(
+    database: Database, catalogue: CatalogueFile, bundle: RetrievalBundle
+) -> None:
+    changed = bundle.model_copy(deep=True)
+    record = changed.media.products[0]
+    colours = PlanFinish(frame="#dec199", surface="#aaa59f")
+    record.plan_finish = PlanFinishOverride(
+        product_id=record.product_id, source_hash=record.photo.source_hash, colours=colours
+    )
+    with database.connect() as connection:
+        store = CatalogueBundleStore(connection)
+        first = store.import_bundle(catalogue, bundle, expected_current=None, expected_bundle=None)
+        store.import_bundle(
+            catalogue, changed, expected_current=bundle.catalogue_snapshot, expected_bundle=first
+        )
+    with database.connect() as connection:
+        _, reloaded = CatalogueBundleStore(connection).current()
+    assert reloaded.id != first
+    assert reloaded.vectors == bundle.vectors
+    validation = validate_catalogue(catalogue, postal_code="80331", as_of=NOW)
+    for mode in ("licensed_only", "classroom_demo"):
+        before, after = (
+            catalogue_routes.product_views(
+                catalogue, data, validation, as_of=NOW, photo_display=mode
+            )[0]
+            for data in (bundle, reloaded)
+        )
+        assert before.plan_finish is None
+        assert after == before.model_copy(update={"plan_finish": colours})
+        assert (after.image_url is None) == (mode == "licensed_only")
 
 
 def test_complete_product_view_uses_oldest_included_price_observation(

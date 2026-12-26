@@ -256,7 +256,7 @@ def test_malformed_owned_metadata_is_rejected_without_echoing_text(mapping: dict
 def test_owned_vocabulary_includes_supported_needs_and_current_catalogue() -> None:
     profile = WishProfile(must_haves=["wardrobe"])
     terms = catalogue_terms(profile, available={"storage_trolley"})
-    for category in ("wardrobe", "shelf", "storage_trolley"):
+    for category in ("wardrobe", "shelf", "storage_trolley", "custom_piece", "floor_plant"):
         state = turn_state_for(
             profile,
             terms,

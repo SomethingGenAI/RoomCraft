@@ -18,7 +18,7 @@ const piece: CataloguePiece = { id: 'catalogue_desk', product_id: white.facts.pr
 const layout = { width: 500, height: 500, scale: 1, left: 0, top: 0 }
 function paint(room: ReturnType<typeof roomFixture>, selected: string | undefined = piece.id) {
   const shaded: number[][] = []
-  const ctx = new Proxy({ fillStyle: '', fillRect: (x: number, y: number, w: number, d: number) => {
+  const ctx = new Proxy({ createLinearGradient: () => ({ addColorStop: vi.fn() }), fillStyle: '', fillRect: (x: number, y: number, w: number, d: number) => {
     if (ctx.fillStyle === '#f7eddda6') shaded.push([x, y, w, d])
   } }, { get: (target, key) => key in target ? target[key as keyof typeof target] : () => {} }) as unknown as CanvasRenderingContext2D
   drawFloor(ctx, room, 500, selected, layout, false, true)
@@ -38,7 +38,7 @@ test('Furnish draws the same selected access markers as Plan without changing ro
   const original = structuredClone(room)
   function markers(furnitureOnly: boolean, selected?: string) {
     const strokes: string[] = []
-    const ctx = new Proxy({ strokeStyle: '', fillStyle: '',
+    const ctx = new Proxy({ createLinearGradient: () => ({ addColorStop: vi.fn() }), strokeStyle: '', fillStyle: '',
       stroke: () => { if (ctx.strokeStyle === '#075f9e') strokes.push('edges') },
       fill: () => { if (ctx.fillStyle === '#075f9e') strokes.push('front') },
     }, { get: (target, key) => key in target ? target[key as keyof typeof target] : () => {} }) as unknown as CanvasRenderingContext2D

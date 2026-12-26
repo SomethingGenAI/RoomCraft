@@ -28,7 +28,14 @@ from roomcraft_api.planning_routes import (
     get_producer_factory,
     request_data,
 )
-from roomcraft_schema import CatalogueItem, PlanRequest, PlanResponse, SolveLimits, SolveResult
+from roomcraft_schema import (
+    CatalogueItem,
+    Plan,
+    PlanRequest,
+    PlanResponse,
+    SolveLimits,
+    SolveResult,
+)
 from roomcraft_solver.placement import solve_layout
 
 # End-to-end planning flow (real catalogue + solver); deselect with -m 'not slow'.
@@ -113,6 +120,46 @@ def client() -> Iterator[tuple[TestClient, LedgerModel]]:
     app.dependency_overrides[get_clock] = lambda: lambda: as_of
     yield TestClient(app), model
     app.dependency_overrides.clear()
+
+
+def test_doorless_generation_and_manual_verification_keep_the_room_exact(
+    client: tuple[TestClient, LedgerModel],
+) -> None:
+    http, _ = client
+    room, _, _ = make_real_candidate()
+    room.openings = []
+    request = body(room=room.model_dump(mode="json"))
+    del request["entrance_id"]
+    reply = http.post("/api/plans", json=request)
+    assert reply.status_code == 200, reply.text
+    result = PlanResponse.model_validate(reply.json())
+    assert result.status == "verified", result.reason
+    assert result.verified_against == room and result.plan is not None
+
+    draft = result.plan.model_dump(include={"id", "room_id", "room_revision", "placements"})
+    draft["items"] = [
+        item.model_dump(include={"id", "source", "product_id", "priority"})
+        for item in result.plan.items
+    ]
+    checked = http.post("/api/plans/check", json={"request": request, "candidate": draft})
+    assert checked.status_code == 200, checked.text
+    manual = PlanResponse.model_validate(checked.json())
+    assert manual.status == "verified", manual.reason
+    assert manual.verified_against == room
+
+
+def test_strict_route_rejects_a_doorless_request(
+    client: tuple[TestClient, LedgerModel], monkeypatch: pytest.MonkeyPatch
+) -> None:
+    http, _ = client
+    strict = check_policy().model_copy(update={"require_walkway": True})
+    monkeypatch.setattr("roomcraft_api.planning_routes.check_policy", lambda: strict)
+    room, _, _ = make_real_candidate()
+    room.openings = []
+    request = body(room=room.model_dump(mode="json"), entrance_id=None)
+    reply = http.post("/api/plans", json=request)
+    assert reply.status_code == 422
+    assert "walking route" in reply.json()["detail"]
 
 
 def test_verified_plan_comes_with_measurements_shopping_list_and_code_facts(
@@ -324,6 +371,16 @@ class RecordingLedgerModel(LedgerModel):
         self.system_prompts: list[str] = []
 
     def generate(self, contents: object, **kwargs: object) -> LLMResult:
+        if kwargs.get("purpose") == "edit":
+            return LLMResult(
+                text=json.dumps({"operations": [], "clarification_question": "Which item?"}),
+                model="scripted",
+                purpose="edit",
+                usage=Usage(),
+                latency_s=0,
+                used_fallback=False,
+                finish_reason="STOP",
+            )
         config = kwargs.get("config")
         self.system_prompts.append(str(getattr(config, "system", "")))
         return super().generate(contents, **kwargs)
@@ -491,6 +548,28 @@ def test_an_edit_uses_the_edit_time_limit(client: tuple[TestClient, LedgerModel]
     assert "Planning ran out of time" in result["explanation"]["message"]
 
 
+def test_full_redesign_with_a_pin_uses_the_planning_window_only_for_redesign(
+    client: tuple[TestClient, LedgerModel],
+) -> None:
+    http, _ = client
+    prior = first_plan(http)
+    previous = Plan.model_validate(prior)
+    products = [i for i in previous.items if isinstance(i, CatalogueItem)]
+    pin = products[0].id
+    app.dependency_overrides[get_settings] = lambda: SETTINGS.model_copy(
+        update={"plan_edit_time_limit_s": 0.000001}
+    )
+    rescript([i.product_id for i in products], search=False)
+    request = body(previous={"plan": prior, "pinned_item_ids": [pin]})
+    result = PlanResponse.model_validate(http.post("/api/plans", json=request).json())
+    assert result.status == "verified" and result.plan is not None
+    before = next(p for p in previous.placements if p.item == pin)
+    assert next(p for p in result.plan.placements if p.item == pin) == before
+    # An actual change to a pinned plan still has the shorter edit deadline.
+    changed = edit(http, prior, [pin])
+    assert (changed["status"], changed["reason"]) == ("agent_incomplete", "time_limit")
+
+
 def test_preview_plans_without_a_roomcraft_deadline(client: tuple[TestClient, LedgerModel]) -> None:
     http, model = client
     app.dependency_overrides[get_settings] = lambda: SETTINGS.model_copy(
@@ -563,7 +642,6 @@ def test_timed_out_edit_only_sends_substitution_with_a_usable_window(
     from test_llm_client import PRIMARY, Clock, api_error, make, priced
 
     from roomcraft_api import agent_loop, orchestrator, planning_service
-    from roomcraft_schema import Plan, SolveResult
     from roomcraft_solver import placement, recovery
 
     http, _ = client
@@ -816,3 +894,16 @@ def test_cheaper_edit_respects_item_price_and_keeps_other_furniture(
     assert next(p for p in before.plan.placements if p.item == bed.id) == next(
         p for p in result.plan.placements if p.item == bed.id
     )
+
+
+def test_a_budget_below_the_cheapest_must_haves_is_named_without_a_model_call(
+    client: tuple[TestClient, LedgerModel],
+) -> None:
+    http, model = client
+    response = PlanResponse.model_validate(
+        http.post("/api/plans", json=body(budget_cents=1)).json()
+    )
+    assert response.status == "user_action_required" and response.plan is None
+    assert response.rejection_reason == "budget_below_must_have_minimum"
+    assert response.rejection_categories == ["bed", "desk"]
+    assert model.histories == []

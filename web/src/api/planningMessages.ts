@@ -12,8 +12,8 @@ import type { PlanResponse } from '../../../schema/ts/roomcraft'
 
 type Status = PlanResponse['status']
 export type PlanningStep = 'intake' | 'planning' | 'check'
-/** `edit`: a follow-up on an earlier verified plan. `manual`: the user's own layout check. */
-export type OutcomeContext = { edit?: boolean; manual?: boolean }
+/** `kept` applies only to the unchanged, checked plan after a separate edit failed. */
+export type OutcomeContext = { edit?: boolean; manual?: boolean; kept?: boolean }
 export type Notice = { text: string; details: string }
 
 /** A planning request failed before a planning response arrived (HTTP or network). */
@@ -30,14 +30,14 @@ const NOTHING_CHANGED = 'Your furniture hasn’t changed.'
 
 /** What each status means, used when neither the reason nor verifier facts explain it. */
 const STATUS_TEXT: Record<Status, string> = {
-  verified: 'The plan passed every fit, walkway and budget check for the current inputs.',
+  verified: 'The plan passed every fit and budget check for the current inputs.',
   agent_incomplete: 'The planner stopped before it proposed a complete selection and layout, so nothing could be checked.',
   user_action_required: 'Planning needs a decision from you before it can continue.',
   agent_unavailable: 'The planner could not complete this request. No layout was verified.',
   spend_limit: 'This request reached its API cost limit, so planning stopped. Your furniture budget was not changed.',
   selection_rejected: 'The proposed furniture broke one of your requirements, so it was rejected before placement.',
   invalid_input: 'The request sent to the planner was inconsistent, so nothing was planned.',
-  not_verified: 'No layout passed the fit, walkway and budget checks, so none is shown.',
+  not_verified: 'No layout passed the fit and budget checks, so none is shown.',
   release_check_failed: 'A layout was found, but the final independent re-check did not pass, so it is not shown.',
 }
 
@@ -55,10 +55,10 @@ const STATUS_HINT: Partial<Record<Status, string>> = {
  * log string; the verified panel shows the code-inserted total, delivery and facts.
  */
 const VERIFIED_TEXT = {
-  plan: 'Here’s your plan. Every piece fits your room, the walkways stay clear and the total is within your budget.',
-  edit: 'Done. Your updated plan still fits your room, keeps the walkways clear and stays within your budget.',
-  cheaper: 'Done. I found a cheaper piece, and your plan still fits your room, keeps the walkways clear and stays within your budget.',
-  manual: 'Your layout works. Everything fits, the walkways stay clear and the total is within your budget.',
+  plan: 'Here’s your plan. Every piece fits your room and the total is within your budget.',
+  edit: 'Done. Your updated plan still fits your room and stays within your budget.',
+  cheaper: 'Done. I found a cheaper piece, and your plan still fits your room and stays within your budget.',
+  manual: 'Your layout works. Everything fits and the total is within your budget.',
 }
 
 function verifiedText(reason: string, edit: boolean, manual: boolean): string {
@@ -67,7 +67,7 @@ function verifiedText(reason: string, edit: boolean, manual: boolean): string {
   return edit ? VERIFIED_TEXT.edit : VERIFIED_TEXT.plan
 }
 
-const MANUAL_FAILED = 'Your layout did not pass the fit, walkway and budget checks.'
+const MANUAL_FAILED = 'Your layout did not pass the fit and budget checks.'
 const MANUAL_HINT = 'Move or rotate the piece and check again.'
 
 const EDIT_TIMED_OUT = `The planner ran out of time before it could verify your edit. ${NOTHING_CHANGED} Try again.`
@@ -189,23 +189,36 @@ function codes(response: PlanResponse): string {
 }
 
 /** One notice for a planning or manual-check response. */
-export function describePlanOutcome(response: PlanResponse, { edit = false, manual = false }: OutcomeContext = {}): Notice {
+export function describePlanOutcome(response: PlanResponse, { edit = false, manual = false, kept = false }: OutcomeContext = {}): Notice {
   const { status, reason } = response
   if (status === 'verified') return { text: verifiedText(reason, edit, manual), details: '' }
   const parts: string[] = []
   const extra: string[] = []
+  const unchanged = kept ? ' Your last verified plan is unchanged.' : ''
+  const failure = kept && status === 'not_verified' ? 'The proposed edit did not pass the fit and budget checks.' : STATUS_TEXT[status]
   const cause = causeText(reason) ?? (response.rejection_reason ? causeText(response.rejection_reason) : null)
   if (cause) extra.push(cause)
   // Verifier facts are rendered by code from the check report (solver explanations.py).
   const facts = (status === 'not_verified' || status === 'invalid_input') && response.explanation?.state !== 'timeout'
     ? (response.explanation?.facts ?? []).map(fact => fact.text).filter(Boolean) : []
+  if ((response.rejection_reason ?? reason) === 'budget_below_must_have_minimum') {
+    const names = response.rejection_categories?.map(c => c.replaceAll('_',' ')) ?? []
+    const needs = names.length ? 'Must-haves (' + names.join(', ') + ')' : 'Kept items'
+    return {text: needs + ' exceed your furniture budget. Review your choices or budget.' + unchanged, details:codes(response)}
+  }
+  if (response.rejection_reason === 'unsupported_must_have' && response.rejection_categories?.length) {
+    const categories = response.rejection_categories.map(c => c.replaceAll('_',' '))
+    const text = categories.length === 1 ? 'A ' + categories[0] + ' is unavailable in this catalogue.' :
+      'These items are unavailable in this catalogue — ' + categories.join(', ') + '.'
+    return {text: text + unchanged, details:codes(response)}
+  }
   const timedOut = timeoutText(response, edit)
   const known = REASON_TEXT[reason] ?? (response.rejection_reason ? REASON_TEXT[response.rejection_reason] : undefined)
   if (timedOut) {
     parts.push(timedOut)
     if (!isCode(reason)) extra.push(sentence(reason))
   } else if (facts.length) {
-    parts.push(manual ? MANUAL_FAILED : STATUS_TEXT[status], ...facts.map(sentence))
+    parts.push(manual ? MANUAL_FAILED : failure, ...facts.map(sentence))
     if (!isCode(reason)) extra.push(sentence(reason))
     if (!manual && STATUS_HINT[status]) parts.push(STATUS_HINT[status]!)
   } else if (known) {
@@ -213,14 +226,15 @@ export function describePlanOutcome(response: PlanResponse, { edit = false, manu
     parts.push(known)
     if (response.rejection_categories?.length) parts.push(`Affected: ${response.rejection_categories.join(', ')}.`)
   } else {
-    parts.push(manual && status === 'not_verified' ? MANUAL_FAILED : STATUS_TEXT[status] ?? `The planner returned an unknown status (${status}).`)
+    parts.push(manual && status === 'not_verified' ? MANUAL_FAILED : failure ?? `The planner returned an unknown status (${status}).`)
     // Solver and edit reasons that are already sentences stay visible.
     if (!isCode(reason)) parts.push(sentence(reason))
     if (response.rejection_categories?.length) parts.push(`Affected: ${response.rejection_categories.join(', ')}.`)
     const hint = manual && status === 'not_verified' ? MANUAL_HINT : STATUS_HINT[status]
     if (hint) parts.push(hint)
   }
-  if (edit && status !== 'user_action_required' && !parts.some(part => part.includes(NOTHING_CHANGED))) parts.push(NOTHING_CHANGED)
+  if (kept && !timedOut) parts.push(unchanged.trim())
+  else if (edit && status !== 'user_action_required' && !parts.some(part => part.includes(NOTHING_CHANGED))) parts.push(NOTHING_CHANGED)
   return { text: parts.join(' '), details: [codes(response), ...extra].join(' · ') }
 }
 

@@ -309,6 +309,38 @@ def test_agent_substitution_after_the_rule_keeps_must_haves_and_budget() -> None
     assert "239,96" not in revision and "23996" not in revision
 
 
+@pytest.mark.parametrize("user_selected", [False, True])
+def test_budget_retry_keeps_required_desk_and_protects_an_exact_user_choice(
+    user_selected: bool,
+) -> None:
+    # Real catalogue prices, synthetic room and scripted model. Initial basket
+    # costs 179.99. Only the automatically picked desk may change to reach 155.
+    dispatcher, inputs, products = setup(budget_cents=17000)
+    bed, desk = products[:2]
+    cheap = "ikea_90493955"
+    original = inputs.original.model_copy(deep=True)
+    original.items = [original.items[1]] if user_selected else []
+    original.placements = []
+    original.preferences = []
+    inputs = replace(inputs, original=original)
+    turns = proposal([bed, desk])
+    turns[0][1] = call("search_catalog", category="desk", style="scandinavian", limit=20)
+    model = ScriptedModel(turns + proposal([bed, cheap], search=False))
+    result = plan_room(model, dispatcher, inputs, settings=SETTINGS)
+    assert len(result.agent_rounds) == 2
+    if user_selected:
+        assert not result.released and result.plan is None
+        return
+    assert result.released, result.reason
+    assert result.plan and result.context and result.report
+    assert report_is_current(result.report, inputs.room, result.plan, result.context)
+    assert {i.id: i.product_id for i in result.plan.items} == {bed: bed, desk: cheap}
+    assert all(i.role == "must_have" for i in result.plan.items)
+    assert result.plan.total_cents() == 15500
+    assert result.plan.budget_cents == 17000
+    assert [a.resolved_by for a in result.recovery.attempts] == ["initial", "agent"]
+
+
 def test_agent_that_does_not_finish_releases_nothing() -> None:
     dispatcher, inputs, _ = setup()
     outcome = plan_room(ScriptedModel([]), dispatcher, inputs, settings=SETTINGS)

@@ -40,6 +40,7 @@ def solve_with_recovery(
     delivery_resolver: DeliveryResolver | None = None,
     previous_placements: Sequence[ItemPlacement] = (),
     product_categories: Mapping[str, str | None] | None = None,
+    owned_categories: Mapping[str, str] | None = None,
 ) -> RecoveryResult:
     """Initial attempt plus at most three revisions, sharing time/candidate limits.
 
@@ -194,8 +195,9 @@ def solve_with_recovery(
                         per_attempt,
                         previous_placements=advisory,
                         product_categories=product_categories,
+                        owned_categories=owned_categories,
                     )
-                    if advisory or product_categories
+                    if advisory or product_categories or owned_categories
                     else solve_layout(room, selection, attempt_context, per_attempt)
                 )
         used_candidates += result.attempts

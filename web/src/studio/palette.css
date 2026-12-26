@@ -1,0 +1,28 @@
+.rc-settings {position:relative}
+
+.rc-settings .rc-menu {position:absolute;top:calc(100% + 6px);z-index:10;right:0;width:min(254px,calc(100vw - 24px));background:white;padding:13px 15px;box-shadow:0 6px 26px #30201014;border:1px solid var(--line);border-radius:16px}
+.rc-menu fieldset {display:grid;grid-template-columns:1fr 1fr;gap:3px}
+.rc-menu fieldset legend {margin:0 0 6px;font-size:13px}
+.rc-menu fieldset button {font-size:13px;border:1px solid var(--line)}
+.rc-menu button[aria-pressed=true] {border-color:var(--accent)}
+.rc-menu i {display:block;width:12px;height:12px;border-radius:50%}
+.rc-warm-dot {background:#67482f}
+.rc-blue-dot {background:#174f9b}
+.rc-settings a {display:block;padding:12px 0 0;margin-top:12px;border-top:1px solid var(--line);font-size:13px;color:var(--accent)}
+.rc-cover {min-height:100dvh;display:flex;flex-direction:column;background:var(--paper);color:var(--ink)}
+.rc-cover .top-inner {justify-content:space-between}
+.rc-cover .rc-settings summary,.rc-cover .rc-menu button {
+  display:flex;align-items:center;justify-content:center;gap:7px;cursor:pointer;
+  border-radius:10px;padding:8px 11px;font-size:13px;font-weight:550;min-height:36px;
+}
+.rc-settings summary::-webkit-details-marker {display:none}
+.rc-cover .rc-settings summary span {font-size:15px;line-height:1;transform:translateY(-2px)}
+.rc-cover .rc-settings summary:hover,.rc-cover .rc-menu button:hover,.rc-cover .rc-menu button[aria-pressed=true] {
+  background:var(--accent-soft);color:var(--accent);
+}
+.rc-cool {
+  --paper:#eff4f9;--ink:#172e50;--muted:#465a70;--accent:#174f9b;--accent-dark:#133d75;
+  --accent-soft:#eaf1fb;--line:#dce1ea;
+}
+.rc-cool .brand-mark {background:#153f75}
+.rc-cool .brand,.rc-cool .rc-settings summary {color:var(--ink)}

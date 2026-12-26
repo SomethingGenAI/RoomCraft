@@ -696,9 +696,9 @@ export interface VerificationContext {
     [k: string]: ("front" | "left" | "back" | "right")[];
   };
   /**
-   * Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.
+   * Null only for a room with no measured doors and no entrance-dependent checks.
    */
-  entrance_id: string;
+  entrance_id: string | null;
   feng_shui?: FengShuiConfig | FengShuiRoomConfig | null;
 }
 /**
@@ -1377,6 +1377,7 @@ export interface ProductMedia {
   alt_text: string;
   configuration_note?: string | null;
   photo?: PhotoReference | null;
+  plan_finish?: PlanFinishOverride | null;
   missing_reason?: ("not_sourced" | "retrieval_failed" | "identity_unconfirmed") | null;
 }
 /**
@@ -1489,6 +1490,30 @@ export interface ImageGrantSubject {
   source_hash: string;
 }
 /**
+ * Optional operator correction for one exact article and reference photo.
+ *
+ * This interface was referenced by `RoomCraftSchema`'s JSON-Schema
+ * via the `definition` "PlanFinishOverride".
+ */
+export interface PlanFinishOverride {
+  /**
+   * Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.
+   */
+  product_id: string;
+  source_hash: string;
+  colours: PlanFinish;
+}
+/**
+ * Approximate illustration colours. These cannot supply geometry, SVG or photo URLs.
+ *
+ * This interface was referenced by `RoomCraftSchema`'s JSON-Schema
+ * via the `definition` "PlanFinish".
+ */
+export interface PlanFinish {
+  frame: string;
+  surface: string;
+}
+/**
  * Only source-reviewed interchangeable configurations belong in a colour control.
  *
  * This interface was referenced by `RoomCraftSchema`'s JSON-Schema
@@ -1529,6 +1554,7 @@ export interface CatalogueProductView {
   photo_status: "ready" | "missing" | "rights_unconfirmed" | "restricted" | "permission_expired";
   compatible_variant_product_ids: string[];
   price_checked_at: string;
+  plan_finish?: PlanFinish | null;
   /**
    * Validated catalogue geometry and directional operating clearances for a draft preview. This is not a room-fit certificate or an ergonomic assessment.
    */
@@ -3843,7 +3869,7 @@ export interface PlanRequest {
   budget_cents: number;
   destination: PlanDestination;
   /**
-   * The entrance door; may be omitted with one door.
+   * Identify the entrance if several doors are drawn. Route checks need a door.
    */
   entrance_id?: string | null;
   /**

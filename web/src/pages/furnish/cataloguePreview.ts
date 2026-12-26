@@ -3,8 +3,19 @@ import type { RoomDraft } from '../plan/model/room'
 
 /** Visual adapter only. Catalogue pieces are never serialized into Room.owned_items. */
 export type CataloguePiece = Pick<ManualCatalogueItem, 'id' | 'product_id'> & { placement?: Omit<ItemPlacement, 'item'>; manuallyAdded?: true }
+
+/** Match resizeWall's change of origin without turning purchases into possessions. */
+export function shiftedPieces(room: RoomDraft | null, next: RoomDraft, pieces: CataloguePiece[]) {
+  const dx = (next.origin_offset?.x_cm ?? 0) - (room?.origin_offset?.x_cm ?? 0)
+  const dy = (next.origin_offset?.y_cm ?? 0) - (room?.origin_offset?.y_cm ?? 0)
+  if (!dx && !dy) return
+  return pieces.map(item => item.placement ? {...item, placement: {...item.placement,
+    x_cm: item.placement.x_cm - dx, y_cm: item.placement.y_cm - dy,
+  }} : item)
+}
+
 // Provenance belongs to this visual adapter and is stripped with the catalogue overlay.
-export type CataloguePreviewItem = OwnedItem & { product_id: string; clearance_source?: 'plan_snapshot' | 'catalogue_policy'; manuallyAdded?: true }
+export type CataloguePreviewItem = OwnedItem & { product_id: string; clearance_source?: 'plan_snapshot' | 'catalogue_policy'; manuallyAdded?: true; wall_anchored?: true }
 export const clearanceFields = ['front_clearance_cm', 'left_clearance_cm', 'back_clearance_cm', 'right_clearance_cm'] as const
 export function hasClearances(item: OwnedItem | ProductSnapshot): boolean {
   return clearanceFields.every(field => Number.isInteger(item[field]) && item[field]! >= 0)
@@ -56,6 +67,7 @@ export function previewRoom(room: RoomDraft, pieces: CataloguePiece[], products:
     const clearance = source && hasClearances(source) ? { ...Object.fromEntries(clearanceFields.map(field => [field, source[field]])),
       clearance_source: snapshot?.source === 'catalogue' ? 'plan_snapshot' as const : 'catalogue_policy' as const } : {}
     return size ? [{ id: piece.id, product_id: piece.product_id, label: product?.title.split(' - ')[0] ?? piece.product_id, ...size, ...clearance, mode: 'fixed' as const, placement: piece.placement,
+      ...(source?.wall_anchoring ? { wall_anchored: true as const } : {}),
       ...(piece.manuallyAdded ? { manuallyAdded: true as const } : {}) }] : []
   })
   return { ...room, owned_items: [...room.owned_items, ...catalogue] }

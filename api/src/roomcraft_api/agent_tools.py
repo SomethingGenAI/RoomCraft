@@ -361,7 +361,10 @@ def turn_state_for(
         raise TurnStateError("owned_item_not_retained", ids=tuple(invalid_ids))
     if categories:
         # Owned furniture may satisfy a supported need even when the shop has none.
-        known = {c for values in CATEGORY_TO_CATALOGUE.values() for c in values}
+        # Measured non-catalogue pieces occupy space but never satisfy a
+        # catalogue must-have. Their user-entered name grants no category credit.
+        known = {"custom_piece", "floor_plant"}
+        known.update(c for values in CATEGORY_TO_CATALOGUE.values() for c in values)
         known.update(c for values in CATEGORY_ALTERNATIVES.values() for c in values)
         if not set(categories.values()).issubset(known):
             known.update(catalogue_categories)
@@ -395,9 +398,16 @@ def _no_catalogue(_: CatalogQuery) -> list[CatalogHit]:
 class ToolDispatcher:
     """Validates and runs proposed tool calls for one turn. Never raises on model input."""
 
-    def __init__(self, state: TurnState, search: CatalogSearch = _no_catalogue) -> None:
+    def __init__(
+        self,
+        state: TurnState,
+        search: CatalogSearch = _no_catalogue,
+        *,
+        selection_check: Callable[[Collection[str]], bool] | None = None,
+    ) -> None:
         self.state = state
         self._search = search
+        self._selection_check = selection_check
 
     def input_rejection(self) -> dict[str, object] | None:
         """Known user-input conflicts must not be retried or resolved by the model."""
@@ -582,6 +592,12 @@ class ToolDispatcher:
         )
         if missing_must:
             return _rejected("propose_selection", "must_have_missing", categories=missing_must)
+        if self._selection_check is not None and not self._selection_check(ids):
+            return _rejected(
+                "propose_selection",
+                "edit_not_applied",
+                hint="Keep untargeted products and choose one matching new SKU per add or swap.",
+            )
         self.state.selection = args
         result: dict[str, object] = {
             "status": "received",

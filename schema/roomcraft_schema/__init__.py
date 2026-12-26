@@ -40,6 +40,8 @@ from .media import (
     ImagePermissionGrant,
     ImageRights,
     PhotoReference,
+    PlanFinish,
+    PlanFinishOverride,
     ProductMedia,
     VariantGroup,
 )
@@ -154,6 +156,8 @@ __all__ = [
     "Placement",
     "PhotoReference",
     "Plan",
+    "PlanFinish",
+    "PlanFinishOverride",
     "Point",
     "Preference",
     "ProductSnapshot",

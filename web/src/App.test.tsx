@@ -1,8 +1,9 @@
-import { cleanup, fireEvent, render, screen, within } from '@testing-library/react'
+import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
 import { afterAll, afterEach, beforeAll, beforeEach, expect, test, vi } from 'vitest'
 import type { CatalogueProductView, CatalogueView } from '../../schema/ts/roomcraft'
 import App from './App.tsx'
 import { loadCatalogue } from './api/catalogue'
+import * as planning from './api/planning'
 
 vi.mock('./api/catalogue', () => ({ loadCatalogue: vi.fn(), recommendFurniture: vi.fn() }))
 
@@ -466,6 +467,24 @@ test('Furnish shows uploaded photos beside 2D and browses them with buttons and 
   expect(screen.queryByRole('button', { name: 'Photos' })).not.toBeInTheDocument()
 })
 
+test('skipping the suggested cards checks a fully furnished example without inventing colour preferences', async () => {
+  const check = vi.spyOn(planning, 'checkPlan').mockResolvedValueOnce({status:'not_verified',reason:'conflict',plan:null})
+  const intake = vi.spyOn(planning, 'interpretWishes').mockRejectedValue(new Error('unexpected intake'))
+  render(<App/>)
+  openSample()
+  fireEvent.click(screen.getByRole('button', {name:'Continue to photos'}))
+  fireEvent.click(screen.getByRole('button', {name:/Skip photos for now/}))
+  fireEvent.change(screen.getByLabelText('Furniture budget (€)'), {target:{value:'650'}})
+  fireEvent.click(screen.getByRole('button', {name:'Chair'}))
+  fireEvent.click(screen.getByRole('button', {name:'See furniture picks'}))
+  await screen.findAllByRole('article', {name:'Lounge chair'})
+  fireEvent.click(screen.getByRole('button', {name:'Start furnishing'}))
+  fireEvent.click(screen.getByRole('button', {name:'Let AI choose'}))
+  await waitFor(() => expect(check).toHaveBeenCalledOnce())
+  expect(intake).not.toHaveBeenCalled()
+  expect(check.mock.calls[0][0].candidate.items).toHaveLength(6)
+})
+
 test('real catalogue products stay separate from owned furniture and retain exact colour and pins', async () => {
   render(<App />)
   fireEvent.click(screen.getByRole('button', { name: 'Create my room' }))
@@ -593,9 +612,14 @@ test('keeps a conflicting edit visible, reports it and allows Undo', () => {
   fireEvent.click(screen.getByRole('button', { name: 'Measurements' }))
   fireEvent.change(screen.getByLabelText('From left wall (cm)'), { target: { value: '160' } })
   fireEvent.change(screen.getByLabelText('From top wall (cm)'), { target: { value: '140' } })
+  expect(screen.getByRole('alert')).toHaveTextContent('Custom piece overlaps a reserved area')
+  expect(screen.getByRole('button', { name: 'Continue to photos' })).toBeDisabled()
+  expect(screen.getByRole('button', { name: '2 Photos' })).toBeDisabled()
+  fireEvent.change(screen.getByLabelText('From left wall (cm)'), { target: { value: '250' } })
+  expect(screen.getByRole('button', { name: 'Continue to photos' })).toBeEnabled()
   expect(screen.queryByRole('alert')).not.toBeInTheDocument()
   fireEvent.click(screen.getByRole('button', { name: 'Make your own piece' }))
-  fireEvent.change(screen.getByLabelText('From left wall (cm)'), { target: { value: '160' } })
+  fireEvent.change(screen.getByLabelText('From left wall (cm)'), { target: { value: '250' } })
   fireEvent.change(screen.getByLabelText('From top wall (cm)'), { target: { value: '140' } })
   expect(screen.getAllByRole('alert')[0]).toHaveTextContent('another piece of furniture')
   fireEvent.click(screen.getByRole('button', { name: 'Undo' }))
@@ -708,15 +732,15 @@ test('rotation applies immediately, Undo restores it and measurements toggle ind
   openSample()
   fireEvent.click(screen.getByRole('button', { name: 'Edit Existing desk chair' }))
   fireEvent.click(screen.getByRole('button', { name: 'Rotate left 90 degrees' }))
-  expect(screen.getByText('270°')).toBeInTheDocument()
+  expect(screen.getByText('180°')).toBeInTheDocument()
   fireEvent.click(screen.getByRole('button', { name: 'Undo' }))
   fireEvent.click(screen.getByRole('button', { name: 'Edit Existing desk chair' }))
-  expect(screen.getByText('0°')).toBeInTheDocument()
+  expect(screen.getByText('270°')).toBeInTheDocument()
   fireEvent.click(screen.getByRole('button', { name: 'Rotate right 90 degrees' }))
   fireEvent.click(screen.getByRole('button', { name: 'Continue to photos' }))
   fireEvent.click(screen.getByRole('button', { name: 'Back' }))
   fireEvent.click(screen.getByRole('button', { name: 'Edit Existing desk chair' }))
-  expect(screen.getByText('90°')).toBeInTheDocument()
+  expect(screen.getByText('0°')).toBeInTheDocument()
   fireEvent.click(screen.getByRole('button', { name: 'Edit Existing bed' }))
   fireEvent.click(screen.getByRole('button', { name: 'Measurements' }))
   expect(screen.getByRole('button', { name: 'Measurements' })).toHaveAttribute('aria-pressed', 'true')

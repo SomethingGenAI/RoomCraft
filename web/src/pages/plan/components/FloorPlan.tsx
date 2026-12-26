@@ -1,6 +1,6 @@
 import { lazy, Suspense, useEffect, useRef, useState } from 'react'
 import { editableRects, moveItem, roomSize } from '../model/room'
-import { drawFloor, floorLayout } from '../drawing/floor'
+import { floorLayout } from '../drawing/floor'
 import { usePlanPointer } from '../interaction/usePlanPointer'
 import type { RoomDraft } from '../model/room'
 import { droppedFurniture } from '../model/furniture'
@@ -8,7 +8,7 @@ import type { FurniturePreset } from '../model/furniture'
 import { droppedElement } from '../model/elements'
 import type { ElementKind } from '../model/elements'
 import { loadFurniture } from '../drawing/furniture'
-import { drawMeasurements } from '../drawing/measurements'
+import { paint } from '../drawing/paint'
 import { PlanToolbar } from './PlanToolbar'
 import { useCanvasZoom } from '../interaction/useCanvasZoom'
 import { canvasPoint } from '../interaction/canvasPoint'
@@ -37,22 +37,6 @@ type Props = {
   onAddElement: (kind: ElementKind, point: { x: number; y: number }) => void
   onUndo: () => void; onRedo: () => void; canUndo: boolean; canRedo: boolean
   onRemove: () => void
-}
-
-/** Use the display's pixel density without changing room coordinates. */
-function paint(canvas: HTMLCanvasElement, room: RoomDraft, selected: string | undefined, measurements: boolean, grid: boolean, layout: ReturnType<typeof floorLayout>, furnitureOnly: boolean) {
-  const width = Math.max(120, canvas.clientWidth)
-  const dpr = window.devicePixelRatio || 1
-  const { height } = layout
-  canvas.width = width * dpr
-  canvas.height = height * dpr
-  canvas.style.height = `${height}px`
-  const ctx = canvas.getContext('2d')
-  if (ctx) {
-    ctx.scale(dpr, dpr)
-    drawFloor(ctx, room, width, selected, layout, grid, furnitureOnly)
-    if (measurements) drawMeasurements(ctx, room, selected, layout)
-  }
 }
 
 export function FloorPlan({ products = [], catalogueItemIds = [], verificationStatus, furnitureOnly = false, locked = [], photos = [], onDiscuss, onProductDrop, room, saved, selected, error, measurements, onMeasurements, onSelect, onPreview, onCommit, onAdd, onAddElement, onUndo, onRedo, canUndo, canRedo, onRemove }: Props) {

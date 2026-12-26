@@ -190,12 +190,10 @@ def find_similar_for_less(
             }
         )
         tried_products += 1
-        # Only a targeted cheaper edit retains prior poses for unchanged products.
-        advisory = (
-            [pose for pose in source.placements if pose.item != target.id]
-            if require_lower_item_price
-            else []
-        )
+        # A targeted price swap keeps the same room role. Prefer the spot and
+        # facing of the checked original (e.g. chair at its desk) as a soft
+        # movement cost. The new footprint still has to solve and pass checks.
+        advisory = source.placements if require_lower_item_price else []
         result = solve_layout(
             room,
             candidate,
