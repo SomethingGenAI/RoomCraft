@@ -2,13 +2,17 @@ import type { CatalogueProductView as Product } from '../../../schema/ts/roomcra
 
 /** Top-down catalogue illustrations. Footprints come from the catalogue geometry. */
 export function Artwork({ product }: { product: Product }) {
-  const finish = product.colour_label || ''
   const kind = product.facts.category
-  const tone = /red|aubergine/i.test(finish) ? '#944c42' : /green/i.test(finish) ? '#778974'
+  const label = product.colour_label || ''
+  // Desk combinations list the top first. In plan view a black leg set
+  // should not turn a white or light oak work surface black.
+  const finish = kind === 'desk' ? label.split('/')[0] : label
+  const tone = /\bred\b|aubergine/i.test(finish) ? '#944c42' : /green/i.test(finish) ? '#778974'
     : /blue/i.test(finish) ? '#57728b' : /orange/i.test(finish) ? '#bb633b' : null
   const timber = tone ?? (/black|charcoal/i.test(finish) ? '#383532' : /dark gr[ae]y/i.test(finish) ? '#525253'
     : /dark|walnut/i.test(finish) ? '#825736' : /ash|birch/i.test(finish) ? '#dfc296'
-    : /white/i.test(finish) ? '#f8f6f1' : /grey|gray/i.test(finish) ? '#918c84' : '#cda278')
+    : /white stained/i.test(finish) ? '#decbb0' : /white/i.test(finish) ? '#f8f6f1'
+    : /grey|gray/i.test(finish) ? '#918c84' : '#cda278')
   const textile = tone ?? (/beige|white/i.test(finish) ? '#e2d7c6' : /black|dark/i.test(finish) ? '#504d49' : '#9a9791')
   // Some table titles list a diameter as “90 cm” without the Ø. Only the
   // illustration changes. The solver still uses the full bounding square.

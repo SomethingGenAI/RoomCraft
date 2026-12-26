@@ -196,6 +196,18 @@ test('a chat-only requirement remains editable in Wishes and survives unrelated 
   expect(vi.mocked(interpretWishes).mock.calls[1][0].must_have).toEqual(['desk','coffee_table'])
 })
 
+test('the overhead desk shows the chosen worktop even when its legs are black', () => {
+  const desk = product('desk', 'white stained oak effect/black', 1000)
+  const {container, rerender} = render(<Artwork product={desk}/>)
+  const top = () => container.querySelector('rect[width="98"]')?.getAttribute('fill')
+  const lightOak = top()
+  expect(lightOak).toBeTruthy()
+  rerender(<Artwork product={{...desk, colour_label:'white stained oak effect/white'}}/>)
+  expect(top()).toBe(lightOak)
+  rerender(<Artwork product={{...desk, colour_label:'black'}}/>)
+  expect(top()).not.toBe(lightOak)
+})
+
 test('diameter-only coffee tables are drawn round without changing the rectangular fit data', () => {
   const table = product('table', 'black', 1000)
   Object.assign(table.facts, {category:'coffee_table', width_cm:90, depth_cm:90})
