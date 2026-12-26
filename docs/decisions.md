@@ -1883,3 +1883,28 @@ The combined v2 keeps main's settings (`require_walkway: false`,
 `include_catalogue_use_clearance: false`) with a note covering the ordinary-wall assumption.
 Policy loading stays in main's `planning_policy.py`. The new installation hash test pins the
 ordinary-wall room, which has no wall-anchor permission entry.
+
+## 8 December 2026 — verifying Furnish catalogue edits
+
+Implemented on PR #68, pending team review. Zishan/Ishani own the Furnish and agent
+integration (B). Nam owns the catalogue and verified alternative boundary (A).
+
+For changes to an existing selection, the edit interpreter identifies the operations.
+Code compares each proposed selection with the current catalogue snapshot and repeats
+that comparison on the plan returned by solver recovery. An addition must introduce a
+matching new product. A removal must drop its target. A swap must replace its target
+within the same category. All other products must remain. Explicit pins preserve the
+product and pose, while “keep my bed” in a selection edit preserves the bed. When a
+change cannot be verified, Furnish keeps the last verified plan and edit history.
+
+Zishan confirmed on 26 December 2026 that this also covers planner timeouts. The last plan
+stays marked as verified only while the room, budget, wishes, catalogue and furniture it was
+checked for are unchanged. This replaces the earlier behaviour on main, which cleared the
+verification after a failed edit. The message still says that the edit was not applied.
+
+“Smaller” compares both floor dimensions after sorting them. Neither may grow and
+at least one must shrink. “Larger” applies the reverse comparison. A cheaper swap in a
+compound edit compares merchandise prices because adding another item can raise the
+total. The single cheaper swap also checks the delivered total. Similar and different
+style swaps use the eligible products’ catalogue style tags. The usual solver, walkway
+and budget checks still apply to the complete result.

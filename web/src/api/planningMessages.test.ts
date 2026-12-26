@@ -149,3 +149,10 @@ test('network failures say the server was not reached', () => {
     details: 'network · planning · Failed to fetch',
   })
 })
+
+test('a chat request for unavailable furniture says it was skipped', () => {
+  const response = outcome('user_action_required', 'unsupported_must_have', { rejection_categories: ['wardrobe', 'side_table'] })
+  expect(describePlanOutcome(response, { edit: true, chat: true, kept: true }).text).toBe('There’s no wardrobe or side table in the catalogue, so I didn’t add them. Your furniture hasn’t changed.')
+  expect(describePlanOutcome(response, { chat: true }).text).toBe('There’s no wardrobe or side table in the catalogue, so I didn’t add them.')
+  expect(describePlanOutcome(response, { edit: true }).text).toContain('Remove or change it in Ideas.')
+})

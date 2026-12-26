@@ -12,8 +12,12 @@ import type { PlanResponse } from '../../../schema/ts/roomcraft'
 
 type Status = PlanResponse['status']
 export type PlanningStep = 'intake' | 'planning' | 'check'
-/** `edit`: a follow-up on an earlier verified plan. `manual`: the user's own layout check. */
-export type OutcomeContext = { edit?: boolean; manual?: boolean }
+/**
+ * `edit`: a follow-up on an earlier verified plan. `manual`: the user's own layout check.
+ * `chat`: the rejected categories came from this chat message, not from Ideas.
+ * `kept`: the last verified plan stays shown.
+ */
+export type OutcomeContext = { edit?: boolean; manual?: boolean; chat?: boolean; kept?: boolean }
 export type Notice = { text: string; details: string }
 
 /** A planning request failed before a planning response arrived (HTTP or network). */
@@ -188,8 +192,16 @@ function codes(response: PlanResponse): string {
   return parts.join(' · ')
 }
 
+/** Code names the unavailable furniture; the model writes none of this text. */
+function unavailableText(response: PlanResponse): string | null {
+  const names = (response.rejection_categories ?? []).map(category => category.replaceAll('_', ' '))
+  if (!names.length || (response.rejection_reason ?? response.reason) !== 'unsupported_must_have') return null
+  const list = names.length > 1 ? names.slice(0, -1).join(', ') + ' or ' + names.at(-1) : names[0]
+  return `There’s no ${list} in the catalogue, so I didn’t add ${names.length > 1 ? 'them' : 'one'}.`
+}
+
 /** One notice for a planning or manual-check response. */
-export function describePlanOutcome(response: PlanResponse, { edit = false, manual = false }: OutcomeContext = {}): Notice {
+export function describePlanOutcome(response: PlanResponse, { edit = false, manual = false, chat = false, kept = false }: OutcomeContext = {}): Notice {
   const { status, reason } = response
   if (status === 'verified') return { text: verifiedText(reason, edit, manual), details: '' }
   const parts: string[] = []
@@ -201,7 +213,10 @@ export function describePlanOutcome(response: PlanResponse, { edit = false, manu
     ? (response.explanation?.facts ?? []).map(fact => fact.text).filter(Boolean) : []
   const timedOut = timeoutText(response, edit)
   const known = REASON_TEXT[reason] ?? (response.rejection_reason ? REASON_TEXT[response.rejection_reason] : undefined)
-  if (timedOut) {
+  const unavailable = chat ? unavailableText(response) : null
+  if (unavailable) {
+    parts.push(unavailable)
+  } else if (timedOut) {
     parts.push(timedOut)
     if (!isCode(reason)) extra.push(sentence(reason))
   } else if (facts.length) {
@@ -220,7 +235,7 @@ export function describePlanOutcome(response: PlanResponse, { edit = false, manu
     const hint = manual && status === 'not_verified' ? MANUAL_HINT : STATUS_HINT[status]
     if (hint) parts.push(hint)
   }
-  if (edit && status !== 'user_action_required' && !parts.some(part => part.includes(NOTHING_CHANGED))) parts.push(NOTHING_CHANGED)
+  if ((kept || edit && status !== 'user_action_required') && !parts.some(part => part.includes(NOTHING_CHANGED))) parts.push(NOTHING_CHANGED)
   return { text: parts.join(' '), details: [codes(response), ...extra].join(' · ') }
 }
 
