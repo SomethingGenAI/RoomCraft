@@ -175,6 +175,9 @@ export default function Studio({ onHome, palette }: { onHome?: () => void; palet
   const budget = budgetCents(wishes.budget)
   const subtotal = pieces.reduce((n,p) => n + (product(p.product_id)?.facts.merchandise_cents ?? 0), 0)
   const total = response?.total_cents ?? subtotal
+  // During the manual check the draft already includes the candidate.
+  const previewTotal = !option ? null : planner.pending ? subtotal :
+    subtotal + option.facts.merchandise_cents - (active?.facts.merchandise_cents ?? 0)
   const busy = pending || catalogue.loading
   const applyWishes = planner.needsInterpretation || planner.preferencesChanged
   const canPlan = !busy && !editingSize && !dragging && !issue && !!budget && !!catalogue.catalogue
@@ -500,6 +503,7 @@ export default function Studio({ onHome, palette }: { onHome?: () => void; palet
     if (finding) return 'Finding a piece for the space and budget left…'
     if (pending) return planning ? 'Selecting furniture and checking the layout…' : 'Checking the current plan…'
     if (conflict && !response) return conflict
+    if (response && option && !collapsed) return 'Preview only. Your current plan stays until the new piece passes checks.'
     if (response) return 'Fit and budget checked. Walking route unchecked.'
     if (pieces.length && applyWishes &&
         (planner.message.startsWith('Inputs changed') || planner.message.includes('Let AI choose'))) {
@@ -578,6 +582,10 @@ export default function Studio({ onHome, palette }: { onHome?: () => void; palet
         {finding ? 'Finding furniture…' : pending ? (planning ? 'Planning…' : 'Checking…') : 'Loading furniture…'}
       </button>
     }
+    // Keep a single visible action even when the comparison is taller than
+    // the phone panel. Hiding the panel always returns to the current plan.
+    if (!collapsed && option) return <button className="rc-primary" disabled={active === option || pinned}
+      onClick={() => applyProduct(option)}>{active ? 'Swap and check fit' : 'Add to room'}</button>
     if (response) return reviewButton
     if (!pieces.length) return <button className="rc-primary" disabled={!canPlan}
       onClick={() => void generate()}>{planner.ownedLayout ? 'Check existing layout' : 'Furnish room'}</button>
@@ -663,7 +671,7 @@ export default function Studio({ onHome, palette }: { onHome?: () => void; palet
               <button className="rc-soft" onClick={() => open('Swap', selected)}>Choose a replacement</button>
             </> : <>
               {option && <Compare product={option} previous={active} products={products}
-              choose={q => setCompare(q.facts.product_id)} apply={() => applyProduct(option)}
+              choose={q => setCompare(q.facts.product_id)}
               back={() => {setSuggestion(undefined); setCompare(''); setNotice('')}}
               cancel={() => open('Furniture', selected)}
               another={suggestion && piece ? () => void pickAnother(piece, suggestion.cheaper, option) : undefined}/>}
@@ -682,8 +690,11 @@ export default function Studio({ onHome, palette }: { onHome?: () => void; palet
         </fieldset>
         <div className="rc-bottom">
           {catalogue.error&&<button onClick={catalogue.retry}>Retry catalogue · {catalogue.error}</button>}
-          <button className="rc-line" onClick={()=>open('Wishes')}><span>Furniture budget</span><b>{euro(total)} / {budget?euro(budget):'Set budget'}</b></button>
-          {pieces.length > 0 && <button className="rc-estimate" disabled={!estimate} onClick={() => open('Shop')}>
+          <button className="rc-line" onClick={()=>open('Wishes')}>
+            <span>{previewTotal == null ? 'Furniture budget' : 'Preview total'}</span>
+            <b>{euro(previewTotal ?? total)} / {budget?euro(budget):'Set budget'}</b>
+          </button>
+          {!option && pieces.length > 0 && <button className="rc-estimate" disabled={!estimate} onClick={() => open('Shop')}>
             <span>Est. with delivery</span>
             <span>{estimate ? <>{estimate.from && 'from '}{euro(estimate.total)}</> : '—'}</span>
           </button>}

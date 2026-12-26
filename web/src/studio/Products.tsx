@@ -121,12 +121,11 @@ function CompareItem({ product, label }: { product: Product; label: string }) {
   </section>
 }
 
-export function Compare({ product, previous, products, choose, apply, back, cancel, another }: {
+export function Compare({ product, previous, products, choose, back, cancel, another }: {
   product: Product
   previous?: Product
   products: Product[]
   choose: (p: Product) => void
-  apply: () => void
   back: () => void
   cancel: () => void
   another?: () => void
@@ -141,13 +140,9 @@ export function Compare({ product, previous, products, choose, apply, back, canc
       </div>
       {!sameSize(previous,product) && <p className="rc-warning">Check the mattress size. These beds may need different mattresses.</p>}
       <p>{delta ? euro(Math.abs(delta)) + (delta < 0 ? ' less' : ' more') : 'Same price'} before delivery</p>
-      <button className="rc-primary" disabled={previous === product} onClick={apply}>Swap and check fit</button>
       {another && <button className="rc-soft rc-another" onClick={another}><PlanIcon name="spark"/>Pick another for me</button>}
       <button className="rc-keep" onClick={cancel}>Keep current piece</button>
-    </> : <>
-      <ProductDetails product={product}/>
-      <button className="rc-primary" onClick={apply}>Add to room</button>
-    </>}
+    </> : <ProductDetails product={product}/>}
     <Finishes product={product} products={products} choose={choose}/>
   </>
 }
