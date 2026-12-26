@@ -3,6 +3,9 @@ import { flushSync } from 'react-dom'
 import { roomSize, type RoomDraft } from '../pages/plan/model/room'
 
 const printSize = { width: 610, height: 340 }
+const edge = 9
+const wallLabel = 43
+const sizeRow = 26
 
 /** Keep the same scale for the team's floor drawing and the SVG control layer.
  * Only the viewport changes when the panel opens or the browser is resized. */
@@ -36,24 +39,32 @@ export function useSheet(viewport: RefObject<HTMLDivElement | null>, room: RoomD
   }, [viewport])
 
   const [w, d] = roomSize(room)
-  const compact = size.height < 340 || size.width < 450
-  const pad = measure && !compact ? 43 : compact ? 9 : 14
+  // Give half the extra space to the room and half to its two margins
+  // until wall labels fit. Switching labels must never shrink the floor.
+  const inset = (span: number, start: number, minimum: number) => {
+    if (!measure) return edge
+    if (printing) return wallLabel
+    return Math.min(wallLabel, minimum + Math.max(0,span-start)/4)
+  }
+  const padX = inset(size.width,430,edge)
+  const padY = inset(size.height,320,edge+sizeRow/2)
+  const compact = measure && (padX < wallLabel || padY < wallLabel)
+  const row = compact ? sizeRow : 0
   let swing = 0
   for (const o of room.openings) {
     if (o.kind === 'door' && o.swing === 'outward') swing = Math.max(swing, o.width_cm)
   }
-  const labelHeight = measure && compact ? 26 : 0
   // Use the dimension margins for an outside door swing. Reserve equal space
   // on all sides so turning a corner never pans or rescales the room.
-  const fit = (available: number, roomSpan: number) => Math.min(
-    (available-2*pad)/roomSpan, (available-18)/(roomSpan+2*swing))
-  const scale = Math.max(.02, Math.min(fit(size.width,w), fit(size.height-labelHeight,d))) * (printing ? 1 : zoom)
-  const margin = Math.max(pad, 9+swing*scale)
+  const fit = (available: number, roomSpan: number, pad: number, header = 0) => Math.min(
+    (available-2*pad)/roomSpan, (available-2*edge-header)/(roomSpan+2*swing))
+  const scale = Math.max(.02, Math.min(fit(size.width,w,padX), fit(size.height,d,padY,row))) * (printing ? 1 : zoom)
+  const margin = edge+swing*scale
   // At fit, fractional pixels must not create a scrollable 1px edge.
-  const width = Math.max(size.width, Math.round(w*scale + 2*margin))
-  const height = Math.max(size.height, Math.round(d*scale + labelHeight + 2*margin))
+  const width = Math.max(size.width, Math.round(w*scale + 2*Math.max(padX,margin)))
+  const height = Math.max(size.height, Math.round(d*scale + Math.max(2*padY,2*margin+row)))
   const left = (width-w*scale)/2
-  const top = (height+labelHeight-d*scale)/2
+  const top = Math.max((height-d*scale)/2, margin+row)
   useLayoutEffect(() => {
     const el = viewport.current!
     el.scrollTo?.((width - size.width)/2, (height - size.height)/2)
