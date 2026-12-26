@@ -7,6 +7,7 @@ import { ConfirmDialog } from '../components/ConfirmDialog'
 import { RoomCraftBrand } from '../components/RoomCraftBrand'
 import { previewRoom, type CataloguePiece } from '../pages/furnish/cataloguePreview'
 import { furnishIssue } from '../pages/furnish/draftRules'
+import { chatPins } from '../pages/furnish/chatPins'
 import { compatibleVariants, euro } from '../pages/furnish/products'
 import { budgetCents, emptyWishes, MAX_WISH_LENGTH, type WishesDraft } from '../pages/ideas/wishes'
 import { Wishes } from './Wishes'
@@ -27,7 +28,7 @@ import { canShop } from './shopping'
 import { estimateDelivery } from './delivery'
 import { briefInputs, measuredSize, type BriefInputs } from './brief'
 import { alternatives } from './alternatives'
-import { atWall, backToWall, insertPiece, lowerPrice, replacement, simpleEdit, turnInside } from './edits'
+import { atWall, backToWall, exactAddition, insertPiece, lowerPrice, replacement, simpleEdit, turnInside } from './edits'
 import './studio.css'
 
 type Panel = 'Room'|'Wishes'|'Furniture'|'Shop'|'Browse'|'Swap'
@@ -87,6 +88,7 @@ export default function Studio({ onHome, palette }: { onHome?: () => void; palet
   const [localCool, setLocalCool] = useState(false)
   const { cool, setCool } = palette ?? { cool: localCool, setCool: setLocalCool }
   const [planning, setPlanning] = useState(false)
+  const [finding, setFinding] = useState(false)
   const [confirm, setConfirm] = useState<'redesign'|'undo'|'reset'>()
   const [collapsed, setCollapsed] = useState(false)
   const floor = useRef<SVGSVGElement>(null)
@@ -107,7 +109,8 @@ export default function Studio({ onHome, palette }: { onHome?: () => void; palet
     room, wishes, catalogue.catalogue, catalogue.feedback, catalogue.feedback.length,
     catalogue.feedback.filter(v => v.vote === 'like').slice(-8).map(v => v.product_id), furnitureOnly,
   )
-  const { pieces, pins, response, pending } = planner
+  const { pieces, pins, response } = planner
+  const pending = planner.pending || finding
   const scene = useMemo(() => previewRoom(
     {...room, owned_items: planner.ownedItems}, pieces, products,
     response?.plan, catalogue.catalogue?.catalogue_snapshot,
@@ -210,19 +213,19 @@ export default function Studio({ onHome, palette }: { onHome?: () => void; palet
     else if (last.pieces.length) planner.draft(last.pieces, last.pins)
   }
 
-  function submit(next: CataloguePiece[], locks = pins) {
+  function submit(next: CataloguePiece[], locks = pins, fromChat = false) {
     const changed = previewRoom({...room, owned_items: planner.ownedItems}, next, products)
-    const edited = next.find(p => p.id === selected) ?? next.find(p => !pieces.some(old => old.id === p.id))
-    const error = placementProblem(changed, edited?.id, pins) || furnishIssue(scene, changed, pins)
+    const edited = next.find(p => !pieces.some(old => old.id === p.id)) ?? next.find(p => p.id === selected)
+    const error = placementProblem(changed, edited?.id, locks) || furnishIssue(scene, changed, pins)
     if (error) {
       setNotice('Change rejected. ' + error)
       return
     }
-    const focus = next.find(p => p.id === selected)?.id ?? next.find(p => !pieces.some(old => old.id === p.id))?.id
     setNotice('')
     planner.draft(next, locks, () => {
       remember()
-      open('Furniture', focus, false)
+      if (fromChat) setRequest('')
+      open('Furniture', edited?.id, false)
     })
   }
 
@@ -250,14 +253,52 @@ export default function Studio({ onHome, palette }: { onHome?: () => void; palet
       submit(pieces.map(p => p.id === piece.id ? next : p))
       return
     }
+    const addition = placedProduct(q)
+    if (addition) submit([...pieces,addition])
+    else setNotice('This piece needs a clear stretch of wall. Try a narrower piece or move another item.')
+  }
+
+  function placedProduct(q: Product): CataloguePiece | undefined {
+    const f = q.facts
     const anchor = q.planning_snapshot?.wall_anchoring
     const preferWall = anchor || ['bed','desk','sofa','wardrobe','shelf'].includes(f.category)
     let placement = preferWall ? backToWall(scene, q) : undefined
-    if (!placement && anchor) return setNotice('This piece needs a clear stretch of wall. Try a narrower piece or move another item.')
+    if (!placement && anchor) return
     if (!placement) placement = insertPiece(scene, {
       name: 'product', width: f.width_cm, depth: f.depth_cm, height: f.height_cm,
     }).room.owned_items.at(-1)?.placement ?? undefined
-    if (placement) submit([...pieces, {id: newElementId('catalogue_product'), product_id: f.product_id, placement, manuallyAdded: true}])
+    if (placement) return {id: newElementId('catalogue_product'), product_id: f.product_id, placement, manuallyAdded: true}
+  }
+
+  function rankingFor(source: NonNullable<typeof catalogue.catalogue>, signal: AbortSignal) {
+    return {source, signal, inRoom: pieces.map(p => p.product_id),
+      style: [wishes.style, ...(planner.styleTags ?? []), wishes.message].join(' '),
+      feedback: catalogue.feedback, revision: catalogue.preferenceRevision}
+  }
+
+  async function addFromChat(category: string, locks: string[]) {
+    if (!catalogue.catalogue || !budget) return
+    const controller = new AbortController()
+    search.current = controller
+    setFinding(true)
+    try {
+      const ranked = await alternatives({...rankingFor(catalogue.catalogue, controller.signal), category, available:budget-subtotal})
+      if (controller.signal.aborted) return
+      for (const product of ranked) {
+        const addition = placedProduct(product)
+        if (!addition) continue
+        const next = [...pieces,addition]
+        const layout = previewRoom({...room, owned_items:planner.ownedItems}, next, products)
+        if (!placementProblem(layout,addition.id,locks)) {
+          // One check commits both the pin request and the extra product.
+          submit(next,locks,true)
+          return
+        }
+      }
+      setNotice('No matching piece could be added within budget without moving furniture. Try Browse furniture or change your wishes.')
+    } catch {
+      if (!controller.signal.aborted) setNotice('Catalogue search is unavailable. Try Browse furniture or retry the request.')
+    } finally { setFinding(false) }
   }
 
   async function pickAnother(target: CataloguePiece, cheaper = false, skip?: Product) {
@@ -270,11 +311,8 @@ export default function Studio({ onHome, palette }: { onHome?: () => void; palet
     setSuggestion({ pending: true, cheaper, passed })
     try {
       const ranked = await alternatives({
-        source: catalogue.catalogue, current, cheaper, passed,
-        style: [wishes.style, ...(planner.styleTags ?? []), wishes.message].join(' '),
-        feedback: catalogue.feedback, revision: catalogue.preferenceRevision,
+        ...rankingFor(catalogue.catalogue,controller.signal), current, cheaper, passed,
         available: budget - (subtotal - current.facts.merchandise_cents),
-        signal: controller.signal,
       })
       if (controller.signal.aborted) return
       const candidate = ranked.find(q => {
@@ -379,7 +417,13 @@ export default function Studio({ onHome, palette }: { onHome?: () => void; palet
 
     search.current?.abort()
     setSuggestion(undefined)
-    setPlanning(true)
+    const pin = edit && response?.plan ? chatPins(edit, response.plan, room, products, pins) : null
+    if (pin?.error) return setNotice(pin.error)
+    if (edit && response?.plan) {
+      const category = exactAddition(pin?.remaining ?? edit,products)
+      if (category) return addFromChat(category,pin?.pins ?? pins)
+    }
+    setPlanning(!pin || !!pin.remaining)
     const reply = await planner.generate(edit, fresh ? 'redesign' : 'standard')
     setPlanning(false)
     if (!reply) return
@@ -410,6 +454,7 @@ export default function Studio({ onHome, palette }: { onHome?: () => void; palet
     if (editingSize) return 'Apply the new measurements to update your plan.'
     if (issue || notice) return issue || notice
     if (!budget) return 'Enter a positive budget under Wishes.'
+    if (finding) return 'Finding a piece for the space and budget left…'
     if (pending) return planning ? 'Selecting furniture and checking the layout…' : 'Checking the current plan…'
     if (conflict && !response) return conflict
     if (response) return 'Fit and budget checked. Walking route unchecked.'
@@ -486,7 +531,7 @@ export default function Studio({ onHome, palette }: { onHome?: () => void; palet
   function nextAction() {
     if (pending || catalogue.loading) {
       return <button className="rc-primary" disabled>
-        {pending ? (planning ? 'Planning…' : 'Checking…') : 'Loading furniture…'}
+        {finding ? 'Finding furniture…' : pending ? (planning ? 'Planning…' : 'Checking…') : 'Loading furniture…'}
       </button>
     }
     if (response) return reviewButton

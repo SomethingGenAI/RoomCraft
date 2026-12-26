@@ -1,11 +1,12 @@
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { afterAll, afterEach, beforeAll, beforeEach, expect, test, vi } from 'vitest'
-import type { ManualPlanRequest, PlanRequest } from '../../../schema/ts/roomcraft'
+import type { ManualPlanRequest, PlanRequest, StyleRecommendationsResponse } from '../../../schema/ts/roomcraft'
+import { recommendFurniture } from '../api/catalogue'
 import { catalogue, product, roomFixture, verified as delivered } from '../api/planning.fixtures'
 import { furnitureOnly } from '../api/fulfilment'
 import { checkPlan, interpretWishes, planRoom } from '../api/planning'
 import { addFurniture, furniturePresets } from '../pages/plan/model/furniture'
-import { atWall, backToWall, insertPiece, lowerPrice, simpleEdit, turnInside } from './edits'
+import { atWall, backToWall, exactAddition, insertPiece, lowerPrice, simpleEdit, turnInside } from './edits'
 import { Review } from './Review'
 import { Artwork } from './Artwork'
 import { canShop } from './shopping'
@@ -26,7 +27,7 @@ function verified(request: PlanRequest) {
   return result
 }
 
-vi.mock('../api/catalogue', () => ({ loadCatalogue: async () => catalogue }))
+vi.mock('../api/catalogue', () => ({ loadCatalogue: async () => catalogue, recommendFurniture: vi.fn() }))
 vi.mock('../api/planning', () => ({
   planRoom: vi.fn(), checkPlan: vi.fn(), interpretWishes: vi.fn(),
 }))
@@ -39,6 +40,7 @@ afterAll(() => { Reflect.deleteProperty(HTMLDialogElement.prototype, 'showModal'
 afterEach(() => { cleanup(); vi.restoreAllMocks() })
 
 beforeEach(() => {
+  vi.mocked(recommendFurniture).mockReset()
   vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockReturnValue(null)
   vi.mocked(interpretWishes).mockReset().mockResolvedValue({
     profile: { must_haves: ['desk'] }, reply: 'Desk', follow_up_question: null,
@@ -250,6 +252,49 @@ test('pins and compound instructions cannot be silently overridden by a shortcut
   expect(simpleEdit('Move the bed left and change the desk')).toBeNull()
   expect(simpleEdit('Move my bed left by 5 cm')).toBeNull()
   expect(simpleEdit('Please move the bed left!')).toEqual({category:'bed',action:'left'})
+  expect(exactAddition('Could you add another desk?', catalogue.products)).toBe('desk')
+  for (const phrase of ['add a smaller desk', 'add a desk by the door', 'do not add a desk', 'add a desk and a chair']) {
+    expect(exactAddition(phrase, catalogue.products)).toBeUndefined()
+  }
+})
+
+test('a pin and an addition check both changes together without replanning the room', async () => {
+  await furnish()
+  const [white,grey] = catalogue.products
+  vi.mocked(recommendFurniture).mockImplementationOnce(async query => ({
+    products: [grey], ranking: {...furnitureOnly, catalogue_snapshot: catalogue.catalogue_snapshot,
+      preference_revision: query.preference_revision, hits: [{facts:grey.facts, compatible_variant_product_ids: grey.compatible_variant_product_ids}]},
+  } as StyleRecommendationsResponse))
+  const command = 'Pin my desk and add another desk.'
+  change(screen.getByLabelText('Ask RoomCraft'), command)
+  click('Send request')
+  await waitFor(() => expect(checkPlan).toHaveBeenCalledTimes(1))
+  const {request,candidate} = vi.mocked(checkPlan).mock.calls[0][0]
+  expect(request.previous?.pinned_item_ids).toEqual(['catalogue_desk'])
+  expect(candidate.items).toMatchObject([
+    {product_id:white.facts.product_id, pinned:true}, {product_id:grey.facts.product_id, pinned:false},
+  ])
+  expect(candidate.placements?.[0]).toEqual(request.previous!.plan.placements![0])
+  expect(candidate.placements).toHaveLength(2)
+  expect(planRoom).toHaveBeenCalledTimes(1)
+  expect(interpretWishes).toHaveBeenCalledTimes(1)
+  // The fake check only returns the original desk. Neither edit may be committed.
+  await waitFor(() => expect(screen.getByRole('status')).toHaveTextContent('did not match'))
+  expect(button('Synthetic desk_white')).not.toHaveAttribute('data-pinned')
+  expect(screen.queryByRole('button',{name:'Synthetic desk_grey'})).toBeNull()
+  expect(screen.getByLabelText('Ask RoomCraft')).toHaveValue(command)
+  expect(button('Recheck placement')).toBeEnabled()
+})
+
+test('a failed search never changes a verified plan or its pins', async () => {
+  await furnish()
+  vi.mocked(recommendFurniture).mockRejectedValueOnce(new Error('offline'))
+  change(screen.getByLabelText('Ask RoomCraft'), 'Pin my desk and add a desk')
+  click('Send request')
+  await waitFor(() => expect(screen.getByRole('status')).toHaveTextContent('unavailable'))
+  expect(button('Review plan and costs')).toBeEnabled()
+  expect(button('Synthetic desk_white')).not.toHaveAttribute('data-pinned')
+  expect(checkPlan).not.toHaveBeenCalled()
 })
 
 test('cheaper bed compares sleeping dimensions, excluding unknown sizes', () => {

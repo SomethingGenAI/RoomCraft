@@ -15,6 +15,16 @@ export function simpleEdit(text: string) {
   return null
 }
 
+/** Reuse direct catalogue placement only when the entire instruction (after
+ * explicit pins) names one known category. Leave qualifiers to the planner. */
+export function exactAddition(text: string, products: Product[]) {
+  const match = /^(?:(?:can|could) you )?(?:please )?add (?:a |an |one |another )?([a-z ]+?)[.!?]?$/i.exec(text.trim())
+  if (!match) return
+  const name = match[1].toLowerCase().replaceAll(' ', '_')
+  const category = name === 'lamp' ? 'floor_lamp' : name
+  if (products.some(p => p.facts.category === category)) return category
+}
+
 // Frame outside dimensions differ from the sleeping surface. Do not infer the
 // latter from the former or recommend an unknown size as an equivalent bed.
 function mattress(product: Product) {

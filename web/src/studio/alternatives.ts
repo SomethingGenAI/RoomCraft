@@ -5,28 +5,31 @@ import { sameSize } from './edits'
 
 type Query = {
   source: CatalogueView
-  current: Product
   style: string
   available: number
   feedback: ProductFeedback[]
   revision: number
-  passed: Product[]
-  cheaper: boolean
   signal: AbortSignal
-}
+  inRoom?: string[]
+} & (
+  | { current: Product; passed: Product[]; cheaper: boolean; category?: never }
+  | { category: string; current?: never; passed?: never; cheaper?: never }
+)
 
 /** Rank with the same model and feedback used during planning. A skip is local
  * to this comparison, so cancelling never invalidates the plan the user kept. */
-export async function alternatives({ source, current, style, available, feedback, revision, passed, cheaper, signal }: Query) {
-  const { category, product_id, merchandise_cents } = current.facts
+export async function alternatives({ source, current, category: requested, style, available, feedback, revision, passed=[], cheaper, signal, inRoom=[] }: Query) {
+  const category = current ? current.facts.category : requested
   const candidates = new Map(source.products.map(p => [p.facts.product_id, p]))
   const votes = new Map(feedback.map(f => [f.product_id, f]))
   for (const p of passed) {
     const { product_id, variant_id } = p.facts
     votes.set(product_id, { product_id, variant_id, vote: 'pass' })
   }
-  const excluded = new Set([product_id, ...[...votes.values()].filter(f => f.vote === 'pass').map(f => f.product_id)])
-  const cap = cheaper ? Math.min(available, merchandise_cents-1) : available
+  const excluded = new Set(inRoom)
+  if (current) excluded.add(current.facts.product_id)
+  for (const vote of votes.values()) if (vote.vote === 'pass') excluded.add(vote.product_id)
+  const cap = cheaper ? Math.min(available, current.facts.merchandise_cents-1) : available
   if (cap <= 0) return []
   const query: StyleRecommendationsRequest = {
     ...furnitureOnly,
@@ -55,7 +58,7 @@ export async function alternatives({ source, current, style, available, feedback
     for (const id of [hit.facts.product_id, ...hit.compatible_variant_product_ids]) {
       const p = candidates.get(id)
       if (!p || excluded.has(id) || p.facts.category !== category ||
-          p.facts.merchandise_cents > cap || !sameSize(current, p)) continue
+          p.facts.merchandise_cents > cap || (current && !sameSize(current, p))) continue
       if (p === match || match.compatible_variant_product_ids.includes(id)) options.add(p)
     }
   }

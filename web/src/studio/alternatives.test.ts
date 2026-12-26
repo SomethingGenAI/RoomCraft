@@ -51,3 +51,13 @@ test('price and variant facts are resolved from the loaded snapshot', async () =
   ]))
   expect(await alternatives(query)).toEqual([])
 })
+
+test('a requested addition excludes products in the room and respects the money left', async () => {
+  vi.mocked(recommendFurniture).mockResolvedValue(response(source.products))
+  const picks = await alternatives({source,category:'desk',style:'Scandinavian',inRoom:['original','first'],
+    available:4400,feedback:[],revision:12,signal:new AbortController().signal})
+  expect(picks).toEqual([second])
+  expect(vi.mocked(recommendFurniture).mock.lastCall?.[0]).toMatchObject({
+    categories:['desk'],exclude_product_ids:['original','first'],budget_cents:4400,
+  })
+})
