@@ -32,14 +32,15 @@ export function PieceForm({ mock = false, compact = false, room, selection, meas
 
   function applyEdit(event: React.FormEvent<HTMLFormElement>) {
     const target = event.target as HTMLInputElement
-    if (owned && (target.name === 'owned_category' || target.name === 'owned_access')) {
-      const data = new FormData(form.current!)
-      const category = String(data.get('owned_category') ?? '')
-      const access_sides = data.getAll('owned_access') as ('front' | 'left' | 'back' | 'right')[]
-      onSave({ ...room, owned_item_info: { ...room.owned_item_info, [owned.id]: { category, ...(access_sides.length ? { access_sides: access_sides as [typeof access_sides[number], ...typeof access_sides] } : {}) } } })
+    if (owned && target.name === 'owned_placement') {
+      const mode = target.value === 'place_anywhere' ? 'place_anywhere' : 'fixed'
+      onSave({ ...room, owned_items: room.owned_items.map(item => item.id === owned.id ? { ...item, mode } : item) })
       return
     }
-    if (!form.current?.checkValidity()) { setError('Check the measurements.'); return }
+    if (!form.current) return
+    const changed = target.name
+    const fields = Array.from(form.current.elements).filter((item): item is HTMLInputElement => item instanceof HTMLInputElement)
+    if (!fields.every(field => (changed === 'right' && field.name === 'x') || (changed === 'bottom' && field.name === 'y') || field.checkValidity())) { setError('Check the measurements.'); return }
     const next = readPiece(room, selection, new FormData(form.current), (event.target as HTMLInputElement).name)
     if (typeof next === 'string') setError(next)
     else { onSave(next); setError('') }
@@ -51,15 +52,13 @@ export function PieceForm({ mock = false, compact = false, room, selection, meas
       <div><h3>{label}</h3><small>{mock ? 'Mock furniture · No price' : owned ? 'Existing furniture' : 'Room element'}</small></div>
     </div>}
     {!opening && <label className="field">Name<input name="label" maxLength={80} defaultValue={label} required /></label>}
-    {owned && !compact && <fieldset className="property-section"><legend>Planning details</legend>
-      <label className="field">Owned furniture category<select name="owned_category" defaultValue={room.owned_item_info?.[owned.id]?.category ?? ''}>
-        <option value="">Confirm category…</option>
-        {['bed', 'desk', 'chair', 'wardrobe', 'shelf', 'dresser', 'sofa', 'nightstand', 'table', 'lamp', 'other'].map(category => <option key={category} value={category}>{category}</option>)}
-      </select></label>
-      <div className="field"><span>Access sides needed</span>{(['front', 'left', 'back', 'right'] as const).map(side => <label key={side}>
-        <input type="checkbox" name="owned_access" value={side} defaultChecked={room.owned_item_info?.[owned.id]?.access_sides?.includes(side) ?? false} />{side}
-      </label>)}</div>
-    </fieldset>}
+    {owned && !compact && owned.mode !== 'replace' && owned.placement && <label className="field">Placement in Furnish
+      <select name="owned_placement" value={owned.mode}>
+        <option value="fixed">Keep in place</option>
+        <option value="place_anywhere">Allow moving</option>
+      </select>
+    </label>}
+
     {shape && <div className="field"><span>Shape</span><input type="hidden" name="shape" value={shape} /><div className="shape-choices" role="group" aria-label="Shape">
       {(['rectangle', 'rounded', 'oval'] as const).map(value => <button key={value} type="button" aria-pressed={shape === value} onClick={() => onSave({ ...room, piece_shapes: { ...room.piece_shapes, [selection.id!]: value } })}>
         <svg viewBox="0 0 24 18" aria-hidden="true">{value === 'oval' ? <ellipse cx="12" cy="9" rx="10" ry="6" /> : <rect x="2" y="3" width="20" height="12" rx={value === 'rounded' ? 3.5 : .6} />}</svg>{value[0].toUpperCase() + value.slice(1)}
@@ -67,10 +66,11 @@ export function PieceForm({ mock = false, compact = false, room, selection, meas
     </div></div>}
     <fieldset className="property-section"><legend>Dimensions</legend><div className="feature-fields">
       <Measurement name="width" label="Width" min={1} value={width} />
-      {kind !== 'door' && <Measurement name="depth" label={kind === 'window' ? 'Keep-clear depth' : 'Depth'} min={1} value={depth} />}
+      {kind !== 'door' && <Measurement name="depth" label={kind === 'window' ? 'Keep-clear depth' : 'Depth'} min={kind === 'window' ? 0 : 1} value={depth} />}
       {(owned || kind === 'radiator') && <Measurement name="height" label="Height" min={1} value={height} />}
       {kind === 'window' && <Measurement name="sill" label="Sill height" value={opening?.kind === 'window' ? opening.sill_height_cm : 90} />}
     </div></fieldset>
+    {kind === 'window' && <p className="plan-help">Draft preview: furniture up to the sill height may stand below this window. A keep-clear depth of 0 cm removes this preview area. Final planning checks may require more space.</p>}
     {!onWall && measurements && <fieldset className="property-section"><legend>{compact ? 'Wall distances' : 'Distance to the nearest wall'}</legend>
       <div className="feature-fields">
         <Measurement name="x" label="From left wall" value={x} />

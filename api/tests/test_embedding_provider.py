@@ -453,7 +453,7 @@ def test_example_env_parses_embedding_settings() -> None:
     assert configured.embedding_spend_cap_usd == Decimal("0.05")
 
 
-def _timeout_ms(sdk: FakeClient) -> int:
+def _timeout_ms(sdk: FakeClient) -> int | None:
     return sdk.requests[-1]["config"].http_options.timeout  # type: ignore[attr-defined,no-any-return]
 
 
@@ -465,14 +465,25 @@ def test_request_deadline_cuts_each_call_timeout(
         settings, ImageEmbeddingCache(tmp_path), deadline=time.monotonic() + 5
     ) as producer:
         producer.embed_text("scandinavian")
-    assert 4000 < _timeout_ms(sdk) <= 5000
+    timeout = _timeout_ms(sdk)
+    assert timeout is not None and 4000 < timeout <= 5000
     # Boundary: a later request deadline leaves the producer's own per-call limit in force.
     with GeminiEmbeddingProducer(
         settings, ImageEmbeddingCache(tmp_path), deadline=time.monotonic() + 1000
     ) as producer:
         producer.embed_text("scandinavian")
     own = settings.embedding_timeout_s * 1000
-    assert own - 1000 < _timeout_ms(sdk) <= own
+    timeout = _timeout_ms(sdk)
+    assert timeout is not None and own - 1000 < timeout <= own
+
+
+def test_preview_does_not_send_an_embedding_timeout(
+    settings: Settings, sdk: FakeClient, tmp_path: Path
+) -> None:
+    preview = settings.model_copy(update={"preview_disable_time_limits": True})
+    with GeminiEmbeddingProducer(preview, ImageEmbeddingCache(tmp_path)) as producer:
+        producer.embed_text("scandinavian")
+    assert _timeout_ms(sdk) is None
 
 
 def test_no_call_starts_after_the_request_deadline(

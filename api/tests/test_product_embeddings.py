@@ -22,6 +22,7 @@ from roomcraft_api.catalogue_recommendations import CatalogueRecommender
 from roomcraft_api.catalogue_store import CatalogueStoreError, read_catalogue_file
 from roomcraft_api.config import Settings
 from roomcraft_api.embedding_profiles import (
+    ENGLISH_PROFILE_RECIPE_ID,
     PROFILE_RECIPE_ID,
     product_descriptor,
     product_embedding_input,
@@ -75,6 +76,32 @@ def test_aggregated_sdk_request_actual_provenance_and_cache_reuse(
     assert producer.calls[0].cost_basis == "reported_tokens_upper_bound"
     assert producer.calls[1].cost_basis == "reported_tokens"
     assert len(list(tmp_path.glob("*.json"))) == 1
+
+
+def test_english_recipe_uses_matching_query_and_rejects_changed_provenance(
+    settings: Settings,
+    sdk: FakeClient,
+    tmp_path: Path,
+    catalogue: CatalogueFile,
+    media: ProductMedia,
+) -> None:
+    product = catalogue.products[0]
+    product.title = "Small white cabinet"
+    with GeminiEmbeddingProducer(
+        settings,
+        ImageEmbeddingCache(tmp_path),
+        recipe_id=ENGLISH_PROFILE_RECIPE_ID,
+    ) as producer:
+        vector = producer.embed_product(JPEG, product, media)
+        query = producer.embed_text("white storage")
+    assert vector.space == query.space
+    assert vector.space.recipe_id == ENGLISH_PROFILE_RECIPE_ID
+    assert "sourced-product-v2" in vector.product_input.descriptor_text
+    from roomcraft_api.embedding_profiles import product_vector_issue
+
+    assert product_vector_issue(product, vector, vector.space, media) is None
+    product.title = "Different cabinet"
+    assert product_vector_issue(product, vector, vector.space, media) == "STALE_DESCRIPTOR"
 
 
 @pytest.mark.parametrize(

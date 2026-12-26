@@ -62,6 +62,7 @@ from .api_cost import PlanCostLedger
 from .catalogue_quotes import resolve_delivery
 from .config import Settings, get_settings
 from .embedding_provider import EmbeddingFailure
+from .layout_review import review_verified_layout
 from .llm_client import (
     LLMConfigError,
     LLMRequestError,
@@ -94,8 +95,7 @@ class PlanningInputs:
     ``original`` carries the user's budget, room identity, catalogue snapshot, owned references
     and, after an earlier verified plan, its pinned items and their placements.
     ``validation`` must be the catalogue validated now for the user's destination.
-    ``owned_access_sides`` maps each owned plan item ID to its access sides; the room editor
-    has no field for this yet, so the caller supplies it.
+    ``owned_access_sides`` and ``owned_item_categories`` carry the user's selections in Plan.
     """
 
     room: Room
@@ -114,6 +114,7 @@ class PlanningInputs:
     previous_plan: Plan | None = None
     # Trusted provider scope; offline fixed-vector callers need not supply it.
     substitution_deadline_scope: Callable[[float], AbstractContextManager[None]] | None = None
+    owned_item_categories: Mapping[str, str] = field(default_factory=dict)
 
 
 @dataclass
@@ -133,6 +134,7 @@ class PlanningOutcome:
     failed_interpretation_requests: int = 0
     alternative_attempts: list[AlternativeAttempt] = field(default_factory=list)
     alternative_search_status: str | None = None
+    reviewed_design_rationale: str | None = None
 
     @property
     def released(self) -> bool:
@@ -192,30 +194,61 @@ def build_context(inputs: PlanningInputs, selection: Plan) -> VerificationContex
     )
 
 
-def _room_summary(room: Room) -> dict[str, object]:
-    """Room features the agent may name in preferences. No geometry: code decides placement."""
-    return {
-        "openings": [{"id": o.id, "kind": o.kind} for o in room.openings],
-        "obstacles": [{"id": o.id, "kind": o.kind} for o in room.obstacles],
-        "owned_items": [
-            {"id": o.id, "label": o.label, "mode": o.mode}
-            for o in room.owned_items
-            if o.mode != "replace"
-        ],
+def _room_summary(inputs: PlanningInputs, *, include_geometry: bool) -> dict[str, object]:
+    """Provide reference geometry for design preferences in the designer prompt."""
+    room = inputs.room
+    owned_items: list[dict[str, object]] = []
+    for item in room.owned_items:
+        if item.mode == "replace":
+            continue
+        entry: dict[str, object] = {"id": item.id, "label": item.label, "mode": item.mode}
+        if include_geometry:
+            entry.update(w_cm=item.w_cm, d_cm=item.d_cm, height_cm=item.height_cm)
+            if item.placement is not None:
+                entry["placement"] = item.placement.model_dump(mode="json")
+            if category := inputs.owned_item_categories.get(item.id):
+                entry["category"] = category
+            if sides := inputs.owned_access_sides.get(item.id):
+                entry["access_sides"] = sides
+        owned_items.append(entry)
+
+    summary: dict[str, object] = {
+        "openings": [{"id": opening.id, "kind": opening.kind} for opening in room.openings],
+        "obstacles": [{"id": obstacle.id, "kind": obstacle.kind} for obstacle in room.obstacles],
+        "owned_items": owned_items,
     }
+    if include_geometry:
+        summary.update(
+            outline=[point.model_dump(mode="json") for point in room.outline],
+            ceiling_height_cm=room.ceiling_height_cm,
+            entrance_id=inputs.entrance_id,
+            openings=[opening.model_dump(mode="json") for opening in room.openings],
+            obstacles=[
+                obstacle.model_dump(mode="json", exclude={"label"}) for obstacle in room.obstacles
+            ],
+            keep_free_zones=[
+                zone.model_dump(mode="json", exclude_none=True) for zone in room.keep_free_zones
+            ],
+        )
+    return summary
 
 
 def _requirements(state: TurnState, catalogue: CatalogueFile) -> dict[str, object]:
     """Code-known facts the agent needs to search well: which catalogue categories cover each
     must-have and which categories exist at all. Intake mapping, not model output."""
-    return {
+    retained_categories = {state.product_categories[key] for key in state.retained_product_ids}
+    covered_categories = state.owned_categories | retained_categories
+    requirements: dict[str, object] = {
         "must_have": {
             must: sorted(_serves(must))
             for must in sorted(state.must_have_categories - state.unsupported_must_have_categories)
-            if not state.owned_categories & set(_serves(must))  # owned furniture covers it
+            if not covered_categories & set(_serves(must))
         },
         "catalogue_categories": sorted({p.category for p in catalogue.products}),
     }
+    if state.retained_product_ids:
+        requirements["retained_product_ids"] = sorted(state.retained_product_ids)
+    return requirements
 
 
 def _selection_state(plan: Plan) -> list[dict[str, object]]:
@@ -308,7 +341,7 @@ class _Planner:
             state.violation_codes = frozenset(codes)
         prompt = load_prompt("agent_system", self.settings.agent_prompt_version)
         values: dict[str, object] = {
-            "room": _room_summary(self.inputs.room),
+            "room": _room_summary(self.inputs, include_geometry=prompt.version == 7),
             "selection_state": _selection_state(plan) + self.inputs.earlier_products,
             "budget": format_eur(self.inputs.original.budget_cents),
             "user_wish": self.inputs.user_wish,
@@ -343,16 +376,17 @@ class _Planner:
         it instead of "no plan fits".
         """
         previous_deadline = self.deadline
-        adapter_deadline = time.monotonic() + feedback.remaining_time_s
-        self.deadline = (
-            adapter_deadline
-            if previous_deadline is None
-            else min(previous_deadline, adapter_deadline)
-        )
+        if feedback.remaining_time_s is not None:
+            adapter_deadline = time.monotonic() + feedback.remaining_time_s
+            self.deadline = (
+                adapter_deadline
+                if previous_deadline is None
+                else min(previous_deadline, adapter_deadline)
+            )
         try:
             scope = (
                 self.inputs.substitution_deadline_scope(self.deadline)
-                if self.inputs.substitution_deadline_scope is not None
+                if self.inputs.substitution_deadline_scope is not None and self.deadline is not None
                 else nullcontext()
             )
             with scope:
@@ -433,7 +467,7 @@ def plan_room(
         client = bind(ledger)
     planner = _Planner(client, dispatcher, inputs, settings)
     limit = settings.plan_time_limit_s if time_limit_s is None else time_limit_s
-    planner.deadline = started + limit
+    planner.deadline = None if settings.preview_disable_time_limits else started + limit
 
     def done(status: PlanningStatus, reason: str, **values: object) -> PlanningOutcome:
         if planner.spend_limited and status != "verified":
@@ -474,8 +508,8 @@ def plan_room(
     except ValueError as exc:
         return done("invalid_input", str(exc))
 
-    remaining = limit - (time.monotonic() - started)
-    if remaining <= 0:
+    remaining = planner.deadline - time.monotonic() if planner.deadline is not None else None
+    if remaining is not None and remaining <= 0:
         return done("not_verified", "time budget used up by the agent round", context=context)
     recovery = solve_with_recovery(
         inputs.room,
@@ -483,6 +517,7 @@ def plan_room(
         context,
         SolveLimits(
             time_limit_s=remaining,
+            search_time_limit_s=settings.plan_solver_search_time_limit_s,
             max_candidates=settings.plan_max_candidates,
             max_recovery_candidates=settings.plan_max_recovery_candidates,
             recovery_round_candidates=settings.plan_recovery_round_candidates,
@@ -490,6 +525,7 @@ def plan_room(
         substitute=planner.substitute,
         delivery_resolver=lambda plan, _remaining: resolve_delivery(plan, planner.validation()),
         previous_placements=previous_placements(inputs, candidate),
+        product_categories={p.id: p.category for p in inputs.catalogue.products},
     )
     final = recovery.attempts[-1].result
     if recovery.status != "verified" or final.plan is None or final.report is None:
@@ -523,13 +559,39 @@ def plan_room(
             context=release_context,
             recovery=recovery,
         )
+    released_plan = final.plan
+    review_values: dict[str, object] = {}
+    if settings.preview_review_layout and settings.agent_prompt_version == 7:
+        review = review_verified_layout(
+            client,
+            inputs.room,
+            _room_summary(inputs, include_geometry=True),
+            inputs.user_wish,
+            inputs.catalogue,
+            released_plan,
+            fresh,
+            release_context,
+            SolveLimits(
+                time_limit_s=None,
+                search_time_limit_s=settings.plan_solver_search_time_limit_s or 12,
+                max_candidates=settings.plan_max_candidates,
+            ),
+            deadline=planner.deadline,
+        )
+        released_plan, fresh = review.plan, review.report
+        review_values = {
+            "reviewed_design_rationale": review.rationale,
+            "interpretation_results": [review.generation] if review.generation is not None else [],
+            "failed_interpretation_requests": review.failed_requests,
+        }
     return done(
         "verified",
         "all checks passed",
-        plan=final.plan,
+        plan=released_plan,
         report=fresh,
         context=release_context,
         recovery=recovery,
+        **review_values,
     )
 
 

@@ -53,23 +53,13 @@ def setup_anchor(
     direction = (angle + {"front": 0, "left": 90, "back": 180, "right": 270}[side]) % 360
     w, d = (40, 60) if angle in (90, 270) else (60, 40)
     # Expected poses written in wall order, independent of either geometry implementation.
-    wall, x, y, span = {
-        180: (0, 100, gap, w),
-        270: (1, 300 - w - gap, 100, d),
-        0: (2, 200 - w, 300 - d - gap, w),
-        90: (3, gap, 200 - d, d),
+    x, y = {
+        180: (100, gap),
+        270: (300 - w - gap, 100),
+        0: (200 - w, 300 - d - gap),
+        90: (gap, 200 - d),
     }[direction]
-    room.wall_anchor_permissions = [
-        WallAnchorPermission(
-            id="anchor_zone",
-            wall=wall,
-            offset_cm=100,
-            width_cm=span,
-            product_id="test_product",
-            permission_confirmed=True,
-            suitability_confirmed=True,
-        )
-    ]
+    room.wall_anchor_permissions = []
     pin = ItemPlacement(item="cabinet", x_cm=x, y_cm=y, rotation=angle)
     plan.placements = [pin]
     plan.items[0].pinned = True
@@ -129,23 +119,34 @@ def test_wall_gap_boundaries(
     )
 
 
-@pytest.mark.parametrize("changed", ["span", "facing", "wall"])
-def test_confirmation_does_not_allow_wrong_span_side_or_wall(
+def test_wrong_attachment_side_still_fails_without_confirmation(
     room: Room,
     plan: Plan,
     context: VerificationContext,
-    changed: str,
 ) -> None:
     setup_anchor(room, plan, context)
-    permission = room.wall_anchor_permissions[0]
-    if changed == "span":
-        permission.width_cm -= 1
-    elif changed == "wall":
-        permission.wall = 2
-    else:
-        plan.placements[0].rotation = 180
-        context.pinned_placements[0].rotation = 180
+    plan.placements[0].rotation = 180
+    context.pinned_placements[0].rotation = 180
     assert_agreement(room, plan, context, valid=False, code="ANCHOR_WALL_UNAVAILABLE")
+
+
+@pytest.mark.parametrize("changed", ["span", "wall", "product"])
+def test_legacy_confirmation_does_not_restrict_the_planning_assumption(
+    room: Room, plan: Plan, context: VerificationContext, changed: str
+) -> None:
+    setup_anchor(room, plan, context)
+    room.wall_anchor_permissions = [
+        WallAnchorPermission(
+            id="legacy_zone",
+            wall=2 if changed == "wall" else 0,
+            offset_cm=100,
+            width_cm=59 if changed == "span" else 60,
+            product_id="another_product" if changed == "product" else "test_product",
+            permission_confirmed=True,
+            suitability_confirmed=True,
+        )
+    ]
+    assert_agreement(room, plan, context, valid=True)
 
 
 @pytest.mark.parametrize("opening", ["window", "inward", "outward"])
@@ -282,7 +283,7 @@ def test_wall_gap_is_reserved(
 
 
 @pytest.mark.parametrize("extra_headroom", [20, None])
-def test_owned_furniture_uses_its_own_confirmations(
+def test_owned_furniture_uses_ordinary_walls_without_confirmation(
     room: Room,
     plan: Plan,
     context: VerificationContext,
@@ -304,11 +305,6 @@ def test_owned_furniture_uses_its_own_confirmations(
     ]
     plan.items = [OwnedRef(id="cabinet", source="owned", owned_item_id="own")]
     context.pinned_placements, context.pinned_product_ids = [], {}
-    assert "MISSING_ANCHOR_PERMISSION" in {
-        i.code for i in verify_plan(room, plan, context).input_issues
-    }
-    permission = room.wall_anchor_permissions[0]
-    permission.product_id, permission.owned_item_id = None, "own"
     assert_agreement(room, plan, context, valid=True)
     assert (
         solve_layout(room, plan, context, SolveLimits(time_limit_s=3, max_candidates=20)).status
@@ -317,18 +313,19 @@ def test_owned_furniture_uses_its_own_confirmations(
 
 
 @pytest.mark.parametrize("extra_headroom", [20, None])
-def test_missing_confirmation_is_unknown_input_not_proven_impossible(
+def test_missing_confirmation_does_not_block_a_verified_plan(
     room: Room,
     plan: Plan,
     context: VerificationContext,
     extra_headroom: int | None,
 ) -> None:
     setup_anchor(room, plan, context, extra_headroom=extra_headroom)
-    room.wall_anchor_permissions[0].product_id = "some_other_product"
+    before = room.model_dump()
     result = solve_layout(room, plan, context, SolveLimits(time_limit_s=3, max_candidates=20))
-    assert result.status == "invalid_input"
-    assert result.plan is None
-    assert result.report.input_issues[0].code == "MISSING_ANCHOR_PERMISSION"
+    assert result.status == "verified", result
+    assert result.report.passed
+    assert room.model_dump() == before
+    assert room.wall_anchor_permissions == []
 
 
 def test_movable_solver_and_drag_recheck_preserve_attachment(
@@ -350,7 +347,11 @@ def test_movable_solver_and_drag_recheck_preserve_attachment(
     assert result.plan.model_dump() == original
     assert not report_is_current(result.report, room, candidate, context)
     initial_hash = compute_input_hash(result.plan, room)
-    room.wall_anchor_permissions = []
+    room.openings.append(
+        WindowOpening(
+            id="new_window", kind="window", wall=0, offset_cm=0, width_cm=100, sill_height_cm=150
+        )
+    )
     assert compute_input_hash(result.plan, room) != initial_hash
     assert not report_is_current(result.report, room, result.plan, context)
 
@@ -366,8 +367,6 @@ def test_concave_internal_wall_is_a_real_anchor(
         for x, y in [(0, 0), (300, 0), (300, 100), (200, 100), (200, 300), (0, 300)]
     ]
     room.openings[0].wall = 5
-    permission = room.wall_anchor_permissions[0]
-    permission.wall, permission.offset_cm = 3, 20
     for pose in (plan.placements[0], context.pinned_placements[0]):
         pose.x_cm, pose.y_cm, pose.rotation = 155, 120, 90
     assert_agreement(room, plan, context, valid=True)
@@ -417,15 +416,26 @@ def test_own_operating_clearance_cannot_enter_reserved_anchor_gap(
     assert_agreement(room, plan, context, valid=False, code="CLEARANCE_BLOCKED")
 
 
-def test_explicit_headroom_keeps_historical_verification(
+def test_legacy_fields_keep_input_hashes_but_use_the_new_checker(
     room: Room, plan: Plan, context: VerificationContext
 ) -> None:
     setup_anchor(room, plan, context)
+    room.wall_anchor_permissions = [
+        WallAnchorPermission(
+            id="anchor_zone",
+            wall=0,
+            offset_cm=100,
+            width_cm=60,
+            product_id="test_product",
+            permission_confirmed=True,
+            suitability_confirmed=True,
+        )
+    ]
     report = verify_plan(room, plan, context)
     assert report.complete and report.passed
     assert not report.input_issues and not report.violations
     assert report.total_cents == 11000
-    assert report.checker_version == "independent-0.7.0"
+    assert report.checker_version == "independent-0.8.1"
     assert report.input_hash == (
         "sha256:1d5f3d649a5e37cba06c3bf1b9a727005963607c76c76376fede08d637c92e43"
     )
@@ -465,5 +475,20 @@ def test_new_checker_version_invalidates_older_success_report(
 ) -> None:
     report = verify_plan(room, plan, context)
     assert report.passed
-    report.checker_version = "independent-0.3.0"
+    report.checker_version = "independent-0.7.0"
     assert not report_is_current(report, room, plan, context)
+
+
+def test_valid_installation_has_current_verification(
+    room: Room, plan: Plan, context: VerificationContext
+) -> None:
+    setup_anchor(room, plan, context)
+    report = verify_plan(room, plan, context)
+    assert report.complete and report.passed
+    assert not report.input_issues and not report.violations
+    assert report.total_cents == 11000
+    assert report_is_current(report, room, plan, context)
+    # Ordinary-wall policy: the shared setup has no wall-anchor permission entry.
+    assert report.input_hash == (
+        "sha256:b5b5ece837758cd38f0987918e1255ba4cda0bd147e8cbccf0a781143ee9345c"
+    )

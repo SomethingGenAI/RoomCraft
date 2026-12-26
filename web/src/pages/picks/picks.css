@@ -1,12 +1,12 @@
 .picks-page { display: grid; gap: 16px; }
 .picks-intro { display: flex; justify-content: space-between; gap: 12px; color: var(--muted); font-size: 13px; }
 .picks-intro [role=status] { white-space: nowrap; }
-.picks-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
-.pick-card { min-width: 0; overflow: hidden; border: 1px solid var(--line); border-radius: 12px; background: white; }
-.pick-art { position: relative; display: grid; place-items: center; height: clamp(150px, 26vh, 280px); background: #efede8; }
+.picks-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 1fr; gap: 20px; }
+.pick-card { display: flex; flex-direction: column; min-width: 0; overflow: hidden; border: 1px solid var(--line); border-radius: 12px; background: white; }
+.pick-art { position: relative; display: grid; place-items: center; flex-shrink: 0; height: clamp(150px, 26vh, 280px); background: #efede8; }
 .pick-art img { position: absolute; inset: 12% 15%; width: 70%; height: 76%; object-fit: contain; }
 .pick-demo { position: absolute; bottom: 10px; right: 12px; color: var(--muted); font-size: 11px; }
-.pick-details { padding: 18px; }
+.pick-details { display: flex; flex-direction: column; flex: 1; padding: 18px; overflow-wrap: anywhere; }
 .pick-details h2 { margin: 0 0 12px; font-size: 19px; font-weight: 650; letter-spacing: -.025em; }
 .pick-details fieldset { margin: 0; padding: 0; border: 0; }
 .pick-details legend { margin-bottom: 8px; padding: 0; font-size: 12px; color: var(--muted); }
@@ -17,7 +17,7 @@
 .pick-variants input { position: absolute; width: 1px; height: 1px; opacity: 0; }
 .pick-swatch { width: 15px; height: 15px; border: 1px solid #0002; border-radius: 50%; }
 .pick-status { min-height: 36px; margin-top: 14px; color: var(--muted); font-size: 12px; }
-.pick-actions { display: flex; gap: 8px; }
+.pick-actions { display: flex; gap: 8px; margin-top: auto; }
 .pick-actions button { flex: 1; }
 .pick-actions .secondary { border-color: var(--line); }
 .pick-actions button:disabled { opacity: .5; }

@@ -1,0 +1,1804 @@
+{
+  "receipts": [
+    {
+      "product_id": "ikea_60407271",
+      "kind": "image",
+      "input_kind": "image",
+      "outcome": "ok",
+      "elapsed_s": 0.7683032079366967,
+      "input_tokens": 258,
+      "accounted_usd": "0.0001161",
+      "cost_basis": "reported_tokens"
+    },
+    {
+      "product_id": "ikea_60456916",
+      "kind": "image",
+      "input_kind": "image",
+      "outcome": "ok",
+      "elapsed_s": 0.8144047079840675,
+      "input_tokens": 258,
+      "accounted_usd": "0.0001161",
+      "cost_basis": "reported_tokens"
+    },
+    {
+      "product_id": "ikea_20436713",
+      "kind": "image",
+      "input_kind": "image",
+      "outcome": "ok",
+      "elapsed_s": 0.9193338339682668,
+      "input_tokens": 258,
+      "accounted_usd": "0.0001161",
+      "cost_basis": "reported_tokens"
+    },
+    {
+      "product_id": "ikea_10508625",
+      "kind": "image",
+      "input_kind": "image",
+      "outcome": "ok",
+      "elapsed_s": 0.9147146668983623,
+      "input_tokens": 258,
+      "accounted_usd": "0.0001161",
+      "cost_basis": "reported_tokens"
+    },
+    {
+      "product_id": "ikea_30508648",
+      "kind": "image",
+      "input_kind": "image",
+      "outcome": "ok",
+      "elapsed_s": 1.016363334027119,
+      "input_tokens": 258,
+      "accounted_usd": "0.0001161",
+      "cost_basis": "reported_tokens"
+    },
+    {
+      "product_id": "ikea_40594928",
+      "kind": "image",
+      "input_kind": "image",
+      "outcome": "ok",
+      "elapsed_s": 0.8660098330583423,
+      "input_tokens": 258,
+      "accounted_usd": "0.0001161",
+      "cost_basis": "reported_tokens"
+    },
+    {
+      "product_id": "ikea_50508652",
+      "kind": "image",
+      "input_kind": "image",
+      "outcome": "ok",
+      "elapsed_s": 0.9627782499883324,
+      "input_tokens": 258,
+      "accounted_usd": "0.0001161",
+      "cost_basis": "reported_tokens"
+    },
+    {
+      "product_id": "ikea_80508641",
+      "kind": "image",
+      "input_kind": "image",
+      "outcome": "ok",
+      "elapsed_s": 0.8110565409297124,
+      "input_tokens": 258,
+      "accounted_usd": "0.0001161",
+      "cost_basis": "reported_tokens"
+    },
+    {
+      "product_id": "ikea_10508932",
+      "kind": "image",
+      "input_kind": "image",
+      "outcome": "ok",
+      "elapsed_s": 0.7838055830216035,
+      "input_tokens": 258,
+      "accounted_usd": "0.0001161",
+      "cost_basis": "reported_tokens"
+    },
+    {
+      "product_id": "ikea_20477379",
+      "kind": "image",
+      "input_kind": "image",
+      "outcome": "ok",
+      "elapsed_s": 0.8606416250113398,
+      "input_tokens": 258,
+      "accounted_usd": "0.0001161",
+      "cost_basis": "reported_tokens"
+    },
+    {
+      "product_id": "ikea_60477382",
+      "kind": "image",
+      "input_kind": "image",
+      "outcome": "ok",
+      "elapsed_s": 0.9949767920188606,
+      "input_tokens": 258,
+      "accounted_usd": "0.0001161",
+      "cost_basis": "reported_tokens"
+    },
+    {
+      "product_id": "ikea_90477385",
+      "kind": "image",
+      "input_kind": "image",
+      "outcome": "ok",
+      "elapsed_s": 0.948680708068423,
+      "input_tokens": 258,
+      "accounted_usd": "0.0001161",
+      "cost_basis": "reported_tokens"
+    },
+    {
+      "product_id": "ikea_00477337",
+      "kind": "image",
+      "input_kind": "image",
+      "outcome": "ok",
+      "elapsed_s": 0.916849207947962,
+      "input_tokens": 258,
+      "accounted_usd": "0.0001161",
+      "cost_basis": "reported_tokens"
+    },
+    {
+      "product_id": "ikea_30477331",
+      "kind": "image",
+      "input_kind": "image",
+      "outcome": "ok",
+      "elapsed_s": 0.78061837493442,
+      "input_tokens": 258,
+      "accounted_usd": "0.0001161",
+      "cost_basis": "reported_tokens"
+    },
+    {
+      "product_id": "ikea_40477340",
+      "kind": "image",
+      "input_kind": "image",
+      "outcome": "ok",
+      "elapsed_s": 0.9532821660395712,
+      "input_tokens": 258,
+      "accounted_usd": "0.0001161",
+      "cost_basis": "reported_tokens"
+    },
+    {
+      "product_id": "ikea_70477334",
+      "kind": "image",
+      "input_kind": "image",
+      "outcome": "ok",
+      "elapsed_s": 0.7827177089639008,
+      "input_tokens": 258,
+      "accounted_usd": "0.0001161",
+      "cost_basis": "reported_tokens"
+    },
+    {
+      "product_id": "ikea_00263850",
+      "kind": "image",
+      "input_kind": "image",
+      "outcome": "ok",
+      "elapsed_s": 0.7775978749850765,
+      "input_tokens": 258,
+      "accounted_usd": "0.0001161",
+      "cost_basis": "reported_tokens"
+    },
+    {
+      "product_id": "ikea_10401931",
+      "kind": "image",
+      "input_kind": "image",
+      "outcome": "ok",
+      "elapsed_s": 0.7965783339459449,
+      "input_tokens": 258,
+      "accounted_usd": "0.0001161",
+      "cost_basis": "reported_tokens"
+    },
+    {
+      "product_id": "ikea_30263844",
+      "kind": "image",
+      "input_kind": "image",
+      "outcome": "ok",
+      "elapsed_s": 0.8127610000083223,
+      "input_tokens": 258,
+      "accounted_usd": "0.0001161",
+      "cost_basis": "reported_tokens"
+    },
+    {
+      "product_id": "ikea_50263838",
+      "kind": "image",
+      "input_kind": "image",
+      "outcome": "ok",
+      "elapsed_s": 0.8181179170496762,
+      "input_tokens": 258,
+      "accounted_usd": "0.0001161",
+      "cost_basis": "reported_tokens"
+    },
+    {
+      "product_id": "ikea_80263832",
+      "kind": "image",
+      "input_kind": "image",
+      "outcome": "ok",
+      "elapsed_s": 1.003911416977644,
+      "input_tokens": 258,
+      "accounted_usd": "0.0001161",
+      "cost_basis": "reported_tokens"
+    },
+    {
+      "product_id": "ikea_80627149",
+      "kind": "image",
+      "input_kind": "image",
+      "outcome": "ok",
+      "elapsed_s": 1.073037291993387,
+      "input_tokens": 258,
+      "accounted_usd": "0.0001161",
+      "cost_basis": "reported_tokens"
+    },
+    {
+      "product_id": "ikea_30602801",
+      "kind": "image",
+      "input_kind": "image",
+      "outcome": "ok",
+      "elapsed_s": 0.9978779170196503,
+      "input_tokens": 258,
+      "accounted_usd": "0.0001161",
+      "cost_basis": "reported_tokens"
+    },
+    {
+      "product_id": "ikea_00392041",
+      "kind": "image",
+      "input_kind": "image",
+      "outcome": "ok",
+      "elapsed_s": 0.6943936670431867,
+      "input_tokens": 258,
+      "accounted_usd": "0.0001161",
+      "cost_basis": "reported_tokens"
+    },
+    {
+      "product_id": "ikea_20598606",
+      "kind": "image",
+      "input_kind": "image",
+      "outcome": "ok",
+      "elapsed_s": 1.218217374989763,
+      "input_tokens": 258,
+      "accounted_usd": "0.0001161",
+      "cost_basis": "reported_tokens"
+    },
+    {
+      "product_id": "ikea_60611639",
+      "kind": "image",
+      "input_kind": "image",
+      "outcome": "ok",
+      "elapsed_s": 1.0217776250792667,
+      "input_tokens": 258,
+      "accounted_usd": "0.0001161",
+      "cost_basis": "reported_tokens"
+    },
+    {
+      "product_id": "ikea_30599479",
+      "kind": "image",
+      "input_kind": "image",
+      "outcome": "ok",
+      "elapsed_s": 0.9245040420209989,
+      "input_tokens": 258,
+      "accounted_usd": "0.0001161",
+      "cost_basis": "reported_tokens"
+    },
+    {
+      "product_id": "ikea_50599478",
+      "kind": "image",
+      "input_kind": "image",
+      "outcome": "ok",
+      "elapsed_s": 0.8504119589924812,
+      "input_tokens": 258,
+      "accounted_usd": "0.0001161",
+      "cost_basis": "reported_tokens"
+    },
+    {
+      "product_id": "ikea_10599480",
+      "kind": "image",
+      "input_kind": "image",
+      "outcome": "ok",
+      "elapsed_s": 1.0737252921098843,
+      "input_tokens": 258,
+      "accounted_usd": "0.0001161",
+      "cost_basis": "reported_tokens"
+    },
+    {
+      "product_id": "ikea_70609914",
+      "kind": "image",
+      "input_kind": "image",
+      "outcome": "ok",
+      "elapsed_s": 0.8110129999695346,
+      "input_tokens": 258,
+      "accounted_usd": "0.0001161",
+      "cost_basis": "reported_tokens"
+    },
+    {
+      "product_id": "ikea_00309235",
+      "kind": "image",
+      "input_kind": "image",
+      "outcome": "ok",
+      "elapsed_s": 0.7938060410087928,
+      "input_tokens": 258,
+      "accounted_usd": "0.0001161",
+      "cost_basis": "reported_tokens"
+    },
+    {
+      "product_id": "ikea_30571772",
+      "kind": "image",
+      "input_kind": "image",
+      "outcome": "ok",
+      "elapsed_s": 0.7842194580007344,
+      "input_tokens": 258,
+      "accounted_usd": "0.0001161",
+      "cost_basis": "reported_tokens"
+    },
+    {
+      "product_id": "ikea_50571771",
+      "kind": "image",
+      "input_kind": "image",
+      "outcome": "ok",
+      "elapsed_s": 0.735997874988243,
+      "input_tokens": 258,
+      "accounted_usd": "0.0001161",
+      "cost_basis": "reported_tokens"
+    },
+    {
+      "product_id": "ikea_10585888",
+      "kind": "image",
+      "input_kind": "image",
+      "outcome": "ok",
+      "elapsed_s": 0.5855862079188228,
+      "input_tokens": 258,
+      "accounted_usd": "0.0001161",
+      "cost_basis": "reported_tokens"
+    },
+    {
+      "product_id": "ikea_90585894",
+      "kind": "image",
+      "input_kind": "image",
+      "outcome": "ok",
+      "elapsed_s": 0.6749261249788105,
+      "input_tokens": 258,
+      "accounted_usd": "0.0001161",
+      "cost_basis": "reported_tokens"
+    },
+    {
+      "product_id": "ikea_40554381",
+      "kind": "image",
+      "input_kind": "image",
+      "outcome": "ok",
+      "elapsed_s": 0.6727227499941364,
+      "input_tokens": 258,
+      "accounted_usd": "0.0001161",
+      "cost_basis": "reported_tokens"
+    },
+    {
+      "product_id": "ikea_00570222",
+      "kind": "image",
+      "input_kind": "image",
+      "outcome": "ok",
+      "elapsed_s": 0.7710135419620201,
+      "input_tokens": 258,
+      "accounted_usd": "0.0001161",
+      "cost_basis": "reported_tokens"
+    },
+    {
+      "product_id": "ikea_50530988",
+      "kind": "image",
+      "input_kind": "image",
+      "outcome": "ok",
+      "elapsed_s": 1.2232007079292089,
+      "input_tokens": 258,
+      "accounted_usd": "0.0001161",
+      "cost_basis": "reported_tokens"
+    },
+    {
+      "product_id": "ikea_50586145",
+      "kind": "image",
+      "input_kind": "image",
+      "outcome": "ok",
+      "elapsed_s": 0.7966086659580469,
+      "input_tokens": 258,
+      "accounted_usd": "0.0001161",
+      "cost_basis": "reported_tokens"
+    },
+    {
+      "product_id": "ikea_50586150",
+      "kind": "image",
+      "input_kind": "image",
+      "outcome": "ok",
+      "elapsed_s": 0.5908220000565052,
+      "input_tokens": 258,
+      "accounted_usd": "0.0001161",
+      "cost_basis": "reported_tokens"
+    },
+    {
+      "product_id": "ikea_50231630",
+      "kind": "image",
+      "input_kind": "image",
+      "outcome": "ok",
+      "elapsed_s": 0.9419197080424055,
+      "input_tokens": 258,
+      "accounted_usd": "0.0001161",
+      "cost_basis": "reported_tokens"
+    },
+    {
+      "product_id": "ikea_50530993",
+      "kind": "image",
+      "input_kind": "image",
+      "outcome": "ok",
+      "elapsed_s": 0.7604625829262659,
+      "input_tokens": 258,
+      "accounted_usd": "0.0001161",
+      "cost_basis": "reported_tokens"
+    },
+    {
+      "product_id": "ikea_30483073",
+      "kind": "image",
+      "input_kind": "image",
+      "outcome": "ok",
+      "elapsed_s": 0.8087168749189004,
+      "input_tokens": 258,
+      "accounted_usd": "0.0001161",
+      "cost_basis": "reported_tokens"
+    },
+    {
+      "product_id": "ikea_80624645",
+      "kind": "image",
+      "input_kind": "image",
+      "outcome": "ok",
+      "elapsed_s": 0.8865138749824837,
+      "input_tokens": 258,
+      "accounted_usd": "0.0001161",
+      "cost_basis": "reported_tokens"
+    },
+    {
+      "product_id": "ikea_20653320",
+      "kind": "image",
+      "input_kind": "image",
+      "outcome": "ok",
+      "elapsed_s": 1.0066905410494655,
+      "input_tokens": 258,
+      "accounted_usd": "0.0001161",
+      "cost_basis": "reported_tokens"
+    },
+    {
+      "product_id": "ikea_80653322",
+      "kind": "image",
+      "input_kind": "image",
+      "outcome": "ok",
+      "elapsed_s": 0.7861684579402208,
+      "input_tokens": 258,
+      "accounted_usd": "0.0001161",
+      "cost_basis": "reported_tokens"
+    },
+    {
+      "product_id": "ikea_90653326",
+      "kind": "image",
+      "input_kind": "image",
+      "outcome": "ok",
+      "elapsed_s": 0.7737002079375088,
+      "input_tokens": 258,
+      "accounted_usd": "0.0001161",
+      "cost_basis": "reported_tokens"
+    },
+    {
+      "product_id": "ikea_00324518",
+      "kind": "image",
+      "input_kind": "image",
+      "outcome": "ok",
+      "elapsed_s": 0.8904064999660477,
+      "input_tokens": 258,
+      "accounted_usd": "0.0001161",
+      "cost_basis": "reported_tokens"
+    },
+    {
+      "product_id": "ikea_00508471",
+      "kind": "image",
+      "input_kind": "image",
+      "outcome": "ok",
+      "elapsed_s": 0.92331295798067,
+      "input_tokens": 258,
+      "accounted_usd": "0.0001161",
+      "cost_basis": "reported_tokens"
+    },
+    {
+      "product_id": "ikea_10324513",
+      "kind": "image",
+      "input_kind": "image",
+      "outcome": "ok",
+      "elapsed_s": 0.8577127089956775,
+      "input_tokens": 258,
+      "accounted_usd": "0.0001161",
+      "cost_basis": "reported_tokens"
+    },
+    {
+      "product_id": "ikea_40324516",
+      "kind": "image",
+      "input_kind": "image",
+      "outcome": "ok",
+      "elapsed_s": 0.7462757079629228,
+      "input_tokens": 258,
+      "accounted_usd": "0.0001161",
+      "cost_basis": "reported_tokens"
+    },
+    {
+      "product_id": "ikea_00392847",
+      "kind": "image",
+      "input_kind": "image",
+      "outcome": "ok",
+      "elapsed_s": 0.9191315829521045,
+      "input_tokens": 258,
+      "accounted_usd": "0.0001161",
+      "cost_basis": "reported_tokens"
+    },
+    {
+      "product_id": "ikea_20275885",
+      "kind": "image",
+      "input_kind": "image",
+      "outcome": "ok",
+      "elapsed_s": 0.6762888749362901,
+      "input_tokens": 258,
+      "accounted_usd": "0.0001161",
+      "cost_basis": "reported_tokens"
+    },
+    {
+      "product_id": "ikea_20409936",
+      "kind": "image",
+      "input_kind": "image",
+      "outcome": "ok",
+      "elapsed_s": 0.6868729169946164,
+      "input_tokens": 258,
+      "accounted_usd": "0.0001161",
+      "cost_basis": "reported_tokens"
+    },
+    {
+      "product_id": "ikea_00275848",
+      "kind": "image",
+      "input_kind": "image",
+      "outcome": "ok",
+      "elapsed_s": 0.7245975420810282,
+      "input_tokens": 258,
+      "accounted_usd": "0.0001161",
+      "cost_basis": "reported_tokens"
+    },
+    {
+      "product_id": "ikea_30275861",
+      "kind": "image",
+      "input_kind": "image",
+      "outcome": "ok",
+      "elapsed_s": 0.7895993340061978,
+      "input_tokens": 258,
+      "accounted_usd": "0.0001161",
+      "cost_basis": "reported_tokens"
+    },
+    {
+      "product_id": "jysk_3650047",
+      "kind": "image",
+      "input_kind": "image",
+      "outcome": "ok",
+      "elapsed_s": 0.5874202089617029,
+      "input_tokens": 258,
+      "accounted_usd": "0.0001161",
+      "cost_basis": "reported_tokens"
+    },
+    {
+      "product_id": "jysk_3600983",
+      "kind": "image",
+      "input_kind": "image",
+      "outcome": "ok",
+      "elapsed_s": 0.5419968749629334,
+      "input_tokens": 258,
+      "accounted_usd": "0.0001161",
+      "cost_basis": "reported_tokens"
+    },
+    {
+      "product_id": "jysk_3600984",
+      "kind": "image",
+      "input_kind": "image",
+      "outcome": "ok",
+      "elapsed_s": 0.5165019170381129,
+      "input_tokens": 258,
+      "accounted_usd": "0.0001161",
+      "cost_basis": "reported_tokens"
+    },
+    {
+      "product_id": "jysk_3650226",
+      "kind": "image",
+      "input_kind": "image",
+      "outcome": "ok",
+      "elapsed_s": 0.5967117910040542,
+      "input_tokens": 258,
+      "accounted_usd": "0.0001161",
+      "cost_basis": "reported_tokens"
+    },
+    {
+      "product_id": "jysk_3680113",
+      "kind": "image",
+      "input_kind": "image",
+      "outcome": "ok",
+      "elapsed_s": 0.6213755840435624,
+      "input_tokens": 258,
+      "accounted_usd": "0.0001161",
+      "cost_basis": "reported_tokens"
+    },
+    {
+      "product_id": "jysk_3690140",
+      "kind": "image",
+      "input_kind": "image",
+      "outcome": "ok",
+      "elapsed_s": 0.6026392920175567,
+      "input_tokens": 258,
+      "accounted_usd": "0.0001161",
+      "cost_basis": "reported_tokens"
+    },
+    {
+      "product_id": "jysk_3630055",
+      "kind": "image",
+      "input_kind": "image",
+      "outcome": "ok",
+      "elapsed_s": 0.4328210420208052,
+      "input_tokens": 258,
+      "accounted_usd": "0.0001161",
+      "cost_basis": "reported_tokens"
+    },
+    {
+      "product_id": "ikea_20609860",
+      "kind": "image",
+      "input_kind": "image",
+      "outcome": "ok",
+      "elapsed_s": 1.1906213329639286,
+      "input_tokens": 258,
+      "accounted_usd": "0.0001161",
+      "cost_basis": "reported_tokens"
+    },
+    {
+      "product_id": "ikea_70458203",
+      "kind": "image",
+      "input_kind": "image",
+      "outcome": "ok",
+      "elapsed_s": 0.7096863329643384,
+      "input_tokens": 258,
+      "accounted_usd": "0.0001161",
+      "cost_basis": "reported_tokens"
+    },
+    {
+      "product_id": "ikea_80458207",
+      "kind": "image",
+      "input_kind": "image",
+      "outcome": "ok",
+      "elapsed_s": 0.7950545420171693,
+      "input_tokens": 258,
+      "accounted_usd": "0.0001161",
+      "cost_basis": "reported_tokens"
+    },
+    {
+      "product_id": "ikea_10458201",
+      "kind": "image",
+      "input_kind": "image",
+      "outcome": "ok",
+      "elapsed_s": 1.045937041984871,
+      "input_tokens": 258,
+      "accounted_usd": "0.0001161",
+      "cost_basis": "reported_tokens"
+    },
+    {
+      "product_id": "ikea_00458206",
+      "kind": "image",
+      "input_kind": "image",
+      "outcome": "ok",
+      "elapsed_s": 0.7084518750198185,
+      "input_tokens": 258,
+      "accounted_usd": "0.0001161",
+      "cost_basis": "reported_tokens"
+    },
+    {
+      "product_id": "ikea_70458217",
+      "kind": "image",
+      "input_kind": "image",
+      "outcome": "ok",
+      "elapsed_s": 0.6187206659233198,
+      "input_tokens": 258,
+      "accounted_usd": "0.0001161",
+      "cost_basis": "reported_tokens"
+    },
+    {
+      "product_id": "ikea_90458221",
+      "kind": "image",
+      "input_kind": "image",
+      "outcome": "ok",
+      "elapsed_s": 1.015982749988325,
+      "input_tokens": 258,
+      "accounted_usd": "0.0001161",
+      "cost_basis": "reported_tokens"
+    },
+    {
+      "product_id": "ikea_20458205",
+      "kind": "image",
+      "input_kind": "image",
+      "outcome": "ok",
+      "elapsed_s": 0.818298416910693,
+      "input_tokens": 258,
+      "accounted_usd": "0.0001161",
+      "cost_basis": "reported_tokens"
+    },
+    {
+      "product_id": "ikea_90458202",
+      "kind": "image",
+      "input_kind": "image",
+      "outcome": "ok",
+      "elapsed_s": 0.7959931660443544,
+      "input_tokens": 258,
+      "accounted_usd": "0.0001161",
+      "cost_basis": "reported_tokens"
+    },
+    {
+      "product_id": "ikea_10458215",
+      "kind": "image",
+      "input_kind": "image",
+      "outcome": "ok",
+      "elapsed_s": 0.6555618749698624,
+      "input_tokens": 258,
+      "accounted_usd": "0.0001161",
+      "cost_basis": "reported_tokens"
+    },
+    {
+      "product_id": "ikea_30458219",
+      "kind": "image",
+      "input_kind": "image",
+      "outcome": "ok",
+      "elapsed_s": 0.5791832089889795,
+      "input_tokens": 258,
+      "accounted_usd": "0.0001161",
+      "cost_basis": "reported_tokens"
+    },
+    {
+      "product_id": "ikea_90458216",
+      "kind": "image",
+      "input_kind": "image",
+      "outcome": "ok",
+      "elapsed_s": 0.6116455420851707,
+      "input_tokens": 258,
+      "accounted_usd": "0.0001161",
+      "cost_basis": "reported_tokens"
+    },
+    {
+      "product_id": "ikea_10458220",
+      "kind": "image",
+      "input_kind": "image",
+      "outcome": "ok",
+      "elapsed_s": 0.7208989590872079,
+      "input_tokens": 258,
+      "accounted_usd": "0.0001161",
+      "cost_basis": "reported_tokens"
+    },
+    {
+      "product_id": "ikea_50458204",
+      "kind": "image",
+      "input_kind": "image",
+      "outcome": "ok",
+      "elapsed_s": 0.8679993329569697,
+      "input_tokens": 258,
+      "accounted_usd": "0.0001161",
+      "cost_basis": "reported_tokens"
+    },
+    {
+      "product_id": "ikea_50458218",
+      "kind": "image",
+      "input_kind": "image",
+      "outcome": "ok",
+      "elapsed_s": 0.7373118749819696,
+      "input_tokens": 258,
+      "accounted_usd": "0.0001161",
+      "cost_basis": "reported_tokens"
+    },
+    {
+      "product_id": "ikea_70458222",
+      "kind": "image",
+      "input_kind": "image",
+      "outcome": "ok",
+      "elapsed_s": 0.7240560828940943,
+      "input_tokens": 258,
+      "accounted_usd": "0.0001161",
+      "cost_basis": "reported_tokens"
+    },
+    {
+      "product_id": "ikea_60458208",
+      "kind": "image",
+      "input_kind": "image",
+      "outcome": "ok",
+      "elapsed_s": 0.7817508330335841,
+      "input_tokens": 258,
+      "accounted_usd": "0.0001161",
+      "cost_basis": "reported_tokens"
+    },
+    {
+      "product_id": "ikea_00439468",
+      "kind": "image",
+      "input_kind": "image",
+      "outcome": "ok",
+      "elapsed_s": 0.9281451659044251,
+      "input_tokens": 258,
+      "accounted_usd": "0.0001161",
+      "cost_basis": "reported_tokens"
+    },
+    {
+      "product_id": "ikea_30439476",
+      "kind": "image",
+      "input_kind": "image",
+      "outcome": "ok",
+      "elapsed_s": 0.9533021249808371,
+      "input_tokens": 258,
+      "accounted_usd": "0.0001161",
+      "cost_basis": "reported_tokens"
+    },
+    {
+      "product_id": "ikea_40628221",
+      "kind": "image",
+      "input_kind": "image",
+      "outcome": "ok",
+      "elapsed_s": 0.9243698749924079,
+      "input_tokens": 258,
+      "accounted_usd": "0.0001161",
+      "cost_basis": "reported_tokens"
+    },
+    {
+      "product_id": "ikea_40627537",
+      "kind": "image",
+      "input_kind": "image",
+      "outcome": "ok",
+      "elapsed_s": 1.323259708005935,
+      "input_tokens": 258,
+      "accounted_usd": "0.0001161",
+      "cost_basis": "reported_tokens"
+    },
+    {
+      "product_id": "ikea_90309245",
+      "kind": "image",
+      "input_kind": "image",
+      "outcome": "ok",
+      "elapsed_s": 0.8120233749505132,
+      "input_tokens": 258,
+      "accounted_usd": "0.0001161",
+      "cost_basis": "reported_tokens"
+    },
+    {
+      "product_id": "ikea_50585914",
+      "kind": "image",
+      "input_kind": "image",
+      "outcome": "ok",
+      "elapsed_s": 0.6049195420928299,
+      "input_tokens": 258,
+      "accounted_usd": "0.0001161",
+      "cost_basis": "reported_tokens"
+    },
+    {
+      "product_id": "ikea_30566737",
+      "kind": "image",
+      "input_kind": "image",
+      "outcome": "ok",
+      "elapsed_s": 0.7131334999576211,
+      "input_tokens": 258,
+      "accounted_usd": "0.0001161",
+      "cost_basis": "reported_tokens"
+    },
+    {
+      "product_id": "ikea_40595131",
+      "kind": "image",
+      "input_kind": "image",
+      "outcome": "ok",
+      "elapsed_s": 0.813424332998693,
+      "input_tokens": 258,
+      "accounted_usd": "0.0001161",
+      "cost_basis": "reported_tokens"
+    },
+    {
+      "product_id": "ikea_00309198",
+      "kind": "image",
+      "input_kind": "image",
+      "outcome": "ok",
+      "elapsed_s": 0.6443430839572102,
+      "input_tokens": 258,
+      "accounted_usd": "0.0001161",
+      "cost_basis": "reported_tokens"
+    },
+    {
+      "product_id": "ikea_39319686",
+      "kind": "image",
+      "input_kind": "image",
+      "outcome": "ok",
+      "elapsed_s": 0.6125719579868019,
+      "input_tokens": 258,
+      "accounted_usd": "0.0001161",
+      "cost_basis": "reported_tokens"
+    },
+    {
+      "product_id": "ikea_60407271",
+      "kind": "image_text",
+      "input_kind": "image_text",
+      "outcome": "ok",
+      "elapsed_s": 0.7133556669577956,
+      "input_tokens": 512,
+      "accounted_usd": "0.0002304",
+      "cost_basis": "reported_tokens_upper_bound"
+    },
+    {
+      "product_id": "ikea_60456916",
+      "kind": "image_text",
+      "input_kind": "image_text",
+      "outcome": "ok",
+      "elapsed_s": 0.6934723750455305,
+      "input_tokens": 512,
+      "accounted_usd": "0.0002304",
+      "cost_basis": "reported_tokens_upper_bound"
+    },
+    {
+      "product_id": "ikea_20436713",
+      "kind": "image_text",
+      "input_kind": "image_text",
+      "outcome": "ok",
+      "elapsed_s": 0.7362966670189053,
+      "input_tokens": 499,
+      "accounted_usd": "0.00022455",
+      "cost_basis": "reported_tokens_upper_bound"
+    },
+    {
+      "product_id": "ikea_10508625",
+      "kind": "image_text",
+      "input_kind": "image_text",
+      "outcome": "ok",
+      "elapsed_s": 0.8890054159564897,
+      "input_tokens": 507,
+      "accounted_usd": "0.00022815",
+      "cost_basis": "reported_tokens_upper_bound"
+    },
+    {
+      "product_id": "ikea_30508648",
+      "kind": "image_text",
+      "input_kind": "image_text",
+      "outcome": "ok",
+      "elapsed_s": 1.0235026250593364,
+      "input_tokens": 507,
+      "accounted_usd": "0.00022815",
+      "cost_basis": "reported_tokens_upper_bound"
+    },
+    {
+      "product_id": "ikea_40594928",
+      "kind": "image_text",
+      "input_kind": "image_text",
+      "outcome": "ok",
+      "elapsed_s": 0.7701910419855267,
+      "input_tokens": 485,
+      "accounted_usd": "0.00021825",
+      "cost_basis": "reported_tokens_upper_bound"
+    },
+    {
+      "product_id": "ikea_50508652",
+      "kind": "image_text",
+      "input_kind": "image_text",
+      "outcome": "ok",
+      "elapsed_s": 0.8451907919952646,
+      "input_tokens": 510,
+      "accounted_usd": "0.0002295",
+      "cost_basis": "reported_tokens_upper_bound"
+    },
+    {
+      "product_id": "ikea_80508641",
+      "kind": "image_text",
+      "input_kind": "image_text",
+      "outcome": "ok",
+      "elapsed_s": 0.7258522500051185,
+      "input_tokens": 510,
+      "accounted_usd": "0.0002295",
+      "cost_basis": "reported_tokens_upper_bound"
+    },
+    {
+      "product_id": "ikea_10508932",
+      "kind": "image_text",
+      "input_kind": "image_text",
+      "outcome": "ok",
+      "elapsed_s": 0.7989253749838099,
+      "input_tokens": 507,
+      "accounted_usd": "0.00022815",
+      "cost_basis": "reported_tokens_upper_bound"
+    },
+    {
+      "product_id": "ikea_20477379",
+      "kind": "image_text",
+      "input_kind": "image_text",
+      "outcome": "ok",
+      "elapsed_s": 0.893209540983662,
+      "input_tokens": 507,
+      "accounted_usd": "0.00022815",
+      "cost_basis": "reported_tokens_upper_bound"
+    },
+    {
+      "product_id": "ikea_60477382",
+      "kind": "image_text",
+      "input_kind": "image_text",
+      "outcome": "ok",
+      "elapsed_s": 0.9807304579298943,
+      "input_tokens": 507,
+      "accounted_usd": "0.00022815",
+      "cost_basis": "reported_tokens_upper_bound"
+    },
+    {
+      "product_id": "ikea_90477385",
+      "kind": "image_text",
+      "input_kind": "image_text",
+      "outcome": "ok",
+      "elapsed_s": 0.9603067500283942,
+      "input_tokens": 507,
+      "accounted_usd": "0.00022815",
+      "cost_basis": "reported_tokens_upper_bound"
+    },
+    {
+      "product_id": "ikea_00477337",
+      "kind": "image_text",
+      "input_kind": "image_text",
+      "outcome": "ok",
+      "elapsed_s": 1.0323813749710098,
+      "input_tokens": 516,
+      "accounted_usd": "0.0002322",
+      "cost_basis": "reported_tokens_upper_bound"
+    },
+    {
+      "product_id": "ikea_30477331",
+      "kind": "image_text",
+      "input_kind": "image_text",
+      "outcome": "ok",
+      "elapsed_s": 0.7879348749993369,
+      "input_tokens": 516,
+      "accounted_usd": "0.0002322",
+      "cost_basis": "reported_tokens_upper_bound"
+    },
+    {
+      "product_id": "ikea_40477340",
+      "kind": "image_text",
+      "input_kind": "image_text",
+      "outcome": "ok",
+      "elapsed_s": 0.7796723750652745,
+      "input_tokens": 516,
+      "accounted_usd": "0.0002322",
+      "cost_basis": "reported_tokens_upper_bound"
+    },
+    {
+      "product_id": "ikea_70477334",
+      "kind": "image_text",
+      "input_kind": "image_text",
+      "outcome": "ok",
+      "elapsed_s": 0.9154115830315277,
+      "input_tokens": 516,
+      "accounted_usd": "0.0002322",
+      "cost_basis": "reported_tokens_upper_bound"
+    },
+    {
+      "product_id": "ikea_00263850",
+      "kind": "image_text",
+      "input_kind": "image_text",
+      "outcome": "ok",
+      "elapsed_s": 0.7751602500211447,
+      "input_tokens": 496,
+      "accounted_usd": "0.0002232",
+      "cost_basis": "reported_tokens_upper_bound"
+    },
+    {
+      "product_id": "ikea_10401931",
+      "kind": "image_text",
+      "input_kind": "image_text",
+      "outcome": "ok",
+      "elapsed_s": 0.8146856249077246,
+      "input_tokens": 497,
+      "accounted_usd": "0.00022365",
+      "cost_basis": "reported_tokens_upper_bound"
+    },
+    {
+      "product_id": "ikea_30263844",
+      "kind": "image_text",
+      "input_kind": "image_text",
+      "outcome": "ok",
+      "elapsed_s": 0.8802058750297874,
+      "input_tokens": 491,
+      "accounted_usd": "0.00022095",
+      "cost_basis": "reported_tokens_upper_bound"
+    },
+    {
+      "product_id": "ikea_50263838",
+      "kind": "image_text",
+      "input_kind": "image_text",
+      "outcome": "ok",
+      "elapsed_s": 0.7011802500346676,
+      "input_tokens": 493,
+      "accounted_usd": "0.00022185",
+      "cost_basis": "reported_tokens_upper_bound"
+    },
+    {
+      "product_id": "ikea_80263832",
+      "kind": "image_text",
+      "input_kind": "image_text",
+      "outcome": "ok",
+      "elapsed_s": 0.8633732920279726,
+      "input_tokens": 487,
+      "accounted_usd": "0.00021915",
+      "cost_basis": "reported_tokens_upper_bound"
+    },
+    {
+      "product_id": "ikea_80627149",
+      "kind": "image_text",
+      "input_kind": "image_text",
+      "outcome": "ok",
+      "elapsed_s": 1.340320915915072,
+      "input_tokens": 511,
+      "accounted_usd": "0.00022995",
+      "cost_basis": "reported_tokens_upper_bound"
+    },
+    {
+      "product_id": "ikea_30602801",
+      "kind": "image_text",
+      "input_kind": "image_text",
+      "outcome": "ok",
+      "elapsed_s": 0.8585460419999436,
+      "input_tokens": 528,
+      "accounted_usd": "0.0002376",
+      "cost_basis": "reported_tokens_upper_bound"
+    },
+    {
+      "product_id": "ikea_00392041",
+      "kind": "image_text",
+      "input_kind": "image_text",
+      "outcome": "ok",
+      "elapsed_s": 0.9131987920263782,
+      "input_tokens": 528,
+      "accounted_usd": "0.0002376",
+      "cost_basis": "reported_tokens_upper_bound"
+    },
+    {
+      "product_id": "ikea_20598606",
+      "kind": "image_text",
+      "input_kind": "image_text",
+      "outcome": "ok",
+      "elapsed_s": 1.1397902079625055,
+      "input_tokens": 547,
+      "accounted_usd": "0.00024615",
+      "cost_basis": "reported_tokens_upper_bound"
+    },
+    {
+      "product_id": "ikea_60611639",
+      "kind": "image_text",
+      "input_kind": "image_text",
+      "outcome": "ok",
+      "elapsed_s": 1.255258540972136,
+      "input_tokens": 538,
+      "accounted_usd": "0.0002421",
+      "cost_basis": "reported_tokens_upper_bound"
+    },
+    {
+      "product_id": "ikea_30599479",
+      "kind": "image_text",
+      "input_kind": "image_text",
+      "outcome": "ok",
+      "elapsed_s": 0.9604004169814289,
+      "input_tokens": 514,
+      "accounted_usd": "0.0002313",
+      "cost_basis": "reported_tokens_upper_bound"
+    },
+    {
+      "product_id": "ikea_50599478",
+      "kind": "image_text",
+      "input_kind": "image_text",
+      "outcome": "ok",
+      "elapsed_s": 1.2304502499755472,
+      "input_tokens": 509,
+      "accounted_usd": "0.00022905",
+      "cost_basis": "reported_tokens_upper_bound"
+    },
+    {
+      "product_id": "ikea_10599480",
+      "kind": "image_text",
+      "input_kind": "image_text",
+      "outcome": "ok",
+      "elapsed_s": 1.2683669589459896,
+      "input_tokens": 509,
+      "accounted_usd": "0.00022905",
+      "cost_basis": "reported_tokens_upper_bound"
+    },
+    {
+      "product_id": "ikea_70609914",
+      "kind": "image_text",
+      "input_kind": "image_text",
+      "outcome": "ok",
+      "elapsed_s": 0.9621627079322934,
+      "input_tokens": 502,
+      "accounted_usd": "0.0002259",
+      "cost_basis": "reported_tokens_upper_bound"
+    },
+    {
+      "product_id": "ikea_00309235",
+      "kind": "image_text",
+      "input_kind": "image_text",
+      "outcome": "ok",
+      "elapsed_s": 1.3229922919999808,
+      "input_tokens": 524,
+      "accounted_usd": "0.0002358",
+      "cost_basis": "reported_tokens_upper_bound"
+    },
+    {
+      "product_id": "ikea_30571772",
+      "kind": "image_text",
+      "input_kind": "image_text",
+      "outcome": "ok",
+      "elapsed_s": 1.3253978340653703,
+      "input_tokens": 528,
+      "accounted_usd": "0.0002376",
+      "cost_basis": "reported_tokens_upper_bound"
+    },
+    {
+      "product_id": "ikea_50571771",
+      "kind": "image_text",
+      "input_kind": "image_text",
+      "outcome": "ok",
+      "elapsed_s": 0.8369026250438765,
+      "input_tokens": 529,
+      "accounted_usd": "0.00023805",
+      "cost_basis": "reported_tokens_upper_bound"
+    },
+    {
+      "product_id": "ikea_10585888",
+      "kind": "image_text",
+      "input_kind": "image_text",
+      "outcome": "ok",
+      "elapsed_s": 0.6851519590709358,
+      "input_tokens": 529,
+      "accounted_usd": "0.00023805",
+      "cost_basis": "reported_tokens_upper_bound"
+    },
+    {
+      "product_id": "ikea_90585894",
+      "kind": "image_text",
+      "input_kind": "image_text",
+      "outcome": "ok",
+      "elapsed_s": 0.6131926249945536,
+      "input_tokens": 505,
+      "accounted_usd": "0.00022725",
+      "cost_basis": "reported_tokens_upper_bound"
+    },
+    {
+      "product_id": "ikea_40554381",
+      "kind": "image_text",
+      "input_kind": "image_text",
+      "outcome": "ok",
+      "elapsed_s": 0.7033772920258343,
+      "input_tokens": 509,
+      "accounted_usd": "0.00022905",
+      "cost_basis": "reported_tokens_upper_bound"
+    },
+    {
+      "product_id": "ikea_00570222",
+      "kind": "image_text",
+      "input_kind": "image_text",
+      "outcome": "ok",
+      "elapsed_s": 0.6374474159674719,
+      "input_tokens": 522,
+      "accounted_usd": "0.0002349",
+      "cost_basis": "reported_tokens_upper_bound"
+    },
+    {
+      "product_id": "ikea_50530988",
+      "kind": "image_text",
+      "input_kind": "image_text",
+      "outcome": "ok",
+      "elapsed_s": 0.8188753329450265,
+      "input_tokens": 523,
+      "accounted_usd": "0.00023535",
+      "cost_basis": "reported_tokens_upper_bound"
+    },
+    {
+      "product_id": "ikea_50586145",
+      "kind": "image_text",
+      "input_kind": "image_text",
+      "outcome": "ok",
+      "elapsed_s": 0.8443489590426907,
+      "input_tokens": 536,
+      "accounted_usd": "0.0002412",
+      "cost_basis": "reported_tokens_upper_bound"
+    },
+    {
+      "product_id": "ikea_50586150",
+      "kind": "image_text",
+      "input_kind": "image_text",
+      "outcome": "ok",
+      "elapsed_s": 0.652958916965872,
+      "input_tokens": 498,
+      "accounted_usd": "0.0002241",
+      "cost_basis": "reported_tokens_upper_bound"
+    },
+    {
+      "product_id": "ikea_50231630",
+      "kind": "image_text",
+      "input_kind": "image_text",
+      "outcome": "ok",
+      "elapsed_s": 0.702020249911584,
+      "input_tokens": 501,
+      "accounted_usd": "0.00022545",
+      "cost_basis": "reported_tokens_upper_bound"
+    },
+    {
+      "product_id": "ikea_50530993",
+      "kind": "image_text",
+      "input_kind": "image_text",
+      "outcome": "ok",
+      "elapsed_s": 0.8734051249921322,
+      "input_tokens": 514,
+      "accounted_usd": "0.0002313",
+      "cost_basis": "reported_tokens_upper_bound"
+    },
+    {
+      "product_id": "ikea_30483073",
+      "kind": "image_text",
+      "input_kind": "image_text",
+      "outcome": "ok",
+      "elapsed_s": 0.7663886250229552,
+      "input_tokens": 509,
+      "accounted_usd": "0.00022905",
+      "cost_basis": "reported_tokens_upper_bound"
+    },
+    {
+      "product_id": "ikea_80624645",
+      "kind": "image_text",
+      "input_kind": "image_text",
+      "outcome": "ok",
+      "elapsed_s": 1.0211539170704782,
+      "input_tokens": 497,
+      "accounted_usd": "0.00022365",
+      "cost_basis": "reported_tokens_upper_bound"
+    },
+    {
+      "product_id": "ikea_20653320",
+      "kind": "image_text",
+      "input_kind": "image_text",
+      "outcome": "ok",
+      "elapsed_s": 2.4542185839964077,
+      "input_tokens": 508,
+      "accounted_usd": "0.0002286",
+      "cost_basis": "reported_tokens_upper_bound"
+    },
+    {
+      "product_id": "ikea_80653322",
+      "kind": "image_text",
+      "input_kind": "image_text",
+      "outcome": "ok",
+      "elapsed_s": 0.915198375005275,
+      "input_tokens": 513,
+      "accounted_usd": "0.00023085",
+      "cost_basis": "reported_tokens_upper_bound"
+    },
+    {
+      "product_id": "ikea_90653326",
+      "kind": "image_text",
+      "input_kind": "image_text",
+      "outcome": "ok",
+      "elapsed_s": 0.8184941658983007,
+      "input_tokens": 508,
+      "accounted_usd": "0.0002286",
+      "cost_basis": "reported_tokens_upper_bound"
+    },
+    {
+      "product_id": "ikea_00324518",
+      "kind": "image_text",
+      "input_kind": "image_text",
+      "outcome": "ok",
+      "elapsed_s": 0.8436669160146266,
+      "input_tokens": 529,
+      "accounted_usd": "0.00023805",
+      "cost_basis": "reported_tokens_upper_bound"
+    },
+    {
+      "product_id": "ikea_00508471",
+      "kind": "image_text",
+      "input_kind": "image_text",
+      "outcome": "ok",
+      "elapsed_s": 0.8649800420971587,
+      "input_tokens": 523,
+      "accounted_usd": "0.00023535",
+      "cost_basis": "reported_tokens_upper_bound"
+    },
+    {
+      "product_id": "ikea_10324513",
+      "kind": "image_text",
+      "input_kind": "image_text",
+      "outcome": "ok",
+      "elapsed_s": 0.940087000024505,
+      "input_tokens": 518,
+      "accounted_usd": "0.0002331",
+      "cost_basis": "reported_tokens_upper_bound"
+    },
+    {
+      "product_id": "ikea_40324516",
+      "kind": "image_text",
+      "input_kind": "image_text",
+      "outcome": "ok",
+      "elapsed_s": 0.838445125031285,
+      "input_tokens": 527,
+      "accounted_usd": "0.00023715",
+      "cost_basis": "reported_tokens_upper_bound"
+    },
+    {
+      "product_id": "ikea_00392847",
+      "kind": "image_text",
+      "input_kind": "image_text",
+      "outcome": "ok",
+      "elapsed_s": 0.6556091249221936,
+      "input_tokens": 513,
+      "accounted_usd": "0.00023085",
+      "cost_basis": "reported_tokens_upper_bound"
+    },
+    {
+      "product_id": "ikea_20275885",
+      "kind": "image_text",
+      "input_kind": "image_text",
+      "outcome": "ok",
+      "elapsed_s": 0.7809416250092909,
+      "input_tokens": 512,
+      "accounted_usd": "0.0002304",
+      "cost_basis": "reported_tokens_upper_bound"
+    },
+    {
+      "product_id": "ikea_20409936",
+      "kind": "image_text",
+      "input_kind": "image_text",
+      "outcome": "ok",
+      "elapsed_s": 0.7687517500016838,
+      "input_tokens": 505,
+      "accounted_usd": "0.00022725",
+      "cost_basis": "reported_tokens_upper_bound"
+    },
+    {
+      "product_id": "ikea_00275848",
+      "kind": "image_text",
+      "input_kind": "image_text",
+      "outcome": "ok",
+      "elapsed_s": 0.7050615419866517,
+      "input_tokens": 502,
+      "accounted_usd": "0.0002259",
+      "cost_basis": "reported_tokens_upper_bound"
+    },
+    {
+      "product_id": "ikea_30275861",
+      "kind": "image_text",
+      "input_kind": "image_text",
+      "outcome": "ok",
+      "elapsed_s": 0.7111111670965329,
+      "input_tokens": 507,
+      "accounted_usd": "0.00022815",
+      "cost_basis": "reported_tokens_upper_bound"
+    },
+    {
+      "product_id": "jysk_3650047",
+      "kind": "image_text",
+      "input_kind": "image_text",
+      "outcome": "ok",
+      "elapsed_s": 0.4390862500295043,
+      "input_tokens": 403,
+      "accounted_usd": "0.00018135",
+      "cost_basis": "reported_tokens_upper_bound"
+    },
+    {
+      "product_id": "jysk_3600983",
+      "kind": "image_text",
+      "input_kind": "image_text",
+      "outcome": "ok",
+      "elapsed_s": 0.6001507079927251,
+      "input_tokens": 398,
+      "accounted_usd": "0.0001791",
+      "cost_basis": "reported_tokens_upper_bound"
+    },
+    {
+      "product_id": "jysk_3600984",
+      "kind": "image_text",
+      "input_kind": "image_text",
+      "outcome": "ok",
+      "elapsed_s": 0.5553714169654995,
+      "input_tokens": 398,
+      "accounted_usd": "0.0001791",
+      "cost_basis": "reported_tokens_upper_bound"
+    },
+    {
+      "product_id": "jysk_3650226",
+      "kind": "image_text",
+      "input_kind": "image_text",
+      "outcome": "ok",
+      "elapsed_s": 0.6030456249136478,
+      "input_tokens": 405,
+      "accounted_usd": "0.00018225",
+      "cost_basis": "reported_tokens_upper_bound"
+    },
+    {
+      "product_id": "jysk_3680113",
+      "kind": "image_text",
+      "input_kind": "image_text",
+      "outcome": "ok",
+      "elapsed_s": 0.7421846250072122,
+      "input_tokens": 402,
+      "accounted_usd": "0.0001809",
+      "cost_basis": "reported_tokens_upper_bound"
+    },
+    {
+      "product_id": "jysk_3690140",
+      "kind": "image_text",
+      "input_kind": "image_text",
+      "outcome": "ok",
+      "elapsed_s": 0.5190337079111487,
+      "input_tokens": 392,
+      "accounted_usd": "0.0001764",
+      "cost_basis": "reported_tokens_upper_bound"
+    },
+    {
+      "product_id": "jysk_3630055",
+      "kind": "image_text",
+      "input_kind": "image_text",
+      "outcome": "ok",
+      "elapsed_s": 0.6262543339980766,
+      "input_tokens": 392,
+      "accounted_usd": "0.0001764",
+      "cost_basis": "reported_tokens_upper_bound"
+    },
+    {
+      "product_id": "ikea_20609860",
+      "kind": "image_text",
+      "input_kind": "image_text",
+      "outcome": "ok",
+      "elapsed_s": 1.226660499931313,
+      "input_tokens": 499,
+      "accounted_usd": "0.00022455",
+      "cost_basis": "reported_tokens_upper_bound"
+    },
+    {
+      "product_id": "ikea_70458203",
+      "kind": "image_text",
+      "input_kind": "image_text",
+      "outcome": "ok",
+      "elapsed_s": 0.8196943750372157,
+      "input_tokens": 512,
+      "accounted_usd": "0.0002304",
+      "cost_basis": "reported_tokens_upper_bound"
+    },
+    {
+      "product_id": "ikea_80458207",
+      "kind": "image_text",
+      "input_kind": "image_text",
+      "outcome": "ok",
+      "elapsed_s": 0.709062207955867,
+      "input_tokens": 512,
+      "accounted_usd": "0.0002304",
+      "cost_basis": "reported_tokens_upper_bound"
+    },
+    {
+      "product_id": "ikea_10458201",
+      "kind": "image_text",
+      "input_kind": "image_text",
+      "outcome": "ok",
+      "elapsed_s": 0.8119156670290977,
+      "input_tokens": 519,
+      "accounted_usd": "0.00023355",
+      "cost_basis": "reported_tokens_upper_bound"
+    },
+    {
+      "product_id": "ikea_00458206",
+      "kind": "image_text",
+      "input_kind": "image_text",
+      "outcome": "ok",
+      "elapsed_s": 0.9164321669377387,
+      "input_tokens": 525,
+      "accounted_usd": "0.00023625",
+      "cost_basis": "reported_tokens_upper_bound"
+    },
+    {
+      "product_id": "ikea_70458217",
+      "kind": "image_text",
+      "input_kind": "image_text",
+      "outcome": "ok",
+      "elapsed_s": 0.7157855409896001,
+      "input_tokens": 510,
+      "accounted_usd": "0.0002295",
+      "cost_basis": "reported_tokens_upper_bound"
+    },
+    {
+      "product_id": "ikea_90458221",
+      "kind": "image_text",
+      "input_kind": "image_text",
+      "outcome": "ok",
+      "elapsed_s": 0.6016317090252414,
+      "input_tokens": 510,
+      "accounted_usd": "0.0002295",
+      "cost_basis": "reported_tokens_upper_bound"
+    },
+    {
+      "product_id": "ikea_20458205",
+      "kind": "image_text",
+      "input_kind": "image_text",
+      "outcome": "ok",
+      "elapsed_s": 0.686250041006133,
+      "input_tokens": 519,
+      "accounted_usd": "0.00023355",
+      "cost_basis": "reported_tokens_upper_bound"
+    },
+    {
+      "product_id": "ikea_90458202",
+      "kind": "image_text",
+      "input_kind": "image_text",
+      "outcome": "ok",
+      "elapsed_s": 0.7103564590215683,
+      "input_tokens": 525,
+      "accounted_usd": "0.00023625",
+      "cost_basis": "reported_tokens_upper_bound"
+    },
+    {
+      "product_id": "ikea_10458215",
+      "kind": "image_text",
+      "input_kind": "image_text",
+      "outcome": "ok",
+      "elapsed_s": 0.7511160420253873,
+      "input_tokens": 517,
+      "accounted_usd": "0.00023265",
+      "cost_basis": "reported_tokens_upper_bound"
+    },
+    {
+      "product_id": "ikea_30458219",
+      "kind": "image_text",
+      "input_kind": "image_text",
+      "outcome": "ok",
+      "elapsed_s": 0.6072238750057295,
+      "input_tokens": 517,
+      "accounted_usd": "0.00023265",
+      "cost_basis": "reported_tokens_upper_bound"
+    },
+    {
+      "product_id": "ikea_90458216",
+      "kind": "image_text",
+      "input_kind": "image_text",
+      "outcome": "ok",
+      "elapsed_s": 0.8144371670205146,
+      "input_tokens": 523,
+      "accounted_usd": "0.00023535",
+      "cost_basis": "reported_tokens_upper_bound"
+    },
+    {
+      "product_id": "ikea_10458220",
+      "kind": "image_text",
+      "input_kind": "image_text",
+      "outcome": "ok",
+      "elapsed_s": 0.6289593329420313,
+      "input_tokens": 523,
+      "accounted_usd": "0.00023535",
+      "cost_basis": "reported_tokens_upper_bound"
+    },
+    {
+      "product_id": "ikea_50458204",
+      "kind": "image_text",
+      "input_kind": "image_text",
+      "outcome": "ok",
+      "elapsed_s": 0.8402728750370443,
+      "input_tokens": 533,
+      "accounted_usd": "0.00023985",
+      "cost_basis": "reported_tokens_upper_bound"
+    },
+    {
+      "product_id": "ikea_50458218",
+      "kind": "image_text",
+      "input_kind": "image_text",
+      "outcome": "ok",
+      "elapsed_s": 0.7589967499952763,
+      "input_tokens": 531,
+      "accounted_usd": "0.00023895",
+      "cost_basis": "reported_tokens_upper_bound"
+    },
+    {
+      "product_id": "ikea_70458222",
+      "kind": "image_text",
+      "input_kind": "image_text",
+      "outcome": "ok",
+      "elapsed_s": 0.8113742499845102,
+      "input_tokens": 531,
+      "accounted_usd": "0.00023895",
+      "cost_basis": "reported_tokens_upper_bound"
+    },
+    {
+      "product_id": "ikea_60458208",
+      "kind": "image_text",
+      "input_kind": "image_text",
+      "outcome": "ok",
+      "elapsed_s": 0.888479208922945,
+      "input_tokens": 533,
+      "accounted_usd": "0.00023985",
+      "cost_basis": "reported_tokens_upper_bound"
+    },
+    {
+      "product_id": "ikea_00439468",
+      "kind": "image_text",
+      "input_kind": "image_text",
+      "outcome": "ok",
+      "elapsed_s": 0.9573475830256939,
+      "input_tokens": 514,
+      "accounted_usd": "0.0002313",
+      "cost_basis": "reported_tokens_upper_bound"
+    },
+    {
+      "product_id": "ikea_30439476",
+      "kind": "image_text",
+      "input_kind": "image_text",
+      "outcome": "ok",
+      "elapsed_s": 0.9654921250184998,
+      "input_tokens": 516,
+      "accounted_usd": "0.0002322",
+      "cost_basis": "reported_tokens_upper_bound"
+    },
+    {
+      "product_id": "ikea_40628221",
+      "kind": "image_text",
+      "input_kind": "image_text",
+      "outcome": "ok",
+      "elapsed_s": 0.9422270830255002,
+      "input_tokens": 518,
+      "accounted_usd": "0.0002331",
+      "cost_basis": "reported_tokens_upper_bound"
+    },
+    {
+      "product_id": "ikea_40627537",
+      "kind": "image_text",
+      "input_kind": "image_text",
+      "outcome": "ok",
+      "elapsed_s": 1.173196000047028,
+      "input_tokens": 513,
+      "accounted_usd": "0.00023085",
+      "cost_basis": "reported_tokens_upper_bound"
+    },
+    {
+      "product_id": "ikea_90309245",
+      "kind": "image_text",
+      "input_kind": "image_text",
+      "outcome": "ok",
+      "elapsed_s": 0.6892305829096586,
+      "input_tokens": 535,
+      "accounted_usd": "0.00024075",
+      "cost_basis": "reported_tokens_upper_bound"
+    },
+    {
+      "product_id": "ikea_50585914",
+      "kind": "image_text",
+      "input_kind": "image_text",
+      "outcome": "ok",
+      "elapsed_s": 0.6701887910021469,
+      "input_tokens": 541,
+      "accounted_usd": "0.00024345",
+      "cost_basis": "reported_tokens_upper_bound"
+    },
+    {
+      "product_id": "ikea_30566737",
+      "kind": "image_text",
+      "input_kind": "image_text",
+      "outcome": "ok",
+      "elapsed_s": 0.61575895792339,
+      "input_tokens": 506,
+      "accounted_usd": "0.0002277",
+      "cost_basis": "reported_tokens_upper_bound"
+    },
+    {
+      "product_id": "ikea_40595131",
+      "kind": "image_text",
+      "input_kind": "image_text",
+      "outcome": "ok",
+      "elapsed_s": 0.6104582909028977,
+      "input_tokens": 503,
+      "accounted_usd": "0.00022635",
+      "cost_basis": "reported_tokens_upper_bound"
+    },
+    {
+      "product_id": "ikea_00309198",
+      "kind": "image_text",
+      "input_kind": "image_text",
+      "outcome": "ok",
+      "elapsed_s": 0.5496542500331998,
+      "input_tokens": 507,
+      "accounted_usd": "0.00022815",
+      "cost_basis": "reported_tokens_upper_bound"
+    },
+    {
+      "product_id": "ikea_39319686",
+      "kind": "image_text",
+      "input_kind": "image_text",
+      "outcome": "ok",
+      "elapsed_s": 0.580309750046581,
+      "input_tokens": 524,
+      "accounted_usd": "0.0002358",
+      "cost_basis": "reported_tokens_upper_bound"
+    }
+  ]
+}

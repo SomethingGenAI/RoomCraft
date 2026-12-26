@@ -1,5 +1,405 @@
 # Decisions
 
+## 25 December 2026 — Minimal door/window and Furnish integration
+
+Nam subsequently requested a documentation-only draft for the deferred access work:
+[PR #103](https://github.com/SomethingGenAI/RoomCraft/pull/103). It adds no replacement
+implementation and does not clear Luis's changes-requested review on #86 automatically.
+
+Nam approved merging PRs #79 and #86 with strict walkway enforcement disabled and the
+optional AI layout review disabled by default. Keep #79's `require_walkway` switch and
+existing checker available: omitted policies still require reachability. The app explicitly
+sets it to false; fit, operating clearance, protected placements and budget remain mandatory.
+This policy does not guarantee an entrance-to-furniture route. It is an explicit deviation
+from proposal section 5, not implementation of Luis's requested replacement access check.
+Evaluation must state its policy; earlier walkway-enabled results do not establish this
+relaxed app's access performance. No new standing-zone or route algorithm is included.
+
+Preserve current main's placement scoring, provider interfaces and UI. Resolve integration
+defects before merging #86; keep its extra verified-layout review opt-in. Proposed boundary
+owners are Thanh/Nam (solver/backend) and Dennis/Zishan (UI); fresh reviewer approval is
+separate from Nam's authorization to integrate and merge.
+
+
+## 25 December 2026 — Claude in the example configuration ([ROO-158](https://linear.app/roomcraft/issue/ROO-158))
+
+Following the [team decision](https://github.com/SomethingGenAI/RoomCraft/pull/102#issuecomment-8067151725),
+`.env.example` matches the production settings of `LLM_FAMILY=claude` and
+`LLM_TIER=balanced`. Intake and planning use Sonnet. Existing installations
+that omit `LLM_FAMILY` keep Gemini. Catalogue search still needs `GEMINI_API_KEY`
+for embeddings. A fresh live comparison with Gemini remains outstanding.
+
+## 25 December 2026 — Intake wording ([ROO-158](https://linear.app/roomcraft/issue/ROO-158))
+
+Remove the budget and fit phrase filter introduced on 24 December. It discarded
+valid refusals and questions such as “Have you changed your budget?” Keep the
+digit and language checks. The development evaluation still flags unsupported
+claims. Intake text cannot change the budget or verify a plan.
+
+## 24 December 2026 — Bedrock configuration and intake review ([ROO-158](https://linear.app/roomcraft/issue/ROO-158))
+
+Use `BEDROCK_REGION` (default `eu-central-1`) for model discovery, inference
+and the price region filter. [Vercel supplies the function's region](https://vercel.com/docs/environment-variables/reserved-environment-variables)
+in `AWS_REGION`, which may be outside the source regions for an EU profile.
+Reject unregistered `eu.` and `global.` overrides at startup. Existing Gemini
+aliases and known cross-family settings still work.
+
+Retry ambiguous connection failures and Bedrock model errors without an
+underlying status within the same deadline, retry count and spending cap.
+When a model error supplies a status, use it to distinguish a temporary
+failure from a rejection. Preserve the complete conversation when changing
+models. All six [live synthetic handoffs](../eval/results/roo-158-2026-12-24/README.md#live-fallback-after-a-tool-call)
+passed, including additional controls for signed reasoning.
+
+Before each generation attempt, keep the configured model order and check the
+remaining API allowance. If the first model's reservation no longer fits and
+the other configured model's does, skip to that model without counting a failed
+call or putting a healthy primary on cooldown. Log both model IDs and
+`reason=insufficient_reserve`. Otherwise the existing ledger blocks unaffordable
+calls. This applies to healthy requests and retries alike. The €0.50 default,
+actual usage settlement and independent furniture budget checks stay unchanged.
+
+Only an unrecognized single-word wish may inherit an earlier language.
+Leave longer unrecognized turns alone. The budget text check preserves
+direct refusals and budget-field instructions while still checking other
+claims in the same reply. These checks apply to every provider.
+
+## 24 December 2026 — Bedrock defaults ([ROO-158](https://linear.app/roomcraft/issue/ROO-158))
+
+When an operator selects Claude without specifying a tier or model, use Sonnet
+with Haiku as fallback for both tasks. Sonnet matched all 41 labelled intake
+fields and verified seven of eight ordinary planning cases in the
+[development comparison](../eval/results/roo-158-2026-12-24/README.md).
+This costs more per token than Haiku. Explicit overrides still win. GPT keeps
+Luna as its budget default. Use low effort on Bedrock unless explicitly
+configured, matching the six profiles tested. Gemini's defaults are unchanged.
+Switching the default family still requires the live comparison and team review.
+
+## 24 December 2026 — intake reply language ([ROO-158](https://linear.app/roomcraft/issue/ROO-158))
+
+Keep v2 for wish extraction. In the [language comparison](../eval/results/roo-158-2026-12-24/README.md#language-investigation-and-replay),
+each candidate lost labelled fields on at least one model when used alone.
+For a clear English/German reply mismatch, use v5 once for the text only if
+the existing validation retry allowance and spend ledger permit it. The latest
+recognizable wish determines the target. Keep the first validated profile and
+check the new reply and question before display. Fall back to a localized
+acknowledgement if correction fails and drop a mismatched question. The API
+continues to report the extraction version. The request log records
+`language_retry_v5` when correction is attempted. No provider or region change.
+
+## 24 December 2026 — Bedrock review ([ROO-158](https://linear.app/roomcraft/issue/ROO-158))
+
+The [dev comparison](../eval/results/roo-158-2026-12-24/README.md) found GPT tool histories
+that exceeded 32,768 bytes. Keep the complete history and use 49,152 bytes by default for
+GPT only. Explicit limits still win. Keep Gemini as the default family. The comparison
+used scripted Gemini responses and provides no live head-to-head result.
+
+GPT-5.6 reported automatic cache reads and writes separately from ordinary input.
+On 24 December the AWS Price List API for `AmazonBedrockFoundationModels` in
+`eu-central-1` returned global standard read/write prices of $0.02/$0.25 for Luna,
+$0.20/$2.50 for Terra and $0.50/$6.25 for Sol per million tokens (30-minute writes).
+Reserve at the write price and settle each counter at its own rate. Earlier GPT
+smoke estimates omit cache charges and should not be used for cost comparisons.
+
+Intake replaces common unsupported budget-change and fit statements in replies and
+discards affected follow-up questions. This narrow text filter cannot identify every
+paraphrase. The trusted budget and verification remain outside the model's control.
+
+## 24 December 2026 — generation prices and fallbacks ([ROO-158](https://linear.app/roomcraft/issue/ROO-158))
+
+All three families now use [one registry](../api/src/roomcraft_api/llm_tiers.json).
+Final compatibility review restored the legacy rule. With `LLM_FAMILY` and
+`LLM_FALLBACK_MODEL` both absent, Gemini has no fallback. Explicitly selecting
+`LLM_FAMILY=gemini` opts into Flash-Lite. An empty `LLM_FALLBACK_MODEL` disables
+fallback for every family. This avoids a second paid call on legacy timeouts.
+Existing paired Gemini EUR overrides still take precedence for Gemini only.
+
+The [Google price list](https://aistudio.google.com/docs/pricing) checked on 24 December
+lists standard text input/output per million tokens at $0.75/$3.75 for Flash 3.8,
+rising to $1.50/$7.50 on 1 January 2027, and $0.25/$1.50 for Flash-Lite 3.1.
+The live estimate uses the UTC date and the configured USD-to-EUR rate. The offline
+baseline retains its own dated pricing and expiry check.
+
+## 24 December 2026 — switching text providers ([ROO-158](https://linear.app/roomcraft/issue/ROO-158))
+
+After credentials and spending controls are set, changing `LLM_FAMILY` and restarting
+the API switches generation. Claude and GPT use Bedrock tiers. Gemini uses its existing
+Flash configuration regardless of saved Bedrock tiers. Development reports use the
+selected registry tier. Gemini remains the default pending the dev comparison and team
+review. Catalogue embeddings still use Google independently of text generation.
+
+[Paired Converse checks](../eval/results/bedrock-temperature-2026-12-24.json) in
+`eu-central-1` confirmed that all six configured Bedrock profiles rejected
+`temperature=0.2` on structured JSON requests with low effort. All six succeeded
+with only that field removed. Keep `accepts_temperature` false for these profiles.
+The checks did not measure the model's internal sampling temperature.
+
+## 23 December 2026 — GPT and Claude on Bedrock ([ROO-158](https://linear.app/roomcraft/issue/ROO-158))
+
+Implemented on the feature branch. Gemini remains the default pending a full dev
+comparison and team review. The [paid smoke runs](../eval/results/bedrock-smoke-2026-12-23/README.md)
+covered one synthetic planning case and one intake case. GPT-5.6 uses global profiles
+and Claude 5.5 uses EU profiles. Each family has three tiers. Nova remains deferred.
+
+Bedrock rejected Haiku 4.5 because the account lacks Anthropic use-case details.
+The budget fallbacks are now Sonnet for Haiku and Terra for Luna. Both cost more
+than the corresponding primary. An Opus call exceeded the local €0.04 reservation
+setting, although the test used a higher reserve. For each Bedrock model the shared
+loop now reserves at least the estimated price of the configured maximum input
+(one token per byte) and maximum output, subject to the same operation cap.
+
+## 22 December 2026 — optional Bedrock text generation ([ROO-158](https://linear.app/roomcraft/issue/ROO-158))
+
+Implemented on the feature branch. Team review and a default decision are pending.
+Proposed interface owners remain Akshat Tandon (A) and Ishani Budhwar (B).
+
+Gemini remains the default. Selecting the Claude family routes text generation through
+Bedrock Converse using an explicit API key. The draft's `LLM_PROVIDER` variable does
+not activate Bedrock. Intake and planning can use different tiers. The shared client
+still owns retries, deadlines, cooldown and spend reservations. The answering model's
+price settles each successful attempt. Unknown usage keeps the reservation.
+Embeddings, agent tools, prompts and the solver and verification flow are unchanged.
+
+The four Claude profiles were listed in Frankfurt on 22 December. This confirmed
+discovery only. The AWS account check returned `NOT_AVAILABLE` for the Haiku 4.5
+agreement. At this stage GPT and Nova were outside the active registry.
+Changing the default requires a fresh comparison against Gemini on both development
+sets and team approval. The [test plan](roo-158-plan.md) describes the checks.
+
+## 19 December 2026 — provider-neutral text generation ([ROO-157](https://linear.app/roomcraft/issue/ROO-157))
+
+Implemented on the feature branch. Proposed interface owners are Akshat Tandon (A)
+and Ishani Budhwar (B), pending review.
+
+The agent, intake and JSON tasks use the messages, tool calls and generation settings
+in `llm_messages.py`. In `llm_client.py`, `LLMClient` enforces deadlines, retries,
+fallback, cooldown and per-attempt accounting without importing a provider SDK.
+Application code uses `make_llm_client` from `llm_factory.py`. The factory builds
+`GeminiClient`, the only text provider in this change. Code that needs the concrete
+client now imports it from `llm_gemini.py`. That module translates SDK requests and
+responses, preserves signed turns and disables automatic tool execution.
+The dispatcher still validates all four tools.
+The orchestrator retains responsibility for solving and verifying each proposal.
+
+This refactor leaves prompts, model defaults, prices, embeddings and evaluation
+evidence unchanged. Any provider switch needs a separate dev-set comparison and
+team decision.
+
+## 14 December 2026 — wall targeting and bed access ([ROO-150](https://linear.app/roomcraft/issue/ROO-150))
+
+On this branch, `against_wall` and `long_side_against_wall` accept an optional
+`wall_side` naming the left, right, top or bottom edge of the room. Code scores
+distance to that wall. Contact does not guarantee headboard orientation.
+Optional scored walkway retries each get at most a quarter of the remaining
+search time to preserve time for a feasible fallback. Movement edits keep
+their objective. Proposed schema owners are Nam (A) and Ishani (B).
+
+Beds keep catalogue clearances by default. An explicit user request such as
+`Bed access: left.`, `right`, `either` or `both` can select an approved profile.
+An explicit destination setting takes precedence. Sides rotate with the bed.
+For either side, current symmetric beds can turn 180° during placement.
+Manual checks can try both profiles at the exact pose. A wall request alone
+leaves access unchanged.
+
+On 15 December we updated edits to prefer the previous side when either side
+is allowed, including for unpinned beds. A cheaper replacement checks the
+original placement first. The server rebuilds clearance facts from the catalogue.
+An unclear follow-up about bed access restores the two-sided default.
+
+V6 is the branch default unless overridden. With the v5 model settings below,
+v6 tied v5 on the planning dev set (7/8 normal, 2/2 expected statuses, 3/3
+adversarial, dev-p07 over budget). Median/max times were 8.12/23.04 s.
+All 38 live development trials verified under the supplied pickup and
+single-side profiles. Wish checks tied v5 at 21/22 original and 55/60 fresh.
+Replaying the 11 bed selections with 80331 delivery and default two-sided
+access verified 8/11 without reselection. Both delivery and access changed.
+
+Eight of nine targeted live trials passed initially. After correcting the
+parser for “access to one side of my bed”, the failed trial passed on rerun.
+All nine final layouts passed a fixed-position recheck. Visual inspection
+found the blocked wall respected and recurring misses in the conversation
+and exercise layouts. These are development results and AI review only.
+
+## 13 December 2026 — final live development review ([ROO-150](https://linear.app/roomcraft/issue/ROO-150))
+
+All 38 live v5 trials verified with the supplied intake profiles and the model
+settings below. Original wish checks fell from 22/22 in v4 to 21/22. Fresh
+checks rose from 52/60 to 55/60. Of the 24 fresh trials, 21 passed every
+check and 10 of 12 wishes passed both times. Initial product sets differed
+in 25 trials. This comparison includes model and solver changes.
+
+GPT-6.3 Astra reviewed the wishes and drawings without the scores. It judged
+24 workable, 11 mixed and three clear misses. In O09-1 the nearest wall was
+60 cm from the bed. In F07-1 the seats faced at right angles. Both accepted
+candidates came from grid retries without preference scoring. In F09-2 the
+chair and bed entered the requested exercise space. The reviewer also flagged
+chairs pulled back from desks and sofas facing a nearby wall. Human review
+is still open. Replaying all 38 selections after cleanup reproduced the same
+constraints, verification contexts and placements.
+
+## 13 December 2026 — orientation preferences ([ROO-150](https://linear.app/roomcraft/issue/ROO-150))
+
+The existing layout tool accepts two new soft preferences. For
+`long_side_against_wall`, code picks a parallel wall and scores the gap and
+overhang of the longer footprint edge. For `side_light`, the agent names a
+seat and a window. Code prefers the seat near the window facing along its
+wall. This is a geometric proxy for light direction. Pins, fit, access and
+budget still take precedence. Proposed schema owners are Nam (A) and
+Ishani (B), pending team review.
+
+V5 was the branch default before v6. Explicit environment settings still win. With
+Gemini 3.8 Flash, 3.1 Flash Lite fallback, temperature 0.2, low thinking and
+a 110 s limit, v5 matched v4 on the planning dev set in one run per version.
+Both verified 7/8 normal cases, matched 2/2 expected statuses and passed
+3/3 adversarial checks. Both rejected dev-p07 for budget. V5 median/max
+times were 6.53/29.53 s. Four targeted live v5 trials used the new relations
+and passed all ten wish checks.
+
+Separately, all 38 saved selections verified in a solver replay. Only the four
+affected trials received the new preferences. Original checks stayed at
+22/22. Fresh checks rose from 53/60 to 55/60 and complete trials from
+19/24 to 21/24. The gains were both side-lighting trials. Across 24 synthetic
+bedroom variations under the same 15 s and 200-candidate limits, long-edge
+contact within 10 cm improved from 1/20 to 20/20 verified layouts. The same
+four selections remained infeasible. This checks wall contact only.
+
+## 13 December 2026 — walkway retries and desk access ([ROO-150](https://linear.app/roomcraft/issue/ROO-150))
+
+A linked floor lamp or side table now prefers a side of the desk so that the
+chair can approach the front. After two walkway rejections, a scored grid
+search can try keeping one walkway width free of furniture along the entrance
+wall. The trial uses the existing time and candidate limits. Its restrictions
+stay out of the fallback grid. A failed trial may cost one candidate, and the
+ordinary grid may revisit its pose. Pins and independent verification still
+apply. Movement-scored edits and diagonal entrances skip this extra trial.
+
+Replaying 38 saved v4 proposals with the same products and weights verified
+all 38. Three layouts changed. The original checks stayed at 22/22. They miss
+the optional chair in case 08, which now faces the desk with the lamp clear
+of the work area. The fresh set rose from 52/60 to 53/60 checks and 18/24
+to 19/24 complete trials. The narrow bedroom verified on candidate 3 instead
+of 110. No new model calls were needed.
+
+In 48 synthetic variations of the two selections across three room sizes,
+four entrance walls and two door positions, chair alignment improved from
+19/24 to 24/24. Both solvers verified 42/48 under a six-second limit, with
+four infeasible and two timed out during concurrent testing. None of the 18
+verified bedroom variations met the long-edge request. Both timeouts verified
+with a separate 30-second limit, one meeting that request in both versions.
+At that point the wall preference did not specify an edge. These are
+development diagnostics, separate from human layout ratings.
+
+## 13 December 2026 — directional preferences ([ROO-150](https://linear.app/roomcraft/issue/ROO-150))
+
+`beside_left` and `beside_right` express adjacency from the perspective of someone
+facing the same way as the target's front. Both require another selected or owned
+item as the target. They reuse the existing soft spacing and alignment costs.
+Code chooses the orientation and coordinates. A pin or access constraint can
+prevent the requested side. The verifier still checks feasibility independently.
+Proposed schema owners are Nam (A) and Ishani (B), pending team review.
+
+V4 was the default before the orientation update. The new
+relations are available through the existing tool across prompt versions.
+On the same 13 planning dev cases and catalogue snapshot as v3, v4 matched
+7/8 normal, 2/2 expected and 3/3 adversarial cases. Each version ran once with
+Gemini 3.8 Flash, 3.1 Flash Lite fallback, temperature 0.2, low thinking and a
+110 s limit. V4 median/max times were 6.58/46.94 s versus 5.99/29.88 s for v3.
+Both rejected the over-budget basket in dev-p07, the slowest case.
+
+Six saved proposals asked for a specific side or two items flanking a sofa.
+V3 passed all wish checks in two of six trials. With the original selections
+and explicit sides, the solver passed all six. For the two flanking requests
+this replaced both proximity links and the inferred separation between the
+two accessories. Both tables stayed in the plan. This diagnostic bypassed
+the model and did not change the recovery policy.
+
+In live runs on 12 fresh dev wishes twice each, v3 and v4 both verified 24/24.
+Trials passing every wish check rose from 15 to 18, individual checks from
+47/60 to 52/60 and complete directional trials from 2/6 to 6/6. The initial
+product sets changed in 15 trials. One new miss placed the short bed edge
+by a wall. Side lighting and conversation spacing still failed both times.
+Both versions also verified all 14 original layouts and scored 22/22. That
+score misses the misplaced optional chair in v4 case 08. Both this case and
+the narrow bedroom miss ended on a grid retry without preference scoring.
+
+## 13 December 2026 — planning prompt v3 and room corners ([ROO-150](https://linear.app/roomcraft/issue/ROO-150))
+
+On this branch the existing `set_layout_preferences` tool and plan schema share the
+same relation types and target validation. The new `in_corner` preference takes an item
+and weight without a target. Code selects a convex vertex of the room outline and
+scores the distance to the footprint. All hard checks still apply. The prompt also
+explains how to link furniture and prioritise explicit requests. Proposed schema
+owners are Nam (A) and Ishani (B), pending team review.
+
+V3 was the default before directional preferences. Explicit `AGENT_PROMPT_VERSION` settings take
+precedence. One live run per version on the 13 planning dev cases used the same
+catalogue snapshot, Gemini 3.8 Flash with 3.1 Flash Lite fallback, temperature 0.2,
+low thinking and a 110 s request limit. Both versions verified 7/8 normal cases,
+matched 2/2 expected statuses and passed 3/3 adversarial checks. Both stopped on
+the over-budget selection in dev-p07. Median/max times were 6.31/19.00 s for v2 and
+5.99/29.88 s for v3. The longer v3 maximum was on dev-p07.
+
+In a separate controlled replay of 14 saved dev proposals, changing only the three
+requested bed corners from `against_wall` to `in_corner` raised wish checks from
+19/22 to 21/22. The remaining case met the corner request when the inferred
+`far_from` door preference was removed. Weights express trade-offs, so a higher
+weight does not guarantee that an explicit request wins.
+
+A fresh Gemini v3 run on the same 12 authored requests (14 trials) verified all
+14 plans and passed 22/22 wish checks. It used `in_corner` in all three requested
+bed-corner trials. Product selections changed in 10 trials, so this run cannot
+isolate the effect of the prompt. In case 10 the optional lamp and side table
+touched. The checks miss that design issue.
+
+## 13 December 2026 — furniture proximity ([ROO-150](https://linear.app/roomcraft/issue/ROO-150))
+
+On the feature branch, an explicit furniture-to-furniture `near` preference now scores
+the edge gap and how much the edges line up. Lamps and side tables prefer either side
+of a sofa, armchair or bed. The provisional 10–30 cm band is a design choice for review.
+The workstation preference takes precedence. Linked pairs retain their objective for
+the first grid retry. Window and obstacle targets, the optional Feng Shui mode and the
+independent verifier keep their existing behaviour.
+
+Applying a default gap to every pair lost two verified layouts in a 60-case synthetic
+development run. We left that change out. The narrower change kept all 60 verified.
+In a separate stress test adding desk-near-bed to the same requests, 38/60 met the
+new gap and alignment target versus 2/60 with centre distance. Each version retained
+38 wardrobes. One room gained and another lost the wardrobe at two budgets each.
+This measures a geometric preference, with human review still open.
+
+## 13 December 2026 — desk and chair placement ([ROO-150](https://linear.app/roomcraft/issue/ROO-150))
+
+Implemented on the feature branch for review. Proposed interface owners are Nam (A)
+and Ishani (B), pending confirmation. Planning and alternative searches pass catalogue
+categories by product ID to the solver. On each selection the solver can interpret
+an existing `near` or chair-to-desk `facing` preference as one workstation preference.
+No model tool, schema, hard check or release condition changes.
+
+Before the entrance-aisle trial, the first grid retry kept the objective for
+these pairs and a second walkway rejection returned ordinary searches to
+feasibility. Edits with advisory poses retained their objective.
+In a development replay of 20 synthetic rooms at three budgets,
+clearing the objective immediately aligned 26/60 pairs. Keeping it for one grid candidate
+aligned 47/60. Both runs verified 60/60. These are development observations with the
+synthetic categories supplied locally. Physical usability and team review remain open.
+
+## 12 December 2026: access-side markers in Furnish (Dennis request)
+
+PR #63's selected-item front arrow and access-side markers also appear in step 5,
+Furnish, in both 2D and 3D. They use the same local orientation and existing
+owned-item access choices as Plan. Catalogue pieces get a front arrow; no access
+side is inferred when user access metadata is absent. Existing sourced clearance
+shading remains separate. These are visual aids, not evidence that an item fits
+or is reachable, and do not change room input, pins, solver checks or verification.
+Requested by Dennis and implemented for review; team visual review remains open.
+
+## 9 December 2026 — furnishing edit deadlines ([ROO-135](https://linear.app/roomcraft/issue/ROO-135))
+
+Akshat chose a 60 s edit ceiling instead of 25 s to leave time for substitution.
+The K6 median edit target is still ≤30 s. If less than 10 s is available for generation,
+skip the attempt without reserving spend. A slow search can therefore end without an
+agent substitution (K2); a timeout leaves fit unknown, not infeasible.
+
 ## 5 December 2026 — scheduled search recovery (Nam)
 
 Nam authorized a default 1,000-layout ceiling, then chose bounded per-round recovery over
@@ -643,6 +1043,7 @@ The product panel contains 16 explicit mock fixtures with copied reference image
 
 The AI Assistant is scripted preview UI: sample prompts, product attachments and dummy replies. Let AI choose tries two fixed mock products through code-based draft placement checks; no model decides geometry or budget. Product drops into a photo record only the selected source file and product choice, with an explicit unavailable-rendering message. Photo mapping and furnished-image generation remain backend work. Side by side shows the original photo beside the editable room; 3D remains inactive. (Since PR #40, 3D opens the 3D room view.)
 
+Furnish simplification (2026-12-01, Dennis feedback): remove the Furniture adjustment form, name/dimension editing, resize handles, Adjust, Preview, Sample reply, Mock collection and the visible Unverified draft footer from this studio. These removals do not change its unverified draft status or enable Review verification. Keep fixed-width rotation controls, pinning and minus/removal actions with new products in In plan. Confirm every removal inline, including mock products; keyboard minus follows Delete. Retain the full toolbar in photo views and add image-only zoom/pan/fit. The clickable Furnish 3D tab opens a placeholder, not a 3D renderer. Room-to-chat pointer transfers attach the saved furniture without committing the movement; native canvas image dragging is suppressed so the pointer gesture continues. Errors overlay the room without shifting the rotation controls.
 Furnish simplification (2026-12-01, Dennis feedback): remove the Furniture adjustment form, name/dimension editing, resize handles, Adjust, Preview, Sample reply, Mock collection and the visible Unverified draft footer from this studio. These removals do not change its unverified draft status or enable Review verification. Keep fixed-width rotation controls, pinning and minus/removal actions with new products in In plan. Confirm every removal inline, including mock products; keyboard minus follows Delete. Retain the full toolbar in photo views and add image-only zoom/pan/fit. The clickable Furnish 3D tab opens a placeholder, not a 3D renderer. (Since PR #40 it opens the 3D room view.) Room-to-chat pointer transfers attach the saved furniture without committing the movement; native canvas image dragging is suppressed so the pointer gesture continues. Errors overlay the room without shifting the rotation controls.
 ### Backend platform and exact checkout bytes (2 December 2026, Nam’s feedback goal)
 
@@ -709,6 +1110,15 @@ returns no proposal, recovery stops with the original timeout/search-limit outco
 it does not claim a proven substitution need. Invalid input and errors still stop. These code
 corrections do not establish human source validation, live integration or K2 results.
 
+Furnish pieces after a room change (2026-12-04, Ishani, follow-up to PR #15): opening the 17 m² example from the Plan page now clears the added Furnish pieces, as Create my room and Reset already did, so pieces from the previous room never land on the new one. Furnish edits are rejected only when they add a new draft problem; an edit that removes or moves pieces while an existing conflict remains is allowed, so a conflict can always be resolved. This is still a draft check, not verification.
+
+### Manual Plan/Furnish audit follow-up (2026-12-05, Dennis request)
+
+Stack the confirmed UI corrections on Ishani's PR #52. Draft recovery compares every conflicting object pair with stable issue codes, and reserved conflicts include the zone identity. History restores pass the same current pin/conflict checks as direct edits; deleted pin identities remain available for Undo until the room is replaced. Plan and Furnish editor instances stay mounted across planning steps to retain their history, camera and scripted conversation. An external room revision invalidates stale history; room replacement resets both editors.
+
+The manual draft placer searches whole-centimetre positions within the existing 850 cm input limit and tries a 90-degree footprint only when the default orientation has no free position. It does not choose products or change dimensions. Radiator wall identity and cumulative coordinate-origin shifts are editor metadata, alongside existing piece shapes, with no shared-schema/API change. Origin shifts apply equally to separately stored mocks, including pinned pieces. Door swings also exclude physical radiators. Invalid displayed room measurements block onward navigation; Review additionally checks the combined owned/mock draft. Split-view zoom/fit follows the photo or plan pane last used, retaining the photo target when switching from Photos to split view.
+
+These remain provisional editor checks. There is no model/provider, production catalogue, solver, verified-plan display or photo-mapping integration in this correction. Preserve the existing owned/reserved-area exception in the manual draft; backend reconciliation remains pending as documented above. This records the requested implementation, not team acceptance or real-user UAT.
 ## 4 December development evidence publication
 
 Publish the saved 60/60 development engine run and its source diagnosis with exact
@@ -1267,6 +1677,213 @@ could run: `API_USD_TO_EUR=0.9236` (ECB, 3 Dec), `LLM_ATTEMPT_RESERVE_EUR=0.04` 
 3 December boundary review) and Gemini Flash EUR prices 0.6927/3.4635 per million tokens
 (valid until 31 December). Review the rate and prices in January.
 
+### Door and window checks, and optional walking connectivity (11 December 2026)
+
+The app's planning policy has `require_walkway: false`. In that mode the independent
+checker and solver skip entrance-to-furniture reachability and its grid limits. They
+still enforce room boundaries, protected placements, collision and operating
+clearances, relevant standing headroom, and budget. Policies that omit the new flag
+retain their original connectivity requirements and context hashes.
+
+An inward door reserves a 90° sector for furniture and fixed obstacles. The checker
+also rejects a wall that cuts through that sector. Axis-aligned solver constraints
+match the sector on the integer placement grid. Diagonal solver constraints stay
+inside the sector and any remaining collisions are rejected independently before a
+plan can be released.
+
+Window operation is optional. For a known, single inward-hinged leaf the checker tests
+fixed obstacles above sill height against its 90° sweep. Outward-hinged, sliding,
+fixed and untyped windows add no inward obstacle check. The existing furniture/window
+clearance remains a separate rule. Frontend input for measured window operation
+needs the Group B handoff. Human boundary review is pending.
+
+### Furnish designer preview (11 December 2026)
+
+The local Furnish preview combines prompt v5, a short user-facing design rationale and a
+progress indicator with the existing solver and independent verification. The model describes
+its proposed relationships. Code still owns coordinates and verification. The preview
+uses 4,096 output tokens per request, low thinking, and deadlines of 110 seconds for initial
+planning and 30 seconds for an edit. Prompt v2 remains the default outside this profile.
+
+Human boundary review and prompt promotion remain pending.
+
+### Removal of walking connectivity on the Furnish branch (11 December 2026)
+
+Historical branch choice, superseded by the 25 December minimal integration above.
+
+The checker and solver no longer require a route from the entrance to furniture. The active
+policy has no route width or enable flag. Older input files can still be read. Their retired
+policy fields are discarded, and older verification results must be checked again against
+the current policy. Existing evidence files and the proposal retain their original scope.
+The branch continues to validate door swings, window clearance, radiator clearance, protected
+areas, room boundaries and budget. Reachability is outside the fit claim for new runs.
+
+### Operating clearance only in the Furnish app (11 December 2026)
+
+The app's planning policy carries approved operating measurements, derived hinge geometry
+and manufacturer-backed installation requirements into product snapshots. Generic human-use
+margins, such as the fixed chair pull-back and fixed bed approach assumptions, are kept in
+the catalogue evidence. They are excluded from the app's hard constraints. When a record
+combines sourced movement with a use allowance, the planner keeps only the sourced movement.
+Product eligibility, measured owned furniture and other room rules still apply. Historical
+and offline catalogue assessments keep their original interpretation unless requested with
+the app policy.
+## 12 December 2026 - restore editor UI (Dennis request)
+
+Frontend-only changes restore the simpler Plan properties, remove the extra owned-furniture
+category/access controls, and keep only a left-aligned "Drag to move." footer in Furnish.
+No replacement confirmation dialog remains. Existing backend metadata requirements still
+apply, so planning can be unavailable for retained furniture without these details.
+
+Wall snapping uses a fixed 5 cm in both views. The 2D furniture and architecture palettes
+use pointer gestures to avoid the embedded browser's native drag coordinate mismatch;
+previews use the displayed floor scale. Doors, windows and radiators follow the nearest wall.
+Furnish product cards use proportionate native drag artwork. Picks cards have equal heights.
+Dialog backdrops use a tint without blur to avoid the reported duplicated scene.
+
+Window preview clearance permits zero by removing its generated zone. The local overlap
+warning allows furniture up to the sill height. Zero is retained as editor metadata and
+stripped from API room serialization. Server window policy and exclusion-zone checks are
+unchanged and can reject a locally allowed draft. The preview states this limitation;
+verification remains enforced by the existing API and assistant status. No schema, solver,
+backend API or prompt changes are included. Human review pending.
+
+### 2026-12-13: ROO-151 review follow-up
+
+Dennis approved restoring the Furnish verification status beside the left-aligned "Drag to move." instruction. This supersedes the footer-only choice above. Pointer palette drags disable native dragging until completion and clean up on cancellation, lost capture, blur, hidden tab and unmount. The native 3D fallback remains available. No backend or verification rules change.
+
+### PR55 integration follow-up (2026-12-14, Dennis request)
+
+Integrate the earlier manual-editor audit with the current live-catalogue flow and PR52's updated base. Use catalogue overlay identity for reservation recovery; backend manual checks remain mandatory. Furnish history tracks the combined draft content because overlay edits do not increment the measured room revision. Current pins still gate history restores; deleted pin identities stay local for Undo and never become absent-item pins in backend requests. Radiator wall and origin metadata are stripped alongside other editor metadata before API serialization. Physical obstacle overlap blocks navigation, including two radiators; exact edge contact remains allowed. Retain main's UUID element IDs so rapid additions cannot share an ID and bypass pair checks. This is implemented draft validation, not new solver or UAT evidence.
+
+## 16 December 2026 — catalogue expansion
+
+Nam approved a target of 300 reviewed products, adding 220 across existing room-furniture
+categories and storage, with around 25 suitable second-retailer products. This expands the
+proposal’s 80–120 catalogue range to support testing; it adds no product feature or KPI claim.
+Existing and new display text uses the exact article’s official IKEA Germany English source
+where available. German-market commercial facts and original evidence are retained.
+
+For reviewed fixed open shelves, use the existing provisional 60 cm front approach. For
+reviewed chests, add that same human allowance to the exact sourced drawer opening distance,
+rounding outward to whole centimetres. Neither rule supplies missing mechanical measurements.
+A narrow, source-supported wall-contact configuration may use a fixed gap; it must retain
+the supplied fixing requirements and exact room permission/suitability checks. Temporary
+assembly space is excluded. Unknown permanent projections and incomplete fixing purchases
+remain exclusions. This is an engineering assumption awaiting physical/human review.
+
+B owns the wall-confirmation control; this pass changes backend/data and generated contracts,
+without frontend source/design edits. Self-transport may use checked product cost and fit
+while clearly reporting unconfirmed store stock. Unknown delivery prices are not treated
+as free. Prepared, reviewed, eligible, published and embedded counts are reported separately.
+
+The cumulative paid API allowance for this pass is €10, including embedding comparisons,
+smoke calls and retries. Thanh retains retrieval leadership. Compatible vector recipes must
+stay separate; an enriched recipe needs recorded development evidence and a compatible
+deployed reader before promotion. No provider migration or held-out evaluation is included.
+
+## 16 December 2026 — catalogue coverage follow-up policy
+
+**Approved by Nam; implementation is in progress on the follow-up branch and is not deployed.** The published 300 meet the
+total target but miss five category targets. Preserve them and aim to add 90: 20 wardrobes,
+31 shelves/bookcases, 16 chests/cabinets, five floor lamps and 18 clothes/coat/shoe storage
+or stationary trolleys, reaching 390. See the [follow-up plan](catalogue-coverage-follow-up-2026-12-16.md).
+
+Nam puts wall suitability and drilling permission outside the planning scope: assume
+suitable fixing on ordinary supported wall sections. This supersedes the previous demand
+for B's wall-confirmation control. Implement it as a planning assumption, not a claim that
+the user confirmed a wall. Preserve required wall placement, door/window/obstacle checks,
+documented permanent installed space and opening/access clearances. Unknown required
+geometry is not zero, and temporary assembly space remains outside permanent clearance.
+
+Separately purchased small wall screws/plugs are excluded from the budget; furniture,
+other required components and delivery remain included. Fixing-inclusion conflicts alone
+no longer exclude a candidate, allowing HAUGA to be reassessed. Retain original source
+facts and manufacturer requirements. Nam requests no new UI messaging, labels or controls;
+record this scope in technical documentation. Catalogue expansion is not final KPI evidence.
+
+The follow-up uses independent checker version `independent-0.8.0` and server policy
+`check_policy_v2`. Solver and checker choose ordinary horizontal/vertical wall sections
+directly, preserving full attachment-side gaps, installed headroom and opening exclusions.
+Legacy room permission fields remain accepted but are not an eligibility prerequisite;
+the backend does not manufacture user confirmations. Earlier checker reports are rejected
+by the version check and the API policy identifier changes verification context.
+Boundary owners: Nam (A/backend/checker), Zishan/Ishani (B/application integration review).
+No frontend source, agent tool or geometry authority is changed.
+
+## 17 December 2026 — coverage publication and source bounds
+
+The 390-product follow-up is published in Neon: all 300 original products preserved plus
+90 additions, with English media, 390 active image-only vectors and 390 inactive enriched
+vectors. All category targets are met. Self-transport eligibility is 390; delivery to 80331
+is 300 at the recorded date. The ordinary-wall policy is implemented on the follow-up
+branch and still needs merge/deployment. It supersedes the previous confirmation-control
+request to B; no new frontend controls or messages are requested.
+
+Exact complete purchases include PAX rails and full bulb packs. In a nominal source-supported
+fixed assembly, a component contained inside an exact compatible frame may use the frame's
+conservative envelope, explicitly identified as a containment bound rather than measured
+component dimensions. Preserve source body dimensions. Some rigid lamp components use
+conservative geometric bounds from complete source packaging and reviewed fixed topology;
+this does not equate packaging dimensions with assembled furniture. Full bulb envelopes are
+reserved. These bounds may exclude physically possible layouts and are not physical evidence.
+Three glass-top chest candidates were replaced because mounting projection remained unclear.
+The white KULLEN chest uses an explicit retained non-telescoping guide upper bound, not a
+borrowed sibling stroke or interior drawer depth. Human source review remains pending.
+
+Both vector recipes were stored within one database transaction, with image-only active at
+commit. Previous catalogue/bundles are retained for rollback. Thanh retains retrieval lead;
+the enriched set is not promoted, and old 300-product comparison scores are not 390-product
+quality results. No provider migration, agent tool, placement model or held-out evaluation
+was added. The cumulative operator ledger is EUR 2.119690628 of the approved EUR 10 cap.
+
+## 17 December 2026 — catalogue backend review consolidation
+
+Nam requested two review PRs for the completed catalogue work: backend support first,
+catalogue/data/evidence second. The backend combines collection and English-source tools,
+category/schema/retrieval support and ordinary-wall planning from PRs #91, #92 and #94.
+The second combines #93 and #95; historical 300-product artifacts remain available.
+The original branches and discussions are retained. No PR merge is part of this pass.
+
+The backend assumes suitable fixing/drilling on ordinary supported wall sections and
+excludes separately purchased small wall screws/plugs from budget, as Nam agreed. It
+retains wall-relative placement, openings/obstacles, permanent installed envelopes,
+access/headroom and complete furniture/required-component/delivery costs. Legacy wall
+confirmation fields are accepted without requiring or fabricating confirmation. Policy
+v2 and independent checker 0.8.0 invalidate older verification. B does not need a new
+confirmation control. Backend deployment and human boundary review remain pending.
+
+The English image-plus-text reader preserves recipe/input identity and does not activate
+the stored enriched vectors. Thanh retains retrieval lead. No frontend code, provider,
+agent tool, catalogue publication or held-out evaluation changes.
+
+## 17 December 2026 — two-PR catalogue review handoff
+
+[PR #96](https://github.com/SomethingGenAI/RoomCraft/pull/96) combines backend/schema support
+from #91/#92/#94. [PR #97](https://github.com/SomethingGenAI/RoomCraft/pull/97) combines
+catalogue/data/evidence from #93/#95. Original branches and discussions remain available.
+The two tickets retain their scopes: ROO-34 is catalogue coverage/data; ROO-35 is ongoing
+price/availability maintenance. Existing ownership and contribution records are preserved.
+
+Merge #96 into main first; then retarget/update/recheck #97 against main before its merge.
+Neither merge is performed by this consolidation. The live 390-product publication, active
+image-only vectors and inactive enriched vectors are unchanged. No database or paid call
+is required. Thanh retains retrieval lead; suggested B checks remain optional.
+
+## 25 December 2026 — catalogue backend merged with optional walkways
+
+Merging current main into #96 combines the ordinary-wall policy with the optional-walkway
+change. Policy v2 keeps `require_walkway: false`, so the app's walkway behaviour matches main.
+The combined checker is `independent-0.8.1`, newer than both main's 0.7.4 and #96's 0.8.0,
+so reports from either earlier checker are not current. Recorded evidence keeps its original
+checker versions.
+
+Merging #86 (69ae4d2) afterwards: main had independently added its own `check_policy_v2`.
+The combined v2 keeps main's settings (`require_walkway: false`,
+`include_catalogue_use_clearance: false`) with a note covering the ordinary-wall assumption.
+Policy loading stays in main's `planning_policy.py`. The new installation hash test pins the
+ordinary-wall room, which has no wall-anchor permission entry.
+
 ## 8 December 2026 — verifying Furnish catalogue edits
 
 Implemented on PR #68, pending team review. Zishan/Ishani own the Furnish and agent
@@ -1279,6 +1896,11 @@ matching new product. A removal must drop its target. A swap must replace its ta
 within the same category. All other products must remain. Explicit pins preserve the
 product and pose, while “keep my bed” in a selection edit preserves the bed. When a
 change cannot be verified, Furnish keeps the last verified plan and edit history.
+
+Zishan confirmed on 26 December 2026 that this also covers planner timeouts. The last plan
+stays marked as verified only while the room, budget, wishes, catalogue and furniture it was
+checked for are unchanged. This replaces the earlier behaviour on main, which cleared the
+verification after a failed edit. The message still says that the edit was not applied.
 
 “Smaller” compares both floor dimensions after sorting them. Neither may grow and
 at least one must shrink. “Larger” applies the reverse comparison. A cheaper swap in a

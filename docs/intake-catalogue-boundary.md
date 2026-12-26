@@ -1,5 +1,13 @@
 # Intake/catalogue boundary follow-up
 
+**17 December — category support:** the shared vocabulary additionally accepts
+chest_of_drawers, cabinet, side_table, coffee_table, armchair and clothes_rail. Each maps to
+its exact catalogue category. A category is usable only when current eligible products
+exist; a required unavailable category still needs a user decision. The companion data PR
+records the expanded catalogue. Owners: Nam (A), Zishan/Ishani (B); review remains pending.
+
+The examples below describe the earlier 80-product catalogue and boundary work.
+
 This backend/schema slice builds on Zishan’s PR #32. Nam implemented the boundary fixes
 with AI assistance; Zishan’s agent/intake work and authors remain in the ancestry. B owns
 frontend wiring. No existing page, prompt or styling was edited.
@@ -50,3 +58,9 @@ both a must-have and unmeasured ownership of that category, the must-have remain
 search hit is rechecked against current Pass and sourced-attribute exclusions at proposal
 acceptance. Invalid search context returns a structured rejection. These checks do not remove
 a protected piece to resolve a conflict; the request stays unresolved.
+
+## Historical 16 December category snapshot
+
+The following dated note preceded the 390-product publication; it is not current stock.
+
+**16 December:** the shared category vocabulary now additionally accepts chest_of_drawers, cabinet, side_table, coffee_table, armchair and clothes_rail, using existing exact category mappings. This does not add UI choices or make an empty category usable. Current data supplies no wardrobe/cabinet; required unavailable furniture remains a user-action result. Owners: Nam (A), Zishan/Ishani (B); no B sign-off is claimed.

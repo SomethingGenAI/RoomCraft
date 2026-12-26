@@ -80,7 +80,9 @@ the bounding minimum, x right and y down. Furniture remains rectangular and axis
 - Four directional operation/use rectangles, room ceiling, sloped roofs and optional standing
   headroom across required use and walking envelopes. Positive side clearances rotate with
   the item; an absent retailer fact cannot be treated as a validated zero by intake.
-- Quantified permanent wall-anchor gaps and user-confirmed permission for the exact item.
+- Quantified permanent wall-anchor gaps and a valid ordinary supported wall section.
+  The follow-up assumes suitable fixing; legacy permission fields are accepted without
+  being required. This backend policy still needs deployment.
   Extra installed height is applied when recorded; temporary assembly/tilting space, wall
   strength and choice of physical fixings are outside final-layout verification.
 - Continuous access from the selected entrance to every declared access side. The policy
@@ -101,6 +103,52 @@ a 60 cm square requires about 85 cm of opening on a 45-degree wall. Generic weig
 `far_from`, `facing` and `against_wall` preferences are soft; approximate diagonal-wall scores
 never establish fit or anchoring. Curved walls, multiple rooms, elevated/support-surface items,
 transforming furniture and physical usability are not validated by this model.
+
+`in_corner` prefers a small Manhattan distance from the item footprint to any convex
+vertex on the room outline. It ignores inward notches and nonexistent bounding-box
+corners. Like `against_wall`, it takes no target and can yield to access, pins or
+competing preferences.
+
+`long_side_against_wall` takes no target. It scores the gap from the longer
+footprint edge to a parallel wall and any overhang past the wall ends. Either
+edge works for a square. Diagonal walls cannot be parallel to these items.
+
+Both wall preferences accept an optional `wall_side` of `left`, `right`, `top`
+or `bottom` on the floor plan. This selects the outermost wall on that side
+for scoring. The item's access requirements still apply.
+
+`side_light` takes a window ID. Use the seat as the subject and link it to
+the desk as usual. It prefers the seat close to the window centre and facing
+along the wall. Turning across the wall costs one walkway width in the soft
+objective. Diagonal windows use the closer axis. This approximates direction
+without modelling actual daylight or glare.
+
+When the caller supplies catalogue categories and there is one front-access desk and
+one front-access chair, `near` in either direction or chair-to-desk `facing` scores
+one relationship at the strongest supplied weight. The solver prefers opposite fronts,
+centred seating and an edge gap from the walkway width to 80 cm (or the walkway width
+if larger). The upper target is provisional. A request to separate the pair, a chair
+facing another target or the optional Feng Shui mode keeps the generic scoring.
+
+Other furniture-to-furniture `near` requests prefer a 10–30 cm edge gap with the shorter
+edge fully alongside the longer one. Floor lamps and side tables prefer either side
+of a catalogue desk, sofa, armchair or bed. This soft preference permits contact when space
+is tight. Unlinked pieces have no default gap. Targets such as windows still use centre
+distance. Optional Feng Shui mode retains its previous scoring.
+
+`beside_left` and `beside_right` use that same gap and alignment on a specific
+side of another plan item. The target's front sets the viewpoint. For example,
+when a sofa faces down the plan, a lamp on the seated person's left appears on
+the right of the drawing. These preferences work with owned furniture too.
+They can yield to a blocked side or a pin.
+
+If both the initial candidate and the first scored grid candidate fail walkway
+verification, the solver can try one more scored layout with furniture kept
+one walkway width off the entrance wall. This trial applies to straight,
+axis-aligned entrance walls. Each scored retry gets at most a quarter of
+the remaining time. A timeout returns to ordinary grid search within
+the original time and candidate limits. Edits that score movement keep their
+existing search. Every candidate still needs independent access verification.
 
 A fixed desk's zero mechanical extension does not mean zero approach space: the declared
 front still needs the continuous walkway. It also does not verify a seated workstation.

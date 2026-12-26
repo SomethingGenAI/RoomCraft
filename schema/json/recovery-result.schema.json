@@ -1038,11 +1038,17 @@
       "additionalProperties": false,
       "properties": {
         "type": {
+          "description": "Soft spatial relation. beside_left and beside_right place the item alongside the target from the perspective of someone facing in the target's front direction.",
           "enum": [
             "near",
             "far_from",
             "facing",
-            "against_wall"
+            "against_wall",
+            "in_corner",
+            "beside_left",
+            "beside_right",
+            "long_side_against_wall",
+            "side_light"
           ],
           "type": "string"
         },
@@ -1063,7 +1069,25 @@
             }
           ],
           "default": null,
-          "description": "Plan item, opening or obstacle id. Required for near/far_from/facing; empty for against_wall."
+          "description": "Another plan item for beside_left or beside_right. A plan item, opening or obstacle for near, far_from or facing. A window for side_light. Empty for against_wall, long_side_against_wall and in_corner."
+        },
+        "wall_side": {
+          "anyOf": [
+            {
+              "enum": [
+                "left",
+                "right",
+                "top",
+                "bottom"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Requested room side on the floor plan, only for wall preferences."
         },
         "weight": {
           "maximum": 5,
@@ -1272,9 +1296,16 @@
           "type": "array"
         },
         "remaining_time_s": {
-          "description": "Unused request time in result feedback; the adapter's maximum time allowance when invoking substitution, narrowed by scheduled recovery to reserve solve time.",
-          "minimum": 0,
-          "type": "number"
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Unused request time in result feedback; the adapter's maximum time allowance when invoking substitution, narrowed by scheduled recovery to reserve solve time."
         },
         "remaining_candidates": {
           "description": "Unused total candidates in result feedback; capped to the next solve round's allowance when invoking a scheduled substitution adapter.",

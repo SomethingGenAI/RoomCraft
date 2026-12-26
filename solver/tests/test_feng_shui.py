@@ -577,3 +577,14 @@ def test_failed_grid_trial_does_not_claim_final_objective_was_cleared(
     assert result.grid_search_attempted
     assert result.feng_shui.objective_mode == "spatial_soft_objective"
     assert not any("cleared every soft objective" in line for line in result.feng_shui.limitations)
+
+
+def test_soft_preferences_do_not_relax_operating_clearance(
+    room: Room, plan: Plan, enabled: VerificationContext
+) -> None:
+    _pin(plan, enabled, 100, 0)
+    enabled.products["test_product"].back_clearance_cm = 20
+    plan.items[0].snapshot.back_clearance_cm = 20
+    result = solve_layout(room, plan, enabled, SolveLimits(time_limit_s=5, max_candidates=30))
+    assert result.status == "infeasible"
+    assert result.plan is result.feng_shui is None

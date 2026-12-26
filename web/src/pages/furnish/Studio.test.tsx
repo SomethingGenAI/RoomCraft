@@ -1,13 +1,16 @@
+import { useState } from 'react'
 /** Synthetic catalogue/API fixtures only; no live provider or user-testing evidence. */
-import { cleanup, fireEvent, render, screen, within } from '@testing-library/react'
+import { act, cleanup, fireEvent, render, screen, within } from '@testing-library/react'
 import { afterEach, beforeEach, expect, test, vi } from 'vitest'
-import { catalogue, white, grey } from '../../api/planning.fixtures'
+import { catalogue, white, grey, roomFixture, verified, wishes } from '../../api/planning.fixtures'
+import * as planning from '../../api/planning'
+import { useFurnishing, type Reply } from '../../api/useFurnishing'
+import FurnishPage from './FurnishPage'
 import { FurnishPanels } from './FurnishPanels'
 import { RoomPhotos } from './RoomPhotos'
 import { readProductDrop } from './products'
 import { StudioAssistant } from './StudioAssistant'
 import PlanPage from '../plan/PlanPage'
-import { roomFixture } from '../../api/planning.fixtures'
 
 beforeEach(() => {
   vi.stubGlobal('ResizeObserver', class { observe() {} disconnect() {} })
@@ -80,13 +83,115 @@ test('Furnish cannot turn a forged owned-palette preset drop into measured furni
 })
 
 test('assistant submits the user request to its controller, without scripted products', async () => {
-  const onGenerate = vi.fn(async () => 'Backend returned no verified layout.')
+  const onGenerate = vi.fn(async () => ({ kind: 'system' as const, text: 'Backend returned no verified layout.' }))
   render(<StudioAssistant attachment={null} onAttach={vi.fn()} products={catalogue.products} onGenerate={onGenerate} status="No plan." />)
   fireEvent.change(screen.getByRole('textbox', { name: 'Message' }), { target: { value: 'a cheaper desk' } })
   fireEvent.click(screen.getByRole('button', { name: 'Send message' }))
   expect(onGenerate).toHaveBeenCalledWith('a cheaper desk')
   expect(await screen.findByText('Backend returned no verified layout.')).toBeInTheDocument()
   expect(screen.queryByText(/MICKE|examples/)).not.toBeInTheDocument()
+})
+
+test('progress follows the latest message and blocks duplicate requests until the reply', async () => {
+  let finish!: (reply: Reply) => void
+  const onGenerate = vi.fn(() => new Promise<Reply>(resolve => { finish = resolve }))
+  render(<StudioAssistant attachment={null} onAttach={vi.fn()} products={[]} onGenerate={onGenerate} />)
+  const choose = screen.getByRole('button', { name: 'Let AI choose' })
+  const log = screen.getByRole('log', { name: 'Conversation' })
+  const input = screen.getByRole('textbox', { name: 'Message' })
+  const send = screen.getByRole('button', { name: 'Send message' })
+  fireEvent.click(choose)
+  expect(log).toHaveAttribute('aria-busy', 'true')
+  expect(log.lastElementChild).toHaveTextContent('Planning your room…')
+  expect(log.lastElementChild).toHaveAttribute('aria-hidden', 'true')
+  const announcement = screen.getByText('Thinking…')
+  expect(announcement).toHaveAttribute('role', 'status')
+  expect(log).not.toContainElement(announcement)
+  expect(choose).toBeDisabled()
+  fireEvent.change(input, { target: { value: 'add a lamp' } })
+  expect(send).toBeDisabled()
+  fireEvent.keyDown(input, { key: 'Enter' })
+  expect(onGenerate).toHaveBeenCalledTimes(1)
+  await act(async () => { finish({ kind: 'assistant', text: 'Layout ready.' }) })
+  expect(log.lastElementChild).toHaveTextContent('Layout ready.')
+  expect(log).toHaveAttribute('aria-busy', 'false')
+  expect(announcement).toBeEmptyDOMElement()
+  expect(screen.queryByText('Planning your room…')).not.toBeInTheDocument()
+  expect(input).toHaveValue('add a lamp')
+  expect(send).toBeEnabled()
+})
+
+test('a rejected chat request clears progress and allows a retry after a System notice', async () => {
+  const onGenerate = vi.fn().mockRejectedValueOnce(new Error('private details')).mockResolvedValueOnce(null)
+  render(<StudioAssistant attachment={null} onAttach={vi.fn()} products={[]} onGenerate={onGenerate} />)
+  const input = screen.getByRole('textbox', { name: 'Message' })
+  fireEvent.change(input, { target: { value: 'move the desk' } })
+  fireEvent.keyDown(input, { key: 'Enter' })
+  const notice = await screen.findByText('The assistant is unavailable. Please try again.')
+  expect(notice.closest('.studio-notice')).toHaveTextContent(/^System/)
+  expect(screen.queryByText('private details')).not.toBeInTheDocument()
+  expect(screen.queryByText('Thinking…')).not.toBeInTheDocument()
+  const choose = screen.getByRole('button', { name: 'Let AI choose' })
+  expect(choose).toBeEnabled()
+  await act(async () => { fireEvent.click(choose) })
+  expect(onGenerate).toHaveBeenCalledTimes(2)
+  expect(screen.getByRole('log')).toHaveAttribute('aria-busy', 'false')
+  expect(screen.queryByText('Planning your room…')).not.toBeInTheDocument()
+})
+
+test('manual draft checks disable requests without announcing chat progress', () => {
+  render(<StudioAssistant attachment={null} onAttach={vi.fn()} products={[]} onGenerate={vi.fn()} pending status="Checking this draft…" />)
+  expect(screen.getByRole('button', { name: 'Let AI choose' })).toBeDisabled()
+  expect(screen.getByRole('log')).toHaveAttribute('aria-busy', 'false')
+  expect(screen.queryByText('Thinking…')).not.toBeInTheDocument()
+  expect(screen.queryByText('Planning your room…')).not.toBeInTheDocument()
+})
+
+test('a failed request appears as a System notice with collapsed technical details', async () => {
+  const onGenerate = vi.fn(async () => ({ kind: 'system' as const, text: 'The assistant is unavailable right now. Try again later.', details: 'HTTP 503 · reading wishes · The language model is not configured.' }))
+  render(<StudioAssistant attachment={null} onAttach={vi.fn()} products={catalogue.products} onGenerate={onGenerate} status="No plan." />)
+  fireEvent.change(screen.getByRole('textbox', { name: 'Message' }), { target: { value: 'hey' } })
+  fireEvent.click(screen.getByRole('button', { name: 'Send message' }))
+  const notice = (await screen.findByText('The assistant is unavailable right now. Try again later.')).closest('.studio-notice')!
+  expect(notice).toHaveTextContent(/^System/)
+  expect(within(notice as HTMLElement).getByText('Technical details')).toBeInTheDocument()
+  expect(notice.querySelector('details')).not.toHaveAttribute('open')
+  expect(notice).toHaveTextContent('HTTP 503 · reading wishes · The language model is not configured.')
+  expect(screen.getAllByText('RoomCraft')).toHaveLength(1)
+})
+
+test('a timed-out edit keeps the last verified plan, whose inputs are unchanged', async () => {
+  const room = roomFixture()
+  vi.spyOn(planning, 'interpretWishes').mockResolvedValue({
+    profile: { must_haves: ['desk'] }, reply: '', follow_up_question: null,
+    catalogue: { categories: ['desk'], unsupported_categories: [], disliked_attribute_tags: [] }, prompt_version: 'synthetic',
+  })
+  const plan = vi.spyOn(planning, 'planRoom').mockImplementation(async request => verified(request))
+  function Workspace() {
+    const controller = useFurnishing(room, wishes, catalogue, [], 1)
+    return <FurnishPage room={room} onChange={vi.fn()} picks={[]} photos={[]} catalogue={catalogue}
+      controller={controller} onColourChoice={vi.fn()} loading={false} error="" />
+  }
+  render(<Workspace />)
+  fireEvent.click(screen.getByRole('button', { name: 'Let AI choose' }))
+  expect(await screen.findByRole('list', { name: 'Verified shopping list' })).toBeInTheDocument()
+
+  plan.mockResolvedValueOnce({ status: 'not_verified', reason: 'Placement time budget exhausted.',
+    explanation: { state: 'timeout', message: 'Fit remains unknown.', facts: [] }, plan: null })
+  fireEvent.change(screen.getByRole('textbox', { name: 'Message' }), { target: { value: 'Move the desk to the right.' } })
+  fireEvent.click(screen.getByRole('button', { name: 'Send message' }))
+  expect(screen.getByText('Verification pending')).toBeInTheDocument()
+  expect(screen.queryByRole('list', { name: 'Verified shopping list' })).not.toBeInTheDocument()
+
+  const chat = within(screen.getByRole('log', { name: 'Conversation' }))
+  const reply = await chat.findByText(/^The planner ran out of time before it could verify your edit.*furniture hasn’t changed/i)
+  expect(chat.getByRole('status')).toHaveTextContent('Verified for the current inputs · ' + reply.textContent)
+  // ROO-138 review: a failure is a System notice, not an answer in an assistant bubble.
+  expect(reply.closest('.studio-notice')).toHaveTextContent(/^System/)
+  expect(reply.closest('.studio-message')).toBeNull()
+  expect(screen.getByRole('list', { name: 'Verified shopping list' })).toBeInTheDocument()
+  expect(screen.queryByText('Unverified draft')).not.toBeInTheDocument()
+  expect(screen.getByRole('button', { name: 'Edit ' + white.title })).toBeInTheDocument()
 })
 
 test.each([60, 100, 200])('In plan retains %s separately selectable/removable rows', count => {
@@ -109,4 +214,46 @@ test('photo browsing retains original photos and no catalogue overlay', () => {
   fireEvent.keyDown(screen.getByRole('region', { name: 'Room photos' }), { key: 'ArrowLeft' })
   expect(screen.getByRole('img')).toHaveAccessibleName('Room photo 1: first.jpg')
   expect(screen.getAllByRole('img')).toHaveLength(1)
+})
+
+
+test('catalogue draft history works without changing the measured revision and respects current pins', () => {
+  function Editor() {
+    const [room, setRoom] = useState(() => ({ ...roomFixture(), owned_items: [{
+      id: 'catalogue_piece', product_id: white.facts.product_id, label: white.title,
+      w_cm: 40, d_cm: 40, height_cm: 60, mode: 'fixed' as const,
+      placement: { x_cm: 100, y_cm: 100, rotation: 0 as const },
+    }] }))
+    const [pins, setPins] = useState<string[]>([])
+    return <PlanPage room={room} onChange={next => setRoom({ ...next, revision: room.revision } as typeof room)} picks={[]}
+      products={catalogue.products} pieces={[{ id: 'catalogue_piece', product_id: white.facts.product_id }]}
+      pins={pins} onPin={id => setPins(pins.length ? [] : [id])} />
+  }
+  render(<Editor />)
+  fireEvent.click(screen.getByRole('button', { name: 'Edit ' + white.title }))
+  const canvas = screen.getByRole('img', { name: /Floor plan:/ })
+  fireEvent.keyDown(canvas, { key: 'ArrowRight' })
+  expect(screen.getByRole('button', { name: 'Undo' })).toBeEnabled()
+  fireEvent.click(screen.getByRole('button', { name: 'Undo' }))
+  expect(screen.getByRole('button', { name: 'Redo' })).toBeEnabled()
+  fireEvent.click(screen.getByRole('button', { name: 'Keep in place' }))
+  fireEvent.click(screen.getByRole('button', { name: 'Redo' }))
+  expect(screen.getByRole('alert')).toHaveTextContent('Allow moving')
+})
+
+test('assistant keeps the last verified rationale after a manual edit', () => {
+  const design_rationale = 'The desk uses daylight from the window.'
+  const response = { status: 'verified' as const, reason: 'Verified.', total_cents: 0, shopping_list: [], design_rationale }
+  const props = { attachment: null, onAttach: vi.fn(), products: catalogue.products }
+  const { rerender } = render(<StudioAssistant {...props} response={{ ...response, status: 'not_verified' }} />)
+  const chat = within(screen.getByRole('log', { name: 'Conversation' }))
+  expect(chat.queryByText(design_rationale)).not.toBeInTheDocument()
+
+  rerender(<StudioAssistant {...props} response={response} />)
+  expect(chat.getByText('Design rationale')).toBeInTheDocument()
+  expect(chat.getByText(design_rationale)).toBeInTheDocument()
+
+  rerender(<StudioAssistant {...props} response={{ ...response, design_rationale: null }} />)
+  expect(chat.getByText('Previous design rationale')).toBeInTheDocument()
+  expect(chat.getByText(design_rationale)).toBeInTheDocument()
 })

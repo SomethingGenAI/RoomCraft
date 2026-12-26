@@ -1,5 +1,24 @@
 /* Generated from schema/json/bundle.schema.json by json-schema-to-typescript. Do not edit; run: npm run gen:ts */
 
+/**
+ * This interface was referenced by `RoomCraftSchema`'s JSON-Schema
+ * via the `definition` "Category".
+ */
+export type Category =
+  | "bed"
+  | "desk"
+  | "chair"
+  | "wardrobe"
+  | "shelving"
+  | "sofa"
+  | "lighting"
+  | "chest_of_drawers"
+  | "cabinet"
+  | "side_table"
+  | "coffee_table"
+  | "armchair"
+  | "clothes_rail";
+
 export interface RoomCraftSchema {
   [k: string]: unknown;
 }
@@ -416,15 +435,31 @@ export interface OwnedRef {
  * via the `definition` "Preference".
  */
 export interface Preference {
-  type: "near" | "far_from" | "facing" | "against_wall";
+  /**
+   * Soft spatial relation. beside_left and beside_right place the item alongside the target from the perspective of someone facing in the target's front direction.
+   */
+  type:
+    | "near"
+    | "far_from"
+    | "facing"
+    | "against_wall"
+    | "in_corner"
+    | "beside_left"
+    | "beside_right"
+    | "long_side_against_wall"
+    | "side_light";
   /**
    * Plan item the preference is about.
    */
   item: string;
   /**
-   * Plan item, opening or obstacle id. Required for near/far_from/facing; empty for against_wall.
+   * Another plan item for beside_left or beside_right. A plan item, opening or obstacle for near, far_from or facing. A window for side_light. Empty for against_wall, long_side_against_wall and in_corner.
    */
   target?: string | null;
+  /**
+   * Requested room side on the floor plan, only for wall preferences.
+   */
+  wall_side?: ("left" | "right" | "top" | "bottom") | null;
   weight: number;
 }
 /**
@@ -681,6 +716,11 @@ export interface CheckPolicy {
    * Length in whole centimetres, > 0.
    */
   walkway_width_cm: number;
+  /**
+   * Require a route from the entrance to each required furniture side.
+   */
+  require_walkway?: boolean;
+  include_catalogue_use_clearance?: boolean;
   /**
    * Minimum upright height across walking envelopes and reserved use rectangles on required access sides. None preserves legacy checks without standing headroom.
    */
@@ -2488,7 +2528,7 @@ export interface CatalogueRecommendations {
  */
 export interface CatalogueTerms {
   categories: string[];
-  unsupported_categories: ("bed" | "desk" | "chair" | "wardrobe" | "shelving" | "sofa" | "lighting")[];
+  unsupported_categories: Category[];
   disliked_attribute_tags: string[];
   alternative_categories?: {
     [k: string]: string[];
@@ -2596,7 +2636,7 @@ export interface DoorOpening {
    */
   hinge: "start" | "end";
   /**
-   * Inward doors block a wall-aligned width x width square inside the room; outward doors block nothing.
+   * Inward doors reserve a 90-degree swing inside the room; outward doors reserve no indoor swing.
    */
   swing: "inward" | "outward";
 }
@@ -2612,6 +2652,17 @@ export interface ExplanationFactOut {
   items?: string[];
   value?: number | null;
   unit?: ("cm" | "cents") | null;
+}
+/**
+ * This interface was referenced by `RoomCraftSchema`'s JSON-Schema
+ * via the `definition` "HingedWindow".
+ */
+export interface HingedWindow {
+  kind: "inward" | "outward";
+  /**
+   * Hinge end measured along the wall. A single leaf uses the full opening width.
+   */
+  hinge: "start" | "end";
 }
 /**
  * One intake turn: all wishes so far plus the current Ideas selections.
@@ -2762,45 +2813,38 @@ export interface IntakeRequest {
    */
   must_have?:
     | []
-    | [("bed" | "desk" | "chair" | "wardrobe" | "shelving" | "sofa" | "lighting") | ("shelf" | "lamp")]
+    | [Category | ("shelf" | "lamp")]
+    | [Category | ("shelf" | "lamp"), Category | ("shelf" | "lamp")]
+    | [Category | ("shelf" | "lamp"), Category | ("shelf" | "lamp"), Category | ("shelf" | "lamp")]
     | [
-        ("bed" | "desk" | "chair" | "wardrobe" | "shelving" | "sofa" | "lighting") | ("shelf" | "lamp"),
-        ("bed" | "desk" | "chair" | "wardrobe" | "shelving" | "sofa" | "lighting") | ("shelf" | "lamp")
+        Category | ("shelf" | "lamp"),
+        Category | ("shelf" | "lamp"),
+        Category | ("shelf" | "lamp"),
+        Category | ("shelf" | "lamp")
       ]
     | [
-        ("bed" | "desk" | "chair" | "wardrobe" | "shelving" | "sofa" | "lighting") | ("shelf" | "lamp"),
-        ("bed" | "desk" | "chair" | "wardrobe" | "shelving" | "sofa" | "lighting") | ("shelf" | "lamp"),
-        ("bed" | "desk" | "chair" | "wardrobe" | "shelving" | "sofa" | "lighting") | ("shelf" | "lamp")
+        Category | ("shelf" | "lamp"),
+        Category | ("shelf" | "lamp"),
+        Category | ("shelf" | "lamp"),
+        Category | ("shelf" | "lamp"),
+        Category | ("shelf" | "lamp")
       ]
     | [
-        ("bed" | "desk" | "chair" | "wardrobe" | "shelving" | "sofa" | "lighting") | ("shelf" | "lamp"),
-        ("bed" | "desk" | "chair" | "wardrobe" | "shelving" | "sofa" | "lighting") | ("shelf" | "lamp"),
-        ("bed" | "desk" | "chair" | "wardrobe" | "shelving" | "sofa" | "lighting") | ("shelf" | "lamp"),
-        ("bed" | "desk" | "chair" | "wardrobe" | "shelving" | "sofa" | "lighting") | ("shelf" | "lamp")
+        Category | ("shelf" | "lamp"),
+        Category | ("shelf" | "lamp"),
+        Category | ("shelf" | "lamp"),
+        Category | ("shelf" | "lamp"),
+        Category | ("shelf" | "lamp"),
+        Category | ("shelf" | "lamp")
       ]
     | [
-        ("bed" | "desk" | "chair" | "wardrobe" | "shelving" | "sofa" | "lighting") | ("shelf" | "lamp"),
-        ("bed" | "desk" | "chair" | "wardrobe" | "shelving" | "sofa" | "lighting") | ("shelf" | "lamp"),
-        ("bed" | "desk" | "chair" | "wardrobe" | "shelving" | "sofa" | "lighting") | ("shelf" | "lamp"),
-        ("bed" | "desk" | "chair" | "wardrobe" | "shelving" | "sofa" | "lighting") | ("shelf" | "lamp"),
-        ("bed" | "desk" | "chair" | "wardrobe" | "shelving" | "sofa" | "lighting") | ("shelf" | "lamp")
-      ]
-    | [
-        ("bed" | "desk" | "chair" | "wardrobe" | "shelving" | "sofa" | "lighting") | ("shelf" | "lamp"),
-        ("bed" | "desk" | "chair" | "wardrobe" | "shelving" | "sofa" | "lighting") | ("shelf" | "lamp"),
-        ("bed" | "desk" | "chair" | "wardrobe" | "shelving" | "sofa" | "lighting") | ("shelf" | "lamp"),
-        ("bed" | "desk" | "chair" | "wardrobe" | "shelving" | "sofa" | "lighting") | ("shelf" | "lamp"),
-        ("bed" | "desk" | "chair" | "wardrobe" | "shelving" | "sofa" | "lighting") | ("shelf" | "lamp"),
-        ("bed" | "desk" | "chair" | "wardrobe" | "shelving" | "sofa" | "lighting") | ("shelf" | "lamp")
-      ]
-    | [
-        ("bed" | "desk" | "chair" | "wardrobe" | "shelving" | "sofa" | "lighting") | ("shelf" | "lamp"),
-        ("bed" | "desk" | "chair" | "wardrobe" | "shelving" | "sofa" | "lighting") | ("shelf" | "lamp"),
-        ("bed" | "desk" | "chair" | "wardrobe" | "shelving" | "sofa" | "lighting") | ("shelf" | "lamp"),
-        ("bed" | "desk" | "chair" | "wardrobe" | "shelving" | "sofa" | "lighting") | ("shelf" | "lamp"),
-        ("bed" | "desk" | "chair" | "wardrobe" | "shelving" | "sofa" | "lighting") | ("shelf" | "lamp"),
-        ("bed" | "desk" | "chair" | "wardrobe" | "shelving" | "sofa" | "lighting") | ("shelf" | "lamp"),
-        ("bed" | "desk" | "chair" | "wardrobe" | "shelving" | "sofa" | "lighting") | ("shelf" | "lamp")
+        Category | ("shelf" | "lamp"),
+        Category | ("shelf" | "lamp"),
+        Category | ("shelf" | "lamp"),
+        Category | ("shelf" | "lamp"),
+        Category | ("shelf" | "lamp"),
+        Category | ("shelf" | "lamp"),
+        Category | ("shelf" | "lamp")
       ];
 }
 /**
@@ -3489,136 +3533,37 @@ export interface WishProfile {
    */
   must_haves?:
     | []
-    | ["bed" | "desk" | "chair" | "wardrobe" | "shelving" | "sofa" | "lighting"]
-    | [
-        "bed" | "desk" | "chair" | "wardrobe" | "shelving" | "sofa" | "lighting",
-        "bed" | "desk" | "chair" | "wardrobe" | "shelving" | "sofa" | "lighting"
-      ]
-    | [
-        "bed" | "desk" | "chair" | "wardrobe" | "shelving" | "sofa" | "lighting",
-        "bed" | "desk" | "chair" | "wardrobe" | "shelving" | "sofa" | "lighting",
-        "bed" | "desk" | "chair" | "wardrobe" | "shelving" | "sofa" | "lighting"
-      ]
-    | [
-        "bed" | "desk" | "chair" | "wardrobe" | "shelving" | "sofa" | "lighting",
-        "bed" | "desk" | "chair" | "wardrobe" | "shelving" | "sofa" | "lighting",
-        "bed" | "desk" | "chair" | "wardrobe" | "shelving" | "sofa" | "lighting",
-        "bed" | "desk" | "chair" | "wardrobe" | "shelving" | "sofa" | "lighting"
-      ]
-    | [
-        "bed" | "desk" | "chair" | "wardrobe" | "shelving" | "sofa" | "lighting",
-        "bed" | "desk" | "chair" | "wardrobe" | "shelving" | "sofa" | "lighting",
-        "bed" | "desk" | "chair" | "wardrobe" | "shelving" | "sofa" | "lighting",
-        "bed" | "desk" | "chair" | "wardrobe" | "shelving" | "sofa" | "lighting",
-        "bed" | "desk" | "chair" | "wardrobe" | "shelving" | "sofa" | "lighting"
-      ]
-    | [
-        "bed" | "desk" | "chair" | "wardrobe" | "shelving" | "sofa" | "lighting",
-        "bed" | "desk" | "chair" | "wardrobe" | "shelving" | "sofa" | "lighting",
-        "bed" | "desk" | "chair" | "wardrobe" | "shelving" | "sofa" | "lighting",
-        "bed" | "desk" | "chair" | "wardrobe" | "shelving" | "sofa" | "lighting",
-        "bed" | "desk" | "chair" | "wardrobe" | "shelving" | "sofa" | "lighting",
-        "bed" | "desk" | "chair" | "wardrobe" | "shelving" | "sofa" | "lighting"
-      ]
-    | [
-        "bed" | "desk" | "chair" | "wardrobe" | "shelving" | "sofa" | "lighting",
-        "bed" | "desk" | "chair" | "wardrobe" | "shelving" | "sofa" | "lighting",
-        "bed" | "desk" | "chair" | "wardrobe" | "shelving" | "sofa" | "lighting",
-        "bed" | "desk" | "chair" | "wardrobe" | "shelving" | "sofa" | "lighting",
-        "bed" | "desk" | "chair" | "wardrobe" | "shelving" | "sofa" | "lighting",
-        "bed" | "desk" | "chair" | "wardrobe" | "shelving" | "sofa" | "lighting",
-        "bed" | "desk" | "chair" | "wardrobe" | "shelving" | "sofa" | "lighting"
-      ];
+    | [Category]
+    | [Category, Category]
+    | [Category, Category, Category]
+    | [Category, Category, Category, Category]
+    | [Category, Category, Category, Category, Category]
+    | [Category, Category, Category, Category, Category, Category]
+    | [Category, Category, Category, Category, Category, Category, Category];
   /**
    * @maxItems 7
    */
   nice_to_haves?:
     | []
-    | ["bed" | "desk" | "chair" | "wardrobe" | "shelving" | "sofa" | "lighting"]
-    | [
-        "bed" | "desk" | "chair" | "wardrobe" | "shelving" | "sofa" | "lighting",
-        "bed" | "desk" | "chair" | "wardrobe" | "shelving" | "sofa" | "lighting"
-      ]
-    | [
-        "bed" | "desk" | "chair" | "wardrobe" | "shelving" | "sofa" | "lighting",
-        "bed" | "desk" | "chair" | "wardrobe" | "shelving" | "sofa" | "lighting",
-        "bed" | "desk" | "chair" | "wardrobe" | "shelving" | "sofa" | "lighting"
-      ]
-    | [
-        "bed" | "desk" | "chair" | "wardrobe" | "shelving" | "sofa" | "lighting",
-        "bed" | "desk" | "chair" | "wardrobe" | "shelving" | "sofa" | "lighting",
-        "bed" | "desk" | "chair" | "wardrobe" | "shelving" | "sofa" | "lighting",
-        "bed" | "desk" | "chair" | "wardrobe" | "shelving" | "sofa" | "lighting"
-      ]
-    | [
-        "bed" | "desk" | "chair" | "wardrobe" | "shelving" | "sofa" | "lighting",
-        "bed" | "desk" | "chair" | "wardrobe" | "shelving" | "sofa" | "lighting",
-        "bed" | "desk" | "chair" | "wardrobe" | "shelving" | "sofa" | "lighting",
-        "bed" | "desk" | "chair" | "wardrobe" | "shelving" | "sofa" | "lighting",
-        "bed" | "desk" | "chair" | "wardrobe" | "shelving" | "sofa" | "lighting"
-      ]
-    | [
-        "bed" | "desk" | "chair" | "wardrobe" | "shelving" | "sofa" | "lighting",
-        "bed" | "desk" | "chair" | "wardrobe" | "shelving" | "sofa" | "lighting",
-        "bed" | "desk" | "chair" | "wardrobe" | "shelving" | "sofa" | "lighting",
-        "bed" | "desk" | "chair" | "wardrobe" | "shelving" | "sofa" | "lighting",
-        "bed" | "desk" | "chair" | "wardrobe" | "shelving" | "sofa" | "lighting",
-        "bed" | "desk" | "chair" | "wardrobe" | "shelving" | "sofa" | "lighting"
-      ]
-    | [
-        "bed" | "desk" | "chair" | "wardrobe" | "shelving" | "sofa" | "lighting",
-        "bed" | "desk" | "chair" | "wardrobe" | "shelving" | "sofa" | "lighting",
-        "bed" | "desk" | "chair" | "wardrobe" | "shelving" | "sofa" | "lighting",
-        "bed" | "desk" | "chair" | "wardrobe" | "shelving" | "sofa" | "lighting",
-        "bed" | "desk" | "chair" | "wardrobe" | "shelving" | "sofa" | "lighting",
-        "bed" | "desk" | "chair" | "wardrobe" | "shelving" | "sofa" | "lighting",
-        "bed" | "desk" | "chair" | "wardrobe" | "shelving" | "sofa" | "lighting"
-      ];
+    | [Category]
+    | [Category, Category]
+    | [Category, Category, Category]
+    | [Category, Category, Category, Category]
+    | [Category, Category, Category, Category, Category]
+    | [Category, Category, Category, Category, Category, Category]
+    | [Category, Category, Category, Category, Category, Category, Category];
   /**
    * @maxItems 7
    */
   owned_items?:
     | []
-    | ["bed" | "desk" | "chair" | "wardrobe" | "shelving" | "sofa" | "lighting"]
-    | [
-        "bed" | "desk" | "chair" | "wardrobe" | "shelving" | "sofa" | "lighting",
-        "bed" | "desk" | "chair" | "wardrobe" | "shelving" | "sofa" | "lighting"
-      ]
-    | [
-        "bed" | "desk" | "chair" | "wardrobe" | "shelving" | "sofa" | "lighting",
-        "bed" | "desk" | "chair" | "wardrobe" | "shelving" | "sofa" | "lighting",
-        "bed" | "desk" | "chair" | "wardrobe" | "shelving" | "sofa" | "lighting"
-      ]
-    | [
-        "bed" | "desk" | "chair" | "wardrobe" | "shelving" | "sofa" | "lighting",
-        "bed" | "desk" | "chair" | "wardrobe" | "shelving" | "sofa" | "lighting",
-        "bed" | "desk" | "chair" | "wardrobe" | "shelving" | "sofa" | "lighting",
-        "bed" | "desk" | "chair" | "wardrobe" | "shelving" | "sofa" | "lighting"
-      ]
-    | [
-        "bed" | "desk" | "chair" | "wardrobe" | "shelving" | "sofa" | "lighting",
-        "bed" | "desk" | "chair" | "wardrobe" | "shelving" | "sofa" | "lighting",
-        "bed" | "desk" | "chair" | "wardrobe" | "shelving" | "sofa" | "lighting",
-        "bed" | "desk" | "chair" | "wardrobe" | "shelving" | "sofa" | "lighting",
-        "bed" | "desk" | "chair" | "wardrobe" | "shelving" | "sofa" | "lighting"
-      ]
-    | [
-        "bed" | "desk" | "chair" | "wardrobe" | "shelving" | "sofa" | "lighting",
-        "bed" | "desk" | "chair" | "wardrobe" | "shelving" | "sofa" | "lighting",
-        "bed" | "desk" | "chair" | "wardrobe" | "shelving" | "sofa" | "lighting",
-        "bed" | "desk" | "chair" | "wardrobe" | "shelving" | "sofa" | "lighting",
-        "bed" | "desk" | "chair" | "wardrobe" | "shelving" | "sofa" | "lighting",
-        "bed" | "desk" | "chair" | "wardrobe" | "shelving" | "sofa" | "lighting"
-      ]
-    | [
-        "bed" | "desk" | "chair" | "wardrobe" | "shelving" | "sofa" | "lighting",
-        "bed" | "desk" | "chair" | "wardrobe" | "shelving" | "sofa" | "lighting",
-        "bed" | "desk" | "chair" | "wardrobe" | "shelving" | "sofa" | "lighting",
-        "bed" | "desk" | "chair" | "wardrobe" | "shelving" | "sofa" | "lighting",
-        "bed" | "desk" | "chair" | "wardrobe" | "shelving" | "sofa" | "lighting",
-        "bed" | "desk" | "chair" | "wardrobe" | "shelving" | "sofa" | "lighting",
-        "bed" | "desk" | "chair" | "wardrobe" | "shelving" | "sofa" | "lighting"
-      ];
+    | [Category]
+    | [Category, Category]
+    | [Category, Category, Category]
+    | [Category, Category, Category, Category]
+    | [Category, Category, Category, Category, Category]
+    | [Category, Category, Category, Category, Category, Category]
+    | [Category, Category, Category, Category, Category, Category, Category];
   /**
    * @maxItems 6
    */
@@ -3660,7 +3605,7 @@ export interface WishProfile {
  * Area the user wants kept free of furniture, e.g. a yoga mat spot or in front of a balcony door.
  *
  * Not a physical object (unlike an obstacle): no furniture footprint may overlap it, but door
- * and drawer clearances and the walkway may pass through it.
+ * and drawer clearances may pass through it.
  *
  * This interface was referenced by `RoomCraftSchema`'s JSON-Schema
  * via the `definition` "KeepFreeZone".
@@ -3898,7 +3843,7 @@ export interface PlanRequest {
   budget_cents: number;
   destination: PlanDestination;
   /**
-   * The door walkways start from; may be omitted with one door.
+   * The entrance door; may be omitted with one door.
    */
   entrance_id?: string | null;
   /**
@@ -3913,6 +3858,12 @@ export interface PlanRequest {
   owned_items?: {
     [k: string]: OwnedItemInfo;
   };
+  /**
+   * Explicitly selected catalogue products that must stay but may move.
+   *
+   * @maxItems 30
+   */
+  retained_product_ids?: string[];
   /**
    * Set for an edit; omitted for a first plan.
    */
@@ -3993,6 +3944,17 @@ export interface WindowOpening {
    * Length in whole centimetres.
    */
   sill_height_cm: number;
+  /**
+   * Measured operation. If omitted, the actual swing remains unknown.
+   */
+  operation?: (HingedWindow | NonSwingingWindow) | null;
+}
+/**
+ * This interface was referenced by `RoomCraftSchema`'s JSON-Schema
+ * via the `definition` "NonSwingingWindow".
+ */
+export interface NonSwingingWindow {
+  kind: "sliding" | "fixed";
 }
 /**
  * Axis-aligned fixed obstacle, e.g. a radiator or a pillar.
@@ -4820,136 +4782,37 @@ export interface WishProfile1 {
    */
   must_haves?:
     | []
-    | ["bed" | "desk" | "chair" | "wardrobe" | "shelving" | "sofa" | "lighting"]
-    | [
-        "bed" | "desk" | "chair" | "wardrobe" | "shelving" | "sofa" | "lighting",
-        "bed" | "desk" | "chair" | "wardrobe" | "shelving" | "sofa" | "lighting"
-      ]
-    | [
-        "bed" | "desk" | "chair" | "wardrobe" | "shelving" | "sofa" | "lighting",
-        "bed" | "desk" | "chair" | "wardrobe" | "shelving" | "sofa" | "lighting",
-        "bed" | "desk" | "chair" | "wardrobe" | "shelving" | "sofa" | "lighting"
-      ]
-    | [
-        "bed" | "desk" | "chair" | "wardrobe" | "shelving" | "sofa" | "lighting",
-        "bed" | "desk" | "chair" | "wardrobe" | "shelving" | "sofa" | "lighting",
-        "bed" | "desk" | "chair" | "wardrobe" | "shelving" | "sofa" | "lighting",
-        "bed" | "desk" | "chair" | "wardrobe" | "shelving" | "sofa" | "lighting"
-      ]
-    | [
-        "bed" | "desk" | "chair" | "wardrobe" | "shelving" | "sofa" | "lighting",
-        "bed" | "desk" | "chair" | "wardrobe" | "shelving" | "sofa" | "lighting",
-        "bed" | "desk" | "chair" | "wardrobe" | "shelving" | "sofa" | "lighting",
-        "bed" | "desk" | "chair" | "wardrobe" | "shelving" | "sofa" | "lighting",
-        "bed" | "desk" | "chair" | "wardrobe" | "shelving" | "sofa" | "lighting"
-      ]
-    | [
-        "bed" | "desk" | "chair" | "wardrobe" | "shelving" | "sofa" | "lighting",
-        "bed" | "desk" | "chair" | "wardrobe" | "shelving" | "sofa" | "lighting",
-        "bed" | "desk" | "chair" | "wardrobe" | "shelving" | "sofa" | "lighting",
-        "bed" | "desk" | "chair" | "wardrobe" | "shelving" | "sofa" | "lighting",
-        "bed" | "desk" | "chair" | "wardrobe" | "shelving" | "sofa" | "lighting",
-        "bed" | "desk" | "chair" | "wardrobe" | "shelving" | "sofa" | "lighting"
-      ]
-    | [
-        "bed" | "desk" | "chair" | "wardrobe" | "shelving" | "sofa" | "lighting",
-        "bed" | "desk" | "chair" | "wardrobe" | "shelving" | "sofa" | "lighting",
-        "bed" | "desk" | "chair" | "wardrobe" | "shelving" | "sofa" | "lighting",
-        "bed" | "desk" | "chair" | "wardrobe" | "shelving" | "sofa" | "lighting",
-        "bed" | "desk" | "chair" | "wardrobe" | "shelving" | "sofa" | "lighting",
-        "bed" | "desk" | "chair" | "wardrobe" | "shelving" | "sofa" | "lighting",
-        "bed" | "desk" | "chair" | "wardrobe" | "shelving" | "sofa" | "lighting"
-      ];
+    | [Category]
+    | [Category, Category]
+    | [Category, Category, Category]
+    | [Category, Category, Category, Category]
+    | [Category, Category, Category, Category, Category]
+    | [Category, Category, Category, Category, Category, Category]
+    | [Category, Category, Category, Category, Category, Category, Category];
   /**
    * @maxItems 7
    */
   nice_to_haves?:
     | []
-    | ["bed" | "desk" | "chair" | "wardrobe" | "shelving" | "sofa" | "lighting"]
-    | [
-        "bed" | "desk" | "chair" | "wardrobe" | "shelving" | "sofa" | "lighting",
-        "bed" | "desk" | "chair" | "wardrobe" | "shelving" | "sofa" | "lighting"
-      ]
-    | [
-        "bed" | "desk" | "chair" | "wardrobe" | "shelving" | "sofa" | "lighting",
-        "bed" | "desk" | "chair" | "wardrobe" | "shelving" | "sofa" | "lighting",
-        "bed" | "desk" | "chair" | "wardrobe" | "shelving" | "sofa" | "lighting"
-      ]
-    | [
-        "bed" | "desk" | "chair" | "wardrobe" | "shelving" | "sofa" | "lighting",
-        "bed" | "desk" | "chair" | "wardrobe" | "shelving" | "sofa" | "lighting",
-        "bed" | "desk" | "chair" | "wardrobe" | "shelving" | "sofa" | "lighting",
-        "bed" | "desk" | "chair" | "wardrobe" | "shelving" | "sofa" | "lighting"
-      ]
-    | [
-        "bed" | "desk" | "chair" | "wardrobe" | "shelving" | "sofa" | "lighting",
-        "bed" | "desk" | "chair" | "wardrobe" | "shelving" | "sofa" | "lighting",
-        "bed" | "desk" | "chair" | "wardrobe" | "shelving" | "sofa" | "lighting",
-        "bed" | "desk" | "chair" | "wardrobe" | "shelving" | "sofa" | "lighting",
-        "bed" | "desk" | "chair" | "wardrobe" | "shelving" | "sofa" | "lighting"
-      ]
-    | [
-        "bed" | "desk" | "chair" | "wardrobe" | "shelving" | "sofa" | "lighting",
-        "bed" | "desk" | "chair" | "wardrobe" | "shelving" | "sofa" | "lighting",
-        "bed" | "desk" | "chair" | "wardrobe" | "shelving" | "sofa" | "lighting",
-        "bed" | "desk" | "chair" | "wardrobe" | "shelving" | "sofa" | "lighting",
-        "bed" | "desk" | "chair" | "wardrobe" | "shelving" | "sofa" | "lighting",
-        "bed" | "desk" | "chair" | "wardrobe" | "shelving" | "sofa" | "lighting"
-      ]
-    | [
-        "bed" | "desk" | "chair" | "wardrobe" | "shelving" | "sofa" | "lighting",
-        "bed" | "desk" | "chair" | "wardrobe" | "shelving" | "sofa" | "lighting",
-        "bed" | "desk" | "chair" | "wardrobe" | "shelving" | "sofa" | "lighting",
-        "bed" | "desk" | "chair" | "wardrobe" | "shelving" | "sofa" | "lighting",
-        "bed" | "desk" | "chair" | "wardrobe" | "shelving" | "sofa" | "lighting",
-        "bed" | "desk" | "chair" | "wardrobe" | "shelving" | "sofa" | "lighting",
-        "bed" | "desk" | "chair" | "wardrobe" | "shelving" | "sofa" | "lighting"
-      ];
+    | [Category]
+    | [Category, Category]
+    | [Category, Category, Category]
+    | [Category, Category, Category, Category]
+    | [Category, Category, Category, Category, Category]
+    | [Category, Category, Category, Category, Category, Category]
+    | [Category, Category, Category, Category, Category, Category, Category];
   /**
    * @maxItems 7
    */
   owned_items?:
     | []
-    | ["bed" | "desk" | "chair" | "wardrobe" | "shelving" | "sofa" | "lighting"]
-    | [
-        "bed" | "desk" | "chair" | "wardrobe" | "shelving" | "sofa" | "lighting",
-        "bed" | "desk" | "chair" | "wardrobe" | "shelving" | "sofa" | "lighting"
-      ]
-    | [
-        "bed" | "desk" | "chair" | "wardrobe" | "shelving" | "sofa" | "lighting",
-        "bed" | "desk" | "chair" | "wardrobe" | "shelving" | "sofa" | "lighting",
-        "bed" | "desk" | "chair" | "wardrobe" | "shelving" | "sofa" | "lighting"
-      ]
-    | [
-        "bed" | "desk" | "chair" | "wardrobe" | "shelving" | "sofa" | "lighting",
-        "bed" | "desk" | "chair" | "wardrobe" | "shelving" | "sofa" | "lighting",
-        "bed" | "desk" | "chair" | "wardrobe" | "shelving" | "sofa" | "lighting",
-        "bed" | "desk" | "chair" | "wardrobe" | "shelving" | "sofa" | "lighting"
-      ]
-    | [
-        "bed" | "desk" | "chair" | "wardrobe" | "shelving" | "sofa" | "lighting",
-        "bed" | "desk" | "chair" | "wardrobe" | "shelving" | "sofa" | "lighting",
-        "bed" | "desk" | "chair" | "wardrobe" | "shelving" | "sofa" | "lighting",
-        "bed" | "desk" | "chair" | "wardrobe" | "shelving" | "sofa" | "lighting",
-        "bed" | "desk" | "chair" | "wardrobe" | "shelving" | "sofa" | "lighting"
-      ]
-    | [
-        "bed" | "desk" | "chair" | "wardrobe" | "shelving" | "sofa" | "lighting",
-        "bed" | "desk" | "chair" | "wardrobe" | "shelving" | "sofa" | "lighting",
-        "bed" | "desk" | "chair" | "wardrobe" | "shelving" | "sofa" | "lighting",
-        "bed" | "desk" | "chair" | "wardrobe" | "shelving" | "sofa" | "lighting",
-        "bed" | "desk" | "chair" | "wardrobe" | "shelving" | "sofa" | "lighting",
-        "bed" | "desk" | "chair" | "wardrobe" | "shelving" | "sofa" | "lighting"
-      ]
-    | [
-        "bed" | "desk" | "chair" | "wardrobe" | "shelving" | "sofa" | "lighting",
-        "bed" | "desk" | "chair" | "wardrobe" | "shelving" | "sofa" | "lighting",
-        "bed" | "desk" | "chair" | "wardrobe" | "shelving" | "sofa" | "lighting",
-        "bed" | "desk" | "chair" | "wardrobe" | "shelving" | "sofa" | "lighting",
-        "bed" | "desk" | "chair" | "wardrobe" | "shelving" | "sofa" | "lighting",
-        "bed" | "desk" | "chair" | "wardrobe" | "shelving" | "sofa" | "lighting",
-        "bed" | "desk" | "chair" | "wardrobe" | "shelving" | "sofa" | "lighting"
-      ];
+    | [Category]
+    | [Category, Category]
+    | [Category, Category, Category]
+    | [Category, Category, Category, Category]
+    | [Category, Category, Category, Category, Category]
+    | [Category, Category, Category, Category, Category, Category]
+    | [Category, Category, Category, Category, Category, Category, Category];
   /**
    * @maxItems 6
    */
@@ -5093,6 +4956,7 @@ export interface PlanResponse {
    */
   total_cents?: number | null;
   explanation?: PlanExplanation | null;
+  design_rationale?: string | null;
   rejection_reason?: string | null;
   rejection_ids?: string[];
   rejection_categories?: string[];
@@ -5182,7 +5046,7 @@ export interface RecoveryFeedback {
   /**
    * Unused request time in result feedback; the adapter's maximum time allowance when invoking substitution, narrowed by scheduled recovery to reserve solve time.
    */
-  remaining_time_s: number;
+  remaining_time_s: number | null;
   /**
    * Unused total candidates in result feedback; capped to the next solve round's allowance when invoking a scheduled substitution adapter.
    */
@@ -5225,7 +5089,11 @@ export interface RevisionAttempt {
  * via the `definition` "SolveLimits".
  */
 export interface SolveLimits {
-  time_limit_s: number;
+  time_limit_s: number | null;
+  /**
+   * Optional placement search limit before independent verification.
+   */
+  search_time_limit_s?: number | null;
   max_candidates: number;
   /**
    * Additional candidates shared by recovery revisions only. The initial solve keeps max_candidates; all revisions share the same overall time limit and a total of max_candidates + max_recovery_candidates. Standalone solves ignore this allowance.

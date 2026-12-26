@@ -1,0 +1,67 @@
+{
+  "checked_at": "2026-12-17T00:11:11.496Z",
+  "origin": "https://roomcraft-delta.vercel.app",
+  "catalogue_snapshot": "sha256:2dd6cf0e4bcfd4c8a4c748ff941eb8d32fcad3c9deca1d63ca31fd1a72068f77",
+  "matching_snapshots": true,
+  "self_transport_products": 390,
+  "delivery_products": 300,
+  "photos": [
+    {
+      "product_id": "ikea_60407271",
+      "title": "HAUGA Wardrobe with sliding doors - grey 118x55x199 cm",
+      "loaded": true,
+      "width": 1400,
+      "height": 1400
+    },
+    {
+      "product_id": "ikea_70458203",
+      "title": "PAX Wardrobe frame - white 100x58x201 cm",
+      "loaded": true,
+      "width": 1400,
+      "height": 1400
+    },
+    {
+      "product_id": "ikea_20436713",
+      "title": "BAGGEBO Bookcase - white 50x25x160 cm",
+      "loaded": true,
+      "width": 1400,
+      "height": 1400
+    },
+    {
+      "product_id": "ikea_10508625",
+      "title": "BILLY Bookcase - brown walnut effect 40x28x106 cm",
+      "loaded": true,
+      "width": 1400,
+      "height": 1400
+    },
+    {
+      "product_id": "ikea_40627537",
+      "title": "STORKLINTA Chest of 4 drawers - white 70x50x98 cm",
+      "loaded": true,
+      "width": 1400,
+      "height": 1400
+    },
+    {
+      "product_id": "ikea_90309245",
+      "title": "KULLEN Chest of 6 drawers - white 140x40x72 cm",
+      "loaded": true,
+      "width": 1400,
+      "height": 1400
+    },
+    {
+      "product_id": "ikea_30566737",
+      "title": "STRANDAD Floor lamp - white/black",
+      "loaded": true,
+      "width": 1400,
+      "height": 1400
+    },
+    {
+      "product_id": "ikea_00309198",
+      "title": "VIDJA Floor lamp - white 138 cm",
+      "loaded": true,
+      "width": 1400,
+      "height": 1400
+    }
+  ],
+  "scope": "Existing deployed catalogue reader and exact images; no UI edits or live planner/physical/KPI claim"
+}

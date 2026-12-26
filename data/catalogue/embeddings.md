@@ -1,5 +1,14 @@
 # Image retrieval and checked alternatives
 
+**17 December — current:** shared Neon has 390 active image-only vectors and 390 stored,
+inactive image-plus-sourced-English-text vectors. The previous 300 vectors in each recipe
+were reused. Thanh decides enriched-recipe activation after compatible reader deployment
+and review. [Current catalogue/evidence](student-room-2026-12-17/README.md).
+
+The dated 300/80-product descriptions below are historical; original files stay unchanged.
+
+**16 December:** shared Neon now serves the [300-product image-only bundle](student-room-2026-12-16/README.md). Matching image-plus-English-text vectors and comparison evidence are staged pending compatible reader deployment and Thanh review. The remaining 80-product description below is historical; original files stay unchanged.
+
 An optional [sourced image/text profile recipe](../../docs/product-profile-embeddings.md)
 is implemented and tested offline. Its 20-query source-bound development labels are
 provisional, registered before ranks. No profile vectors or promotion are claimed here;

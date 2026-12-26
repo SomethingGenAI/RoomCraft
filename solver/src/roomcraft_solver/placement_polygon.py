@@ -11,7 +11,7 @@ from math import isqrt
 
 from ortools.sat.python import cp_model
 
-from roomcraft_schema import Room
+from roomcraft_schema import Point, Room
 
 Expr = cp_model.LinearExpr | int
 Box = tuple[Expr, Expr, Expr, Expr]
@@ -20,6 +20,16 @@ Vertex = tuple[int, int]
 
 def _cross(a: Vertex, b: Vertex, c: Vertex) -> int:
     return (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0])
+
+
+def convex_corners(room: Room) -> list[Point]:
+    """Clockwise screen-coordinate outlines turn right at usable room corners."""
+    points = [(p.x_cm, p.y_cm) for p in room.outline]
+    return [
+        corner
+        for i, corner in enumerate(room.outline)
+        if _cross(points[i - 1], points[i], points[(i + 1) % len(points)]) > 0
+    ]
 
 
 def _triangles(points: list[Vertex]) -> list[tuple[Vertex, Vertex, Vertex]]:

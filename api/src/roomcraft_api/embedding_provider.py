@@ -17,6 +17,7 @@ from contextlib import contextmanager
 from dataclasses import asdict, dataclass
 from datetime import UTC, datetime
 from decimal import Decimal
+from math import inf
 from pathlib import Path
 from typing import Literal
 
@@ -29,7 +30,12 @@ from roomcraft_schema.media import ProductMedia
 
 from .api_cost import ApiCostLimit, CostReservation, PlanCostLedger
 from .config import Settings, get_settings
-from .embedding_profiles import IMAGE_RECIPE_ID, PROFILE_RECIPE_ID, product_embedding_input
+from .embedding_profiles import (
+    ENGLISH_PROFILE_RECIPE_ID,
+    IMAGE_RECIPE_ID,
+    PROFILE_RECIPE_ID,
+    product_embedding_input,
+)
 from .embeddings import ImageEmbeddingCache, content_hash
 from .prompts import PROMPT_DIR
 
@@ -78,7 +84,7 @@ class GeminiEmbeddingProducer:
         """``deadline`` is the planning request's time budget (a ``time.monotonic()`` value).
         With it, every call's timeout is cut to the time left, and running out of that time
         fails with ``REQUEST_DEADLINE`` rather than the per-call ``DEADLINE`` (K6)."""
-        if recipe_id not in {IMAGE_RECIPE_ID, PROFILE_RECIPE_ID}:
+        if recipe_id not in {IMAGE_RECIPE_ID, PROFILE_RECIPE_ID, ENGLISH_PROFILE_RECIPE_ID}:
             raise EmbeddingFailure("UNSUPPORTED_RECIPE")
         if settings.gemini_api_key is None or not settings.gemini_api_key.get_secret_value():
             raise EmbeddingFailure("MISSING_CREDENTIAL")
@@ -139,10 +145,10 @@ class GeminiEmbeddingProducer:
         self, data: bytes, product: CatalogueProduct, media: ProductMedia | None = None
     ) -> EmbeddingVector:
         """Aggregate exactly one image and one sourced descriptor in one Content."""
-        if self.space.recipe_id != PROFILE_RECIPE_ID:
+        if self.space.recipe_id not in {PROFILE_RECIPE_ID, ENGLISH_PROFILE_RECIPE_ID}:
             raise EmbeddingFailure("PROFILE_RECIPE_REQUIRED")
         try:
-            provenance = product_embedding_input(product, media)
+            provenance = product_embedding_input(product, media, recipe_id=self.space.recipe_id)
         except ValueError:
             raise EmbeddingFailure("INVALID_PRODUCT_DESCRIPTOR") from None
         mime_type = self._image_type(data, provenance.image_hash)
@@ -206,14 +212,18 @@ class GeminiEmbeddingProducer:
 
     def _limit(self) -> tuple[float, str]:
         """When the next call must end, and the failure code if it does not."""
-        own = time.monotonic() + self.settings.embedding_timeout_s
+        own = (
+            inf
+            if self.settings.preview_disable_time_limits
+            else time.monotonic() + self.settings.embedding_timeout_s
+        )
         if self.deadline is not None and self.deadline < own:
             return self.deadline, "REQUEST_DEADLINE"
         return own, "DEADLINE"
 
     def _http_options(self, timeout_s: float) -> types.HttpOptions:
         return types.HttpOptions(
-            timeout=max(1, int(timeout_s * 1000)),
+            timeout=max(1, int(timeout_s * 1000)) if timeout_s != inf else None,
             # SDK retries would bypass this producer's budget/deadline accounting.
             retry_options=types.HttpRetryOptions(attempts=1),
         )

@@ -277,7 +277,7 @@
           "type": "string"
         },
         "swing": {
-          "description": "Inward doors block a wall-aligned width x width square inside the room; outward doors block nothing.",
+          "description": "Inward doors reserve a 90-degree swing inside the room; outward doors reserve no indoor swing.",
           "enum": [
             "inward",
             "outward"
@@ -356,6 +356,32 @@
       "title": "ExplanationFactOut",
       "type": "object"
     },
+    "HingedWindow": {
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "enum": [
+            "inward",
+            "outward"
+          ],
+          "type": "string"
+        },
+        "hinge": {
+          "description": "Hinge end measured along the wall. A single leaf uses the full opening width.",
+          "enum": [
+            "start",
+            "end"
+          ],
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "hinge"
+      ],
+      "title": "HingedWindow",
+      "type": "object"
+    },
     "ItemPlacement": {
       "additionalProperties": false,
       "properties": {
@@ -396,7 +422,7 @@
     },
     "KeepFreeZone": {
       "additionalProperties": false,
-      "description": "Area the user wants kept free of furniture, e.g. a yoga mat spot or in front of a balcony door.\n\nNot a physical object (unlike an obstacle): no furniture footprint may overlap it, but door\nand drawer clearances and the walkway may pass through it.",
+      "description": "Area the user wants kept free of furniture, e.g. a yoga mat spot or in front of a balcony door.\n\nNot a physical object (unlike an obstacle): no furniture footprint may overlap it, but door\nand drawer clearances may pass through it.",
       "properties": {
         "id": {
           "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.",
@@ -444,6 +470,23 @@
         "d_cm"
       ],
       "title": "KeepFreeZone",
+      "type": "object"
+    },
+    "NonSwingingWindow": {
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "enum": [
+            "sliding",
+            "fixed"
+          ],
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind"
+      ],
+      "title": "NonSwingingWindow",
       "type": "object"
     },
     "Obstacle": {
@@ -819,11 +862,17 @@
       "additionalProperties": false,
       "properties": {
         "type": {
+          "description": "Soft spatial relation. beside_left and beside_right place the item alongside the target from the perspective of someone facing in the target's front direction.",
           "enum": [
             "near",
             "far_from",
             "facing",
-            "against_wall"
+            "against_wall",
+            "in_corner",
+            "beside_left",
+            "beside_right",
+            "long_side_against_wall",
+            "side_light"
           ],
           "type": "string"
         },
@@ -844,7 +893,25 @@
             }
           ],
           "default": null,
-          "description": "Plan item, opening or obstacle id. Required for near/far_from/facing; empty for against_wall."
+          "description": "Another plan item for beside_left or beside_right. A plan item, opening or obstacle for near, far_from or facing. A window for side_light. Empty for against_wall, long_side_against_wall and in_corner."
+        },
+        "wall_side": {
+          "anyOf": [
+            {
+              "enum": [
+                "left",
+                "right",
+                "top",
+                "bottom"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Requested room side on the floor plan, only for wall preferences."
         },
         "weight": {
           "maximum": 5,
@@ -1483,6 +1550,34 @@
           "description": "Length in whole centimetres.",
           "minimum": 0,
           "type": "integer"
+        },
+        "operation": {
+          "anyOf": [
+            {
+              "discriminator": {
+                "mapping": {
+                  "fixed": "#/$defs/NonSwingingWindow",
+                  "inward": "#/$defs/HingedWindow",
+                  "outward": "#/$defs/HingedWindow",
+                  "sliding": "#/$defs/NonSwingingWindow"
+                },
+                "propertyName": "kind"
+              },
+              "oneOf": [
+                {
+                  "$ref": "#/$defs/HingedWindow"
+                },
+                {
+                  "$ref": "#/$defs/NonSwingingWindow"
+                }
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Measured operation. If omitted, the actual swing remains unknown."
         }
       },
       "required": [
@@ -1578,6 +1673,18 @@
       "anyOf": [
         {
           "$ref": "#/$defs/PlanExplanation"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "design_rationale": {
+      "anyOf": [
+        {
+          "maxLength": 240,
+          "type": "string"
         },
         {
           "type": "null"

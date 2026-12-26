@@ -1,6 +1,26 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "roomcraft/intake-request.schema.json",
+  "$defs": {
+    "Category": {
+      "enum": [
+        "bed",
+        "desk",
+        "chair",
+        "wardrobe",
+        "shelving",
+        "sofa",
+        "lighting",
+        "chest_of_drawers",
+        "cabinet",
+        "side_table",
+        "coffee_table",
+        "armchair",
+        "clothes_rail"
+      ],
+      "type": "string"
+    }
+  },
   "additionalProperties": false,
   "description": "One intake turn: all wishes so far plus the current Ideas selections.",
   "properties": {
@@ -36,16 +56,7 @@
       "items": {
         "anyOf": [
           {
-            "enum": [
-              "bed",
-              "desk",
-              "chair",
-              "wardrobe",
-              "shelving",
-              "sofa",
-              "lighting"
-            ],
-            "type": "string"
+            "$ref": "#/$defs/Category"
           },
           {
             "enum": [

@@ -1,0 +1,16 @@
+{
+  "checked_at": "2026-12-16T13:37:35.635224+00:00",
+  "scope": "isolated local PostgreSQL, exact final300",
+  "products": 300,
+  "media": 300,
+  "vectors_each": 300,
+  "variant_groups": 55,
+  "catalogue_snapshot": "sha256:04eddd5eae19083e9b467eb94b22953bf23827c1c63cc46b5a495ca56c7f07c4",
+  "image_bundle_id": "sha256:1ca4d2207baee4d42d10b73227bfcc9a9fc8cbf1621cc3b1dc2cb55dfe26299f",
+  "profile_bundle_id": "sha256:941323aa2eff1f5344e750537336a4219d75b94aad5c727dbad4b3d0a1660590",
+  "rollback_to215": true,
+  "wrong_heads_rejected": true,
+  "both_recipes_imported_and_readback": true,
+  "final_image_bundle_restored": true,
+  "shared_neon_changed": false
+}
