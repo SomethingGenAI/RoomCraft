@@ -10,6 +10,7 @@ import { describePlanOutcome, PlanningError } from './planningMessages'
 /** Technical details belong to the status message. */
 type State = {
   accepted?: { sourceKey: string; mustHave: PlanRequest['profile']['must_haves'] }
+  checkedPreferences?: string
   styleTags?: string[]
   pieces: CataloguePiece[]
   pins: string[]
@@ -52,6 +53,8 @@ export function useFurnishing(room: RoomDraft | null, wishes: WishesDraft, catal
   const needsInterpretation = (wishes.messages.length > 0 || profileCache?.sourceKey === historyKey)
     && profileCache?.key !== profileKey
   const lastVerified = useRef<{ response: PlanResponse; inputKey: string; request: PlanRequest } | null>(null)
+  const preferences = JSON.stringify([profileKey, feedback, selectedVariantIds])
+  const preferencesChanged = state.checkedPreferences !== undefined && state.checkedPreferences !== preferences
   const identity = JSON.stringify([room, profileKey, wishes.budget, catalogue?.catalogue_snapshot, preferenceRevision, feedback, selectedVariantIds, destination])
   const latestIdentity = useRef(identity)
   const update = (next: State) => {
@@ -133,7 +136,7 @@ export function useFurnishing(room: RoomDraft | null, wishes: WishesDraft, catal
           plan.placements?.length === candidate.placements?.length && candidate.placements?.every(position => plan.placements?.some(actual => matchesInput(actual, position)))) {
           lastVerified.current = { response, inputKey: key, request }
           const retained = new Set(queued.pieces.filter(piece => piece.manuallyAdded).map(piece => piece.product_id))
-          update({ ...current.current, pieces: piecesFromPlan(plan, retained), pins: queued.pins, response, ownedPositionPlan: plan, pending: false, message: describePlanOutcome(response, { manual: true }).text, inputKey: key })
+          update({ ...current.current, pieces: piecesFromPlan(plan, retained), pins: queued.pins, response, ownedPositionPlan: plan, checkedPreferences: preferences, pending: false, message: describePlanOutcome(response, { manual: true }).text, inputKey: key })
           queued.applied?.()
         } else if (!lastVerified.current && response.status === 'selection_rejected' && response.rejection_reason === 'missing_must_have') {
           update({ ...current.current, pieces: queued.pieces, pins: queued.pins, response: null, pending: false, message: 'Unverified draft. Add the remaining must-have furniture before checking this draft.', inputKey: key })
@@ -238,7 +241,7 @@ export function useFurnishing(room: RoomDraft | null, wishes: WishesDraft, catal
         }
         setProfileCache(interpretation)
         lastVerified.current = { response, inputKey: key, request }
-        update({ ...current.current, response, styleTags: profile.style_tags,
+        update({ ...current.current, response, checkedPreferences: preferences, styleTags: profile.style_tags,
           accepted: { sourceKey: historyKey, mustHave: profile.must_haves },
           pieces: piecesFromPlan(response.plan, retained), ownedPositionPlan: response.plan,
           pending: false, message, inputKey: key })
@@ -257,6 +260,6 @@ export function useFurnishing(room: RoomDraft | null, wishes: WishesDraft, catal
   const ownedItems = useMemo(() => room ? ownedWithPlanPositions(room, state.ownedPositionPlan) : [],
     [room, state.ownedPositionPlan])
   const required = state.accepted?.sourceKey === historyKey ? state.accepted.mustHave : undefined
-  return { ...state, required, needsInterpretation, response: released, ownedItems, reset, draft, generate, invalidate }
+  return { ...state, required, needsInterpretation, preferencesChanged, response: released, ownedItems, reset, draft, generate, invalidate }
 }
 export type FurnishingController = ReturnType<typeof useFurnishing>

@@ -103,15 +103,18 @@ test('radiators stay wall-mounted and reserved rectangles stay inside the room',
   expect(roomIssue(room)).toContain('inside the room')
 })
 
-test('owned furniture can occupy reserved space; it still cannot overlap another piece', () => {
+test('reserved space allows edge contact and furniture marked for replacement', () => {
   const room = createRoom(false)
   room.keep_free_zones = [{ id: 'reserved', x_cm: 0, y_cm: 0, w_cm: 80, d_cm: 50 }]
   room.owned_items = [{ id: 'chair', label: 'Chair', w_cm: 40, d_cm: 40, height_cm: 80, mode: 'fixed', placement: { x_cm: 80, y_cm: 0, rotation: 0 } }]
   expect(roomIssue(room)).toBe('')
   room.owned_items[0].placement!.x_cm = 79
-  expect(roomIssue(room)).toBe('')
+  expect(roomIssue(room)).toContain('Chair overlaps a reserved area')
   room.owned_items[0].placement!.x_cm = 0
+  expect(roomIssue(room)).toContain('Chair overlaps a reserved area')
+  room.owned_items[0].mode = 'replace'
   expect(roomIssue(room)).toBe('')
+  room.owned_items[0].mode = 'fixed'
   expect(blockedAreas(room)).toContainEqual(room.keep_free_zones[0])
   room.owned_items[0].placement!.x_cm = 80
   room.owned_items.push({ ...room.owned_items[0], id: 'chair_2', placement: { x_cm: 120, y_cm: 0, rotation: 0 } })
@@ -170,5 +173,14 @@ test('international catalogue titles still produce unique shared-schema item IDs
     const first = newElementId(kind)
     expect(first).toMatch(/^[a-z][a-z0-9_-]{0,63}$/)
     expect(newElementId(kind)).not.toBe(first)
+  }
+})
+
+test('room sides accept 30 metres and reject larger or fractional lengths', () => {
+  const room = createRoom(false)
+  expect(roomIssue(resizeRoom(room, 3000, 3000))).toBe('')
+  for (const value of [0, -1, 3001, 3000.1, NaN, Infinity]) {
+    expect(roomIssue(resizeRoom(room, value, 400))).not.toBe('')
+    expect(roomIssue(resizeRoom(room, 400, value))).not.toBe('')
   }
 })

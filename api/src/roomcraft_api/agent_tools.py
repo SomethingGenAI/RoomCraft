@@ -361,7 +361,10 @@ def turn_state_for(
         raise TurnStateError("owned_item_not_retained", ids=tuple(invalid_ids))
     if categories:
         # Owned furniture may satisfy a supported need even when the shop has none.
-        known = {c for values in CATEGORY_TO_CATALOGUE.values() for c in values}
+        # Measured non-catalogue pieces occupy space but never satisfy a
+        # catalogue must-have. Their user-entered name grants no category credit.
+        known = {"custom_piece", "floor_plant"}
+        known.update(c for values in CATEGORY_TO_CATALOGUE.values() for c in values)
         known.update(c for values in CATEGORY_ALTERNATIVES.values() for c in values)
         if not set(categories.values()).issubset(known):
             known.update(catalogue_categories)

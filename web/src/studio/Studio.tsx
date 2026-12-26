@@ -11,12 +11,13 @@ import { compatibleVariants, euro } from '../pages/furnish/products'
 import { budgetCents, emptyWishes, MAX_WISH_LENGTH, type WishesDraft } from '../pages/ideas/wishes'
 import { Wishes } from './Wishes'
 import { PlanIcon } from '../pages/plan/components/PlanIcon'
-import { roomElementList } from '../pages/plan/model/elements'
+import { removeRoomElement, roomElementList } from '../pages/plan/model/elements'
 import { newElementId, roomSize, type RoomDraft } from '../pages/plan/model/room'
 import { createRoom } from '../pages/plan/model/sample'
 import { roomIssue } from '../pages/plan/model/validation'
 import { Palette, type PaletteProps } from './Palette'
 import { PlanCanvas } from './PlanCanvas'
+import type { Drop } from './RoomPalette'
 import { RoomTools } from './RoomTools'
 import { Browse, Compare, Finishes, ProductDetails, ProductRow } from './Products'
 import { Review } from './Review'
@@ -81,7 +82,11 @@ export default function Studio({ onHome, palette }: { onHome?: () => void; palet
   const [planning, setPlanning] = useState(false)
   const [confirm, setConfirm] = useState<'redesign'|'undo'|'reset'>()
   const [collapsed, setCollapsed] = useState(false)
-  const [dragging, setDragging] = useState(false)
+  const floor = useRef<SVGSVGElement>(null)
+  const [drop, setDrop] = useState<Drop>()
+  const [removing, setRemoving] = useState<string>()
+  const [drag, setDrag] = useState(false)
+  const dragging = drag || !!drop
   const [editingSize, setEditingSize] = useState(false)
 
   // Rank only when Style match opens. Typing should not start paid requests.
@@ -117,6 +122,7 @@ export default function Studio({ onHome, palette }: { onHome?: () => void; palet
   const subtotal = pieces.reduce((n,p) => n + (product(p.product_id)?.facts.merchandise_cents ?? 0), 0)
   const total = response?.total_cents ?? subtotal
   const busy = pending || catalogue.loading
+  const applyWishes = planner.needsInterpretation || planner.preferencesChanged
   const canPlan = !busy && !editingSize && !dragging && !issue && !!budget && !!catalogue.catalogue
 
   function open(next: Panel, id = '', showInspector = true) {
@@ -146,6 +152,36 @@ export default function Studio({ onHome, palette }: { onHome?: () => void; palet
     setEditingSize(false)
     setRoom({...next, revision: room.revision + 1})
     setNotice('')
+  }
+
+  function resize(next: RoomDraft) {
+    if (busy || editingSize || pins.length) return
+    const [w,d] = roomSize(next)
+    save(measuredSize(room,w,d))
+  }
+
+  function add(drop: Drop) {
+    if (busy || editingSize || pins.length) return
+    save(drop.room)
+    select(drop.id)
+    requestAnimationFrame(() => floor.current?.querySelector<SVGElement>('[aria-pressed="true"]')?.focus({preventScroll:true}))
+  }
+
+  function remove(id: string, confirmed = false) {
+    if (busy || dragging || editingSize) return
+    if (pieces.some(p => p.id === id)) {
+      if (pins.includes(id)) return setNotice('Unpin this piece before removing it.')
+      if (response?.plan?.items.some(i => i.id === id && i.source === 'catalogue' && i.role === 'must_have'))
+        return setNotice('This piece is required. Swap it or change your must-haves under Wishes.')
+      submit(pieces.filter(p => p.id !== id))
+      return
+    }
+    if (pins.length) return setNotice('Unpin furniture before editing the room.')
+    if (!roomElementList(room).some(element => element.id === id)) return
+    if (!confirmed && room.owned_items.some(item => item.id === id)) return setRemoving(id)
+    setRemoving(undefined)
+    save(removeRoomElement(room, id))
+    open('Room', '', false)
   }
 
   function undo(confirmedRemoval = false) {
@@ -352,18 +388,19 @@ export default function Studio({ onHome, palette }: { onHome?: () => void; palet
   }
 
   function status() {
-    if (dragging) return 'Preview only. Release to check this position.'
+    if (drop) return 'Release to add here.'
+    if (dragging) return 'Preview only. Release to set the position.'
     if (editingSize) return 'Apply the new measurements to update your plan.'
     if (issue || notice) return issue || notice
     if (!budget) return 'Enter a positive budget under Wishes.'
     if (pending) return planning ? 'Selecting furniture and checking the layout…' : 'Checking the current plan…'
     if (response) return 'Fit and budget checked. Walking route unchecked.'
-    if (pieces.length && planner.needsInterpretation &&
+    if (pieces.length && applyWishes &&
         (planner.message.startsWith('Inputs changed') || planner.message.includes('Let AI choose'))) {
       return 'Draft only. Applying wishes may change unpinned furniture.'
     }
     if (planner.message.startsWith('Inputs changed')) {
-      return pieces.length ? 'Draft only. Check the placement again or redesign your room.' : ''
+      return pieces.length ? 'Draft only. Check your changes before reviewing costs.' : ''
     }
     return planner.message.replaceAll('Ideas','Wishes').replace('in Plan','under Room')
       .replace('Let AI choose','Furnish room').replace('Allow moving','Unpin')
@@ -395,7 +432,7 @@ export default function Studio({ onHome, palette }: { onHome?: () => void; palet
         <button disabled={pinned} onClick={rotateSelected}><PlanIcon name="rotateRight"/>{anchored?'Next wall':'Rotate'}</button>
         <button onClick={togglePin}>{pinned?'Unpin':'Pin in place'}</button>
         <button disabled={pinned} onClick={()=>open('Swap',selected)}>Swap</button>
-        <button disabled={pinned || required} onClick={()=>submit(pieces.filter(p=>p.id!==selected))}>Remove</button>
+        <button disabled={pinned || required} onClick={()=>remove(selected)}>Remove</button>
       </div>
       <button className="rc-soft rc-another" disabled={pinned || !budget || busy}
         onClick={() => void pickAnother(piece)}><PlanIcon name="spark"/>Pick another for me</button>
@@ -425,6 +462,24 @@ export default function Studio({ onHome, palette }: { onHome?: () => void; palet
     title={shop ? 'See measurements, prices, delivery estimates and product links' : 'Available after checking your plan'}
     disabled={!shop} onClick={() => open('Shop')}>Review<span> plan &amp; costs</span></button>
 
+  // The next step always lives in one place. A wish may change the selection,
+  // while a manual check must preserve every product and position.
+  function nextAction() {
+    if (pending || catalogue.loading) {
+      return <button className="rc-primary" disabled>
+        {pending ? (planning ? 'Planning…' : 'Checking…') : 'Loading furniture…'}
+      </button>
+    }
+    if (response) return reviewButton
+    if (!pieces.length) return <button className="rc-primary" disabled={!canPlan}
+      onClick={() => void generate()}>Furnish room</button>
+    return <button className="rc-primary" disabled={!canPlan} onClick={() => {
+      setNotice('')
+      if (applyWishes) void generate()
+      else planner.draft(pieces, pins)
+    }}>{applyWishes ? 'Apply wishes' : 'Recheck placement'}</button>
+  }
+
   return <div className={`rc-studio ${cool?'rc-cool':''} ${collapsed?'rc-focus':''}`}>
     <header className="rc-top">
       <RoomCraftBrand href="#welcome" title="Return to the welcome screen" onClick={event => {
@@ -433,7 +488,7 @@ export default function Studio({ onHome, palette }: { onHome?: () => void; palet
       <span>Studio</span>
       <button aria-label="New room" onClick={() => setConfirm('reset')} disabled={busy}><PlanIcon name="plus"/><span>New room</span></button>
       <Palette cool={cool} setCool={setCool}/>
-      {collapsed ? reviewButton : pieces.length > 0 && <button className="rc-primary" aria-label="Redesign room"
+      {collapsed ? nextAction() : pieces.length > 0 && <button className="rc-primary" aria-label="Redesign room"
         title="Create a different layout and keep pinned pieces in place"
         disabled={!canPlan} onClick={() => setConfirm('redesign')}>Redesign<span> room</span></button>}
     </header>
@@ -453,15 +508,11 @@ export default function Studio({ onHome, palette }: { onHome?: () => void; palet
             <button disabled={busy || pinned} onClick={()=>open('Swap',selected)}>Swap</button>
           </>}
         </div>}
-        <PlanCanvas room={scene} selected={selected} pins={pins} busy={busy || editingSize} select={select} commit={commit} finishes={finishes} onDrag={setDragging}/>
+        <PlanCanvas room={scene} selected={selected} pins={pins} busy={busy || editingSize} select={select} commit={commit} finishes={finishes} onDrag={setDrag}
+          floor={floor} drop={drop} remove={remove} resize={resize}/>
         <div className="rc-prompt">
           <div className="rc-status">
             <span role="status">{status()}{pending && <Elapsed/>}</span>
-            {!!pieces.length && !response && canPlan && <button onClick={() => {
-              setNotice('')
-              if (planner.needsInterpretation) void generate()
-              else planner.draft(pieces, pins)
-            }}>{planner.needsInterpretation ? 'Apply wishes' : 'Recheck placement'}</button>}
           </div>
           <form onSubmit={e => {e.preventDefault(); send()}}>
             <PlanIcon name="chat"/>
@@ -493,7 +544,7 @@ export default function Studio({ onHome, palette }: { onHome?: () => void; palet
               return q && <ProductRow key={p.id} product={q} pinned choose={() => select(p.id)}/>
             })}
           </> : <RoomTools room={room} scene={scene} editingSize={editingSize}
-            select={select} selected={owned} save={save} onSizeEdit={setEditingSize}/>)}
+            select={select} selected={owned} save={save} remove={remove} palette={{floor, add, preview:setDrop}} onSizeEdit={setEditingSize}/>)}
           {panel==='Wishes' && <Wishes source={catalogue} wishes={wishes} required={planner.required}
             start={setRanking} update={next => { setNotice(''); setWishes(next) }}/>}
           {panel==='Furniture'&&furniture()}
@@ -529,17 +580,16 @@ export default function Studio({ onHome, palette }: { onHome?: () => void; palet
             <span>Est. with delivery</span>
             <span>{estimate ? <>{estimate.from && 'from '}{euro(estimate.total)}</> : '—'}</span>
           </button>}
-          {pieces.length > 0
-            ? !collapsed && reviewButton
-            : <button className="rc-primary" disabled={!canPlan} onClick={() => void generate()}>
-                {pending ? (planning ? 'Planning…' : 'Checking…') : catalogue.loading ? 'Loading furniture…' : 'Furnish room'}
-              </button>}
+          {!collapsed && nextAction()}
         </div>
       </aside>
     </div>
     {brief && <ConfirmDialog title="Use these room settings?" action="Use and furnish"
       description={`Room size ${brief.width} × ${brief.depth} cm. Furniture budget ${euro(budgetCents(brief.budget) ?? 0)}. Delivery is estimated separately.`}
       onConfirm={() => acceptBrief(brief)} onCancel={() => setBrief(undefined)}/>}
+    {removing && <ConfirmDialog title={`Remove ${room.owned_items.find(i => i.id === removing)?.label}?`} action="Remove from room"
+      description="This is furniture you own. Removing it frees its space for the next layout."
+      onConfirm={() => remove(removing,true)} onCancel={() => setRemoving(undefined)}/>}
     {confirm === 'reset' && <ConfirmDialog title="Start a new room?" action="Start new room"
       description="This clears the current plan, including your own furniture, wishes and style choices."
       onCancel={() => setConfirm(undefined)} onConfirm={reset}/>}

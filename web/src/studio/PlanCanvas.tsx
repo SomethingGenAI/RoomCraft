@@ -8,9 +8,16 @@ import { PlanIcon } from '../pages/plan/components/PlanIcon'
 import { Artwork, Materials } from './Artwork'
 import { RoomSheet } from './RoomSheet'
 import { useSheet } from './useSheet'
+import { WallLengths } from './WallLengths'
+import type { Drop } from './RoomPalette'
+import { handles, resizeFrom, type Handle } from './roomEditing'
 
 type Props = {
   room: RoomDraft
+  floor: React.RefObject<SVGSVGElement | null>
+  drop?: Drop
+  remove: (id: string) => void
+  resize: (next: RoomDraft) => void
   selected?: string
   pins: string[]
   busy: boolean
@@ -24,6 +31,7 @@ type Gesture = {
   pointer: number
   x: number
   y: number
+  handle?: Handle
   item?: Rect
   base: RoomDraft
   left: number
@@ -33,30 +41,51 @@ type Gesture = {
   draft?: RoomDraft
 }
 
-export function PlanCanvas({ room, selected, pins, busy, select, commit, finishes, onDrag }: Props) {
+export function PlanCanvas({ room, selected, pins, busy, select, commit, finishes, onDrag, floor, drop, resize, remove }: Props) {
   const [percent, setPercent] = useState(100)
   const [measure, setMeasure] = useState(true)
   const [grid, setGrid] = useState(true)
-  const [preview, setPreview] = useState<RoomDraft>()
+  const [preview, setPreview] = useState<{draft:RoomDraft; wall?:number}>()
   const viewport = useRef<HTMLDivElement>(null)
   const drag = useRef<Gesture | null>(null)
-  const view = preview ?? room
+  const ghost = drop?.room.owned_items.find(i => i.id === drop.id)
+  const view = drop ? { ...drop.room, owned_items: ghost ? [...room.owned_items,ghost] : room.owned_items } : preview?.draft ?? room
+  const active = drop?.id ?? selected
   const [w, d] = roomSize(view)
   const rects = editableRects(view)
   const invalid = new Set(roomIssues(view).flatMap(issue => issue.ids))
-  const layout = useSheet(viewport, view, percent / 100, measure)
+  // Keep the original transform until release. This also handles an outward
+  // door turning a corner and the origin shifting as a wall is resized.
+  const sheet = useSheet(viewport, room, percent / 100, measure)
+  const wall = preview?.wall
+  const [baseWidth,baseDepth] = roomSize(room)
+  const layout = wall === 0 || wall === 3 ? { ...sheet,
+    left: sheet.left + (baseWidth-w)*sheet.scale,
+    top: sheet.top + (baseDepth-d)*sheet.scale,
+  } : sheet
+  const grips = !pins.length && !drop && !finishes.has(selected ?? '') ? handles(view, selected) : []
   const { width, height, left, top, scale } = layout
   const scrollable = percent > 100
 
   function begin(e: PointerEvent<SVGSVGElement>) {
     if (busy || !e.isPrimary || e.button !== 0 || drag.current) return
-    const id = (e.target as Element).closest('[data-id]')?.getAttribute('data-id') ?? ''
-    if (id) select(id)
-    if (pins.includes(id)) return
+    const target = e.target as Element
+    const handle = grips[Number(target.closest('[data-handle]')?.getAttribute('data-handle'))]
+    const node = target.closest<SVGElement>('[data-id]')
+    const id = handle && handle.kind !== 'wall' ? handle.id : node?.getAttribute('data-id') ?? ''
+    if (node) {
+      node.focus({preventScroll:true})
+      select(id)
+    }
+    if (handle && handle.kind !== 'wall') {
+      e.currentTarget.querySelector<SVGElement>('[aria-pressed="true"]')?.focus({preventScroll:true})
+      e.preventDefault()
+    }
+    if (pins.includes(id) || (id && pins.length && !finishes.has(id))) return
     const el = viewport.current!
     drag.current = {
       pointer: e.pointerId, x: e.clientX, y: e.clientY, base: room,
-      item: rects.find(a => a.id === id), left: el.scrollLeft, top: el.scrollTop, scale,
+      handle, item: rects.find(a => a.id === id), left: el.scrollLeft, top: el.scrollTop, scale,
     }
     e.currentTarget.setPointerCapture(e.pointerId)
   }
@@ -68,6 +97,12 @@ export function PlanCanvas({ room, selected, pins, busy, select, commit, finishe
     // A tap on a small object should never move it or trigger a paid request.
     if (!start.moved && Math.hypot(dx, dy) < (e.pointerType === 'touch' ? 5 : 3)) return
     start.moved = true
+    if (start.handle) {
+      start.draft = resizeFrom(start.base, start.handle, Math.round(dx/start.scale), Math.round(dy/start.scale))
+      onDrag(true)
+      setPreview({draft:start.draft, wall:start.handle.kind === 'wall' ? start.handle.wall : undefined})
+      return
+    }
     if (!start.item) {
       viewport.current!.scrollLeft = start.left - dx
       viewport.current!.scrollTop = start.top - dy
@@ -78,7 +113,7 @@ export function PlanCanvas({ room, selected, pins, busy, select, commit, finishe
       Math.round(item.y_cm + dy / start.scale), 5 / start.scale)
     start.draft = moveItem(base, item.id, p.x, p.y)
     onDrag(true)
-    setPreview(start.draft)
+    setPreview({draft:start.draft})
   }
 
   function end(e: PointerEvent<SVGSVGElement>, save: boolean) {
@@ -86,8 +121,9 @@ export function PlanCanvas({ room, selected, pins, busy, select, commit, finishe
     if (!start || start.pointer !== e.pointerId) return
     drag.current = null
     if (save && !busy) {
-      if (start.item && start.draft) commit(start.draft, start.item.id)
-      else if (!start.item && !start.moved) select('')
+      if (start.handle?.kind === 'wall' && start.draft) resize(start.draft)
+      else if (start.item && start.draft) commit(start.draft, start.item.id)
+      else if (!start.item && !start.moved && !start.handle) select('')
     }
     onDrag(false)
     setPreview(undefined)
@@ -99,7 +135,12 @@ export function PlanCanvas({ room, selected, pins, busy, select, commit, finishe
       'aria-pressed': id === selected, 'aria-disabled': busy,
       'data-id': id, 'data-pinned': pins.includes(id) || undefined,
       onKeyDown: (event: KeyboardEvent) => {
-        if (busy) return
+        if (busy || drag.current) return
+        if (event.key === 'Delete' || event.key === 'Backspace') {
+          event.preventDefault()
+          if (!event.repeat && selected === id) remove(id)
+          return
+        }
         if (event.key === 'Enter' || event.key === ' ') {
           event.preventDefault()
           select(id)
@@ -118,7 +159,7 @@ export function PlanCanvas({ room, selected, pins, busy, select, commit, finishe
     }
   }
 
-  const edge = (id: string) => id === selected ? 'var(--selection)' : 'none'
+  const edge = (id: string) => id === active ? 'var(--selection)' : 'none'
   const transformWall = (wall: number) => `translate(${[0,w,w,0][wall]} ${[0,0,d,d][wall]}) rotate(${90*wall})`
   return <>
     <div className="rc-zoom">
@@ -129,14 +170,21 @@ export function PlanCanvas({ room, selected, pins, busy, select, commit, finishe
       <button aria-label="Zoom in" disabled={percent >= 200} onClick={() => setPercent(percent+20)}>+</button>
     </div>
     <div className="rc-scroll" ref={viewport}>
-      {measure && layout.compact && <span className="rc-room-size">{w} × {d} cm</span>}
       <div className="rc-sheet" style={{width, height,
         '--print-scale': Math.min(1, 620 / width, 420 / height) } as CSSProperties}>
-        <RoomSheet room={view} measure={measure} grid={grid} selected={selected}
+        <RoomSheet room={view} measure={measure} grid={grid} selected={active}
           layout={layout}/>
-        <svg className="rc-floor" aria-label="Room plan in centimetres"
+        {measure && <WallLengths room={view} layout={layout} selected={active} disabled={busy || !!pins.length || !!preview || !!drop} save={resize}/>}
+        <svg ref={floor} className="rc-floor" aria-label="Room plan in centimetres"
           viewBox={`${-left/scale} ${-top/scale} ${width/scale} ${height/scale}`}
           style={{ cursor: scrollable ? 'grab' : 'default' }}
+          onKeyDown={event => {
+            if (event.key === 'Escape' && drag.current) {
+              drag.current = null
+              setPreview(undefined)
+              onDrag(false)
+            }
+          }}
           onPointerDown={begin} onPointerMove={move} onPointerUp={e => end(e, true)}
           onPointerCancel={e => end(e, false)} onLostPointerCapture={e => end(e, false)}>
           <Materials/>
@@ -158,7 +206,7 @@ export function PlanCanvas({ room, selected, pins, busy, select, commit, finishe
               fill="transparent">
               <title>{o.kind} · {n} cm</title>
               <rect y={-hit/2} width={n} height={hit}/>
-              <path d={`M0 0h${n}`} stroke={edge(o.id)} strokeWidth="3" vectorEffect="non-scaling-stroke"/>
+              <path d={`M0 0h${n}`} stroke={edge(o.id)} strokeWidth="1.5" vectorEffect="non-scaling-stroke"/>
               {o.kind === 'door' && <path d={`M0 0v${n}A${n} ${n} 0 0 0 ${n} 0Z`}
                 stroke={edge(o.id)} strokeWidth="1.5" vectorEffect="non-scaling-stroke"/>}
             </g>
@@ -168,6 +216,7 @@ export function PlanCanvas({ room, selected, pins, busy, select, commit, finishe
             if (!p || !r) return null
             const product = finishes.get(item.id)
             const info = view.owned_item_info?.[item.id]
+            const shape = view.piece_shapes?.[item.id]
             const icon = furnitureIcon(info?.category ?? item.label)
             const side = ['front','left','back','right'].indexOf(info?.access_sides?.[0] ?? 'front')
             return <g key={item.id} {...controls(item.id,item.label)}
@@ -177,8 +226,10 @@ export function PlanCanvas({ room, selected, pins, busy, select, commit, finishe
                 <g transform={`translate(${-item.w_cm/2} ${-item.d_cm/2})`}>
                   {product ? <svg className="rc-shadow" width={item.w_cm} height={item.d_cm}>
                     <Artwork product={product}/>
-                  </svg> : icon ? <image href={icon} width={item.w_cm} height={item.d_cm} preserveAspectRatio="none"/>
-                    : <rect width={item.w_cm} height={item.d_cm} fill="#e6dfd3" stroke="#a29480"/>}
+                  </svg> : shape === 'oval' ? <ellipse cx={item.w_cm/2} cy={item.d_cm/2}
+                    rx={item.w_cm/2} ry={item.d_cm/2} fill="#dfccb4" stroke="#998775"/>
+                    : icon ? <image href={icon} width={item.w_cm} height={item.d_cm} preserveAspectRatio="none"/>
+                    : <rect width={item.w_cm} height={item.d_cm} rx={shape === 'rounded' ? Math.min(item.w_cm,item.d_cm)*.16 : 1} fill="#dfccb4" stroke="#998775"/>}
                 </g>
                 {info && selected === item.id && <g transform={`rotate(${side*90}) translate(0 ${(side%2 ? item.w_cm : item.d_cm)/2})`}>
                   <path d="M-5 -9L0 -1L5 -9Z" fill="#075f9e"/>
@@ -187,8 +238,19 @@ export function PlanCanvas({ room, selected, pins, busy, select, commit, finishe
               <rect x={-r.w_cm/2} y={-r.d_cm/2} width={r.w_cm} height={r.d_cm}
                 fill={invalid.has(item.id) ? '#d85b5b33' : 'transparent'}
                 stroke={invalid.has(item.id) ? '#b43f3f' : edge(item.id)}
-                strokeWidth="2.5" vectorEffect="non-scaling-stroke"/>
+                strokeWidth="1.5" vectorEffect="non-scaling-stroke"/>
               {pins.includes(item.id) && <circle cx={r.w_cm/2-8} cy={8-r.d_cm/2} r={5} fill="var(--accent)" stroke="white"/>}
+            </g>
+          })}
+          {grips.map((handle,index) => {
+            const axis = handle.kind === 'corner' ? (handle.corner%2 ? 'nesw' : 'nwse')
+              : (handle.wall%2 === (handle.kind === 'span' && handle.end !== 'depth' ? 0 : 1) ? 'ew' : 'ns')
+            const size = handle.kind === 'wall' ? 9 : 8
+            return <g key={index} data-handle={index} transform={`translate(${handle.x} ${handle.y}) scale(${1/scale})`}
+              aria-hidden="true" style={{cursor:axis+'-resize'}}>
+              <rect x={-10} y={-10} width={20} height={20} fill="transparent"/>
+              <rect x={-size/2} y={-size/2} width={size} height={size} fill="white" rx={2}
+                stroke={handle.kind === 'wall' ? '#6d665d' : 'var(--selection)'} strokeWidth={1.4}/>
             </g>
           })}
         </svg>

@@ -11,6 +11,7 @@ export type RoomDraft = Required<Room> & {
 }
 export type Rect = Pick<KeepFreeZone, 'id' | 'label' | 'x_cm' | 'y_cm' | 'w_cm' | 'd_cm'>
 export type PieceKind = 'door' | 'window' | 'radiator' | 'reserved' | 'furniture'
+export const MAX_ROOM_SIDE_CM = 3000
 export const wallNames = ['Top wall', 'Right wall', 'Bottom wall', 'Left wall']
 
 export function newElementId(kind: string): string {
@@ -68,12 +69,17 @@ function updateWindowClearance(room: RoomDraft, opening: RoomDraft['openings'][n
 /** Give a new piece a free starting spot; the user can then drag it. */
 export function freePosition(room: RoomDraft, width: number, depth: number) {
   const [w, d] = roomSize(room)
-  if (![w, d, width, depth].every(value => Number.isSafeInteger(value) && value > 0 && value <= 850)) return null
+  if (![w, d].every(n => Number.isSafeInteger(n) && n > 0 && n <= MAX_ROOM_SIDE_CM) ||
+      ![width, depth].every(n => Number.isSafeInteger(n) && n > 0 && n <= 850)) return null
   const occupied = [...blockedAreas(room), ...ownedRects(room)]
   for (let y = 0; y + depth <= d; y++) {
     for (let x = 0; x + width <= w; x++) {
       const candidate = { id: '', x_cm: x, y_cm: y, w_cm: width, d_cm: depth }
-      if (!occupied.some(item => overlapsBlockedArea(room, candidate, item))) return { x_cm: x, y_cm: y }
+      const hit = occupied.find(item => overlapsBlockedArea(room, candidate, item))
+      if (!hit) return { x_cm: x, y_cm: y }
+      // An entire horizontal run is blocked. A door's curved swing is the
+      // exception, where a one-centimetre step can still find a usable gap.
+      if (!room.openings.some(o => o.id === hit.id)) x = Math.max(x, hit.x_cm + hit.w_cm - 1)
     }
   }
   return null

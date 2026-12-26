@@ -26,12 +26,13 @@ export function useSheet(viewport: RefObject<HTMLDivElement | null>, room: RoomD
     if (o.kind === 'door' && o.swing === 'outward') overhang[o.wall] = o.width_cm
   }
   const [north, east, south, west] = overhang
+  const labelHeight = measure && compact ? 26 : 0
   const span = w + east + west, depth = d + north + south
-  const scale = Math.max(.02, Math.min((size.width - 2*pad)/span, (size.height - 2*pad)/depth)) * zoom
+  const scale = Math.max(.02, Math.min((size.width - 2*pad)/span, (size.height - labelHeight - 2*pad)/depth)) * zoom
   const width = Math.max(size.width, Math.ceil(span*scale + 2*pad))
-  const height = Math.max(size.height, Math.ceil(depth*scale + 2*pad))
+  const height = Math.max(size.height, Math.ceil(depth*scale + labelHeight + 2*pad))
   const left = (width - span*scale)/2 + west*scale
-  const top = (height - depth*scale)/2 + north*scale
+  const top = (height + labelHeight - depth*scale)/2 + north*scale
   useLayoutEffect(() => {
     const el = viewport.current!
     el.scrollTo?.((width - size.width)/2, (height - size.height)/2)

@@ -25,8 +25,13 @@ export function roomElementList(room: RoomDraft): RoomElement[] {
 
 /** Remove the selected item together with its associated window clearance. */
 export function removeRoomElement(room: RoomDraft, id: string): RoomDraft {
+  const next = structuredClone(room)
+  delete next.owned_item_info?.[id]
+  delete next.piece_shapes?.[id]
+  delete next.radiator_walls?.[id]
+  delete next.window_clearance_depths?.[id]
   return {
-    ...room,
+    ...next,
     openings: room.openings.filter(item => item.id !== id),
     obstacles: room.obstacles.filter(item => item.id !== id),
     keep_free_zones: room.keep_free_zones.filter(item => item.id !== id && item.id !== `${id}_clearance`),

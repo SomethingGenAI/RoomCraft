@@ -1,19 +1,19 @@
 import { useState } from 'react'
-import { ConfirmDialog } from '../components/ConfirmDialog'
+import { RoomPalette, type PaletteInput } from './RoomPalette'
 import { InlineChoice, WallChoice } from '../pages/plan/components/InlineChoice'
 import type { OwnedItemInfo } from '../../../schema/ts/roomcraft'
-import { furnitureIcon } from '../pages/plan/drawing/furniture'
 import { pieceDetails } from '../pages/plan/model/pieces'
 import { PieceForm } from '../pages/plan/components/PieceForm'
 import { PlanIcon } from '../pages/plan/components/PlanIcon'
-import { addRoomElement, removeRoomElement, roomElementList, roomElements, type RoomElement } from '../pages/plan/model/elements'
-import { furniturePresets } from '../pages/plan/model/furniture'
-import { newElementId, resizeHandles, roomSize, wallNames, type RoomDraft } from '../pages/plan/model/room'
+import { roomElementList, type RoomElement } from '../pages/plan/model/elements'
+import { MAX_ROOM_SIDE_CM, newElementId, roomSize, wallNames, type RoomDraft } from '../pages/plan/model/room'
 
 import { measuredSize } from './brief'
-import { insertPiece, turnInside } from './edits'
+import { turnInside } from './edits'
 
 type Props = {
+  palette: PaletteInput
+  remove: (id: string) => void
   room: RoomDraft
   scene: RoomDraft
   editingSize: boolean
@@ -37,22 +37,14 @@ function useMeasurementError() {
   return { validate, clear: () => setError(''), error }
 }
 
-export function RoomTools({room, scene, editingSize, selected, select, save, onSizeEdit}: Props) {
+export function RoomTools({room, scene, palette, remove, editingSize, selected, select, save, onSizeEdit}: Props) {
   const [w,d]=roomSize(room)
-  const [removing, setRemoving] = useState(false)
   const size = useMeasurementError()
   const sides: OwnedItemInfo['access_sides'][number][]=['front','left','right','back']
   if(selected){
     const id=selected.id, info=room.owned_item_info?.[id]
     const {opening,offset,wall,width}=pieceDetails(room,selected)
     const remaining=(wall%2?d:w)-width-offset
-    const remove = () => {
-      const next = removeRoomElement(room, id)
-      next.owned_item_info = {...room.owned_item_info}
-      delete next.owned_item_info[id]
-      save(next)
-      select('')
-    }
     return <>
       <button onClick={()=>select('')}><PlanIcon name="back"/> Room details</button>
       <PieceForm wallControls key={id} room={room} selection={selected} measurements onSave={save} onClose={()=>select('')} onRotate={dir=>save(turnInside(room,id,dir))}/>
@@ -64,12 +56,9 @@ export function RoomTools({room, scene, editingSize, selected, select, save, onS
           if (side) save({...room, owned_item_info: {...room.owned_item_info,
             [id]: {...info, access_sides: [side]}}})
         }}/>}
-      <button className="rc-delete" onClick={() => info ? setRemoving(true) : remove()}>
+      <button className="rc-delete" onClick={() => remove(id)}>
         <PlanIcon name="trash"/>Remove {selected.label}
       </button>
-      {removing && <ConfirmDialog title={`Remove ${selected.label}?`} action="Remove from room"
-        description="This is furniture you own. Removing it frees its space for the next layout."
-        onConfirm={remove} onCancel={() => setRemoving(false)}/>}
     </>
   }
 
@@ -85,33 +74,13 @@ export function RoomTools({room, scene, editingSize, selected, select, save, onS
       save({...next,ceiling_height_cm:Number(fields.get('height'))})
     }}>
       {Object.entries({width:w,depth:d,height:room.ceiling_height_cm}).map(([name,value])=>
-        <label key={name}>{name}<input name={name} type="number" defaultValue={value} required min={1} max={850}/></label>)}
+        <label key={name}>{name}<input name={name} type="number" defaultValue={value} required min={1} max={name === 'height' ? 850 : MAX_ROOM_SIDE_CM}/></label>)}
       {size.error && <p className="field-error" role="alert">{size.error}</p>}
       <button className="rc-soft" disabled={!editingSize}>Apply size</button>
       {editingSize && <button type="reset">Cancel size changes</button>}
     </form>
     <fieldset disabled={editingSize}>
-    <h3>Walls and obstacles</h3>
-    <div className="rc-pairs">{roomElements.map(({kind,name})=>
-      <button key={kind} disabled={kind==='door'&&room.openings.some(o=>o.kind==='door')} onClick={()=>{
-        const pt={door:{x:w*.75,y:d},window:resizeHandles(room)[0],radiator:{x:w,y:d*.5},reserved:{x:w/2,y:d/2}}
-        const added=addRoomElement(room,kind,pt[kind])
-        save(added.room);select(added.id)
-      }}><PlanIcon name={kind}/>{name}</button>)}</div>
-    <Slopes room={room} save={save}/>
-    <h3>Furniture I own</h3>
-    <div className="rc-pairs">{furniturePresets.filter(p=>p.name!=='Floor plant').map(preset=>
-      <button key={preset.name} onClick={()=>{
-        // Find space around the catalogue pieces, but keep the measurement
-        // record independent of their provisional positions.
-        const added=insertPiece(scene, preset)
-        const item=added.room.owned_items.at(-1)!
-        const category=preset.name.toLowerCase().replace(' ','_')
-        save({...room,owned_items:[...room.owned_items,item],
-          owned_item_info:{...room.owned_item_info,[added.id]:{category,access_sides:['front']}}})
-        select(added.id)
-      }}><img className="rc-piece-icon" src={furnitureIcon(preset.name)} alt=""/>{preset.name}</button>)}</div>
-    <p>Set the size and position after adding. Owned pieces cost nothing in your list.</p>
+    <RoomPalette {...palette} room={room} scene={scene} slopes={<Slopes room={room} save={save}/>}/>
     {elements.length > 0 && <h3>In this room</h3>}
     {elements.map(item=><button key={item.id} className="rc-line" onClick={()=>select(item.id)}>{item.label}<PlanIcon name="right"/></button>)}
     </fieldset>

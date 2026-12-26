@@ -1,5 +1,5 @@
 import { budgetCents } from '../pages/ideas/wishes'
-import { resizeRoom, roomSize, type RoomDraft } from '../pages/plan/model/room'
+import { MAX_ROOM_SIDE_CM, resizeRoom, roomSize, type RoomDraft } from '../pages/plan/model/room'
 
 /** Typed measurements are still user input. Match an explicit room size only,
  * never an item's dimensions. Confirm changes before using them in planning. */
@@ -26,7 +26,7 @@ export function briefInputs(text: string, room: RoomDraft, budget: string): Brie
     if (/^\s*(?:bed|mattress|desk|table|shelf|wardrobe|bett)\b/.test(after)) continue
     sizes.push([centimetres(a, unit || last), centimetres(b, last)])
   }
-  if (sizes.length > 1 || sizes.some(pair => pair.some(x => !Number.isInteger(x) || x < 1 || x > 850)))
+  if (sizes.length > 1 || sizes.some(pair => pair.some(x => !Number.isInteger(x) || x < 1 || x > MAX_ROOM_SIDE_CM)))
     return 'Give one room size in whole centimetres, for example “room 400 × 320 cm”.'
   if (sizes.length) [next.width, next.depth] = sizes[0]
 

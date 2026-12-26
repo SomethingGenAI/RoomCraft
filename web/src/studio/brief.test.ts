@@ -13,7 +13,7 @@ test('a budget or room change is a proposal for confirmation, never a furniture 
   expect(parse('Room 390 x 325 cm and a total budget €750.')).toBeNull()
 })
 
-test.each(['room 1000 x 200 cm', 'room 2.015 × 3 m', 'room 4×4 m or room 3×3 m',
+test.each(['room 3001 x 200 cm', 'room 2.015 × 3 m', 'room 4×4 m or room 3×3 m',
   'budget €900 and budget €500', 'budget €0', 'budget €399.99', 'budget €1,000'])(
   'invalid or conflicting settings do not automatically start planning (%s)',
   message => expect(typeof parse(message)).toBe('string'),
