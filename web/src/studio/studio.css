@@ -279,17 +279,24 @@ html:has(.rc-studio) {scrollbar-gutter:auto}
   .rc-studio :is(button,summary) {transition:none;transform:none}
 }
 @media print {
+  body:has(.rc-studio),#root:has(.rc-studio) {display:block;min-height:0;background:white}
   .rc-top,.rc-tools,.rc-zoom,.rc-selection,.rc-prompt,.rc-room-size,.rc-heading,.rc-bottom,.rc-body button {display:none!important}
+  .rc-floor [data-handle] {display:none}
   .rc-studio,.rc-desk,.rc-panel,.rc-panel .rc-body {display:block;overflow:visible;height:auto}
   .rc-studio .rc-desk {background:none}
   .rc-stage {display:none}
   .rc-desk:has(.rc-receipt) .rc-stage {display:block;break-inside:avoid}
   .rc-stage .rc-scroll {display:contents}
-  .rc-scroll .rc-sheet {margin:auto;zoom:var(--print-scale);print-color-adjust:exact}
+  .rc-scroll .rc-sheet {margin:auto;print-color-adjust:exact}
   .rc-desk .rc-panel {border:0}
+  .rc-panel .rc-body {padding:0}
   .rc-panel .rc-receipt details::details-content {content-visibility:visible}
   .rc-studio :focus-visible {outline:none}
-  .rc-receipt :is(p,small,h3) {margin:3px 0}
+  .rc-panel .rc-receipt :is(p,small,h2,h3) {margin:3px 0}
+  .rc-receipt .rc-positions small + small {display:inline}
+  .rc-receipt .rc-positions small + small + small::before {content:' · '}
+  .rc-panel .rc-receipt .rc-positions p + p {padding-top:4px}
+  .rc-receipt :is(h2,h3,summary) {break-after:avoid}
   .rc-panel .rc-receipt details>summary {min-height:0;padding:4px 0}
   .rc-receipt details>summary::after {display:none}
   .rc-receipt .rc-line {font-size:12px}

@@ -1,4 +1,4 @@
-import { useRef, useState, type CSSProperties, type KeyboardEvent, type PointerEvent } from 'react'
+import { useRef, useState, type KeyboardEvent, type PointerEvent } from 'react'
 import type { CatalogueProductView as Product } from '../../../schema/ts/roomcraft'
 import { editableRects, moveItem, roomSize, type Rect, type RoomDraft } from '../pages/plan/model/room'
 import { furnitureIcon } from '../pages/plan/drawing/furniture'
@@ -189,8 +189,7 @@ export function PlanCanvas({ room, selected, pins, busy, select, commit, finishe
       <button aria-label="Zoom in" disabled={percent >= 200} onClick={() => setPercent(percent+20)}>+</button>
     </div>
     <div className="rc-scroll" ref={viewport}>
-      <div className="rc-sheet" style={{width, height,
-        '--print-scale': Math.min(1, 620 / width, 420 / height) } as CSSProperties}>
+      <div className="rc-sheet" style={{width, height}}>
         <RoomSheet room={view} measure={measure} grid={grid} selected={active}
           layout={layout}/>
         {measure && <WallLengths room={view} layout={layout} selected={active} disabled={busy || !!pins.length || !!preview || !!drop} save={resize}/>}

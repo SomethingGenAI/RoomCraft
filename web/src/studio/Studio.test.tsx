@@ -91,6 +91,12 @@ test('a hidden panel moves Review to the header and opens costs without redesign
   expect(button('Review plan and costs').closest('header')).toBeInTheDocument()
   click('Review plan and costs')
   expect(screen.getByText('Verified measurements')).toBeVisible()
+  expect(button('Print or save PDF').closest('.rc-bottom')).toBeInTheDocument()
+  expect(screen.queryByRole('button', {name:'Review plan and costs'})).toBeNull()
+  click('Hide panel')
+  expect(button('Review plan and costs').closest('header')).toBeInTheDocument()
+  click('Review plan and costs')
+  click('Furniture')
   expect(button('Review plan and costs').closest('.rc-bottom')).toBeInTheDocument()
   expect(button('Redesign room').closest('header')).toBeInTheDocument()
   expect(planRoom).toHaveBeenCalledTimes(1)
@@ -634,6 +640,13 @@ test('camera, measurements and print controls leave verification intact', async 
   const print = vi.spyOn(window, 'print').mockImplementation(() => {})
   click('Print or save PDF')
   expect(print).toHaveBeenCalledOnce()
+  const sheet = document.querySelector<HTMLElement>('.rc-sheet')!
+  const size = sheet.style.cssText
+  fireEvent(window, new Event('beforeprint'))
+  expect(sheet.style.width).toBe('610px')
+  expect(sheet.style.height).toBe('340px')
+  fireEvent(window, new Event('afterprint'))
+  expect(sheet.style.cssText).toBe(size)
   expect(checkPlan).not.toHaveBeenCalled()
 })
 

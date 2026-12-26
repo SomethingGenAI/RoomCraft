@@ -74,7 +74,7 @@ export function Review({ response, estimate }: {
       <div><dt>Furniture total</dt><dd>{euro(total)}</dd></div>
     </dl>
     {estimate ? <>
-      <h3>Estimated delivery</h3>
+      <h3 className="rc-delivery">Estimated delivery</h3>
       <dl>
         {estimate.fees.map(fee => <div key={fee.name}>
           <dt><a href={fee.url} target="_blank" rel="noopener noreferrer">{fee.name} ↗</a></dt>
@@ -84,6 +84,5 @@ export function Review({ response, estimate }: {
       </dl>
       <small>German freight rates. Check availability and the final delivery price at checkout.</small>
     </> : !!response.shopping_list?.length && <p>Delivery is extra. Check the price and availability with each store.</p>}
-    <button className="rc-soft" onClick={() => window.print()}>Print or save PDF</button>
   </section>
 }

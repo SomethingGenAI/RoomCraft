@@ -586,6 +586,9 @@ export default function Studio({ onHome, palette }: { onHome?: () => void; palet
     // the phone panel. Hiding the panel always returns to the current plan.
     if (!collapsed && option) return <button className="rc-primary" disabled={active === option || pinned}
       onClick={() => applyProduct(option)}>{active ? 'Swap and check fit' : 'Add to room'}</button>
+    if (!collapsed && panel === 'Shop' && shop) {
+      return <button className="rc-primary" onClick={() => window.print()}>Print or save PDF</button>
+    }
     if (response) return reviewButton
     if (!pieces.length) return <button className="rc-primary" disabled={!canPlan}
       onClick={() => void generate()}>{planner.ownedLayout ? 'Check existing layout' : 'Furnish room'}</button>
@@ -694,7 +697,10 @@ export default function Studio({ onHome, palette }: { onHome?: () => void; palet
             <span>{previewTotal == null ? 'Furniture budget' : 'Preview total'}</span>
             <b>{euro(previewTotal ?? total)} / {budget?euro(budget):'Set budget'}</b>
           </button>
-          {!option && pieces.length > 0 && <button className="rc-estimate" disabled={!estimate} onClick={() => open('Shop')}>
+          {!option && pieces.length > 0 && <button className="rc-estimate" disabled={!estimate}
+            onClick={() => panel === 'Shop'
+              ? body.current?.querySelector('.rc-delivery')?.scrollIntoView({block:'start'})
+              : open('Shop')}>
             <span>Est. with delivery</span>
             <span>{estimate ? <>{estimate.from && 'from '}{euro(estimate.total)}</> : '—'}</span>
           </button>}

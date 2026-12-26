@@ -1,10 +1,27 @@
 import { useLayoutEffect, useMemo, useState, type RefObject } from 'react'
+import { flushSync } from 'react-dom'
 import { roomSize, type RoomDraft } from '../pages/plan/model/room'
+
+const printSize = { width: 610, height: 340 }
 
 /** Keep the same scale for the team's floor drawing and the SVG control layer.
  * Only the viewport changes when the panel opens or the browser is resized. */
 export function useSheet(viewport: RefObject<HTMLDivElement | null>, room: RoomDraft, zoom: number, measure: boolean) {
-  const [size, setSize] = useState({ width: 640, height: 480 })
+  const [screen, setSize] = useState({ width: 640, height: 480 })
+  const [printing, setPrinting] = useState(false)
+  const size = printing ? printSize : screen
+  useLayoutEffect(() => {
+    // Print snapshots the canvas immediately. Fit it to paper before that
+    // snapshot rather than scaling a possibly zoomed, phone-sized bitmap.
+    const start = () => flushSync(() => setPrinting(true))
+    const end = () => setPrinting(false)
+    window.addEventListener('beforeprint', start)
+    window.addEventListener('afterprint', end)
+    return () => {
+      window.removeEventListener('beforeprint', start)
+      window.removeEventListener('afterprint', end)
+    }
+  }, [])
   useLayoutEffect(() => {
     const host = viewport.current!
     const resize = () => {
@@ -30,7 +47,7 @@ export function useSheet(viewport: RefObject<HTMLDivElement | null>, room: RoomD
   // on all sides so turning a corner never pans or rescales the room.
   const fit = (available: number, roomSpan: number) => Math.min(
     (available-2*pad)/roomSpan, (available-18)/(roomSpan+2*swing))
-  const scale = Math.max(.02, Math.min(fit(size.width,w), fit(size.height-labelHeight,d))) * zoom
+  const scale = Math.max(.02, Math.min(fit(size.width,w), fit(size.height-labelHeight,d))) * (printing ? 1 : zoom)
   const margin = Math.max(pad, 9+swing*scale)
   const width = Math.max(size.width, Math.ceil(w*scale + 2*margin))
   const height = Math.max(size.height, Math.ceil(d*scale + labelHeight + 2*margin))
