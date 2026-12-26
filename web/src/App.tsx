@@ -36,7 +36,9 @@ export default function App() {
   const [wishes, setWishes] = useState(emptyWishes)
   const catalogue = useCataloguePicks(wishes, step >= 3)
   const picks = catalogue.picks
-  const furnishing = useFurnishing(room, wishes, catalogue.catalogue, catalogue.feedback, catalogue.preferenceRevision, picks.map(pick => pick.variantId))
+  // Seeing a card is not a colour choice. Only explicit likes are preferences.
+  const furnishing = useFurnishing(room, wishes, catalogue.catalogue, catalogue.feedback, catalogue.preferenceRevision,
+    picks.filter(pick => pick.vote === 'like').map(pick => pick.variantId))
   const [pendingStart, setPendingStart] = useState<boolean | null>(null)
   const [reset, setReset] = useState(false)
   const [editorSession, setEditorSession] = useState(0)

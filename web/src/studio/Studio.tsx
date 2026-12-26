@@ -552,7 +552,8 @@ export default function Studio({ onHome, palette }: { onHome?: () => void; palet
     </>
     return <>
       <button className="rc-soft" disabled={!catalogue.catalogue||busy} onClick={()=>open('Browse')}><PlanIcon name="plus"/>Browse furniture</button>
-      {pieces.length===0&&<p>No purchases yet. Add a piece or ask RoomCraft to furnish the room.</p>}
+      {pieces.length===0&&<p>{response ? 'This plan uses your own furniture. Browse or ask for anything you want to add.' :
+        'No purchases yet. Add a piece or ask RoomCraft to furnish the room.'}</p>}
       {pieces.map(item=>{
         const q=product(item.product_id)
         return q?<ProductRow product={q} key={item.id} pinned={pins.includes(item.id)} choose={()=>select(item.id)}/>:null
@@ -575,7 +576,7 @@ export default function Studio({ onHome, palette }: { onHome?: () => void; palet
     }
     if (response) return reviewButton
     if (!pieces.length) return <button className="rc-primary" disabled={!canPlan}
-      onClick={() => void generate()}>Furnish room</button>
+      onClick={() => void generate()}>{planner.ownedLayout ? 'Check existing layout' : 'Furnish room'}</button>
     return <button className="rc-primary" disabled={!canPlan || (!applyWishes && !!conflict)} onClick={() => {
       setNotice('')
       if (applyWishes) void generate()

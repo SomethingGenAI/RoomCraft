@@ -1,8 +1,9 @@
-import { cleanup, fireEvent, render, screen, within } from '@testing-library/react'
+import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
 import { afterAll, afterEach, beforeAll, beforeEach, expect, test, vi } from 'vitest'
 import type { CatalogueProductView, CatalogueView } from '../../schema/ts/roomcraft'
 import App from './App.tsx'
 import { loadCatalogue } from './api/catalogue'
+import * as planning from './api/planning'
 
 vi.mock('./api/catalogue', () => ({ loadCatalogue: vi.fn(), recommendFurniture: vi.fn() }))
 
@@ -464,6 +465,24 @@ test('Furnish shows uploaded photos beside 2D and browses them with buttons and 
   fireEvent.click(screen.getByRole('button', { name: 'Remove photo' }))
   fireEvent.click(screen.getByRole('button', { name: '5 Furnish' }))
   expect(screen.queryByRole('button', { name: 'Photos' })).not.toBeInTheDocument()
+})
+
+test('skipping the suggested cards checks a fully furnished example without inventing colour preferences', async () => {
+  const check = vi.spyOn(planning, 'checkPlan').mockResolvedValueOnce({status:'not_verified',reason:'conflict',plan:null})
+  const intake = vi.spyOn(planning, 'interpretWishes').mockRejectedValue(new Error('unexpected intake'))
+  render(<App/>)
+  openSample()
+  fireEvent.click(screen.getByRole('button', {name:'Continue to photos'}))
+  fireEvent.click(screen.getByRole('button', {name:/Skip photos for now/}))
+  fireEvent.change(screen.getByLabelText('Furniture budget (€)'), {target:{value:'650'}})
+  fireEvent.click(screen.getByRole('button', {name:'Chair'}))
+  fireEvent.click(screen.getByRole('button', {name:'See furniture picks'}))
+  await screen.findAllByRole('article', {name:'Lounge chair'})
+  fireEvent.click(screen.getByRole('button', {name:'Start furnishing'}))
+  fireEvent.click(screen.getByRole('button', {name:'Let AI choose'}))
+  await waitFor(() => expect(check).toHaveBeenCalledOnce())
+  expect(intake).not.toHaveBeenCalled()
+  expect(check.mock.calls[0][0].candidate.items).toHaveLength(6)
 })
 
 test('real catalogue products stay separate from owned furniture and retain exact colour and pins', async () => {

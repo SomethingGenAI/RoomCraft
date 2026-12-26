@@ -5,6 +5,8 @@ import { catalogue, roomFixture, verified, wishes, white } from './planning.fixt
 import { checkPlan, interpretWishes, planRoom } from './planning'
 import { useFurnishing, type Reply } from './useFurnishing'
 import { measuredRoom, previewRoom } from '../pages/furnish/cataloguePreview'
+import { createRoom } from '../pages/plan/model/sample'
+import { emptyWishes } from '../pages/ideas/wishes'
 import type { CatalogueItem, IntakeResponse, ManualPlanRequest, PlanResponse, WishProfile } from '../../../schema/ts/roomcraft'
 vi.mock('./planning', () => ({ checkPlan: vi.fn(), interpretWishes: vi.fn(), planRoom: vi.fn() }))
 const profile: WishProfile = { must_haves: ['desk' as const], style_tags: ['scandinavian' as const] }
@@ -21,6 +23,46 @@ function checked(body: ManualPlanRequest): PlanResponse {
   return response
 }
 function hook() { return renderHook(() => useFurnishing(roomFixture(), wishes, catalogue, [{ product_id: white.facts.product_id, variant_id: white.facts.variant_id, vote: 'like' }], 1)) }
+
+test('a complete measured set goes to the exact check without requesting duplicate purchases', async () => {
+  const room = createRoom(true)
+  const choices = { ...emptyWishes(), budget: '500', mustHave: ['bed' as const, 'desk' as const] }
+  const {result} = renderHook(() => useFurnishing(room, choices, catalogue, [], 0))
+  expect(result.current.ownedLayout).toBe(true)
+  vi.mocked(checkPlan).mockResolvedValueOnce({status:'not_verified', reason:'conflict', plan:null})
+  await act(() => result.current.generate())
+  await waitFor(() => expect(result.current.pending).toBe(false))
+  expect(checkPlan).toHaveBeenCalledOnce()
+  const {request,candidate} = vi.mocked(checkPlan).mock.calls[0][0]
+  expect(request.profile.must_haves).toEqual(['bed','desk'])
+  expect(candidate.items.map(i => i.id)).toEqual(room.owned_items.map(i => i.id))
+  expect(candidate.placements).toEqual(room.owned_items.map(i => ({item:i.id, ...i.placement})))
+  expect(result.current.response).toBeNull()
+  expect(interpretWishes).not.toHaveBeenCalled()
+  expect(planRoom).not.toHaveBeenCalled()
+})
+
+test('an additional need, chat, movable furniture or style choice still needs a proposal', async () => {
+  const room = createRoom(true)
+  const choices = { ...emptyWishes(), budget: '500', mustHave: ['bed' as const] }
+  const {result} = renderHook(() => useFurnishing(room, choices, catalogue, [], 0))
+  expect(result.current.ownedLayout).toBe(true)
+  await act(() => result.current.generate('Add a lamp'))
+  expect(interpretWishes).toHaveBeenCalledOnce()
+  expect(planRoom).toHaveBeenCalledOnce()
+  expect(checkPlan).not.toHaveBeenCalled()
+  const check = (r = room, w: ReturnType<typeof emptyWishes> = choices) => {
+    const trial = renderHook(() => useFurnishing(r, w, catalogue, [], 0))
+    expect(trial.result.current.ownedLayout).toBe(false)
+    trial.unmount()
+  }
+  check(room, {...choices, mustHave:['bed','lamp']})
+  check(room, {...choices, mustHave:[]})
+  check(room, {...choices, messages:[{id:'one',text:'I also want a chair.'}]})
+  check(room, {...choices, style:'Minimal'})
+  check({...room, owned_items:room.owned_items.map(i => ({...i, mode:'place_anywhere'}))})
+  check({...room, owned_item_info:undefined})
+})
 
 test('intake -> planning carries current wishes, must-haves, budget and exact feedback', async () => {
   const { result } = hook()

@@ -61,7 +61,8 @@ export function Review({ response, estimate }: {
       })}
     </details>
     <h3>Products</h3>
-    <p>Open a product to check its current price. Your own furniture is excluded.</p>
+    <p>{response.shopping_list?.length ? 'Open a product to check its current price. Your own furniture is excluded.' :
+      'This plan uses your own furniture. No purchases are needed.'}</p>
     {response.shopping_list?.map((line, i) =>
       <a key={i} href={line.product_url} target="_blank" rel="noopener noreferrer" className="rc-line">
         <span>{line.quantity} × {line.title} ↗
@@ -82,7 +83,7 @@ export function Review({ response, estimate }: {
         <div><dt>Est. with delivery</dt><dd>{estimate.from && 'from '}{euro(estimate.total)}</dd></div>
       </dl>
       <small>German freight rates. Check availability and the final delivery price at checkout.</small>
-    </> : <p>Delivery is extra. Check the price and availability with each store.</p>}
+    </> : !!response.shopping_list?.length && <p>Delivery is extra. Check the price and availability with each store.</p>}
     <button className="rc-soft" onClick={() => window.print()}>Print or save PDF</button>
   </section>
 }

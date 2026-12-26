@@ -75,6 +75,14 @@ export function useFurnishing(room: RoomDraft | null, wishes: WishesDraft, catal
   const lastVerified = useRef<{ response: PlanResponse; inputKey: string; request: PlanRequest } | null>(null)
   const preferences = JSON.stringify([profileKey, feedback, selectedVariantIds])
   const preferencesChanged = state.checkedPreferences !== undefined && state.checkedPreferences !== preferences
+  // The catalogue agent must propose at least one purchase. When the only
+  // request is a list of things already fixed in place, check that exact
+  // layout instead. A name, unplaced item or free-text wish is never enough.
+  const ownedLayout = !!room && !state.pieces.length && !state.pins.length && !profileCache &&
+    !wishes.messages.length && !wishes.message.trim() && (!wishes.style || wishes.style === 'No preference') &&
+    !feedback.length && !selectedVariantIds.length && wishes.mustHave.length > 0 &&
+    room.owned_items.every(i => i.mode === 'fixed' && i.placement) &&
+    wishes.mustHave.every(category => room.owned_items.some(i => room.owned_item_info?.[i.id]?.category === category))
   const identity = JSON.stringify([room, profileKey, wishes.budget, catalogue?.catalogue_snapshot, preferenceRevision, feedback, selectedVariantIds, destination])
   const latestIdentity = useRef(identity)
   const update = (next: State) => {
@@ -179,6 +187,10 @@ export function useFurnishing(room: RoomDraft | null, wishes: WishesDraft, catal
     const kept = room.owned_items.filter(item => item.mode !== 'replace')
     const owned = Object.fromEntries(kept.flatMap(item => room.owned_item_info?.[item.id] ? [[item.id, room.owned_item_info[item.id]]] : []))
     if (kept.some(item => !owned[item.id]?.category || !owned[item.id]?.access_sides?.length)) return system('Existing furniture details are missing. Planning is unavailable for this draft.')
+    if (ownedLayout && !change && mode === 'standard') {
+      draft([])
+      return null
+    }
     const saved = lastVerified.current
     const remembered = saved?.response.plan
     // A failed *new* edit may leave an older plan in place only if it is
@@ -307,6 +319,6 @@ export function useFurnishing(room: RoomDraft | null, wishes: WishesDraft, catal
   const ownedItems = useMemo(() => room ? ownedWithPlanPositions(room, state.ownedPositionPlan) : [],
     [room, state.ownedPositionPlan])
   const required = state.accepted?.sourceKey === historyKey ? state.accepted.mustHave : undefined
-  return { ...state, required, needsInterpretation, preferencesChanged, response: released, ownedItems, reset, draft, generate, invalidate }
+  return { ...state, required, needsInterpretation, preferencesChanged, response: released, ownedItems, ownedLayout, reset, draft, generate, invalidate }
 }
 export type FurnishingController = ReturnType<typeof useFurnishing>
