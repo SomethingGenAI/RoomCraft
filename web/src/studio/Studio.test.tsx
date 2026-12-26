@@ -420,6 +420,12 @@ test('invalid room size, slope and budget stay in the app with field feedback', 
   expect(screen.getByRole('alert')).toHaveTextContent('Height at wall must be a whole number from 1 to 249 cm.')
   change(low,'165')
   expect(screen.queryByRole('alert')).toBeNull()
+  click('Apply slope')
+  // Remounting the size form scrolls Chrome's fieldset back to the top.
+  expect(screen.getByLabelText('width')).toBe(width)
+  expect(screen.getByLabelText('Height at wall (cm)')).toHaveValue(165)
+  click('Remove slope on top wall')
+  expect(screen.getByLabelText('width')).toBe(width)
   click('Wishes')
   change(screen.getByLabelText('Maximum spend in euros'),'0')
   expect(screen.getByRole('alert')).toHaveTextContent('Enter a whole amount')

@@ -59,7 +59,9 @@ export function RoomTools({room, scene, palette, remove, editingSize, selected, 
   const elements=roomElementList(room)
   return <>
     <h3>Measurements in cm</h3>
-    <form noValidate key={room.revision} className="rc-measure" onChange={()=>{size.clear();onSizeEdit(true)}}
+    {/* Replacing this form resets Chrome's fieldset scroll position. A slope
+        edit or a move must leave the inspector where the user is working. */}
+    <form noValidate key={[w,d,room.ceiling_height_cm].join('x')} className="rc-measure" onChange={()=>{size.clear();onSizeEdit(true)}}
       onReset={()=>{size.clear();onSizeEdit(false)}} onSubmit={event=>{
       event.preventDefault()
       if (!editingSize || !size.validate(event.currentTarget)) return
