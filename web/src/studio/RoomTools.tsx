@@ -43,13 +43,13 @@ export function RoomTools({room, scene, palette, remove, editingSize, selected, 
   if(selected){
     const id=selected.id
     const {opening,offset,wall,width}=pieceDetails(room,selected)
-    const space = spaceDescription(room,id)
+    const space = spaceDescription(scene,id)
     const remaining=(wall%2?d:w)-width-offset
     return <>
       <button onClick={()=>select('')}><PlanIcon name="back"/> Room details</button>
+      {space && <p className="rc-space-note">{space}</p>}
       <PieceForm wallControls key={id} room={room} selection={selected} measurements onSave={save} onClose={()=>select('')} onRotate={dir=>save(turnInside(room,id,dir))}/>
       {opening&&<p>{offset} cm from the {['left','top','right','bottom'][wall]} · {remaining} cm from the {['right','bottom','left','top'][wall]}</p>}
-      {space && <p className="rc-space-note">{space}</p>}
       <button className="rc-delete" onClick={() => remove(id)}>
         <PlanIcon name="trash"/>Remove {selected.label}
       </button>

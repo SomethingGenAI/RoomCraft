@@ -2,7 +2,7 @@ import { useRef, useState, type CSSProperties, type KeyboardEvent, type PointerE
 import type { CatalogueProductView as Product } from '../../../schema/ts/roomcraft'
 import { editableRects, moveItem, roomSize, type Rect, type RoomDraft } from '../pages/plan/model/room'
 import { furnitureIcon } from '../pages/plan/drawing/furniture'
-import { conflicts, placementProblem, spaceBands } from './space'
+import { accessEdge, conflicts, placementProblem, spaceBands } from './space'
 import { snapToWalls } from '../pages/plan/interaction/snapToWalls'
 import { PlanIcon } from '../pages/plan/components/PlanIcon'
 import { Artwork, Materials } from './Artwork'
@@ -246,7 +246,7 @@ export function PlanCanvas({ room, selected, pins, busy, select, commit, finishe
             const info = view.owned_item_info?.[item.id]
             const shape = view.piece_shapes?.[item.id]
             const icon = furnitureIcon(info?.category ?? item.label)
-            const side = ['front','left','back','right'].indexOf(info?.access_sides?.[0] ?? 'front')
+            const side = accessEdge(view,item.id)
             const halfEdge = (side%2 ? item.d_cm : item.w_cm)/4
             return <g key={item.id} {...controls(item.id,item.label)}
               transform={`translate(${r.x_cm+r.w_cm/2} ${r.y_cm+r.d_cm/2})`}>

@@ -19,6 +19,8 @@ test('a nearby desk is allowed by the bed, but a radiator on a different side bl
   room.owned_items = [piece(271,0,100,205,'Bed'),piece(243,207,140,60)]
   room.owned_item_info = {bed:{category:'bed',access_sides:['front']}}
   expect(spaceDescription(room,'bed')).toContain('no extra floor space')
+  expect(spaceDescription(room,'bed')).not.toContain('cm gap')
+  expect(spaceDescription(moveItem(room,'bed',263,0),'bed')).toContain('2 cm gap at the front')
   expect(placementProblem(room,'desk')).toMatch(/Bed.*10 cm.*8 cm left/)
   expect(placementProblem(room,'desk',['bed'])).not.toContain('Try moving')
   expect(conflicts(room).map(i=>i.ids)).toEqual([['bed','heat']])
@@ -26,6 +28,18 @@ test('a nearby desk is allowed by the bed, but a radiator on a different side bl
   expect(placementProblem(moveItem(room,'bed',264,0))).toContain('1 cm left')
   expect(room.owned_items[0].placement?.x_cm).toBe(271)
 })
+
+test.each([[0,205],[90,85],[180,80],[270,265]] as const)(
+  'an access-side distance follows a rotated piece at %i degrees without reserving space', (rotation, gap) => {
+    const room = createRoom(false)
+    const desk = piece(85,80)
+    room.owned_items = [{...desk, placement:{...desk.placement, rotation}}]
+    room.owned_item_info = {desk:{category:'desk',access_sides:['front']}}
+    expect(spaceDescription(room,'desk')).toContain(gap+' cm gap at the front')
+    room.owned_item_info.desk.access_sides = ['left']
+    expect(spaceDescription(room,'desk')).toContain([85,80,265,205][rotation/90]+' cm gap at the left')
+    expect(spaceBands(room)).toEqual([])
+  })
 
 test.each([
   [0,110,27,0,-1,'down'],[1,323,110,1,0,'left'],[2,220,258,0,1,'up'],[3,27,175,-1,0,'right'],

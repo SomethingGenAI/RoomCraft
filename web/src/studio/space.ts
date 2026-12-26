@@ -1,5 +1,6 @@
 import policy from './previewDistances.json'
 import { clearanceFields, hasClearances } from '../pages/furnish/cataloguePreview'
+import { itemDistances } from '../pages/plan/model/measurements'
 import { blockedAreas, intersects, moveItem, overlapsBlockedArea, ownedRects, roomSize, wallRect, type Rect, type RoomDraft } from '../pages/plan/model/room'
 import { roomIssues, type RoomIssue } from '../pages/plan/model/validation'
 
@@ -46,13 +47,29 @@ export function spaceBands(room: RoomDraft): Band[] {
   return bands
 }
 
+export function accessEdge(room: RoomDraft, id: string) {
+  const side = room.owned_item_info?.[id]?.access_sides?.[0] ?? 'front'
+  return ['front','left','back','right'].indexOf(side)
+}
+
 export function spaceDescription(room: RoomDraft, id: string) {
   const own = spaceBands(room).filter(band => band.id === id)
   const band = own[0]
   if (band?.kind === 'radiator') return `Keep furniture at least ${band.distance} cm from this radiator.`
   if (band?.kind === 'window') return `Pieces taller than the ${band.sill} cm sill need ${band.distance} cm of space. Your keep-clear depth applies to all pieces.`
   if (band) return 'Keep clear for use · '+own.map(b => b.distance+' cm '+b.side).join(', ')
-  if (room.owned_item_info?.[id]) return 'The blue edge marks the side you use. It reserves no extra floor space.'
+  const info = room.owned_item_info?.[id]
+  if (info) {
+    // Use the very same nearest-edge measurement as the drawing. Overlapping
+    // pieces have no reliable gap, and a distance never certifies a route.
+    const pose = room.owned_items.find(i => i.id === id)?.placement
+    const edge = pose && ['Bottom','Left','Top','Right'][(pose.rotation/90 + accessEdge(room,id))%4]
+    const gap = edge && !conflicts(room).some(problem => problem.ids.includes(id))
+      ? itemDistances(room,id).find(d => d.side === edge)?.cm : undefined
+    const detail = gap == null ? 'The blue edge marks the side you use.' :
+      `Blue edge · ${gap} cm gap at the ${info.access_sides?.[0] ?? 'front'}.`
+    return detail + ' Choosing a side reserves no extra floor space.'
+  }
   if (room.keep_free_zones.some(z => z.id === id)) return 'This space stays clear of all furniture.'
   return ''
 }
