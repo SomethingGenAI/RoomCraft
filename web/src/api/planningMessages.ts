@@ -106,6 +106,7 @@ const REASON_TEXT: Record<string, string> = {
   // Pins, owned furniture and feedback.
   pin_pass_conflict: 'A pinned piece is also marked Pass. Unpin it or remove the Pass vote.',
   unsupported_must_have: 'A must-have is not available in the catalogue. Remove or change it in Ideas.',
+  budget_below_must_have_minimum: 'Your budget is too low for the must-haves you chose. Raise the budget or remove a must-have in Ideas.',
   pinned_product_unavailable: 'A pinned product is no longer available for delivery (sold out, price expired or not deliverable). Unpin it to continue.',
   pin_changed: 'A pinned piece was moved or changed. Pin it again or allow it to move.',
   previous_plan_other_room: 'The previous plan belongs to another room or room version. Generate a new plan for the current room.',
