@@ -201,8 +201,8 @@ export function describePlanOutcome(response: PlanResponse, { edit = false, manu
     ? (response.explanation?.facts ?? []).map(fact => fact.text).filter(Boolean) : []
   if ((response.rejection_reason ?? reason) === 'budget_below_must_have_minimum') {
     const names = response.rejection_categories?.map(c => c.replaceAll('_',' ')) ?? []
-    const needs = names.length ? ' including your must-haves (' + names.join(', ') + ')' : ''
-    return {text: 'The lowest possible total' + needs + ' exceeds your furniture budget. Review your choices or budget.', details:codes(response)}
+    const needs = names.length ? 'Must-haves (' + names.join(', ') + ')' : 'Kept items'
+    return {text: needs + ' exceed your furniture budget. Review your choices or budget.', details:codes(response)}
   }
   if (response.rejection_reason === 'unsupported_must_have' && response.rejection_categories?.length) {
     const categories = response.rejection_categories.map(c => c.replaceAll('_',' '))

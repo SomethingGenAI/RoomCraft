@@ -58,6 +58,40 @@ function Elapsed() {
   return <span aria-hidden> · {seconds}s</span>
 }
 
+/** Leave both lines outside the drawing. Long explanations are available
+ * on demand without covering a handle or changing the scale mid-drag. */
+function PlanStatus({message, warning, pending}: {message: string; warning: boolean; pending: boolean}) {
+  const label = useRef<HTMLSpanElement>(null)
+  const dialog = useRef<HTMLDialogElement>(null)
+  const [long, setLong] = useState(false)
+  useLayoutEffect(() => {
+    const el = label.current!
+    const row = el.closest<HTMLElement>('.rc-status')!
+    const measure = () => {
+      // Measure at full width even when the previous message needed a button.
+      row.classList.add('rc-measuring')
+      setLong(el.scrollHeight > el.clientHeight + 1)
+      row.classList.remove('rc-measuring')
+    }
+    measure()
+    if (!window.ResizeObserver) return
+    const observer = new ResizeObserver(measure)
+    observer.observe(row)
+    return () => observer.disconnect()
+  }, [message])
+  return <>
+    <div className="rc-status" data-warning={warning}>
+      <span role="status"><span ref={label}>{message}{pending && <Elapsed/>}</span></span>
+      {long && <button aria-label="Show full message" onClick={() => dialog.current?.showModal()}>More</button>}
+    </div>
+    {long && <dialog ref={dialog} className="confirm-dialog" aria-labelledby="rc-feedback-title">
+      <h2 id="rc-feedback-title">Room feedback</h2>
+      <p>{message}</p>
+      <div><button className="confirm-cancel" onClick={() => dialog.current?.close()}>Close</button></div>
+    </dialog>}
+  </>
+}
+
 export default function Studio({ onHome, palette }: { onHome?: () => void; palette?: PaletteProps }) {
   const [room, setRoom] = useState(starter)
   const [wishes, setWishes] = useState<WishesDraft>(() => ({...emptyWishes(), budget: '750'}))
@@ -580,9 +614,7 @@ export default function Studio({ onHome, palette }: { onHome?: () => void; palet
         <PlanCanvas room={scene} selected={selected} pins={pins} busy={busy || editingSize} select={select} commit={commit} finishes={finishes} onDrag={(moving,message) => setDragMessage(moving ? message ?? '' : undefined)}
           floor={floor} drop={drop} remove={remove} resize={resize}/>
         <div className="rc-prompt">
-          <div className="rc-status" data-warning={!!(dragging ? dragMessage : issue || conflict || notice)}>
-            <span role="status">{status()}{pending && <Elapsed/>}</span>
-          </div>
+          <PlanStatus message={status()} pending={pending} warning={!!(dragging ? dragMessage : issue || conflict || notice)}/>
           <form onSubmit={e => {e.preventDefault(); send()}}>
             <PlanIcon name="chat"/>
             <textarea aria-label="Ask RoomCraft" rows={1} disabled={busy} value={request}
