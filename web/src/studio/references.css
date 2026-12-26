@@ -53,7 +53,7 @@
 .rc-gallery .rc-film button[aria-pressed=true] {border-color:var(--accent)}
 .rc-gallery .rc-film img {height:100%;width:100%;object-fit:cover;border-radius:6px}
 .rc-studio .rc-gallery .field-error {padding:8px 10px;background:#fff2eb;color:#863425;border-radius:9px;margin:12px 0 0}
-@media (max-width:755px) and (min-height:501px), (max-height:500px), (max-width:539px) {
+@media (max-width:755px), (max-height:500px) {
   .rc-heading nav {margin-right:48px}
   .rc-heading .rc-photo-toggle {top:8px;right:12px;min-height:40px;width:40px;padding:4px}
   .rc-heading .rc-photo-toggle span {display:none}
@@ -75,7 +75,7 @@
   .rc-gallery .rc-film button {width:60px;height:48px}
   .rc-gallery .rc-photo-actions button {padding-inline:8px}
 }
-@media (max-height:500px) and (min-width:540px) {
+@media (max-height:500px) and (min-width:500px), (500px <= width <= 755px) and (min-aspect-ratio:2/3) {
   .rc-heading .rc-photo-toggle {top:6px;right:9px;min-height:38px}
   .rc-heading nav {margin-right:44px}
   .rc-heading nav button {font-size:12px;padding-inline:0}

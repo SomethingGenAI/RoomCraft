@@ -49,8 +49,9 @@ export function useSheet(viewport: RefObject<HTMLDivElement | null>, room: RoomD
     (available-2*pad)/roomSpan, (available-18)/(roomSpan+2*swing))
   const scale = Math.max(.02, Math.min(fit(size.width,w), fit(size.height-labelHeight,d))) * (printing ? 1 : zoom)
   const margin = Math.max(pad, 9+swing*scale)
-  const width = Math.max(size.width, Math.ceil(w*scale + 2*margin))
-  const height = Math.max(size.height, Math.ceil(d*scale + labelHeight + 2*margin))
+  // At fit, fractional pixels must not create a scrollable 1px edge.
+  const width = Math.max(size.width, Math.round(w*scale + 2*margin))
+  const height = Math.max(size.height, Math.round(d*scale + labelHeight + 2*margin))
   const left = (width-w*scale)/2
   const top = (height+labelHeight-d*scale)/2
   useLayoutEffect(() => {

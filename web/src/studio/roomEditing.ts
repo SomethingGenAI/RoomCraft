@@ -1,4 +1,4 @@
-import { addRoomElement, roomElementList, type ElementKind } from '../pages/plan/model/elements'
+import { addRoomElement, elementSizes, roomElementList, type ElementKind } from '../pages/plan/model/elements'
 import { addFurniture, type FurniturePreset } from '../pages/plan/model/furniture'
 import { pieceDetails } from '../pages/plan/model/pieces'
 import { editableRects, MAX_ROOM_SIDE_CM, resizeHandles, resizeItem, roomSize, wallRect, type RoomDraft } from '../pages/plan/model/room'
@@ -17,8 +17,9 @@ export function addToRoom(room: RoomDraft, scene: RoomDraft, tool: Addition, poi
   if (typeof tool === 'string') {
     const defaults = { door: {x:w*.75,y:d}, window: resizeHandles(room)[0], radiator: {x:w,y:d*.5}, reserved: {x:w/2,y:d/2} }
     const at = point ?? defaults[tool]
+    const {width,depth} = elementSizes.reserved
     return addRoomElement(room, tool, tool === 'reserved'
-      ? { x: clamp(at.x,40,w-40), y: clamp(at.y,25,d-25) } : at)
+      ? { x: clamp(at.x,width/2,w-width/2), y: clamp(at.y,depth/2,d-depth/2) } : at)
   }
   const source = { ...scene, owned_item_info: room.owned_item_info, piece_shapes: room.piece_shapes }
   const added = point ? addFurniture(source, tool, {
