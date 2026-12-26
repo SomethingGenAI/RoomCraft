@@ -28,7 +28,7 @@ import { canShop } from './shopping'
 import { estimateDelivery } from './delivery'
 import { briefInputs, measuredSize, type BriefInputs } from './brief'
 import { alternatives } from './alternatives'
-import { atWall, backToWall, exactAddition, insertPiece, lowerPrice, replacement, simpleEdit, turnInside } from './edits'
+import { atWall, backToWall, insertPiece, lowerPrice, replacement, requiredPick, simpleEdit, turnInside } from './edits'
 import './studio.css'
 
 type Panel = 'Room'|'Wishes'|'Furniture'|'Shop'|'Browse'|'Swap'
@@ -122,8 +122,12 @@ export default function Studio({ onHome, palette }: { onHome?: () => void; palet
   const anchored = active?.planning_snapshot?.wall_anchoring?.side === 'back'
   const option = product(compare)
   const pinned = pins.includes(selected)
-  const required = response?.plan?.items.some(item =>
-    item.id === selected && item.source === 'catalogue' && item.role === 'must_have')
+  function isRequired(id: string) {
+    const choice = pieces.find(p => p.id === id)
+    return response?.plan?.items.some(item => item.id === id && item.source === 'catalogue' &&
+      item.role === 'must_have' && requiredPick(choice?.manuallyAdded, product(item.product_id)?.facts.category, planner.required))
+  }
+  const required = isRequired(selected)
   const [width, depth] = roomSize(room)
   const badSlope = room.sloped_zones.some(z => z.low_height_cm >= room.ceiling_height_cm || z.full_height_at_cm > (z.wall % 2 ? width : depth))
   // A conflict between purchases is a draft problem. It must not block a
@@ -183,13 +187,13 @@ export default function Studio({ onHome, palette }: { onHome?: () => void; palet
     requestAnimationFrame(() => floor.current?.querySelector<SVGElement>('[aria-pressed="true"]')?.focus({preventScroll:true}))
   }
 
-  function remove(id: string, confirmed = false) {
+  function remove(id: string, confirmed = false, chatLocks?: string[]) {
     if (busy || dragging || editingSize) return
     if (pieces.some(p => p.id === id)) {
-      if (pins.includes(id)) return setNotice('Unpin this piece before removing it.')
-      if (response?.plan?.items.some(i => i.id === id && i.source === 'catalogue' && i.role === 'must_have'))
+      if ((chatLocks ?? pins).includes(id)) return setNotice('Unpin this piece before removing it.')
+      if (isRequired(id))
         return setNotice('This piece is required. Swap it or change your must-haves under Wishes.')
-      submit(pieces.filter(p => p.id !== id))
+      submit(pieces.filter(p => p.id !== id), chatLocks, !!chatLocks)
       return
     }
     if (pins.length) return setNotice('Unpin furniture before editing the room.')
@@ -336,7 +340,8 @@ export default function Studio({ onHome, palette }: { onHome?: () => void; palet
     }
   }
 
-  function preciseEdit(command: NonNullable<ReturnType<typeof simpleEdit>>) {
+  function preciseEdit(command: NonNullable<ReturnType<typeof simpleEdit>>, locks: string[]) {
+    if (command.action === 'add') return addFromChat(command.category, locks)
     const matches = pieces.filter(p => product(p.product_id)?.facts.category === command.category)
     const hasOwned = room.owned_items.some(i => room.owned_item_info?.[i.id]?.category === command.category)
     const target = matches.find(p => p.id === selected) ?? (!hasOwned && matches.length === 1 ? matches[0] : undefined)
@@ -347,6 +352,7 @@ export default function Studio({ onHome, palette }: { onHome?: () => void; palet
       return
     }
     open('Furniture', target.id)
+    if (command.action === 'remove') return remove(target.id, false, locks)
     if (pins.includes(target.id)) {
       setNotice('Unpin this piece before changing it.')
       return
@@ -412,16 +418,15 @@ export default function Studio({ onHome, palette }: { onHome?: () => void; palet
   async function generate(edit?: string, fresh = false) {
     if (!canPlan) return
     setNotice('')
-    const command = edit && response && simpleEdit(edit)
-    if (command) return preciseEdit(command)
-
     search.current?.abort()
     setSuggestion(undefined)
     const pin = edit && response?.plan ? chatPins(edit, response.plan, room, products, pins) : null
     if (pin?.error) return setNotice(pin.error)
     if (edit && response?.plan) {
-      const category = exactAddition(pin?.remaining ?? edit,products)
-      if (category) return addFromChat(category,pin?.pins ?? pins)
+      const command = simpleEdit(pin?.remaining ?? edit,products)
+      if (command && (!pin || command.action === 'add' || command.action === 'remove')) {
+        return preciseEdit(command, pin?.pins ?? pins)
+      }
     }
     setPlanning(!pin || !!pin.remaining)
     const reply = await planner.generate(edit, fresh ? 'redesign' : 'standard')
@@ -610,7 +615,7 @@ export default function Studio({ onHome, palette }: { onHome?: () => void; palet
             })}
           </> : <RoomTools room={room} scene={scene} editingSize={editingSize}
             select={select} selected={owned} save={save} remove={remove} palette={{floor, add, preview:setDrop}} onSizeEdit={setEditingSize}/>)}
-          {panel==='Wishes' && <Wishes source={catalogue} wishes={wishes} required={planner.required}
+          {panel==='Wishes' && <Wishes source={catalogue} wishes={wishes} required={planner.required} previous={planner.accepted?.mustHave}
             start={setRanking} update={next => { setNotice(''); setWishes(next) }}/>}
           {panel==='Furniture'&&furniture()}
           {(panel==='Browse'||panel==='Swap')&&<>

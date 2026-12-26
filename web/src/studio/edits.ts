@@ -6,23 +6,27 @@ import type { CataloguePiece } from '../pages/furnish/cataloguePreview'
 import { blockedAreas, moveItem, overlapsBlockedArea, ownedRects, rotateItem, roomSize, wallRect, type RoomDraft } from '../pages/plan/model/room'
 
 /** Only handle complete, unambiguous commands here. Compound wishes go through intake. */
-export function simpleEdit(text: string) {
-  const clean = text.trim().toLowerCase().replace(/^please /, '').replace(/[.!?]$/, '')
+export function simpleEdit(text: string, products: Product[] = []) {
+  const clean = text.trim().toLowerCase().replace(/^(?:(?:can|could) you )?(?:please )?/, '').replace(/[.!?]$/, '')
   const move = /^move (?:my |the )?(bed|desk|chair|wardrobe|shelf) (?:to (?:the )?)?(left|right)(?: wall| side(?: of the room)?)?$/.exec(clean)
   if (move) return { category: move[1], action: move[2] as 'left' | 'right' }
   const cheaper = /^(?:find|show|get)(?: me)? a cheaper (bed|desk|chair|wardrobe|shelf)$/.exec(clean)
   if (cheaper) return { category: cheaper[1], action: 'cheaper' as const }
-  return null
+  const match = /^(?:(add) (?:a |an |one |another )?|(?:remove|delete) (?:my |the )?)([a-z ]+)$/.exec(clean)
+  if (!match) return null
+  const name = match[2].replaceAll(' ', '_')
+  const category = name === 'lamp' ? 'floor_lamp' : name
+  if (!products.some(p => p.facts.category === category)) return null
+  return {category, action: match[1] === 'add' ? 'add' as const : 'remove' as const}
 }
 
-/** Reuse direct catalogue placement only when the entire instruction (after
- * explicit pins) names one known category. Leave qualifiers to the planner. */
-export function exactAddition(text: string, products: Product[]) {
-  const match = /^(?:(?:can|could) you )?(?:please )?add (?:a |an |one |another )?([a-z ]+?)[.!?]?$/i.exec(text.trim())
-  if (!match) return
-  const name = match[1].toLowerCase().replaceAll(' ', '_')
-  const category = name === 'lamp' ? 'floor_lamp' : name
-  if (products.some(p => p.facts.category === category)) return category
+/** When re-planning, the solver protects explicit picks as well as requested
+ * categories. Only the latter prevent a user from withdrawing their own pick.
+ * The server still checks every must-have on the resulting selection. */
+export function requiredPick(manuallyAdded: boolean | undefined, category: string | undefined, requirements?: string[]) {
+  if (!manuallyAdded || !requirements || !category) return true
+  const wish = category === 'shelf' ? 'shelving' : category === 'floor_lamp' ? 'lighting' : category
+  return requirements.includes(wish)
 }
 
 // Frame outside dimensions differ from the sleeping surface. Do not infer the

@@ -6,7 +6,7 @@ import { catalogue, product, roomFixture, verified as delivered } from '../api/p
 import { furnitureOnly } from '../api/fulfilment'
 import { checkPlan, interpretWishes, planRoom } from '../api/planning'
 import { addFurniture, furniturePresets } from '../pages/plan/model/furniture'
-import { atWall, backToWall, exactAddition, insertPiece, lowerPrice, simpleEdit, turnInside } from './edits'
+import { atWall, backToWall, insertPiece, lowerPrice, requiredPick, simpleEdit, turnInside } from './edits'
 import { Review } from './Review'
 import { Artwork } from './Artwork'
 import { canShop } from './shopping'
@@ -160,6 +160,42 @@ test('deselecting a bed leaves only the supplied preferences', async () => {
   expect(vi.mocked(planRoom).mock.calls[0][0].profile.must_haves).toEqual(['desk'])
 })
 
+test('deselecting the only inferred must-have clears it even when the controls started empty', async () => {
+  render(<Studio/>)
+  await waitFor(() => expect(button('Furnish room')).toBeEnabled())
+  change(screen.getByLabelText('Ask RoomCraft'), 'Give me a desk.')
+  click('Send request')
+  await waitFor(() => expect(button('Review plan and costs')).toBeEnabled())
+  click('Wishes')
+  expect(button('Desk')).toHaveAttribute('aria-pressed','true')
+  click('Desk')
+  expect(button('Desk')).toHaveAttribute('aria-pressed','false')
+  click('Apply wishes')
+  await waitFor(() => expect(interpretWishes).toHaveBeenCalledTimes(2))
+  const retry = vi.mocked(interpretWishes).mock.calls[1][0]
+  expect(retry.must_have).toEqual([])
+  expect(retry.wishes).not.toContain('Give me a desk.')
+})
+
+test('a chat-only requirement remains editable in Wishes and survives unrelated preference changes', async () => {
+  vi.mocked(interpretWishes).mockResolvedValueOnce({
+    profile: {must_haves:['desk','coffee_table']}, reply:'Desk and table', follow_up_question:null,
+    catalogue:{categories:['desk','coffee_table'], unsupported_categories:[], disliked_attribute_tags:[]},
+    prompt_version:'test',
+  })
+  await furnish()
+  click('Wishes')
+  expect(button('Coffee table')).toHaveAttribute('aria-pressed','true')
+  expect(screen.queryByRole('button', {name:'Armchair'})).toBeNull()
+  click('Coffee table')
+  expect(button('Coffee table')).toHaveAttribute('aria-pressed','false')
+  click('Coffee table')
+  change(screen.getByLabelText('Additional preferences'), 'Black metal accents.')
+  click('Apply wishes')
+  await waitFor(() => expect(interpretWishes).toHaveBeenCalledTimes(2))
+  expect(vi.mocked(interpretWishes).mock.calls[1][0].must_have).toEqual(['desk','coffee_table'])
+})
+
 test('diameter-only coffee tables are drawn round without changing the rectangular fit data', () => {
   const table = product('table', 'black', 1000)
   Object.assign(table.facts, {category:'coffee_table', width_cm:90, depth_cm:90})
@@ -252,10 +288,30 @@ test('pins and compound instructions cannot be silently overridden by a shortcut
   expect(simpleEdit('Move the bed left and change the desk')).toBeNull()
   expect(simpleEdit('Move my bed left by 5 cm')).toBeNull()
   expect(simpleEdit('Please move the bed left!')).toEqual({category:'bed',action:'left'})
-  expect(exactAddition('Could you add another desk?', catalogue.products)).toBe('desk')
-  for (const phrase of ['add a smaller desk', 'add a desk by the door', 'do not add a desk', 'add a desk and a chair']) {
-    expect(exactAddition(phrase, catalogue.products)).toBeUndefined()
+  expect(simpleEdit('Could you add another desk?', catalogue.products)).toEqual({action:'add',category:'desk'})
+  expect(simpleEdit('Remove the desk.', catalogue.products)).toEqual({action:'remove',category:'desk'})
+  for (const phrase of ['add my desk', 'add a smaller desk', 'add a desk by the door', 'do not add a desk',
+    'add a desk and a chair', 'remove the desk by the door', 'remove the desk unless it fits']) {
+    expect(simpleEdit(phrase, catalogue.products)).toBeNull()
   }
+})
+
+test('only an explicitly retained purchase outside actual must-haves can be withdrawn after planning', () => {
+  expect(requiredPick(true,'floor_lamp',['bed','desk'])).toBe(false)
+  expect(requiredPick(true,'floor_lamp',['lighting'])).toBe(true)
+  expect(requiredPick(true,'shelf',['shelving'])).toBe(true)
+  expect(requiredPick(true,'desk',['desk'])).toBe(true)
+  expect(requiredPick(true,'desk',undefined)).toBe(true)
+  expect(requiredPick(undefined,'desk',[])).toBe(true)
+})
+
+test('a chat removal cannot silently remove a required item even when a pin change is requested', async () => {
+  await furnish()
+  change(screen.getByLabelText('Ask RoomCraft'), 'Unpin my desk and remove the desk.')
+  click('Send request')
+  expect(screen.getByRole('status')).toHaveTextContent('required')
+  expect(checkPlan).not.toHaveBeenCalled()
+  expect(button('Review plan and costs')).toBeEnabled()
 })
 
 test('a pin and an addition check both changes together without replanning the room', async () => {

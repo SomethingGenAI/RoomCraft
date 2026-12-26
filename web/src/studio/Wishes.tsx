@@ -1,5 +1,6 @@
 import type { ComponentProps } from 'react'
-import { budgetCents, MAX_WISH_LENGTH, roomStyles, wishCategories, type WishesDraft } from '../pages/ideas/wishes'
+import type { Category } from '../../../schema/ts/roomcraft'
+import { budgetCents, MAX_WISH_LENGTH, roomStyles, wishCategories, wishCategory, type WishesDraft } from '../pages/ideas/wishes'
 import { StyleMatch } from './StyleMatch'
 
 // Soft material, wood and accent from the inspiration palettes in #90.
@@ -13,15 +14,16 @@ const colours = {
 
 type Props = ComponentProps<typeof StyleMatch> & {
   update: (next: WishesDraft) => void
-  required?: string[]
+  required?: Category[]
+  previous?: Category[]
 }
 
-export function Wishes({ source, wishes, start, required, update }: Props) {
+export function Wishes({ source, wishes, start, required = [], previous = [], update }: Props) {
   // Let the user see and edit requirements picked up from the last successful chat.
   // An explicit change replaces the set, preserving the other categories.
-  const selected = wishCategories.map(c => c.id).filter(id =>
-    wishes.mustHave.includes(id) ||
-    required?.includes(id === 'shelf' ? 'shelving' : id === 'lamp' ? 'lighting' : id))
+  const selected = [...new Set([...wishes.mustHave, ...required.map(wishCategory)])]
+  // Keep a chat-only category visible while the user is changing the set.
+  const options = [...new Set([...wishCategories.map(c => c.id), ...previous.map(wishCategory), ...selected])]
   return <>
     <h3>Furniture budget</h3>
     <label>Maximum spend in euros
@@ -46,14 +48,17 @@ export function Wishes({ source, wishes, start, required, update }: Props) {
     <h3>Must-haves</h3>
     {selected.some(c => !wishes.mustHave.includes(c)) && <p>Includes your last plan’s requirements.</p>}
     <div className="rc-pairs" role="group" aria-label="Must-haves">
-      {wishCategories.map(({id, label}) => {
+      {options.map(id => {
         const on = selected.includes(id)
-        return <button key={id} aria-pressed={on}
-          onClick={() => update({...wishes, mustHave: on ? selected.filter(x => x !== id) : [...selected, id]})}>
+        const label = wishCategories.find(c => c.id === id)?.label ?? id[0].toUpperCase()+id.slice(1).replaceAll('_',' ')
+        return <button key={id} aria-pressed={on} disabled={!on && selected.length >= 7}
+          onClick={() => update({...wishes, requirementsRevision:(wishes.requirementsRevision ?? 0)+1,
+            mustHave: on ? selected.filter(x => x !== id) : [...selected, id]})}>
           {on && <span aria-hidden="true">✓</span>}{label}
         </button>
       })}
     </div>
+    {selected.length >= 7 && options.length > 7 && <p>Choose up to seven must-haves. Deselect one to choose another.</p>}
     <h3>Additional preferences (optional)</h3>
     <textarea aria-label="Additional preferences" maxLength={MAX_WISH_LENGTH} rows={4} value={wishes.message}
       placeholder="Dark wood, a desk near the window…" onChange={event => {

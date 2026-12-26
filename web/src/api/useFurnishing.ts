@@ -1,7 +1,7 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import type { CatalogueView, IntakeRequest, ManualPlanDraft, OwnedItemInfo, Plan, PlanDestination, PlanRequest, PlanResponse, ProductFeedback } from '../../../schema/ts/roomcraft'
 import type { RoomDraft } from '../pages/plan/model/room'
-import { budgetCents, MAX_WISHES, MAX_WISH_LENGTH, type WishesDraft } from '../pages/ideas/wishes'
+import { budgetCents, intakeCategory, MAX_WISHES, MAX_WISH_LENGTH, type WishesDraft } from '../pages/ideas/wishes'
 import { matchesInput, measuredRoom, ownedWithPlanPositions, piecesFromPlan, type CataloguePiece } from '../pages/furnish/cataloguePreview'
 import { chatPins } from '../pages/furnish/chatPins'
 import { matchesFulfilment } from './fulfilment'
@@ -67,7 +67,7 @@ export function useFurnishing(room: RoomDraft | null, wishes: WishesDraft, catal
   const [manualRevision, setManualRevision] = useState(0)
   const manualQueue = useRef<{ pieces: CataloguePiece[]; pins: string[]; before: Pick<State, 'pieces' | 'pins'>; applied?: () => void } | null>(null)
   const [profileCache, setProfileCache] = useState<{ key: string; sourceKey: string; profile: PlanRequest['profile']; wishes: PlanRequest['wishes'] } | null>(null)
-  const historyKey = JSON.stringify([wishes.mustHave, wishes.messages])
+  const historyKey = JSON.stringify([wishes.mustHave, wishes.requirementsRevision, wishes.messages])
   const profileKey = JSON.stringify([wishes.style, historyKey])
   // The editor and the manual check must agree on when new words need intake.
   const needsInterpretation = (wishes.messages.length > 0 || profileCache?.sourceKey === historyKey)
@@ -128,7 +128,7 @@ export function useFurnishing(room: RoomDraft | null, wishes: WishesDraft, catal
     }
     const controller = new AbortController(), version = ++sequence.current, key = identity
     pending.current?.abort(); pending.current = controller
-    const explicitMustHaves = wishes.mustHave.map(category => category === 'shelf' ? 'shelving' : category === 'lamp' ? 'lighting' : category)
+    const explicitMustHaves = wishes.mustHave.map(intakeCategory)
     const request: PlanRequest = { room: measuredRoom(room), profile: cached?.profile ?? { must_haves: explicitMustHaves as PlanRequest['profile']['must_haves'] },
       wishes: cached?.wishes ?? ['Manual selection using my Ideas must-haves.'], style: (wishes.style.toLowerCase().replaceAll(' ', '_') || 'no_preference') as PlanRequest['style'],
       budget_cents: budget!, destination, owned_items: owned as Record<string, OwnedItemInfo>, feedback,
@@ -248,7 +248,7 @@ export function useFurnishing(room: RoomDraft | null, wishes: WishesDraft, catal
       if (text.some(wish => !wish.trim() || wish.length > MAX_WISH_LENGTH)) throw new Error('Keep each wish within the Ideas text limit.')
       let profile = cached?.profile
       if (!cached || (change && !retrying)) {
-        const explicit = wishes.mustHave.map(category => category === 'shelf' ? 'shelving' : category === 'lamp' ? 'lighting' : category)
+        const explicit = wishes.mustHave.map(intakeCategory)
         // Keep established required pieces until the user edits the Ideas requirements.
         const mustHave = [...new Set([...explicit, ...(history?.profile.must_haves ?? [])])]
         const intake = await interpretWishes({ wishes: text as IntakeRequest['wishes'], style, must_have: mustHave as IntakeRequest['must_have'] }, controller.signal)
