@@ -2,6 +2,15 @@ import type { ComponentProps } from 'react'
 import { budgetCents, MAX_WISH_LENGTH, roomStyles, wishCategories, type WishesDraft } from '../pages/ideas/wishes'
 import { StyleMatch } from './StyleMatch'
 
+// Soft material, wood and accent from the inspiration palettes in #90.
+// The colours illustrate a style. Only votes on products enter Style match.
+const colours = {
+  Scandinavian: ['#f7f4ee', '#d8b68a', '#9fb6c7'],
+  Minimal: ['#ffffff', '#cfc9bf', '#2f2e2b'],
+  Industrial: ['#b1a695', '#7a5c42', '#3b3a38'],
+  Cosy: ['#f3e7d6', '#b07c4e', '#b4654a'],
+}
+
 type Props = ComponentProps<typeof StyleMatch> & {
   update: (next: WishesDraft) => void
   required?: string[]
@@ -25,7 +34,12 @@ export function Wishes({ source, wishes, start, required, update }: Props) {
       {roomStyles.map(name => {
         const style = name === 'No preference' ? '' : name
         return <button key={name} aria-pressed={wishes.style === style}
-          onClick={() => update({...wishes, style})}>{name}</button>
+          onClick={() => update({...wishes, style})}>
+          {name}
+          {style && <span aria-hidden="true" className="rc-swatches">
+            {colours[style].map(background => <i key={background} style={{background}}/>)}
+          </span>}
+        </button>
       })}
     </div>
     <StyleMatch source={source} wishes={wishes} start={start}/>
