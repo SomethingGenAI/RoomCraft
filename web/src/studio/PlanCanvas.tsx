@@ -17,7 +17,7 @@ type Props = {
   floor: React.RefObject<SVGSVGElement | null>
   drop?: Drop
   remove: (id: string) => void
-  resize: (next: RoomDraft) => void
+  resize: (next: RoomDraft, draggedWall?: number) => void
   selected?: string
   pins: string[]
   busy: boolean
@@ -139,7 +139,7 @@ export function PlanCanvas({ room, selected, pins, busy, select, commit, finishe
     if (!start || start.pointer !== e.pointerId) return
     drag.current = null
     if (save && !busy) {
-      if (start.handle?.kind === 'wall' && start.draft) resize(start.draft)
+      if (start.handle?.kind === 'wall' && start.draft) resize(start.draft, start.handle.wall)
       else if (start.item && start.draft && start.draft !== start.base) commit(start.draft, start.item.id)
       else if (!start.item && !start.moved && !start.handle) select('')
     }

@@ -1,5 +1,5 @@
 import { budgetCents } from '../pages/ideas/wishes'
-import { MAX_ROOM_SIDE_CM, resizeRoom, roomSize, type RoomDraft } from '../pages/plan/model/room'
+import { MAX_ROOM_SIDE_CM, resizeRoom, resizeWall, roomSize, type RoomDraft } from '../pages/plan/model/room'
 
 /** Typed measurements are still user input. Match an explicit room size only,
  * never an item's dimensions. Confirm changes before using them in planning. */
@@ -49,7 +49,11 @@ export function briefInputs(text: string, room: RoomDraft, budget: string): Brie
   return next.width === width && next.depth === depth && next.budget === budget ? null : next
 }
 
-export function measuredSize(room: RoomDraft, width: number, depth: number) {
+export function measuredSize(room: RoomDraft, width: number, depth: number, draggedWall?: number) {
+  if (draggedWall !== undefined) {
+    const [w,d] = roomSize(room)
+    return resizeWall(room, draggedWall, [d-depth, width-w, depth-d, w-width][draggedWall])
+  }
   const next = resizeRoom(room, width, depth)
   // The door offset shown in Studio is relative to the start of its wall.
   for (const opening of next.openings) {

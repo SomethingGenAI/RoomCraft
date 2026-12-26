@@ -4,7 +4,7 @@ import PlanPage from './pages/plan/PlanPage'
 import PhotosPage from './pages/photos/PhotosPage'
 import PicksPage from './pages/picks/PicksPage'
 import FurnishPage from './pages/furnish/FurnishPage'
-import { previewRoom } from './pages/furnish/cataloguePreview'
+import { previewRoom, shiftedPieces } from './pages/furnish/cataloguePreview'
 import { furnishDraftIssue } from './pages/furnish/draftRules'
 import { useFurnishing } from './api/useFurnishing'
 import ReviewPage from './pages/review/ReviewPage'
@@ -97,9 +97,8 @@ export default function App() {
   }
 
   function changeMeasuredRoom(next: RoomDraft) {
-    const dx = (next.origin_offset?.x_cm ?? 0) - (room?.origin_offset?.x_cm ?? 0)
-    const dy = (next.origin_offset?.y_cm ?? 0) - (room?.origin_offset?.y_cm ?? 0)
-    if (dx || dy) furnishing.draft(furnishing.pieces.map(item => ({ ...item, placement: item.placement ? { ...item.placement, x_cm: item.placement.x_cm - dx, y_cm: item.placement.y_cm - dy } : item.placement })), furnishing.pins)
+    const shifted = shiftedPieces(room, next, furnishing.pieces)
+    if (shifted) furnishing.draft(shifted, furnishing.pins)
     setRoom(next); setUseExample(next.id === 'sample_room')
   }
 

@@ -77,7 +77,7 @@ export function conflicts(room: RoomDraft, selected?: string): Conflict[] {
       issues.push({message,ids:[item.id,blocker.id],moving,blocker})
     }
     const label = item.label
-    if (outside(item,w,d)) issues.push({ids:[item.id], message:`${label} extends past a wall. Move it inside the room.`})
+    if (outside(item,w,d)) issues.push({ids:[item.id], message:`${label} extends past a wall. Move it inside or use Undo.`})
     for (const band of bands) {
       if (band.id === item.id || !intersects(item,band)) continue
       if (band.kind === 'radiator') hit(band,`${label} is too close to the radiator (${band.distance} cm required).`)

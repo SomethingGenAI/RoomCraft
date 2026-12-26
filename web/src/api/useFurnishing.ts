@@ -103,7 +103,12 @@ export function useFurnishing(room: RoomDraft | null, wishes: WishesDraft, catal
   }, [identity])
 
   function reset() { pending.current?.abort(); ++sequence.current; lastVerified.current = null; manualQueue.current = null; setProfileCache(null); update(initial()) }
-  function invalidate() { pending.current?.abort(); ++sequence.current; update({ ...current.current, response: null, pending: false, message: 'Unverified draft. Check the changed placement before relying on it.', inputKey: identity }) }
+  function invalidate(pieces = current.current.pieces) {
+    pending.current?.abort()
+    ++sequence.current
+    update({ ...current.current, pieces, response: null, pending: false,
+      message: 'Unverified draft. Check the changed placement before relying on it.', inputKey: identity })
+  }
   function draft(pieces: CataloguePiece[], pins = current.current.pins, applied?: () => void) {
     pending.current?.abort(); ++sequence.current
     manualQueue.current = { pieces, pins, before: { pieces: current.current.pieces, pins: current.current.pins }, applied }

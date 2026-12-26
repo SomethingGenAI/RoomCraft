@@ -1,4 +1,5 @@
 import { expect, test } from 'vitest'
+import { shiftedPieces } from '../pages/furnish/cataloguePreview'
 import { addRoomElement, removeRoomElement } from '../pages/plan/model/elements'
 import { customPiece, furniturePresets } from '../pages/plan/model/furniture'
 import { pieceDetails } from '../pages/plan/model/pieces'
@@ -52,6 +53,25 @@ test('dragging a rotated corner preserves its opposite corner and the local fram
   const [before] = editableRects(turned), [rect] = editableRects(after)
   expect(rect.x_cm+rect.w_cm).toBe(before.x_cm+before.w_cm)
   expect(rect.y_cm+rect.d_cm).toBe(before.y_cm+before.d_cm)
+})
+
+test('moving successive walls keeps owned and purchased pieces still relative to one another', () => {
+  const original = createRoom(true)
+  const desk = {id:'new',product_id:'desk',placement:{x_cm:90, y_cm:160, rotation:90 as const}}
+  const left = resizeFrom(original,handles(original)[3],-30,0)
+  const moved = shiftedPieces(original,left,[desk])!
+  const top = resizeFrom(left,handles(left)[0],0,-20)
+  const [next] = shiftedPieces(left, top, moved)!
+  expect(roomSize(top)).toEqual([370,520])
+  expect(top.owned_items[0].placement).toMatchObject({x_cm:226,y_cm:311})
+  expect(next.placement).toEqual({x_cm:120,y_cm:180,rotation:90})
+  expect(desk.placement).toMatchObject({x_cm:90,y_cm:160})
+  const right = resizeFrom(top,handles(top)[1],15,0)
+  const bottom = resizeFrom(right,handles(right)[2],0,15)
+  expect(shiftedPieces(top,bottom,[next])).toBeUndefined()
+  expect(bottom.owned_items[0].placement).toEqual(top.owned_items[0].placement)
+  expect(bottom.openings[1].offset_cm).toBe(original.openings[1].offset_cm+30)
+  expect(bottom.obstacles[0].x_cm).toBe(original.obstacles[0].x_cm+30)
 })
 
 test('30 m rooms retain first-free placement and respect the shared maximum on every wall', () => {

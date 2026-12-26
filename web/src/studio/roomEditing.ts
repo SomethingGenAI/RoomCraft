@@ -69,7 +69,7 @@ export function resizeFrom(room: RoomDraft, handle: Handle, dx: number, dy: numb
   if (handle.kind === 'wall') {
     const width = clamp(w + [0,dx,0,-dx][handle.wall], 1, MAX_ROOM_SIDE_CM)
     const depth = clamp(d + [-dy,0,dy,0][handle.wall], 1, MAX_ROOM_SIDE_CM)
-    return measuredSize(room, width, depth)
+    return measuredSize(room, width, depth, handle.wall)
   }
   const { id } = handle
   if (handle.kind === 'corner') {

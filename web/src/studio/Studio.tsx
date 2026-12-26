@@ -5,7 +5,7 @@ import { useCataloguePicks } from '../api/useCataloguePicks'
 import { useFurnishing } from '../api/useFurnishing'
 import { ConfirmDialog } from '../components/ConfirmDialog'
 import { RoomCraftBrand } from '../components/RoomCraftBrand'
-import { previewRoom, type CataloguePiece } from '../pages/furnish/cataloguePreview'
+import { previewRoom, shiftedPieces, type CataloguePiece } from '../pages/furnish/cataloguePreview'
 import { furnishIssue } from '../pages/furnish/draftRules'
 import { chatPins } from '../pages/furnish/chatPins'
 import { compatibleVariants, euro } from '../pages/furnish/products'
@@ -208,10 +208,14 @@ export default function Studio({ onHome, palette }: { onHome?: () => void; palet
     setNotice('')
   }
 
-  function resize(next: RoomDraft) {
+  function resize(next: RoomDraft, draggedWall?: number) {
     if (busy || editingSize || pins.length) return
     const [w,d] = roomSize(next)
-    save(measuredSize(room,w,d))
+    if (w === width && d === depth) return
+    const measured = measuredSize(room,w,d,draggedWall)
+    const shifted = shiftedPieces(room,measured,pieces)
+    if (shifted?.length) planner.invalidate(shifted)
+    save(measured)
   }
 
   function add(drop: Drop) {
