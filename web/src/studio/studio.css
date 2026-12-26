@@ -137,7 +137,8 @@ html:has(.rc-studio) {scrollbar-gutter:auto}
 .rc-panel .rc-drag-help {margin:0 0 9px}
 .rc-panel .rc-add {cursor:grab;user-select:none;transition:background .12s}
 .rc-panel .rc-add:active {cursor:grabbing;transform:none}
-.rc-panel .rc-add>* {pointer-events:none}
+.rc-panel .rc-grip {display:grid;place-items:center;touch-action:none;flex:none}
+.rc-panel .rc-grip>* {pointer-events:none}
 .rc-panel .shape-choices {display:flex;gap:4px;padding-block:5px}
 .rc-panel .shape-choices button {font-size:12px;padding:4px 6px}
 .rc-panel .shape-choices svg {fill:transparent;stroke:currentColor}
@@ -179,11 +180,15 @@ html:has(.rc-studio) {scrollbar-gutter:auto}
 .rc-slopes .feature-fields label {display:flex;flex-direction:column;justify-content:space-between}
 .rc-slope {display:flex;justify-content:space-between}
 .rc-slope button {font-size:13px}
+.rc-styles {container-type:inline-size}
 .rc-body .rc-styles button:last-child {grid-column:1/-1}
 .rc-styles button {gap:4px;padding-inline:8px;overflow-wrap:normal;flex-wrap:wrap}
 .rc-styles button[aria-pressed=true] {box-shadow:inset 0 0 0 1px var(--accent);font-weight:620}
 .rc-swatches {margin-left:auto;display:flex;border:1px solid #0002;border-radius:5px;overflow:hidden}
 .rc-swatches i {width:8px;height:14px}
+@container (max-width:271px) {
+  .rc-styles .rc-swatches {display:none}
+}
 .rc-body .rc-pairs button[aria-pressed=true] {border-color:var(--accent)}
 .rc-panel :is(button,h2,h3,small) {overflow-wrap:anywhere}
 .rc-panel .selected-head>* {min-width:0}
@@ -254,6 +259,7 @@ html:has(.rc-studio) {scrollbar-gutter:auto}
   .rc-choice label span {font-size:11px}
 }
 @media(max-height:500px) and (min-width:540px) {
+  .rc-panel .rc-heading nav button {flex:1 0 auto;white-space:nowrap;font-size:12px;padding-inline:0}
   .rc-studio {min-height:320px;--gutter:7px}
   .rc-desk {grid-template-columns:minmax(0,1fr) clamp(255px,39vw,334px)}
   .rc-top {height:44px;font-size:12px}
@@ -326,8 +332,8 @@ html:has(.rc-studio) {scrollbar-gutter:auto}
 }
 .rc-room-size .rc-dimension {position:static;min-width:40px;min-height:26px}
 @media (pointer:coarse) {
-  .rc-panel .rc-add {cursor:pointer}
-  .rc-panel .rc-drag-help {display:none}
+  .rc-panel .rc-add {cursor:pointer;min-height:42px}
+  .rc-panel .rc-grip {width:40px;min-height:40px;margin:-7px -6px -7px -10px}
 }
 @media (max-height:680px) and (max-width:755px) {
   .rc-bottom {display:flex;align-items:center;gap:6px;padding:5px 10px max(5px,env(safe-area-inset-bottom))}

@@ -683,6 +683,34 @@ test('wall edits save once, reject invalid lengths and undo without changing cat
   expect(screen.getByLabelText('depth')).toHaveValue(325)
 })
 
+test('moving an outside door around the room keeps the same drawing scale and origin', async () => {
+  render(<Studio/>)
+  await waitFor(() => expect(button('Furnish room')).toBeEnabled())
+  click('Door')
+  fireEvent.click(screen.getByRole('radio',{name:'Out of room'}))
+  const view = () => document.querySelector('.rc-floor')!.getAttribute('viewBox')
+  const initial = view()
+  expect(initial).toBeTruthy()
+  for (const wall of ['Left','Top','Right','Bottom']) {
+    fireEvent.click(screen.getAllByRole('radio',{name:wall})[0])
+    expect(view()).toBe(initial)
+  }
+})
+
+test('keyboard moves stop at the room edge without adding a no-op to Undo', async () => {
+  render(<Studio/>)
+  await waitFor(() => expect(button('Furnish room')).toBeEnabled())
+  click('Desk')
+  fireEvent.keyDown(button('Desk'),{key:'ArrowDown'})
+  fireEvent.keyDown(button('Desk'),{key:'ArrowUp',shiftKey:true})
+  fireEvent.keyDown(button('Desk'),{key:'ArrowUp'})
+  expect(screen.getByLabelText('From top wall (cm)')).toHaveValue(0)
+  click('Undo')
+  expect(document.querySelector('.rc-floor [aria-label="Desk"]')).toBeInTheDocument()
+  fireEvent.keyDown(screen.getAllByRole('button',{name:'Desk'})[0],{key:'Enter'})
+  expect(screen.getByLabelText('From top wall (cm)')).toHaveValue(1)
+})
+
 test('Backspace and Delete respect focus, ownership, required products and pins', async () => {
   render(<Studio/>)
   await waitFor(() => expect(button('Furnish room')).toBeEnabled())

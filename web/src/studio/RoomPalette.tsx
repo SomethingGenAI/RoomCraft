@@ -53,7 +53,10 @@ export function RoomPalette({ room, scene, floor, preview, add, slopes }: Props)
       },
       onPointerDown(e: PointerEvent<HTMLButtonElement>) {
         suppressClick.current = false
-        if (!e.isPrimary || e.button !== 0 || e.pointerType === 'touch') return
+        if (!e.isPrimary || e.button !== 0) return
+        // On touch screens leave the label free to scroll the inspector.
+        // Dragging by the icon cannot be confused with that vertical scroll.
+        if (e.pointerType === 'touch' && !(e.target as Element).closest('.rc-grip')) return
         start.current = {pointer:e.pointerId, x:e.clientX, y:e.clientY, moving:false}
         e.currentTarget.setPointerCapture(e.pointerId)
       },
@@ -80,17 +83,17 @@ export function RoomPalette({ room, scene, floor, preview, add, slopes }: Props)
 
   return <>
     <h3>Walls and obstacles</h3>
-    <p className="rc-drag-help">Click to add or drag onto the plan.</p>
+    <p className="rc-drag-help">Select to add or drag the icon onto the plan.</p>
     <div className="rc-pairs">{roomElements.map(({kind,name}) =>
       <button key={kind} {...handlers(kind)} disabled={kind === 'door' && room.openings.some(o => o.kind === 'door')}>
-        <PlanIcon name={kind}/>{name}
+        <span className="rc-grip"><PlanIcon name={kind}/></span>{name}
       </button>)}</div>
     {slopes}
     <h3>Furniture I own</h3>
     <div className="rc-pairs">{[...furniturePresets, customPiece].map(preset =>
       <button key={preset.name} {...handlers(preset)}>
-        {preset === customPiece ? <PlanIcon name="plus"/> :
-          <img className="rc-piece-icon" src={furnitureIcon(preset.name)} draggable={false} alt=""/>}
+        <span className="rc-grip">{preset === customPiece ? <PlanIcon name="plus"/> :
+          <img className="rc-piece-icon" src={furnitureIcon(preset.name)} draggable={false} alt=""/>}</span>
         {preset.name}
       </button>)}</div>
     <p>Resize with the corner handles or enter exact measurements. Owned pieces cost nothing in your list.</p>

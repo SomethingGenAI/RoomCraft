@@ -21,18 +21,21 @@ export function useSheet(viewport: RefObject<HTMLDivElement | null>, room: RoomD
   const [w, d] = roomSize(room)
   const compact = size.height < 340 || size.width < 450
   const pad = measure && !compact ? 43 : compact ? 9 : 14
-  const overhang = [0, 0, 0, 0]
+  let swing = 0
   for (const o of room.openings) {
-    if (o.kind === 'door' && o.swing === 'outward') overhang[o.wall] = o.width_cm
+    if (o.kind === 'door' && o.swing === 'outward') swing = Math.max(swing, o.width_cm)
   }
-  const [north, east, south, west] = overhang
   const labelHeight = measure && compact ? 26 : 0
-  const span = w + east + west, depth = d + north + south
-  const scale = Math.max(.02, Math.min((size.width - 2*pad)/span, (size.height - labelHeight - 2*pad)/depth)) * zoom
-  const width = Math.max(size.width, Math.ceil(span*scale + 2*pad))
-  const height = Math.max(size.height, Math.ceil(depth*scale + labelHeight + 2*pad))
-  const left = (width - span*scale)/2 + west*scale
-  const top = (height + labelHeight - depth*scale)/2 + north*scale
+  // Use the dimension margins for an outside door swing. Reserve equal space
+  // on all sides so turning a corner never pans or rescales the room.
+  const fit = (available: number, roomSpan: number) => Math.min(
+    (available-2*pad)/roomSpan, (available-18)/(roomSpan+2*swing))
+  const scale = Math.max(.02, Math.min(fit(size.width,w), fit(size.height-labelHeight,d))) * zoom
+  const margin = Math.max(pad, 9+swing*scale)
+  const width = Math.max(size.width, Math.ceil(w*scale + 2*margin))
+  const height = Math.max(size.height, Math.ceil(d*scale + labelHeight + 2*margin))
+  const left = (width-w*scale)/2
+  const top = (height+labelHeight-d*scale)/2
   useLayoutEffect(() => {
     const el = viewport.current!
     el.scrollTo?.((width - size.width)/2, (height - size.height)/2)

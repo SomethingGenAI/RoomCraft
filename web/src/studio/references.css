@@ -102,3 +102,16 @@
   .rc-studio .rc-gallery footer {margin:4px 0}
   .rc-gallery .rc-photo-stage {height:clamp(95px,calc(92dvh - 210px),260px)}
 }
+/* On a landscape phone, give the image the full height next to its controls. */
+@media (max-height:510px) and (min-width:540px) {
+  .rc-studio .rc-gallery[open]:has(.rc-photo-stage) {
+    display:grid;grid-template-columns:minmax(0,1fr) 230px;column-gap:14px;
+    grid-template-rows:auto auto auto auto auto;align-items:center;
+  }
+  .rc-studio .rc-gallery .rc-photo-stage {grid-area:1/1/-1/2;height:calc(94dvh - 24px)}
+  .rc-gallery:has(.rc-photo-stage)>:not(.rc-photo-stage) {grid-column:2}
+  .rc-gallery .rc-photo-actions {gap:2px}
+  .rc-gallery .rc-photo-actions button {padding-inline:6px;min-width:35px}
+  .rc-gallery:has(.rc-photo-stage) footer {flex-direction:column;gap:3px}
+  .rc-gallery .rc-photo-zoom {bottom:6px;right:6px}
+}

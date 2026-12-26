@@ -50,6 +50,15 @@ test('suggestions do not push a piece into a neighbour, another clearance or thr
   expect(placementProblem(moveItem(room,'desk',-1,20))).toContain('wall')
 })
 
+test('a selected reserve can move clear of furniture without moving that furniture', () => {
+  const room = createRoom(false)
+  room.owned_items = [piece(20,37,187,140,'Bed')]
+  room.keep_free_zones = [{id:'floor', label:'Mat', x_cm:85,y_cm:131,w_cm:80,d_cm:50}]
+  expect(placementProblem(room,'floor')).toContain('Try moving Mat 46 cm down')
+  expect(placementProblem(room,'bed')).toContain('Try moving Bed')
+  expect(conflicts(moveItem(room,'floor',85,177))).toEqual([])
+})
+
 test('sill height and explicit reserves are independent boundaries', () => {
   const room = createRoom(false)
   room.openings = [{kind:'window',id:'glazing',wall:0,offset_cm:0,width_cm:120,sill_height_cm:75}]

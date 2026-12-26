@@ -125,11 +125,15 @@ export function placementProblem(room: RoomDraft, selected?: string, locks: stri
   const issues = conflicts(room,selected)
   const first = issues.find(i => selected && i.ids.includes(selected)) ?? issues[0]
   if (!first) return ''
-  const { message, moving, blocker } = first
+  const { message } = first
+  const reserve = room.keep_free_zones.find(z => z.id === selected && z.id === first.blocker?.id)
+  const moving = reserve ?? first.moving
+  const blocker = reserve ? first.moving : first.blocker
   if (!moving || !blocker || locks.includes(moving.id)) return message
-  const body = ownedRects(room).find(r => r.id === moving.id)!
-  const item = room.owned_items.find(i => i.id === body.id)!
-  const anchored = 'wall_anchored' in item && item.wall_anchored
+  const body = reserve ?? ownedRects(room).find(r => r.id === moving.id)
+  if (!body) return message
+  const item = room.owned_items.find(i => i.id === body.id)
+  const anchored = item && 'wall_anchored' in item && item.wall_anchored
   const offsets: [number,number,string][] = [
     [blocker.x_cm-moving.x_cm-moving.w_cm,0,'left'],
     [blocker.x_cm+blocker.w_cm-moving.x_cm,0,'right'],
@@ -140,7 +144,7 @@ export function placementProblem(room: RoomDraft, selected?: string, locks: stri
     if (anchored && (item.placement!.rotation%180 ? x : y)) continue
     const next = moveItem(room,body.id,body.x_cm+x,body.y_cm+y)
     if (!conflicts(next).some(i=>i.ids.includes(body.id)))
-      return `${message} Try moving ${body.label} ${Math.abs(x+y)} cm ${direction}.`
+      return `${message} Try moving ${body.label || 'the reserved area'} ${Math.abs(x+y)} cm ${direction}.`
   }
   return message
 }

@@ -41,6 +41,17 @@ type Gesture = {
   draft?: RoomDraft
 }
 
+// Wall fixtures snap to their own wall. Free objects must remain reachable
+// even if a drag ends over the inspector or an arrow key stays down.
+function moveInside(room: RoomDraft, item: Rect, x: number, y: number) {
+  if (room.owned_items.some(i => i.id === item.id) || room.keep_free_zones.some(z => z.id === item.id)) {
+    const [w,d] = roomSize(room)
+    x = Math.max(0, Math.min(x,w-item.w_cm))
+    y = Math.max(0, Math.min(y,d-item.d_cm))
+  }
+  return x === item.x_cm && y === item.y_cm ? room : moveItem(room,item.id,x,y)
+}
+
 export function PlanCanvas({ room, selected, pins, busy, select, commit, finishes, onDrag, floor, drop, resize, remove }: Props) {
   const [percent, setPercent] = useState(100)
   const [measure, setMeasure] = useState(true)
@@ -53,6 +64,7 @@ export function PlanCanvas({ room, selected, pins, busy, select, commit, finishe
   const [w, d] = roomSize(view)
   const rects = editableRects(view)
   const invalid = new Set(conflicts(view).flatMap(issue => issue.ids))
+  const covered = active && invalid.has(active) ? [...view.keep_free_zones,...view.obstacles].find(r=>r.id===active) : undefined
   // Keep the original transform until release. This also handles an outward
   // door turning a corner and the origin shifting as a wall is resized.
   const sheet = useSheet(viewport, room, percent / 100, measure)
@@ -76,7 +88,11 @@ export function PlanCanvas({ room, selected, pins, busy, select, commit, finishe
     const node = target.closest<SVGElement>('[data-id]')
     const id = handle && handle.kind !== 'wall' ? handle.id : node?.getAttribute('data-id') ?? ''
     if (node) {
-      node.focus({preventScroll:true})
+      // The window and its optional keep-clear rectangle are one control.
+      const control = node.tabIndex >= 0 ? node :
+        [...e.currentTarget.querySelectorAll<SVGElement>('[role="button"]')].find(el => el.dataset.id === id)
+      control?.focus({preventScroll:true})
+      if (control !== node) e.preventDefault()
       select(id)
     }
     if (handle && handle.kind !== 'wall') {
@@ -101,7 +117,7 @@ export function PlanCanvas({ room, selected, pins, busy, select, commit, finishe
     start.moved = true
     if (start.handle) {
       start.draft = resizeFrom(start.base, start.handle, Math.round(dx/start.scale), Math.round(dy/start.scale))
-      onDrag(true, placementProblem(start.draft, start.item?.id, pins))
+      onDrag(true, placementProblem(start.draft, start.handle.kind === 'wall' ? undefined : start.handle.id, pins))
       setPreview({draft:start.draft, wall:start.handle.kind === 'wall' ? start.handle.wall : undefined})
       return
     }
@@ -113,13 +129,7 @@ export function PlanCanvas({ room, selected, pins, busy, select, commit, finishe
     const { item, base } = start
     const p = snapToWalls(base, item, Math.round(item.x_cm + dx / start.scale),
       Math.round(item.y_cm + dy / start.scale), 5 / start.scale)
-    // Keep a piece reachable even if the pointer leaves the plan or the
-    // user releases over the sidebar. Wall objects keep their own snap logic.
-    if (base.owned_items.some(i=>i.id===item.id) || base.keep_free_zones.some(z=>z.id===item.id)) {
-      p.x = Math.max(0, Math.min(p.x, baseWidth-item.w_cm))
-      p.y = Math.max(0, Math.min(p.y, baseDepth-item.d_cm))
-    }
-    start.draft = moveItem(base, item.id, p.x, p.y)
+    start.draft = moveInside(base,item,p.x,p.y)
     onDrag(true, placementProblem(start.draft, start.item?.id, pins))
     setPreview({draft:start.draft})
   }
@@ -130,7 +140,7 @@ export function PlanCanvas({ room, selected, pins, busy, select, commit, finishe
     drag.current = null
     if (save && !busy) {
       if (start.handle?.kind === 'wall' && start.draft) resize(start.draft)
-      else if (start.item && start.draft) commit(start.draft, start.item.id)
+      else if (start.item && start.draft && start.draft !== start.base) commit(start.draft, start.item.id)
       else if (!start.item && !start.moved && !start.handle) select('')
     }
     onDrag(false)
@@ -162,7 +172,8 @@ export function PlanCanvas({ room, selected, pins, busy, select, commit, finishe
         if (!step) return
         event.preventDefault()
         select(id)
-        commit(moveItem(room, id, rect.x_cm + step[0], rect.y_cm + step[1]), id)
+        const draft = moveInside(room, rect, rect.x_cm + step[0], rect.y_cm + step[1])
+        if (draft !== room) commit(draft, id)
       },
     }
   }
@@ -261,6 +272,11 @@ export function PlanCanvas({ room, selected, pins, busy, select, commit, finishe
               {pins.includes(item.id) && <circle cx={r.w_cm/2-8} cy={8-r.d_cm/2} r={5} fill="var(--accent)" stroke="white"/>}
             </g>
           })}
+          {/* A piece can hide a selected area completely. Keep the area draggable
+              until the user can move it clear, with one keyboard control below. */}
+          {covered && <rect data-id={covered.id} aria-hidden="true" x={covered.x_cm} y={covered.y_cm}
+            width={covered.w_cm} height={covered.d_cm} fill="#b43f3f20"
+            stroke="#92352f" strokeDasharray="5 3" strokeWidth="1.5" vectorEffect="non-scaling-stroke"/>}
           {grips.map((handle,index) => {
             const axis = handle.kind === 'corner' ? (handle.corner%2 ? 'nesw' : 'nwse')
               : (handle.wall%2 === (handle.kind === 'span' && handle.end !== 'depth' ? 0 : 1) ? 'ew' : 'ns')
