@@ -1884,9 +1884,10 @@ The combined v2 keeps main's settings (`require_walkway: false`,
 Policy loading stays in main's `planning_policy.py`. The new installation hash test pins the
 ordinary-wall room, which has no wall-anchor permission entry.
 
-## 10 December 2026 — refuse a budget below the cheapest must-haves before planning (Zishan, proposed)
+## 10 December 2026 — refuse a budget below the cheapest must-haves before planning (Zishan)
 
-**Status: proposed by Zishan (ROO-147), implemented in PR #78; needs team confirmation.**
+**Status: decided by Zishan on 26 December 2026 (ROO-147), implemented in PR #78. Code review
+pending.**
 
 If the furniture budget cannot cover even the cheapest products for the user's must-haves,
 planning stops before any model, embedding or solver call. The response is
