@@ -612,6 +612,18 @@ test('redesign confirms the whole room, keeps pins and starts a fresh search whe
   expect(request.budget_cents).toBe(75000)
 })
 
+test('a timed-out chat proposal leaves the previous checked room available for review', async () => {
+  await furnish()
+  vi.mocked(planRoom).mockResolvedValueOnce({ status:'agent_incomplete', reason:'time_limit' })
+  change(screen.getByLabelText('Ask RoomCraft'), 'Give my room a warmer feel')
+  click('Send request')
+  await waitFor(() => expect(screen.getByRole('status')).toHaveTextContent(/ran out of time.*hasn’t changed/))
+  expect(screen.getByLabelText('Ask RoomCraft')).toHaveValue('Give my room a warmer feel')
+  click('Review plan and costs')
+  expect(screen.getByText('Verified measurements')).toBeInTheDocument()
+  expect(checkPlan).not.toHaveBeenCalled()
+})
+
 test('a redesign timeout offers a fresh check of the unchanged layout before showing prices', async () => {
   await furnish()
   vi.mocked(planRoom).mockResolvedValueOnce({ status:'agent_incomplete', reason:'time_limit' })

@@ -283,7 +283,15 @@ export function useFurnishing(room: RoomDraft | null, wishes: WishesDraft, catal
         ...(previous ? { previous: { plan: previous, pinned_item_ids: pins, change_request: change ?? null } } : {}) }
       const response = await planRoom(request, controller.signal)
       if (version !== sequence.current || latestIdentity.current !== key || controller.signal.aborted) return null
-      const notice = describePlanOutcome(response, { edit: Boolean(request.previous) })
+      const rejected = ['user_action_required','selection_rejected','not_verified'].includes(response.status)
+      // An abandoned chat proposal (including an edit timeout, #68) has
+      // no effect on the exact plan still on screen. Never reuse a result
+      // for a changed draft, a full redesign or an expired catalogue.
+      const editTimeout = response.status === 'agent_incomplete' && response.reason === 'time_limit'
+      const keep = shown && change && !fresh && (rejected || editTimeout) && !response.plan &&
+        !/(unavailable|expired|refresh|stale)/i.test([response.reason, response.rejection_reason].join(' '))
+        ? shown.response : null
+      const notice = describePlanOutcome(response, { edit: Boolean(request.previous), kept: !!keep })
       const message = fresh && shown && response.status === 'agent_incomplete' && response.reason === 'time_limit'
         ? 'Redesign timed out. Recheck placement to review the unchanged room, or try Redesign again.'
         : notice.text
@@ -304,18 +312,9 @@ export function useFurnishing(room: RoomDraft | null, wishes: WishesDraft, catal
           pending: false, message, inputKey: key })
         return { text: message, kind: 'assistant' }
       }
-      const rejected = ['user_action_required','selection_rejected','not_verified'].includes(response.status)
       if (!remembered && rejected && change) setProfileCache(profileCache)
-      // Timeouts, stale prices and failed checks of the current draft must
-      // never restore a shopping list. An independently rejected new edit is
-      // separate from the last successful request.
-      const keep = shown && change && rejected && !response.plan &&
-        response.explanation?.state !== 'timeout' && response.reason !== 'time_limit' &&
-        !/(unavailable|expired|refresh|stale)/i.test(response.rejection_reason ?? response.reason)
-        ? shown.response : null
-      const feedbackText = keep ? message + ' Your last verified plan is unchanged.' : message
-      update({ ...current.current, response: keep, pending:false, message:feedbackText, details, inputKey:key })
-      return system(feedbackText, details)
+      update({ ...current.current, response: keep, pending:false, message, details, inputKey:key })
+      return system(message, details)
     } catch (error) {
       if (version !== sequence.current || latestIdentity.current !== key || controller.signal.aborted) return null
       const message = error instanceof Error ? error.message : 'Planning is unavailable. Please try again.'

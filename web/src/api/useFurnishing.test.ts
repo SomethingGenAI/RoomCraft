@@ -123,6 +123,8 @@ test('never renders a plan supplied under a failed backend status', async () => 
 
 test('ROO-138: a timed-out follow-up explains itself instead of showing the bare code', async () => {
   const { result } = hook(); await act(() => result.current.generate())
+  const before = result.current.response
+  expect(before?.status).toBe('verified')
   vi.mocked(planRoom).mockImplementation(async () => ({ status: 'agent_incomplete', reason: 'time_limit' } as PlanResponse))
   let reply: Reply | null = null
   await act(async () => { reply = await result.current.generate('I need a bed') })
@@ -130,6 +132,9 @@ test('ROO-138: a timed-out follow-up explains itself instead of showing the bare
   expect(reply).toEqual({ kind: 'system', text: 'The planner ran out of time before it could verify your edit. Your furniture hasn’t changed. Try again.', details: 'agent_incomplete · time_limit' })
   expect(result.current.message).toBe(reply!.text)
   expect(result.current.details).toBe('agent_incomplete · time_limit')
+  expect(result.current.response).toBe(before)
+  await act(() => result.current.generate('Pin my desk'))
+  expect(vi.mocked(checkPlan).mock.lastCall![0].request.wishes).not.toContain('I need a bed')
 })
 
 const timeout = { state: 'timeout', message: 'Fit remains unknown.', facts: [] }
@@ -158,6 +163,26 @@ test('regenerating a previous plan without a chat message still uses edit timeou
   vi.mocked(planRoom).mockResolvedValueOnce({ status: 'agent_incomplete', reason: 'time_limit' })
   await act(() => result.current.generate())
   expect(result.current.message).toMatch(/verify your edit.*furniture hasn’t changed/i)
+  expect(result.current.response).toBeNull()
+})
+
+test('a late chat timeout cannot revive the list after the catalogue changes', async () => {
+  const {result, rerender} = renderHook((snapshot: string) => useFurnishing(roomFixture(), wishes,
+    {...catalogue, catalogue_snapshot: snapshot}, [], 1), {initialProps: catalogue.catalogue_snapshot})
+  await act(() => result.current.generate())
+  expect(result.current.response?.status).toBe('verified')
+  let release!: () => void
+  vi.mocked(planRoom).mockImplementationOnce(() => new Promise(resolve => {
+    release = () => resolve({status:'agent_incomplete',reason:'time_limit'})
+  }))
+  let edit!: Promise<Reply | null>
+  await act(async () => { edit = result.current.generate('I need a bed') })
+  expect(result.current.pending).toBe(true)
+  expect(result.current.response).toBeNull()
+  rerender('updated')
+  await act(async () => { release(); await edit })
+  expect(result.current.response).toBeNull()
+  expect(result.current.pending).toBe(false)
 })
 
 test('a planning failure returns a System notice with separate technical details', async () => {
@@ -530,6 +555,8 @@ test('a rejected catalogue edit cannot become an unchecked wish on retry', async
   // The earlier verified plan still matches the unchanged inputs, so it stays released.
   expect(result.current.response?.status).toBe('verified')
   expect(result.current.message).toContain('Your last verified plan is unchanged.')
+  expect(result.current.message).not.toContain('none is shown')
+  expect(result.current.message).not.toContain('Your furniture hasn’t changed.')
   await act(() => result.current.generate())
   const retry = vi.mocked(planRoom).mock.lastCall![0]
   expect(retry.previous?.change_request).toBeNull()
