@@ -20,6 +20,7 @@ import { PlanCanvas } from './PlanCanvas'
 import type { Drop } from './RoomPalette'
 import { withDrop } from './roomEditing'
 import { RoomTools } from './RoomTools'
+import { References } from './References'
 import { Browse, Compare, Finishes, ProductDetails, ProductRow } from './Products'
 import { Review } from './Review'
 import { canShop } from './shopping'
@@ -94,6 +95,7 @@ export default function Studio({ onHome, palette }: { onHome?: () => void; palet
   const [dragMessage, setDragMessage] = useState<string>()
   const dragging = dragMessage !== undefined || !!drop
   const [editingSize, setEditingSize] = useState(false)
+  const [photoSession, setPhotoSession] = useState(0)
 
   // Rank only when Style match opens. Typing should not start paid requests.
   const [ranking, setRanking] = useState(wishes)
@@ -388,6 +390,7 @@ export default function Studio({ onHome, palette }: { onHome?: () => void; palet
 
   function reset() {
     setConfirm(undefined)
+    setPhotoSession(n => n+1)
     planner.reset()
     catalogue.reset()
     setHistory([])
@@ -548,6 +551,7 @@ export default function Studio({ onHome, palette }: { onHome?: () => void; palet
           <p>{width} × {depth} cm · {(width*depth/10000).toFixed(1)} m²</p>
           <nav>{(['Room','Wishes','Furniture'] as const).map(tab=>
             <button key={tab} aria-pressed={tab===panel||tab==='Furniture'&&['Browse','Swap'].includes(panel)} onClick={()=>open(tab)}>{tab}</button>)}</nav>
+          <References key={photoSession} context={panel+selected}/>
         </div>
         <fieldset ref={body} className="rc-body" key={panel+selected} disabled={pending}>
           {panel==='Room' && (pins.length ? <>
@@ -605,7 +609,7 @@ export default function Studio({ onHome, palette }: { onHome?: () => void; palet
       description="This is furniture you own. Removing it frees its space for the next layout."
       onConfirm={() => remove(removing,true)} onCancel={() => setRemoving(undefined)}/>}
     {confirm === 'reset' && <ConfirmDialog title="Start a new room?" action="Start new room"
-      description="This clears the current plan, including your own furniture, wishes and style choices."
+      description="This clears the current plan, including your own furniture, photos, wishes and style choices."
       onCancel={() => setConfirm(undefined)} onConfirm={reset}/>}
     {confirm === 'undo' && <ConfirmDialog title="Undo adding your furniture?" action="Undo addition"
       description="This will remove a piece of your own furniture from the room."
