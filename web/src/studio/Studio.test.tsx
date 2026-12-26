@@ -19,7 +19,10 @@ function verified(request: PlanRequest) {
   result.plan!.verification!.total_cents = result.total_cents
   result.plan!.delivery = {...furnitureOnly, orders: [], product_subtotal_cents: result.total_cents}
   const item = result.plan!.items[0]
-  if (item.source === 'catalogue') item.snapshot.delivery_fee_cents = 0
+  if (item.source === 'catalogue') {
+    item.snapshot.delivery_fee_cents = 0
+    item.pinned = request.previous?.pinned_item_ids?.includes(item.id)
+  }
   return result
 }
 

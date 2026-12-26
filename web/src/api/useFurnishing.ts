@@ -3,6 +3,7 @@ import type { CatalogueView, IntakeRequest, ManualPlanDraft, OwnedItemInfo, Plan
 import type { RoomDraft } from '../pages/plan/model/room'
 import { budgetCents, MAX_WISHES, MAX_WISH_LENGTH, type WishesDraft } from '../pages/ideas/wishes'
 import { matchesInput, measuredRoom, ownedWithPlanPositions, piecesFromPlan, type CataloguePiece } from '../pages/furnish/cataloguePreview'
+import { chatPins } from '../pages/furnish/chatPins'
 import { matchesFulfilment } from './fulfilment'
 import { checkPlan, interpretWishes, planRoom } from './planning'
 import { describePlanOutcome, PlanningError } from './planningMessages'
@@ -25,12 +26,31 @@ export type Reply = { text: string; kind: 'assistant' | 'system'; details?: stri
 const system = (text: string, details?: string): Reply => ({ text, kind: 'system', ...(details ? { details } : {}) })
 const initial = (): State => ({ pieces: [], pins: [], response: null, ownedPositionPlan: null, pending: false, message: 'No furnishing plan has been verified.', inputKey: '' })
 
+function matchesDraft(plan: Plan, candidate: ManualPlanDraft): boolean {
+  return plan.items.length === candidate.items.length && candidate.items.every(item => plan.items.some(actual =>
+    actual.id === item.id && (item.source === 'owned' ? actual.source === 'owned' && actual.owned_item_id === item.owned_item_id :
+      actual.source === 'catalogue' && actual.product_id === item.product_id && !!actual.pinned === !!item.pinned))) &&
+    plan.placements?.length === candidate.placements?.length &&
+    !!candidate.placements?.every(position => plan.placements?.some(actual => matchesInput(actual, position)))
+}
+
+function verifiedFor(response: PlanResponse, request: PlanRequest, snapshot: string): response is PlanResponse & {plan: Plan} {
+  const {plan, total_cents: total} = response
+  return response.status === 'verified' && !!plan && !!plan.verification?.passed && !!plan.verification.context_hash &&
+    !plan.verification.violations?.length && total != null && total <= request.budget_cents &&
+    total === plan.verification.total_cents && plan.budget_cents === request.budget_cents &&
+    plan.room_id === request.room.id && plan.room_revision === request.room.revision &&
+    plan.catalogue_snapshot === snapshot && matchesInput(response.verified_against, request.room) &&
+    matchesFulfilment(response, request.destination)
+}
+
 function pinsUnchanged(before: Plan | null, after: Plan, pins: string[]) {
-  return pins.every(id => {
+  const marked = after.items.filter(i => i.source === 'catalogue' && i.pinned)
+  return marked.length === pins.length && pins.every(id => {
     const old = before?.items.find(i => i.id === id)
     const next = after.items.find(i => i.id === id)
     const placed = before?.placements?.find(p => p.item === id)
-    return old?.source === 'catalogue' && next?.source === 'catalogue' &&
+    return old?.source === 'catalogue' && next?.source === 'catalogue' && next.pinned &&
       old.product_id === next.product_id && placed &&
       after.placements?.some(p => matchesInput(p, placed))
   })
@@ -125,15 +145,8 @@ export function useFurnishing(room: RoomDraft | null, wishes: WishesDraft, catal
         const response = await checkPlan({ request, candidate }, controller.signal)
         if (version !== sequence.current || latestIdentity.current !== key || controller.signal.aborted) return
         manualQueue.current = null
-        const plan = response.plan
-        if (response.status === 'verified' && matchesFulfilment(response, destination) && plan && plan.verification?.passed && plan.verification.context_hash &&
-          !plan.verification.violations?.length && response.total_cents != null && response.total_cents <= budget! &&
-          response.total_cents === plan.verification.total_cents &&
-          plan.room_id === room.id && plan.room_revision === room.revision && plan.budget_cents === budget &&
-          plan.catalogue_snapshot === catalogue.catalogue_snapshot && matchesInput(response.verified_against, measuredRoom(room)) &&
-          plan.items.length === candidate.items.length && candidate.items.every(item => plan.items.some(actual => actual.id === item.id && actual.source === item.source &&
-            (item.source === 'catalogue' ? actual.source === 'catalogue' && actual.product_id === item.product_id : actual.source === 'owned' && actual.owned_item_id === item.owned_item_id))) &&
-          plan.placements?.length === candidate.placements?.length && candidate.placements?.every(position => plan.placements?.some(actual => matchesInput(actual, position)))) {
+        if (verifiedFor(response, request, catalogue.catalogue_snapshot) && matchesDraft(response.plan, candidate)) {
+          const plan = response.plan
           lastVerified.current = { response, inputKey: key, request }
           const retained = new Set(queued.pieces.filter(piece => piece.manuallyAdded).map(piece => piece.product_id))
           update({ ...current.current, pieces: piecesFromPlan(plan, retained), pins: queued.pins, response, ownedPositionPlan: plan, checkedPreferences: preferences, pending: false, message: describePlanOutcome(response, { manual: true }).text, inputKey: key })
@@ -158,7 +171,6 @@ export function useFurnishing(room: RoomDraft | null, wishes: WishesDraft, catal
   }, [manualRevision, identity])
 
   async function generate(change?: string, mode: 'standard' | 'redesign' = 'standard'): Promise<Reply | null> {
-    manualQueue.current = null
     if (!room || !catalogue) return system('The real catalogue is unavailable. Browsing will return when it is loaded.')
     const budget = budgetCents(wishes.budget)
     if (!budget) return system('Enter a furniture budget greater than zero in Ideas.')
@@ -167,14 +179,23 @@ export function useFurnishing(room: RoomDraft | null, wishes: WishesDraft, catal
     const kept = room.owned_items.filter(item => item.mode !== 'replace')
     const owned = Object.fromEntries(kept.flatMap(item => room.owned_item_info?.[item.id] ? [[item.id, room.owned_item_info[item.id]]] : []))
     if (kept.some(item => !owned[item.id]?.category || !owned[item.id]?.access_sides?.length)) return system('Existing furniture details are missing. Planning is unavailable for this draft.')
+    const saved = lastVerified.current
+    const remembered = saved?.response.plan
+    // A failed *new* edit may leave an older plan in place only if it is
+    // currently on screen with the very same measurements, choices and pins.
+    const shown = saved?.inputKey === identity && !current.current.pending &&
+      current.current.response === saved.response && remembered ? saved : null
+    const pinEdit = change ? chatPins(change, shown?.response.plan ?? null, room, catalogue.products, current.current.pins) : null
+    if (pinEdit?.error) return system(pinEdit.error)
+    const pins = pinEdit?.pins ?? current.current.pins
+    if (pinEdit) change = pinEdit.remaining || undefined
+    manualQueue.current = null
     const version = ++sequence.current, key = identity
     const controller = new AbortController()
     pending.current?.abort(); pending.current = controller
-    // A redesign starts a full search. The server still needs the old certificate
-    // to enforce any explicit pins. Never clear a room to request another solution.
+    // Redesign keeps the certificate only when needed to enforce a pin.
     const fresh = mode === 'redesign'
-    const remembered = lastVerified.current?.response.plan
-    const previous = (!fresh || current.current.pins.length) && remembered?.room_id === room.id &&
+    const previous = (!fresh || pins.length) && remembered?.room_id === room.id &&
       remembered.room_revision === room.revision ? remembered : null
     if (!previous && current.current.pins.length) {
       const message = 'Room measurements changed. Review the pinned pieces and choose Allow moving before generating a new layout.'
@@ -183,6 +204,25 @@ export function useFurnishing(room: RoomDraft | null, wishes: WishesDraft, catal
     }
     update({ ...current.current, response: null, pending: true, message: 'Planning and independent verification in progress…', inputKey: key })
     try {
+      if (pinEdit && !change && shown && previous) {
+        // Pinning is an exact placement check, with no intake, model or layout search.
+        const {retained_product_ids: _retained, ...prior} = shown.request
+        const request: PlanRequest = {...prior, previous:{plan:previous,pinned_item_ids:pins}}
+        const candidate: ManualPlanDraft = { id: previous.id, room_id: previous.room_id, room_revision: previous.room_revision,
+          items: previous.items.map(item => item.source === 'owned' ? item :
+            { id: item.id, source: item.source, product_id: item.product_id, priority: item.priority, pinned: pins.includes(item.id) }),
+          placements: previous.placements }
+        const response = await checkPlan({request,candidate}, controller.signal)
+        if (version !== sequence.current || latestIdentity.current !== key || controller.signal.aborted) return null
+        if (!verifiedFor(response,request,catalogue.catalogue_snapshot) || !matchesDraft(response.plan,candidate)) {
+          throw new Error(response.status === 'verified' ? 'The check did not confirm the requested pins.' :
+            describePlanOutcome(response,{manual:true}).text)
+        }
+        const message = 'Pin changes checked. Furniture stayed in place.'
+        lastVerified.current = { response, inputKey:key, request }
+        update({...current.current, response, pins, ownedPositionPlan:response.plan, pending:false, message, inputKey:key})
+        return {text:message,kind:'assistant'}
+      }
       const history = profileCache?.sourceKey === historyKey ? profileCache : null
       const cached = history?.key === profileKey ? history : null
       const text = history ? [...history.wishes] : wishes.messages.map(message => message.text)
@@ -223,32 +263,39 @@ export function useFurnishing(room: RoomDraft | null, wishes: WishesDraft, catal
       const request: PlanRequest = { room: measuredRoom(room), profile, wishes: planningWishes as PlanRequest['wishes'], style,
         budget_cents: budget, destination, feedback, owned_items: owned as Record<string, OwnedItemInfo>,
         ...(!change && retained.size ? { retained_product_ids: [...retained] } : {}),
-        ...(previous ? { previous: { plan: previous, pinned_item_ids: current.current.pins, change_request: change ?? null } } : {}) }
+        ...(previous ? { previous: { plan: previous, pinned_item_ids: pins, change_request: change ?? null } } : {}) }
       const response = await planRoom(request, controller.signal)
       if (version !== sequence.current || latestIdentity.current !== key || controller.signal.aborted) return null
       const notice = describePlanOutcome(response, { edit: Boolean(request.previous) })
       const message = notice.text, details = notice.details || undefined
       if (response.status === 'verified') {
-        if (!matchesFulfilment(response, destination) || !response.plan || !response.plan.verification?.passed || !response.verified_against ||
-            !response.plan.verification.context_hash || response.plan.verification.violations?.length ||
-            response.total_cents !== response.plan.verification.total_cents || response.total_cents > budget ||
-            response.plan.room_id !== room.id || response.plan.room_revision !== room.revision ||
-            response.plan.budget_cents !== budget || response.plan.catalogue_snapshot !== catalogue.catalogue_snapshot ||
-            !matchesInput(response.verified_against, measuredRoom(room)) || response.total_cents == null ||
-            !pinsUnchanged(previous, response.plan, current.current.pins) ||
+        if (!verifiedFor(response, request, catalogue.catalogue_snapshot) ||
             request.retained_product_ids?.some(id => !response.plan?.items.some(item => item.source === 'catalogue' && item.product_id === id))) {
           throw new Error('The plan response does not match the current inputs. Generate again.')
         }
+        if (!pinsUnchanged(previous, response.plan, pins)) {
+          throw new Error('The plan does not match the requested pins. Check the original pieces and try again.')
+        }
         setProfileCache(interpretation)
         lastVerified.current = { response, inputKey: key, request }
-        update({ ...current.current, response, checkedPreferences: preferences, styleTags: profile.style_tags,
+        update({ ...current.current, response, pins, checkedPreferences: preferences, styleTags: profile.style_tags,
           accepted: { sourceKey: historyKey, mustHave: profile.must_haves },
           pieces: piecesFromPlan(response.plan, retained), ownedPositionPlan: response.plan,
           pending: false, message, inputKey: key })
         return { text: message, kind: 'assistant' }
       }
-      update({ ...current.current, response: null, pending: false, message, details, inputKey: key })
-      return system(message, details)
+      const rejected = ['user_action_required','selection_rejected','not_verified'].includes(response.status)
+      if (!remembered && rejected && change) setProfileCache(profileCache)
+      // Timeouts, stale prices and failed checks of the current draft must
+      // never restore a shopping list. An independently rejected new edit is
+      // separate from the last successful request.
+      const keep = shown && change && rejected && !response.plan &&
+        response.explanation?.state !== 'timeout' && response.reason !== 'time_limit' &&
+        !/(unavailable|expired|refresh|stale)/i.test(response.rejection_reason ?? response.reason)
+        ? shown.response : null
+      const feedbackText = keep ? message + ' Your last verified plan is unchanged.' : message
+      update({ ...current.current, response: keep, pending:false, message:feedbackText, details, inputKey:key })
+      return system(feedbackText, details)
     } catch (error) {
       if (version !== sequence.current || latestIdentity.current !== key || controller.signal.aborted) return null
       const message = error instanceof Error ? error.message : 'Planning is unavailable. Please try again.'

@@ -199,6 +199,12 @@ export function describePlanOutcome(response: PlanResponse, { edit = false, manu
   // Verifier facts are rendered by code from the check report (solver explanations.py).
   const facts = (status === 'not_verified' || status === 'invalid_input') && response.explanation?.state !== 'timeout'
     ? (response.explanation?.facts ?? []).map(fact => fact.text).filter(Boolean) : []
+  if (response.rejection_reason === 'unsupported_must_have' && response.rejection_categories?.length) {
+    const categories = response.rejection_categories.map(c => c.replaceAll('_',' '))
+    const text = categories.length === 1 ? 'A ' + categories[0] + ' is unavailable in this catalogue.' :
+      'These items are unavailable in this catalogue — ' + categories.join(', ') + '.'
+    return {text, details:codes(response)}
+  }
   const timedOut = timeoutText(response, edit)
   const known = REASON_TEXT[reason] ?? (response.rejection_reason ? REASON_TEXT[response.rejection_reason] : undefined)
   if (timedOut) {

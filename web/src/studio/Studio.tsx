@@ -301,11 +301,13 @@ export default function Studio({ onHome, palette }: { onHome?: () => void; palet
   function preciseEdit(command: NonNullable<ReturnType<typeof simpleEdit>>) {
     const matches = pieces.filter(p => product(p.product_id)?.facts.category === command.category)
     const hasOwned = room.owned_items.some(i => room.owned_item_info?.[i.id]?.category === command.category)
-    if (matches.length !== 1 || hasOwned) {
-      setNotice('Select the specific piece in the room to edit it.')
+    const target = matches.find(p => p.id === selected) ?? (!hasOwned && matches.length === 1 ? matches[0] : undefined)
+    if (!target) {
+      setNotice(hasOwned && !matches.length
+        ? 'Select your own piece to place it by hand or allow moving it.'
+        : matches.length ? 'Select the piece you mean, then send the request again.' : 'There is no matching piece in this room.')
       return
     }
-    const target = matches[0]
     open('Furniture', target.id)
     if (pins.includes(target.id)) {
       setNotice('Unpin this piece before changing it.')
@@ -385,7 +387,7 @@ export default function Studio({ onHome, palette }: { onHome?: () => void; palet
       remember()
       setRequest('')
       open('Furniture')
-    } else setNotice(reply.text.replaceAll('Ideas','Wishes').replace('Allow moving','Unpin'))
+    } else setNotice(reply.text.replaceAll('Ideas','Wishes').replace('choose Allow moving before generating','unpin before generating'))
   }
 
   function reset() {
