@@ -606,3 +606,13 @@ test('an earlier verification cannot come back after a budget change or when cur
   await act(() => result.current.generate('Add a lamp'))
   expect(result.current.response).toBeNull()
 })
+
+test('an impossible furniture budget gives an actionable message, without silently increasing it', async () => {
+  vi.mocked(planRoom).mockResolvedValueOnce({ status: 'user_action_required', reason:'budget_below_must_have_minimum',
+    rejection_reason:'budget_below_must_have_minimum', rejection_categories:['bed','desk'], plan:null })
+  const {result} = hook()
+  await act(() => result.current.generate())
+  expect(result.current.message).toMatch(/bed, desk.*furniture budget.*Review/)
+  expect(result.current.response).toBeNull()
+  expect(vi.mocked(planRoom).mock.lastCall?.[0].budget_cents).toBe(50000)
+})

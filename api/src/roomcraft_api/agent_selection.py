@@ -45,6 +45,42 @@ def required_products_for(
     return required
 
 
+def must_have_minimum(
+    state: TurnState, original: Plan, catalogue: CatalogueFile, validation: CatalogueValidation
+) -> tuple[int, list[str]]:
+    """Conservative lower bound after intake, excluding delivery.
+
+    start_plan rebuilds the exact SKUs pinned or explicitly retained by the
+    user from the validated catalogue. Count their prices once. They and
+    confirmed owned categories can already satisfy a requirement. Leave
+    unsupported categories to the existing selection checks.
+    """
+    eligible = {a.product_id: a.snapshot for a in validation.assessments if a.eligible}
+    categories = {product.id: product.category for product in catalogue.products}
+    kept = [item for item in original.items if isinstance(item, CatalogueItem)]
+    covered = set(state.owned_categories) | {categories.get(item.product_id) for item in kept}
+    cents = sum(item.snapshot.price_cents for item in kept)
+    priced = []
+    for must in sorted(state.must_have_categories):
+        serves = set(CATEGORY_TO_CATALOGUE.get(must, (must,)))
+        if serves & covered:
+            continue
+        prices = [
+            eligible[product.id].price_cents
+            for product in catalogue.products
+            if product.category in serves
+            and product.id in eligible
+            and product.id not in state.excluded_product_ids
+            and not set(product.style_tags) & state.disliked_attribute_tags
+        ]
+        if prices:
+            cents += min(prices)
+            # If future categories overlap, never charge for the same need twice.
+            covered.update(serves)
+            priced.append(must)
+    return cents, priced
+
+
 def selection_from_agent(
     state: TurnState,
     original: Plan,

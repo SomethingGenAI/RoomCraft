@@ -58,7 +58,11 @@ from roomcraft_solver.explanations import (
 )
 from roomcraft_solver.placement import solve_layout
 
-from .agent_selection import check_product_exclusions, required_products_for
+from .agent_selection import (
+    check_product_exclusions,
+    must_have_minimum,
+    required_products_for,
+)
 from .agent_tools import ToolDispatcher, TurnState, TurnStateError, turn_state_for
 from .api_cost import PlanCostLedger
 from .catalogue import validate_catalogue
@@ -887,6 +891,23 @@ def run_planning(
                         "reason": "owned_access_sides_missing",
                         "ids": missing_access,
                         "recovery": "confirm_owned_access_sides",
+                    },
+                )
+            )
+        # Intake has already established the requirements. After input checks,
+        # reject only proven shortfalls before planning, embeddings or search.
+        minimum, priced = must_have_minimum(state, original, runtime.catalogue, validation)
+        if data.budget_cents < minimum:
+            reason = "budget_below_must_have_minimum"
+            return finish(
+                PlanningOutcome(
+                    "user_action_required",
+                    reason,
+                    rejection={
+                        "reason": reason,
+                        "categories": priced,
+                        "minimum_cents": minimum,
+                        "recovery": "raise_budget_or_remove_must_have",
                     },
                 )
             )
