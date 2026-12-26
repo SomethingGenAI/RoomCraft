@@ -14,10 +14,11 @@ import { PlanIcon } from '../pages/plan/components/PlanIcon'
 import { removeRoomElement, roomElementList } from '../pages/plan/model/elements'
 import { newElementId, roomSize, type RoomDraft } from '../pages/plan/model/room'
 import { createRoom } from '../pages/plan/model/sample'
-import { roomIssue } from '../pages/plan/model/validation'
+import { placementProblem, spaceDescription } from './space'
 import { Palette, type PaletteProps } from './Palette'
 import { PlanCanvas } from './PlanCanvas'
 import type { Drop } from './RoomPalette'
+import { withDrop } from './roomEditing'
 import { RoomTools } from './RoomTools'
 import { Browse, Compare, Finishes, ProductDetails, ProductRow } from './Products'
 import { Review } from './Review'
@@ -38,6 +39,11 @@ function starter() {
   ]
   room.window_clearance_depths={daylight:0}
   return room
+}
+
+function SpaceNote({ room, id }: { room: RoomDraft; id: string }) {
+  const hint = spaceDescription(room,id)
+  return hint ? <p className="rc-space-note">{hint}</p> : null
 }
 
 function Elapsed() {
@@ -85,8 +91,8 @@ export default function Studio({ onHome, palette }: { onHome?: () => void; palet
   const floor = useRef<SVGSVGElement>(null)
   const [drop, setDrop] = useState<Drop>()
   const [removing, setRemoving] = useState<string>()
-  const [drag, setDrag] = useState(false)
-  const dragging = drag || !!drop
+  const [dragMessage, setDragMessage] = useState<string>()
+  const dragging = dragMessage !== undefined || !!drop
   const [editingSize, setEditingSize] = useState(false)
 
   // Rank only when Style match opens. Typing should not start paid requests.
@@ -115,7 +121,12 @@ export default function Studio({ onHome, palette }: { onHome?: () => void; palet
     item.id === selected && item.source === 'catalogue' && item.role === 'must_have')
   const [width, depth] = roomSize(room)
   const badSlope = room.sloped_zones.some(z => z.low_height_cm >= room.ceiling_height_cm || z.full_height_at_cm > (z.wall % 2 ? width : depth))
-  const issue = roomIssue(room) || (badSlope ? 'Review the sloped ceilings after changing room dimensions.' : '')
+  // A conflict between purchases is a draft problem. It must not block a
+  // redesign that can move them away. Only fixed measurements block planning.
+  const measurementIssue = useMemo(() => placementProblem({...room,
+    owned_items:room.owned_items.filter(i => i.mode === 'fixed')},selected),[room,selected])
+  const conflict = useMemo(() => placementProblem(scene,selected,pins), [scene,selected,pins])
+  const issue = measurementIssue || (badSlope ? 'Review the sloped ceilings after changing room dimensions.' : '')
   const shop = !dragging && !editingSize && canShop(response)
   const estimate = shop && response ? estimateDelivery(response, products) : null
   const budget = budgetCents(wishes.budget)
@@ -199,7 +210,8 @@ export default function Studio({ onHome, palette }: { onHome?: () => void; palet
 
   function submit(next: CataloguePiece[], locks = pins) {
     const changed = previewRoom({...room, owned_items: planner.ownedItems}, next, products)
-    const error = furnishIssue(scene, changed, pins)
+    const edited = next.find(p => p.id === selected) ?? next.find(p => !pieces.some(old => old.id === p.id))
+    const error = placementProblem(changed, edited?.id, pins) || furnishIssue(scene, changed, pins)
     if (error) {
       setNotice('Change rejected. ' + error)
       return
@@ -268,7 +280,7 @@ export default function Studio({ onHome, palette }: { onHome?: () => void; palet
         if (!next) return false
         const draft = pieces.map(p => p.id === target.id ? next : p)
         const changed = previewRoom({...room, owned_items: planner.ownedItems}, draft, products)
-        return !furnishIssue(scene, changed, pins)
+        return !furnishIssue(scene, changed, pins) && !placementProblem(changed,target.id,pins)
       })
       if (candidate) {
         setCompare(candidate.facts.product_id)
@@ -388,12 +400,13 @@ export default function Studio({ onHome, palette }: { onHome?: () => void; palet
   }
 
   function status() {
-    if (drop) return 'Release to add here.'
-    if (dragging) return 'Preview only. Release to set the position.'
+    if (drop) return placementProblem(withDrop(scene,drop),drop.id) || 'Release to add here.'
+    if (dragging) return dragMessage || 'Preview only. Release to set the position.'
     if (editingSize) return 'Apply the new measurements to update your plan.'
     if (issue || notice) return issue || notice
     if (!budget) return 'Enter a positive budget under Wishes.'
     if (pending) return planning ? 'Selecting furniture and checking the layout…' : 'Checking the current plan…'
+    if (conflict && !response) return conflict
     if (response) return 'Fit and budget checked. Walking route unchecked.'
     if (pieces.length && applyWishes &&
         (planner.message.startsWith('Inputs changed') || planner.message.includes('Let AI choose'))) {
@@ -428,6 +441,7 @@ export default function Studio({ onHome, palette }: { onHome?: () => void; palet
     if(piece&&active)return <>
       <button onClick={()=>open('Furniture')}><PlanIcon name="back"/>In this room</button>
       <ProductDetails product={active}/>
+      <SpaceNote room={scene} id={selected}/>
       <div className="rc-pairs">
         <button disabled={pinned} onClick={rotateSelected}><PlanIcon name="rotateRight"/>{anchored?'Next wall':'Rotate'}</button>
         <button onClick={togglePin}>{pinned?'Unpin':'Pin in place'}</button>
@@ -473,7 +487,7 @@ export default function Studio({ onHome, palette }: { onHome?: () => void; palet
     if (response) return reviewButton
     if (!pieces.length) return <button className="rc-primary" disabled={!canPlan}
       onClick={() => void generate()}>Furnish room</button>
-    return <button className="rc-primary" disabled={!canPlan} onClick={() => {
+    return <button className="rc-primary" disabled={!canPlan || (!applyWishes && !!conflict)} onClick={() => {
       setNotice('')
       if (applyWishes) void generate()
       else planner.draft(pieces, pins)
@@ -508,10 +522,10 @@ export default function Studio({ onHome, palette }: { onHome?: () => void; palet
             <button disabled={busy || pinned} onClick={()=>open('Swap',selected)}>Swap</button>
           </>}
         </div>}
-        <PlanCanvas room={scene} selected={selected} pins={pins} busy={busy || editingSize} select={select} commit={commit} finishes={finishes} onDrag={setDrag}
+        <PlanCanvas room={scene} selected={selected} pins={pins} busy={busy || editingSize} select={select} commit={commit} finishes={finishes} onDrag={(moving,message) => setDragMessage(moving ? message ?? '' : undefined)}
           floor={floor} drop={drop} remove={remove} resize={resize}/>
         <div className="rc-prompt">
-          <div className="rc-status">
+          <div className="rc-status" data-warning={!!(dragging ? dragMessage : issue || conflict || notice)}>
             <span role="status">{status()}{pending && <Elapsed/>}</span>
           </div>
           <form onSubmit={e => {e.preventDefault(); send()}}>

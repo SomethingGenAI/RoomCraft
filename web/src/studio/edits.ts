@@ -1,5 +1,6 @@
 import type { CatalogueProductView as Product } from '../../../schema/ts/roomcraft'
 import { addFurniture, type FurniturePreset } from '../pages/plan/model/furniture'
+import { conflicts, spacingHints } from './space'
 import { furnishIssue } from '../pages/furnish/draftRules'
 import type { CataloguePiece } from '../pages/furnish/cataloguePreview'
 import { blockedAreas, moveItem, overlapsBlockedArea, ownedRects, rotateItem, roomSize, wallRect, type RoomDraft } from '../pages/plan/model/room'
@@ -68,7 +69,7 @@ export function atWall(scene: RoomDraft, id: string, side: 'left'|'right', pins:
     for (const y of offsets) {
       const draft = moveItem(scene,id,x,y)
       draft.owned_items.find(i => i.id === id)!.placement!.rotation = rotation
-      if (!furnishIssue(scene,draft,pins)) return draft
+      if (!furnishIssue(scene,draft,pins) && !conflicts(draft).length) return draft
     }
   }
   return null
@@ -79,7 +80,7 @@ export function atWall(scene: RoomDraft, id: string, side: 'left'|'right', pins:
 export function backToWall(room: RoomDraft, product: Product, skipId?: string, walls = [0,1,2,3]) {
   const [width, depth] = roomSize(room)
   const { width_cm: w, depth_cm: d, height_cm: h, category } = product.facts
-  const occupied = [...blockedAreas(room), ...ownedRects(room).filter(item => item.id !== skipId)]
+  const occupied = [...blockedAreas(room), ...spacingHints(room,h,skipId), ...ownedRects(room).filter(item => item.id !== skipId)]
   const positions = [0, 90, 180, 270] as const
   let best: CataloguePiece['placement']
   let score = Infinity
@@ -112,8 +113,7 @@ export function backToWall(room: RoomDraft, product: Product, skipId?: string, w
 // Use the v2 window depth as an initial placement hint only. These extra
 // rectangles never become measured obstacles or override the server policy.
 export function insertPiece(room: RoomDraft, preset: FurniturePreset, prefix='') {
-  const hints = room.openings.flatMap(o => o.kind === 'window' && preset.height > o.sill_height_cm
-    ? [{...wallRect(room,o.wall,o.offset_cm,o.width_cm,60),id:o.id+'_hint'}] : [])
+  const hints = spacingHints(room,preset.height)
   const draft = {...room, keep_free_zones:[...room.keep_free_zones,...hints]}
   const added = addFurniture(draft,preset,undefined,prefix)
   return {...added, room:{...added.room,keep_free_zones:room.keep_free_zones}}

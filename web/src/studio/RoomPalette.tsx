@@ -7,6 +7,7 @@ import { roomSize, type RoomDraft } from '../pages/plan/model/room'
 import { addToRoom, type Addition } from './roomEditing'
 
 export type Drop = { room: RoomDraft; id: string }
+
 export type PaletteInput = {
   floor: RefObject<SVGSVGElement | null>
   preview: (drop?: Drop) => void

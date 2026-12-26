@@ -82,7 +82,7 @@ export function PieceForm({ wallControls = false, mock = false, compact = false,
       {(owned || kind === 'radiator') && <Measurement name="height" label="Height" min={1} value={height} />}
       {kind === 'window' && <Measurement name="sill" label="Sill height" value={opening?.kind === 'window' ? opening.sill_height_cm : 90} />}
     </div></fieldset>
-    {kind === 'window' && <p className="plan-help">Draft preview: furniture up to the sill height may stand below this window. A keep-clear depth of 0 cm removes this preview area. Final planning checks may require more space.</p>}
+    {kind === 'window' && !wallControls && <p className="plan-help">Draft preview: furniture up to the sill height may stand below this window. A keep-clear depth of 0 cm removes this preview area. Final planning checks may require more space.</p>}
     {!onWall && measurements && <fieldset className="property-section"><legend>{compact ? 'Wall distances' : 'Distance to the nearest wall'}</legend>
       <div className="feature-fields">
         <Measurement max={MAX_ROOM_SIDE_CM} name="x" label="From left wall" value={x} />

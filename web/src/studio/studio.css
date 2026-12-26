@@ -373,3 +373,6 @@ html:has(.rc-studio) {scrollbar-gutter:auto}
   .rc-focus .rc-selection {left:calc(50% - 31px)}
   .rc-focus .rc-selection button {font-size:12px;padding:4px 6px}
 }
+
+.rc-status[data-warning=true]>span {background:#fff5e9;color:#7a3612;box-shadow:0 1px 5px #492e2414}
+.rc-panel .rc-space-note {padding:8px 10px;border-left:3px solid #b98c4b;background:#fffbf3;color:#594625}

@@ -104,3 +104,9 @@ export function resizeFrom(room: RoomDraft, handle: Handle, dx: number, dy: numb
   }
   return next
 }
+
+/** Rebuild the preview without mixing catalogue and measured items on save. */
+export function withDrop(scene: RoomDraft, drop: ReturnType<typeof addToRoom>): RoomDraft {
+  const ghost = drop.room.owned_items.find(i => i.id === drop.id)
+  return {...drop.room, owned_items:ghost ? [...scene.owned_items,ghost] : scene.owned_items}
+}

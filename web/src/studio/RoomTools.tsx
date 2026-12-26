@@ -10,6 +10,7 @@ import { MAX_ROOM_SIDE_CM, newElementId, roomSize, wallNames, type RoomDraft } f
 
 import { measuredSize } from './brief'
 import { turnInside } from './edits'
+import { spaceDescription } from './space'
 
 type Props = {
   palette: PaletteInput
@@ -44,6 +45,7 @@ export function RoomTools({room, scene, palette, remove, editingSize, selected, 
   if(selected){
     const id=selected.id, info=room.owned_item_info?.[id]
     const {opening,offset,wall,width}=pieceDetails(room,selected)
+    const space = spaceDescription(room,id)
     const remaining=(wall%2?d:w)-width-offset
     return <>
       <button onClick={()=>select('')}><PlanIcon name="back"/> Room details</button>
@@ -56,6 +58,7 @@ export function RoomTools({room, scene, palette, remove, editingSize, selected, 
           if (side) save({...room, owned_item_info: {...room.owned_item_info,
             [id]: {...info, access_sides: [side]}}})
         }}/>}
+      {space && <p className="rc-space-note">{space}</p>}
       <button className="rc-delete" onClick={() => remove(id)}>
         <PlanIcon name="trash"/>Remove {selected.label}
       </button>
