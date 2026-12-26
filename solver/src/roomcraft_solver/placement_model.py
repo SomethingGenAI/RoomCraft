@@ -490,7 +490,7 @@ class PlacementModel:
             costs.append((self._coffee_table_cost(tables[0], sofas[0]), 1))
         if len(beds) == 1 and not any(role in {"sofa", "armchair"} for role in roles.values()):
             for key, role in roles.items():
-                if role == "side_table":
+                if role in SIDE_ACCESSORIES:
                     costs.append((self._bedside_cost(key, beds[0]), 1))
         if pair:
             costs.append((self._use_space_cost(pair[0], room, CHAIR_PULLBACK_CM, behind=True), 1))
@@ -591,18 +591,18 @@ class PlacementModel:
             self.model.add_linear_constraint(delta, -10, 10).only_enforce_if(active)
         return skip
 
-    def _bedside_cost(self, table_id: str, bed_id: str) -> cp_model.IntVar:
-        """Prefer a table within reach of the head, on either side of one bed."""
-        table, bed = self.items[table_id], self.items[bed_id]
+    def _bedside_cost(self, accessory_id: str, bed_id: str) -> cp_model.IntVar:
+        """Prefer a table or reading lamp within reach on either side of one bed."""
+        accessory, bed = self.items[accessory_id], self.items[bed_id]
         skip = self.model.new_bool_var(self._name("away_from_head"))
         first = self.model.new_bool_var(self._name("bedside_first"))
-        self.model.add(table.rotation == bed.rotation).only_enforce_if(skip.Not())
+        self.model.add(accessory.rotation == bed.rotation).only_enforce_if(skip.Not())
         for angle, edge in ((0, 1), (90, 2), (180, 3), (270, 0)):
             active = [skip.Not(), self._truth(bed.rotation == angle)]
-            difference = table.box[edge] - bed.box[edge]
+            difference = accessory.box[edge] - bed.box[edge]
             self.model.add_linear_constraint(difference, -20, 20).only_enforce_if(active)
             for turn, side in ((90, first), (270, first.Not())):
-                gap = side_gap(table.box, bed.box, (angle + turn) % 360)
+                gap = side_gap(accessory.box, bed.box, (angle + turn) % 360)
                 self.model.add_linear_constraint(gap, 0, NEAR_MAX_GAP_CM).only_enforce_if(
                     [*active, side]
                 )

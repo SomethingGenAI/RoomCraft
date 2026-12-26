@@ -28,8 +28,14 @@ LIMITS = SolveLimits(time_limit_s=5, max_candidates=30)
 
 @pytest.mark.parametrize("rotation", [0, 90, 180, 270])
 @pytest.mark.parametrize("explicit", [True, False])
-def test_table_reaches_the_head_of_an_owned_bed(
-    room: Room, plan: Plan, context: VerificationContext, rotation: int, explicit: bool
+@pytest.mark.parametrize("category", ["side_table", "floor_lamp"])
+def test_accessory_reaches_the_head_of_an_owned_bed(
+    room: Room,
+    plan: Plan,
+    context: VerificationContext,
+    rotation: int,
+    explicit: bool,
+    category: str,
 ) -> None:
     context.policy.require_walkway = False
     room.openings[0].swing = "outward"
@@ -54,7 +60,7 @@ def test_table_reaches_the_head_of_an_owned_bed(
         plan,
         context,
         LIMITS,
-        product_categories={"test_product": "side_table"},
+        product_categories={"test_product": category},
         owned_categories={"mine": "bed"},
     )
     assert result.plan and verify_plan(room, result.plan, context).passed
@@ -62,16 +68,16 @@ def test_table_reaches_the_head_of_an_owned_bed(
     assert positions["existing"] == ItemPlacement(
         item="existing", x_cm=x, y_cm=y, rotation=rotation
     )
-    table = positions["cabinet"]
-    assert table.rotation == rotation
+    accessory = positions["cabinet"]
+    assert accessory.rotation == rotation
     head_gap = {
-        0: table.y_cm,
-        90: 250 - table.x_cm,
-        180: 250 - table.y_cm,
-        270: table.x_cm,
+        0: accessory.y_cm,
+        90: 250 - accessory.x_cm,
+        180: 250 - accessory.y_cm,
+        270: accessory.x_cm,
     }
     assert 0 <= head_gap[rotation] <= 20
-    across = table.x_cm if rotation % 180 == 0 else table.y_cm
+    across = accessory.x_cm if rotation % 180 == 0 else accessory.y_cm
     assert 0 <= max(100 - across - 50, across - 200) <= 30
 
 
