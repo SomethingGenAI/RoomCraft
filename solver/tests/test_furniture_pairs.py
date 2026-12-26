@@ -355,6 +355,59 @@ def test_prefer_back_to_wall_without_explicit_preferences(
     assert result.plan.placements[0].y_cm == 0
 
 
+@pytest.mark.parametrize("wall", [0, 1, 2, 3])
+@pytest.mark.parametrize("category", ["bed", "wardrobe"])
+def test_entrance_space_breaks_ties_without_floating_furniture(
+    room: Room, plan: Plan, context: VerificationContext, wall: int, category: str
+) -> None:
+    # 80 cm door, exactly 60 cm spare along the same wall, 160 cm of furniture.
+    context.policy.require_walkway = False
+    context.policy.allowed_rotations = [wall * 90]
+    door = room.openings[0]
+    door.wall, door.offset_cm = wall, 0
+    plan.items[0].snapshot.w_cm = context.products["test_product"].w_cm = 160
+    plan.placements = []
+    result = solve_layout(
+        room, plan, context, LIMITS, product_categories={"test_product": category}
+    )
+    assert result.plan and verify_plan(room, result.plan, context).passed
+    p = result.plan.placements[0]
+    assert (p.x_cm, p.y_cm) == [(140, 0), (250, 140), (0, 250), (0, 0)][wall]
+
+
+@pytest.mark.parametrize("width", [161, 220])
+def test_entrance_preference_never_rules_out_a_tight_fit(
+    room: Room, plan: Plan, context: VerificationContext, width: int
+) -> None:
+    # At width 220 the only flush headboard sits right next to the hinge.
+    context.policy.require_walkway = False
+    context.policy.allowed_rotations = [0]
+    door = room.openings[0]
+    door.wall, door.offset_cm, door.hinge = 0, 0, "end"
+    plan.items[0].snapshot.w_cm = context.products["test_product"].w_cm = width
+    plan.items[0].snapshot.d_cm = context.products["test_product"].d_cm = 200
+    plan.placements = []
+    result = solve_layout(room, plan, context, LIMITS, product_categories={"test_product": "bed"})
+    assert result.plan and verify_plan(room, result.plan, context).passed
+    p = result.plan.placements[0]
+    assert p.y_cm == 0 and 80 <= p.x_cm <= 300 - width
+
+
+def test_requested_wall_beats_outward_door_preference(
+    room: Room, plan: Plan, context: VerificationContext
+) -> None:
+    context.policy.require_walkway = False
+    context.policy.allowed_rotations = [0]
+    door = room.openings[0]
+    door.wall, door.offset_cm, door.swing = 0, 0, "outward"
+    plan.preferences = [Preference(type="against_wall", item="cabinet", wall_side="left", weight=1)]
+    plan.placements = []
+    result = solve_layout(room, plan, context, LIMITS, product_categories={"test_product": "bed"})
+    assert result.plan and verify_plan(room, result.plan, context).passed
+    p = result.plan.placements[0]
+    assert (p.x_cm, p.y_cm) == (0, 0)
+
+
 def test_standing_space_is_soft_and_does_not_certify_reachability(
     room: Room, plan: Plan, context: VerificationContext
 ) -> None:

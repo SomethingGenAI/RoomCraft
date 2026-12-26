@@ -550,6 +550,31 @@ class PlacementModel:
                 # by a bed. Prefer space across the front when the room allows it.
                 if role in {"wardrobe", "cabinet", "chest_of_drawers"} and "front" in sides:
                     costs.append((self._use_space_cost(key, room, STORAGE_FRONT_CM), 1))
+        # One point of furniture usability beats the entire entrance preference.
+        # The door swing itself remains a separate hard constraint.
+        door = next((o for o in room.openings if o.id == context.entrance_id), None)
+        if isinstance(door, DoorOpening):
+            scale = len(self.items) + 1
+            costs = [(scale * cost, scale * bound) for cost, bound in costs]
+            costs.extend(self._entrance_costs(room, door, context.policy.walkway_width_cm))
+        return costs
+
+    def _entrance_costs(self, room: Room, door: DoorOpening, gap: int) -> list[tuple[Expr, int]]:
+        """Prefer fewer pieces crowding the doorway or its inward swing square."""
+        depth = door.width_cm if door.swing == "inward" else 0
+        left, top, right, bottom = _strip(room, door.wall, door.offset_cm, door.width_cm, depth)
+        costs: list[tuple[Expr, int]] = []
+        for item in self.items.values():
+            a, b, c, d = item.occupied
+            close = self._all(
+                [
+                    self._truth(c > left - gap),
+                    self._truth(d > top - gap),
+                    self._truth(a < right + gap),
+                    self._truth(b < bottom + gap),
+                ]
+            )
+            costs.append((close, 1))
         return costs
 
     def _coffee_table_cost(self, table_id: str, sofa_id: str) -> cp_model.IntVar:
