@@ -1,0 +1,28 @@
+{
+  "room_id": "living_kitchen_dev_01",
+  "status": "development_draft",
+  "measurement_method": "user_supplied_floor_plan_and_scaled_image_estimates",
+  "sources": {
+    "dimensioned_plan": "Vom Nutzer bereitgestellte bemaßte Skizze des Wohnbereichs",
+    "furnished_plan": "Vom Nutzer bereitgestellter Grundriss mit eingezeichneter Küchenzeile",
+    "user_confirmation": "Deckenhöhe 250 cm, Fenster oben links und unten fest, Badtür öffnet ins Bad"
+  },
+  "plan_dimensions_cm": {
+    "top_interior_wall": 361,
+    "right_interior_wall_to_step": 510,
+    "step_width": 275,
+    "lower_right_interior_wall": 124,
+    "bottom_interior_wall": 688,
+    "diagonal_left_interior_wall": 636
+  },
+  "modeling_assumptions": [
+    "Der Innenumriss umfasst den offenen Wohnbereich mit Küche und den Durchgang vor dem Bad. Schlafraum und Bad liegen außerhalb.",
+    "Die linke Wand bleibt schräg. Ihr horizontaler Versatz beträgt 52 cm, abgeleitet aus 688 - 275 - 361. Der vertikale Abstand beträgt 634 cm, abgeleitet aus 510 + 124.",
+    "Breiten und Wandabstände der Öffnungen sind aus der bemaßten Skizze skaliert und auf ganze Zentimeter gerundet. Wandabstände laufen jeweils ab dem Startpunkt der jeweiligen Wand. Die untere Wand läuft von rechts nach links.",
+    "Die angegebene Deckenhöhe von 250 cm wird auch für den Wohnbereich angenommen.",
+    "85 cm Brüstungshöhe ist ein provisorischer Wert für alle drei Fenster. Die Bedienrichtung des oberen rechten Fensters stammt aus dem Öffnungsbogen der Skizze.",
+    "Die beiden Innentüren schwingen aus Sicht des Wohnbereichs hinaus, in Richtung Schlafzimmer bzw. Bad. Der tatsächliche Eingang zur Wohnung ist in der Vorlage nicht eindeutig erkennbar.",
+    "Position und Grundfläche der Küchenzeile wurden aus der möblierten Skizze geschätzt. Die Höhe von 90 cm ist ein Platzhalter für die Unterschränke. Bewegliche Möbel und nicht eindeutig identifizierbare Hindernisse sind nicht erfasst."
+  ],
+  "on_site_verification": "pending"
+}

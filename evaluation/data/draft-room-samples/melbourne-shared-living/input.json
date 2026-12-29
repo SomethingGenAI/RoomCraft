@@ -1,0 +1,30 @@
+{
+  "room": {
+    "schema_version": "1.0",
+    "id": "melbourne_shared_living_dev_01",
+    "revision": 1,
+    "name": "Melbourne – gemeinsamer Wohnbereich mit Küche",
+    "ceiling_height_cm": 250,
+    "outline": [
+      {"x_cm": 0, "y_cm": 0},
+      {"x_cm": 369, "y_cm": 0},
+      {"x_cm": 369, "y_cm": 472},
+      {"x_cm": 0, "y_cm": 472}
+    ],
+    "openings": [
+      {"id": "hall_door", "kind": "door", "wall": 0, "offset_cm": 82, "width_cm": 80, "hinge": "end", "swing": "outward"},
+      {"id": "right_tilt_1", "kind": "window", "wall": 1, "offset_cm": 45, "width_cm": 82, "sill_height_cm": 85},
+      {"id": "right_fixed_1", "kind": "window", "wall": 1, "offset_cm": 133, "width_cm": 117, "sill_height_cm": 85, "operation": {"kind": "fixed"}},
+      {"id": "right_tilt_2", "kind": "window", "wall": 1, "offset_cm": 255, "width_cm": 81, "sill_height_cm": 85},
+      {"id": "right_fixed_2", "kind": "window", "wall": 1, "offset_cm": 342, "width_cm": 113, "sill_height_cm": 85, "operation": {"kind": "fixed"}},
+      {"id": "bottom_fixed_right", "kind": "window", "wall": 2, "offset_cm": 45, "width_cm": 71, "sill_height_cm": 85, "operation": {"kind": "fixed"}},
+      {"id": "bottom_tilt", "kind": "window", "wall": 2, "offset_cm": 125, "width_cm": 80, "sill_height_cm": 85},
+      {"id": "bottom_fixed_left", "kind": "window", "wall": 2, "offset_cm": 214, "width_cm": 102, "sill_height_cm": 85, "operation": {"kind": "fixed"}}
+    ],
+    "obstacles": [
+      {"id": "kitchenette", "kind": "built_in", "label": "Küchenzeile", "x_cm": 0, "y_cm": 0, "w_cm": 61, "d_cm": 244, "height_cm": 90},
+      {"id": "fridge", "kind": "other", "label": "Kühlschrank", "x_cm": 0, "y_cm": 246, "w_cm": 75, "d_cm": 78, "height_cm": 180},
+      {"id": "radiator", "kind": "radiator", "label": "Heizkörper", "x_cm": 110, "y_cm": 463, "w_cm": 143, "d_cm": 9, "height_cm": 60}
+    ]
+  }
+}
