@@ -1,5 +1,5 @@
 /** Device-local saving: consent, complete deletion, untrusted reads and mandatory re-check. */
-import { act, cleanup, fireEvent, render, renderHook, screen, waitFor } from '@testing-library/react'
+import { act, cleanup, fireEvent, render, renderHook, screen, waitFor, within } from '@testing-library/react'
 import { afterEach, beforeAll, beforeEach, expect, test, vi } from 'vitest'
 import type { CatalogueItem, CatalogueView, ManualPlanRequest, PlanResponse, WishProfile } from '../../../schema/ts/roomcraft'
 import App from '../App'
@@ -124,6 +124,39 @@ test('a new room leaves the saved one untouched until the user agrees to replace
   expect(localStorage.getItem(SAVED_ROOM_KEY)).toBe(before)
   click('Save on this device')
   expect(screen.getByRole('dialog')).toHaveAccessibleDescription(/replaces the room already saved/)
+})
+
+// Replacing the open room must not silently replace the saved one.
+test.each([
+  ['starting another room', () => {
+    fireEvent.click(screen.getByRole('link', { name: 'RoomCraft' })); click('Create my room')
+    expect(screen.getByRole('dialog')).toHaveAccessibleDescription(/saved room is kept/); click('Replace room')
+  }],
+  ['Reset', () => { click('Reset'); click('Reset room') }],
+  ['opening the example', () => { click(/^Open 17 m.*example$/); fireEvent.click(within(screen.getByRole('dialog')).getAllByRole('button').at(-1)!) }],
+])('%s pauses saving and keeps the saved room', (_, replace) => {
+  const first = render(<App />)
+  click('Create my room'); click(/^Open 17 m.*example$/)
+  click('Edit Existing bed'); click('Remove Existing bed'); click('Remove')
+  agreeToSave()
+  const before = localStorage.getItem(SAVED_ROOM_KEY)
+  expect(stored().room.owned_items).toHaveLength(5)
+  replace()
+  click('Continue to photos'); click('Back')
+  expect(localStorage.getItem(SAVED_ROOM_KEY)).toBe(before)
+  expect(screen.queryByText('Saved on this device')).not.toBeInTheDocument()
+  click('Save on this device')
+  expect(screen.getByRole('dialog')).toHaveAccessibleDescription(/replaces the room already saved/)
+  click('Save room')
+  expect(localStorage.getItem(SAVED_ROOM_KEY)).not.toBe(before)
+  first.unmount()
+})
+
+test('replacing an unfurnished saved room without a confirmation also keeps it', () => {
+  render(<App />)
+  click('Create my room'); agreeToSave()
+  click(/^Open 17 m.*example$/)
+  expect(stored().room.id).toBe('my_room')
 })
 
 test('reports a refused write instead of claiming the room is saved', () => {

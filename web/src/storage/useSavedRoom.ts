@@ -39,10 +39,12 @@ export function useSavedRoom(current: SavedRoom | null) {
     setError(saved ? '' : 'The saved room could not be opened.')
     return saved
   }
+  /** A replacement room needs its own consent; until then the saved room stays as it is. */
+  function pause() { setAgreed(false); setError('') }
   function remove() {
     const removed = deleteSavedRoom()
     setError(removed ? '' : 'The saved room could not be deleted. Clear this site’s data in your browser settings.')
     if (removed) setAgreed(false)
   }
-  return { exists, saving, error, start, resume, remove }
+  return { exists, saving, error, start, resume, pause, remove }
 }

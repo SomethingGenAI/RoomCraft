@@ -2011,6 +2011,8 @@ room to our API, and wishes to the model provider.
 
 - Nothing is written before the user confirms "Save on this device". Later edits then update
   the record. Deleting removes it completely and stops saving in every open tab.
+- Consent covers the room it was given for. Starting another room, Reset or opening the example
+  pauses saving and keeps the saved room until the user confirms saving the new one.
 - Saved: room, furniture and pins, last plan, wishes and their interpretation, budget and step.
   Not saved: photos, chat replies, furniture-pick votes and undo history.
 - A reopened plan is an unverified draft. It must pass `POST /api/plans/check` against the

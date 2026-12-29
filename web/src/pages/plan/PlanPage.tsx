@@ -25,9 +25,9 @@ import type { CataloguePiece } from '../furnish/cataloguePreview'
 import { StudioAssistant, type ChatAttachment } from '../furnish/StudioAssistant'
 import type { Reply } from '../../api/useFurnishing'
 
-type Props = { onReplaceRoom?: () => void; onValidityChange?: (valid: boolean) => void; room: RoomDraft; onChange: (room: RoomDraft) => void; picks?: Pick[]; photos?: File[]; pins?: string[]; onPin?: (id: string) => void; products?: CatalogueProductView[]; pieces?: CataloguePiece[]; loading?: boolean; catalogueError?: string; pending?: boolean; status?: string; statusDetails?: string; response?: PlanResponse | null; onGenerate?: (message?: string) => Promise<Reply | null>; onDraftPreview?: () => void; onColourChoice?: (fromId: string, toId: string) => void }
+type Props = { onReplaceRoom?: () => void; replaceNote?: string; onValidityChange?: (valid: boolean) => void; room: RoomDraft; onChange: (room: RoomDraft) => void; picks?: Pick[]; photos?: File[]; pins?: string[]; onPin?: (id: string) => void; products?: CatalogueProductView[]; pieces?: CataloguePiece[]; loading?: boolean; catalogueError?: string; pending?: boolean; status?: string; statusDetails?: string; response?: PlanResponse | null; onGenerate?: (message?: string) => Promise<Reply | null>; onDraftPreview?: () => void; onColourChoice?: (fromId: string, toId: string) => void }
 
-export default function PlanPage({ room, onChange, picks, photos, pins = [], onPin, products = [], pieces = [], loading, catalogueError, pending, status, statusDetails, response, onGenerate, onDraftPreview, onColourChoice, onReplaceRoom, onValidityChange }: Props) {
+export default function PlanPage({ room, onChange, picks, photos, pins = [], onPin, products = [], pieces = [], loading, catalogueError, pending, status, statusDetails, response, onGenerate, onDraftPreview, onColourChoice, onReplaceRoom, replaceNote = '', onValidityChange }: Props) {
   const furnishing = picks !== undefined
   const [rejection, setRejection] = useState({ message: '', version: 0, revision: room.revision })
   const rejectionMessage = rejection.revision === room.revision ? rejection.message : ''
@@ -203,7 +203,7 @@ export default function PlanPage({ room, onChange, picks, photos, pins = [], onP
       )}
       {confirmation && (
         <ConfirmDialog title={confirmation === 'sample' ? 'Replace this room?' : `Remove ${confirmation.label}?`}
-          description={confirmation === 'sample' ? 'Your current room and its furniture will be replaced by the example.' : 'This removes the element from your room. You can add it again later.'}
+          description={confirmation === 'sample' ? 'Your current room and its furniture will be replaced by the example.' + replaceNote : 'This removes the element from your room. You can add it again later.'}
           action={confirmation === 'sample' ? 'Replace room' : 'Remove'} onConfirm={confirm} onCancel={() => setConfirmation(null)} />
       )}
     </div>

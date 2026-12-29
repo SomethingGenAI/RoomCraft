@@ -47,6 +47,7 @@ export default function App() {
   const [editorSession, setEditorSession] = useState(0)
   const [measurementsValid, setMeasurementsValid] = useState(true)
   const savedRoom = useSavedRoom(room && { room, wishes, furnishing: furnishing.saved(), step: lastStep, furthestStep })
+  const replaceNote = savedRoom.saving ? ' Your saved room is kept. The new room is not saved until you choose Save on this device.' : ''
   const heading = useRef<HTMLHeadingElement>(null)
   const [stageActions, setStageActions] = useState<HTMLDivElement | null>(null)
   const current = steps[step]
@@ -78,6 +79,7 @@ export default function App() {
   function openRoom(example: boolean) {
     setPendingStart(null)
     if (!room || example !== useExample) {
+      savedRoom.pause()
       setRoom(createRoom(example))
       setPhotos([])
       catalogue.reset()
@@ -108,6 +110,7 @@ export default function App() {
   }
 
   function resetRoom() {
+    savedRoom.pause()
     setRoom(createRoom(true))
     setPhotos([])
     catalogue.reset()
@@ -171,7 +174,8 @@ export default function App() {
             </header>
             {room && <div hidden={step !== 0}>
               <PlanPage key={editorSession} room={room} onChange={changeMeasuredRoom} onValidityChange={setMeasurementsValid}
-                onReplaceRoom={() => { furnishing.reset(); setEditorSession(previous => previous + 1) }} />
+                replaceNote={replaceNote}
+                onReplaceRoom={() => { savedRoom.pause(); furnishing.reset(); setEditorSession(previous => previous + 1) }} />
             </div>}
             {room && furthestStep >= 4 && <div hidden={step !== 4}>
               <FurnishPage key={`furnish-${editorSession}`} room={room} onChange={setRoom} picks={picks} photos={photos} catalogue={catalogue.catalogue} controller={furnishing} onColourChoice={catalogue.selectVariant} loading={catalogue.loading} error={catalogue.error} />
@@ -192,8 +196,8 @@ export default function App() {
           </>
         )}
       </main>
-      {pendingStart !== null && <ConfirmDialog title="Start a new room?" description="This replaces your current room and its furniture, and removes all added photos." action="Replace room" onConfirm={() => openRoom(pendingStart)} onCancel={() => setPendingStart(null)} />}
-      {reset && <ConfirmDialog title="Reset to the 17 m² example?" description="This replaces your current room and its furniture, and removes all added photos." action="Reset room" onConfirm={resetRoom} onCancel={() => setReset(false)} />}
+      {pendingStart !== null && <ConfirmDialog title="Start a new room?" description={'This replaces your current room and its furniture, and removes all added photos.' + replaceNote} action="Replace room" onConfirm={() => openRoom(pendingStart)} onCancel={() => setPendingStart(null)} />}
+      {reset && <ConfirmDialog title="Reset to the 17 m² example?" description={'This replaces your current room and its furniture, and removes all added photos.' + replaceNote} action="Reset room" onConfirm={resetRoom} onCancel={() => setReset(false)} />}
       {saveDialog === 'save' && <ConfirmDialog title="Save this room on this device?" action="Save room" destructive={false}
         description={'Your room, furniture, wishes and budget will be stored in this browser and updated as you work, until you delete them. Photos are not saved. Anyone using this browser can open the room.' + (savedRoom.exists ? ' This replaces the room already saved here.' : '')}
         onConfirm={() => { savedRoom.start(); setSaveDialog(null) }} onCancel={() => setSaveDialog(null)} />}
