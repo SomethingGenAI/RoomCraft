@@ -1,1 +1,77 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 45 30"><style>.shape{stroke:#8b8780;stroke-width:.8;vector-effect:non-scaling-stroke}</style><g transform="scale(1 1)"><rect x=".45" y=".45" width="44.1" height="29.1" rx=".7" fill="#d5c1a8" stroke="#93816b" stroke-width=".85"/><rect x="2.2" y="2.2" width="40.6" height="25.6" fill="#f0e9dd" stroke="#ac9a84" stroke-width=".65"/><path d="M22.5 2.5V27.5" stroke="#ac9a84" stroke-width="1.5"/><g stroke="#a99c8b" stroke-width=".45"><rect x="4" y="6" width="4" height="19.5" rx=".35" fill="#c7beb0"/><rect x="8.5" y="4.5" width="3.5" height="21" rx=".35" fill="#e1d8c8"/><rect x="12.5" y="7.5" width="5" height="18" rx=".35" fill="#b3b0a5"/><rect x="18" y="5.8" width="2.5" height="19.7" rx=".3" fill="#d7c8b4"/><rect x="25" y="5" width="15.5" height="20.5" rx=".8" fill="#dbceb9"/></g><path d="M29.5 8H36" stroke="#ad9d85" stroke-width=".7" stroke-linecap="round"/></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="80" height="30" viewBox="0 0 80 30" preserveAspectRatio="none">
+  <title>Shelf - illustrative top view, front at bottom</title>
+  <defs>
+    <linearGradient id="linen" x2="0" y2="1">
+      <stop offset="0.0" stop-color="#d9d4c9"/>
+      <stop offset="0.3333333333333333" stop-color="#fffef9"/>
+      <stop offset="0.6666666666666666" stop-color="#f8f6ef"/>
+      <stop offset="1.0" stop-color="#dcd5c7"/>
+    </linearGradient>
+    <linearGradient id="sage" x2="0" y2="1">
+      <stop offset="0.0" stop-color="#788b72"/>
+      <stop offset="0.3333333333333333" stop-color="#b2c1a5"/>
+      <stop offset="0.6666666666666666" stop-color="#9aaf90"/>
+      <stop offset="1.0" stop-color="#7c9277"/>
+    </linearGradient>
+    <linearGradient id="oak" x2="0" y2="1">
+      <stop offset="0.0" stop-color="#bc9163"/>
+      <stop offset="0.3333333333333333" stop-color="#eed2a9"/>
+      <stop offset="0.6666666666666666" stop-color="#dfbb8e"/>
+      <stop offset="1.0" stop-color="#be9163"/>
+    </linearGradient>
+    <linearGradient id="clay" x2="0" y2="1">
+      <stop offset="0.0" stop-color="#ba7455"/>
+      <stop offset="0.3333333333333333" stop-color="#e7a885"/>
+      <stop offset="0.6666666666666666" stop-color="#db936f"/>
+      <stop offset="1.0" stop-color="#bc7758"/>
+    </linearGradient>
+    <linearGradient id="wool" x2="0" y2="1">
+      <stop offset="0.0" stop-color="#c49d69"/>
+      <stop offset="0.3333333333333333" stop-color="#efd7ae"/>
+      <stop offset="0.6666666666666666" stop-color="#e4c08b"/>
+      <stop offset="1.0" stop-color="#bc9567"/>
+    </linearGradient>
+    <filter id="soft" x="-20%" y="-20%" width="140%" height="150%">
+      <feDropShadow dx="0" dy="1.5" stdDeviation="1.2" flood-color="#493522" flood-opacity=".25"/>
+    </filter>
+  </defs>
+  <rect x="0.7" y="0.7" width="78.6" height="28.6" rx="2" fill="url(#oak)" stroke="#9f7851" stroke-width="1.4"/>
+  <path d="M2 3 Q28.0 4.6 78 3" fill="none" stroke="#976d43" stroke-width="0.4" opacity=".3"/>
+  <path d="M2 6 Q28.0 7.6 78 6" fill="none" stroke="#976d43" stroke-width="0.4" opacity=".3"/>
+  <path d="M2 9 Q28.0 10.6 78 9" fill="none" stroke="#976d43" stroke-width="0.4" opacity=".3"/>
+  <path d="M2 12 Q28.0 13.6 78 12" fill="none" stroke="#976d43" stroke-width="0.4" opacity=".3"/>
+  <path d="M2 15 Q28.0 16.6 78 15" fill="none" stroke="#976d43" stroke-width="0.4" opacity=".3"/>
+  <path d="M2 18 Q28.0 19.6 78 18" fill="none" stroke="#976d43" stroke-width="0.4" opacity=".3"/>
+  <path d="M2 21 Q28.0 22.6 78 21" fill="none" stroke="#976d43" stroke-width="0.4" opacity=".3"/>
+  <path d="M2 24 Q28.0 25.6 78 24" fill="none" stroke="#976d43" stroke-width="0.4" opacity=".3"/>
+  <path d="M2 27 Q28.0 28.6 78 27" fill="none" stroke="#976d43" stroke-width="0.4" opacity=".3"/>
+  <rect x="2" y="2" width="76" height="26" rx="1" fill="none" stroke="#fff4d9" stroke-opacity=".5"/>
+  <rect x="4.0" y="4" width="4.7" height="21" rx="0.3" fill="#f5ecdd"/>
+  <path d="M5.0 7h3" fill="none" stroke="#fff9ec" stroke-width="0.5" opacity=".6"/>
+  <rect x="9.2" y="4" width="4.7" height="20" rx="0.3" fill="#ae6c4a"/>
+  <path d="M10.2 7h3" fill="none" stroke="#fff9ec" stroke-width="0.5" opacity=".6"/>
+  <rect x="14.4" y="4" width="4.7" height="19" rx="0.3" fill="#6a8170"/>
+  <path d="M15.4 7h3" fill="none" stroke="#fff9ec" stroke-width="0.5" opacity=".6"/>
+  <rect x="19.6" y="4" width="4.7" height="21" rx="0.3" fill="#9eada4"/>
+  <path d="M20.6 7h3" fill="none" stroke="#fff9ec" stroke-width="0.5" opacity=".6"/>
+  <rect x="24.8" y="4" width="4.7" height="20" rx="0.3" fill="#e5bc7f"/>
+  <path d="M25.8 7h3" fill="none" stroke="#fff9ec" stroke-width="0.5" opacity=".6"/>
+  <rect x="30.0" y="4" width="4.7" height="19" rx="0.3" fill="#f5ecdd"/>
+  <path d="M31.0 7h3" fill="none" stroke="#fff9ec" stroke-width="0.5" opacity=".6"/>
+  <rect x="35.2" y="4" width="4.7" height="21" rx="0.3" fill="#ae6c4a"/>
+  <path d="M36.2 7h3" fill="none" stroke="#fff9ec" stroke-width="0.5" opacity=".6"/>
+  <rect x="40.4" y="4" width="4.7" height="20" rx="0.3" fill="#6a8170"/>
+  <path d="M41.4 7h3" fill="none" stroke="#fff9ec" stroke-width="0.5" opacity=".6"/>
+  <rect x="45.6" y="4" width="4.7" height="19" rx="0.3" fill="#9eada4"/>
+  <path d="M46.6 7h3" fill="none" stroke="#fff9ec" stroke-width="0.5" opacity=".6"/>
+  <rect x="50.800000000000004" y="4" width="4.7" height="21" rx="0.3" fill="#e5bc7f"/>
+  <path d="M51.800000000000004 7h3" fill="none" stroke="#fff9ec" stroke-width="0.5" opacity=".6"/>
+  <rect x="56.0" y="4" width="4.7" height="20" rx="0.3" fill="#f5ecdd"/>
+  <path d="M57.0 7h3" fill="none" stroke="#fff9ec" stroke-width="0.5" opacity=".6"/>
+  <rect x="61.2" y="4" width="4.7" height="19" rx="0.3" fill="#ae6c4a"/>
+  <path d="M62.2 7h3" fill="none" stroke="#fff9ec" stroke-width="0.5" opacity=".6"/>
+  <rect x="66.4" y="4" width="4.7" height="21" rx="0.3" fill="#6a8170"/>
+  <path d="M67.4 7h3" fill="none" stroke="#fff9ec" stroke-width="0.5" opacity=".6"/>
+  <rect x="71.60000000000001" y="4" width="4.7" height="20" rx="0.3" fill="#9eada4"/>
+  <path d="M72.60000000000001 7h3" fill="none" stroke="#fff9ec" stroke-width="0.5" opacity=".6"/>
+</svg>

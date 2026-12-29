@@ -63,6 +63,37 @@ def _manifest(catalogue: CatalogueFile, record: ProductMedia) -> CatalogueMedia:
     )
 
 
+@pytest.mark.parametrize(
+    "change",
+    ["another_product", "changed_photo", "missing_photo", "url", "alpha", "geometry"],
+)
+def test_plan_finish_requires_exact_product_photo_and_two_solid_colours(
+    catalogue: CatalogueFile, change: str
+) -> None:
+    record = _record(catalogue)
+    data = record.model_dump(mode="json")
+    assert "plan_finish" not in data
+    data["plan_finish"] = {
+        "product_id": record.product_id,
+        "source_hash": record.photo.source_hash,
+        "colours": {"frame": "#dec199", "surface": "#aaa59f"},
+    }
+    if change == "another_product":
+        data["plan_finish"]["product_id"] = "another"
+    elif change == "changed_photo":
+        data["photo"]["source_hash"] = "sha256:" + "b" * 64
+    elif change == "missing_photo":
+        data.update(photo=None, missing_reason="not_sourced")
+    elif change == "url":
+        data["plan_finish"]["colours"]["frame"] = "url(https://example.test/x)"
+    elif change == "alpha":
+        data["plan_finish"]["colours"]["surface"] = "#00000000"
+    else:
+        data["plan_finish"]["colours"]["width_cm"] = 1
+    with pytest.raises(ValidationError):
+        ProductMedia.model_validate(data)
+
+
 def _permitted_rights(record: ProductMedia, *, uses: list[MediaUse] | None = None) -> ImageRights:
     """Fictional assertion for contract tests; no real licence/reviewer is represented."""
     quote = (

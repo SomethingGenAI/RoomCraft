@@ -44,6 +44,52 @@ A batch has at most 20 articles, fetched sequentially with existing pacing/limit
 
 Complete source/manual/parts/use review before eligibility. The collector cannot approve or import. Changed structure requires matching media and vectors; price renewal cannot invent geometry. Continue through operator review/export/publication below. [390-product evidence and limits](catalogue-expansion-handoff-2026-12-16.md).
 
+## Check new finishes in Studio
+
+After exporting a staged catalogue, match each new article to its entry in the reviewed
+`media.json`. Carry over the exact `product_id`, retailer, variant, URL and photo reference
+from the collector result. Check `colour_label_en` against the source before setting
+`colour_label`. Keep the full label, including both the frame and cover on a mixed piece.
+Keep the captured `NNN-image.body` and receipt private. Only group finishes with a reviewed
+interchangeable configuration. A product family alone is insufficient.
+
+From the repository root, after the usual Python and web setup, run the following with
+the staged files and a new output name. The final argument is the optional directory
+from `catalogue_collect`.
+
+~~~sh
+npm --prefix web run catalogue:drawings -- \
+  .roomcraft-cache/maintenance/catalogue.json .roomcraft-cache/maintenance/media.json \
+  .roomcraft-cache/maintenance/drawings.html .roomcraft-cache/collection/run-001
+~~~
+
+The command checks the catalogue and media identities. With a collection, it also checks
+the saved bytes, receipt and article for products present in both inputs. Check the
+matched count against the additions you intended. The local sheet names the matching
+files and renders Studio's actual drawings. It contains no photos and makes no network
+requests. Compare the drawings with the exact source captures, including items without
+warnings. Flags cover missing photo references, unknown colours, unrecognised categories
+and identical drawings for different finishes within a compatible group. For a new category,
+review the generic footprint, [map the category](../web/src/studio/finishes.ts) and
+add a suitable shape in [Artwork](../web/src/studio/Artwork.tsx) if needed.
+A difference alone cannot establish accuracy. A failed check does not update the database
+or replace an earlier sheet.
+
+Studio uses the exact variant's label or, when absent, its title. The shared SVGs ship
+with the web app. No separate pictogram file is needed. When a finish is ambiguous,
+expand **Reference hash and correction**. Copy its `plan_finish` field into that one
+staged media record and adjust the two six-digit hex colours. For chairs these are
+frame and seat, for desks they are legs and top, and for lamps they are support and shade.
+Run the check again. A new photo or article requires a fresh review. Never copy a
+correction across variants, edit a published snapshot or infer measurements from a photo.
+
+Publish via the normal reviewed media and vector path below. Upgrade all bundle readers
+before publishing a correction because old readers reject unknown fields. Existing bundles
+need no migration. A colour correction alone does not change embedding inputs. Check the
+result in Studio under **Furniture → Browse furniture**, compare finishes, confirm a swap
+and check the drawing, exact item and cost after verification. Photo display still follows
+the [photo gate](photo-permission-gate.md).
+
 ## One update, beginning to end
 
 Create a local directory under the ignored .roomcraft-cache. Configure the intended
@@ -128,7 +174,8 @@ selection is performed by this tool. These commands use macOS/Linux shell syntax
 Price/stock-only updates reuse unchanged media/vectors through existing rebind checks.
 Structural/configuration/product-set/policy/delivery changes require reviewed --media and
 --vectors sidecars. Use export RUN --output NEW_FILE to hand the reviewed catalogue to
-Thanh and the source/media owner. Old vectors are not relabelled or recalculated.
+Thanh and the source/media owner. [Check new and changed drawings](#check-new-finishes-in-studio)
+on this export before publication. Old vectors are not relabelled or recalculated.
 The app rechecks source facts before release; existing plans do not inherit verification.
 Rollback uses the [existing bundle command](../data/catalogue/refresh.md#reviewed-pricestock-renewal)
 with matching archived files and actual current IDs. Original expired dates stay expired.

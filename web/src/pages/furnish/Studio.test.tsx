@@ -160,7 +160,7 @@ test('a failed request appears as a System notice with collapsed technical detai
   expect(screen.getAllByText('RoomCraft')).toHaveLength(1)
 })
 
-test('a timed-out edit clears verification and leaves the previous furniture as a draft', async () => {
+test('a timed-out edit keeps the last verified plan, whose inputs are unchanged', async () => {
   const room = roomFixture()
   vi.spyOn(planning, 'interpretWishes').mockResolvedValue({
     profile: { must_haves: ['desk'] }, reply: '', follow_up_question: null,
@@ -185,12 +185,12 @@ test('a timed-out edit clears verification and leaves the previous furniture as 
 
   const chat = within(screen.getByRole('log', { name: 'Conversation' }))
   const reply = await chat.findByText(/^The planner ran out of time before it could verify your edit.*furniture hasn’t changed/i)
-  expect(chat.getByRole('status')).toHaveTextContent('Unverified · ' + reply.textContent)
+  expect(chat.getByRole('status')).toHaveTextContent('Verified for the current inputs · ' + reply.textContent)
   // ROO-138 review: a failure is a System notice, not an answer in an assistant bubble.
   expect(reply.closest('.studio-notice')).toHaveTextContent(/^System/)
   expect(reply.closest('.studio-message')).toBeNull()
-  expect(screen.queryByRole('list', { name: 'Verified shopping list' })).not.toBeInTheDocument()
-  expect(screen.getByText('Unverified draft')).toBeInTheDocument()
+  expect(screen.getByRole('list', { name: 'Verified shopping list' })).toBeInTheDocument()
+  expect(screen.queryByText('Unverified draft')).not.toBeInTheDocument()
   expect(screen.getByRole('button', { name: 'Edit ' + white.title })).toBeInTheDocument()
 })
 

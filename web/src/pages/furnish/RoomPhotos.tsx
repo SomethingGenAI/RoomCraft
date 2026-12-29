@@ -33,19 +33,26 @@ export function RoomPhotos({ files, onProductRequest, zoom = 1, onZoom, panMode 
 }
 
 /** Image-only camera state never changes room coordinates or photo/product mapping. */
-function PhotoViewport({ file, label, zoom, onZoom, panMode, onError }: { file: File; label: string; zoom: number; onZoom?: (zoom: number) => void; panMode: boolean; onError: () => void }) {
+export function PhotoViewport({ file, label, zoom, onZoom, panMode, onError }: { file: File; label: string; zoom: number; onZoom?: (zoom: number) => void; panMode: boolean; onError: () => void }) {
   const viewport = useRef<HTMLDivElement>(null)
   const [offset, setOffset] = useState({ x: 0, y: 0 })
   const drag = useRef<{ x: number; y: number; left: number; top: number } | null>(null)
   useCanvasZoom(viewport, zoom, value => onZoom?.(value), factor => onZoom?.(zoom * factor))
+  // Keep the photo in reach after a long drag or a zoom-out.
+  const bound = (n: number) => {
+    const limit = Math.max(0, zoom-1)*50
+    return `clamp(-${limit}%, ${n}px, ${limit}%)`
+  }
   return <div ref={viewport} className="photo-image-viewport" style={{ cursor: panMode ? 'grab' : 'default' }}
     onPointerDown={event => {
       if (!panMode || event.button !== 0) return
       event.currentTarget.setPointerCapture(event.pointerId)
-      drag.current = { x: event.clientX, y: event.clientY, left: offset.x, top: offset.y }
+      const {clientWidth,clientHeight} = event.currentTarget
+      const visible = (n: number, size: number) => Math.sign(n)*Math.min(Math.abs(n),Math.max(0,zoom-1)*size/2)
+      drag.current = { x: event.clientX, y: event.clientY, left: visible(offset.x,clientWidth), top: visible(offset.y,clientHeight) }
     }} onPointerMove={event => {
       if (drag.current) setOffset({ x: drag.current.left + event.clientX - drag.current.x, y: drag.current.top + event.clientY - drag.current.y })
     }} onPointerUp={() => { drag.current = null }} onPointerCancel={() => { drag.current = null }} onDragStart={event => event.preventDefault()}>
-    <div style={{ transform: `translate(${offset.x}px, ${offset.y}px) scale(${zoom})` }}><PhotoImage file={file} alt={label} onError={onError} /></div>
+    <div style={{ transform: `translate(${bound(offset.x)}, ${bound(offset.y)}) scale(${zoom})` }}><PhotoImage file={file} alt={label} onError={onError} /></div>
   </div>
 }

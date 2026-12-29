@@ -11,18 +11,22 @@ import json
 import os
 import tempfile
 from datetime import UTC, datetime, timedelta
+from math import ceil
 from pathlib import Path
 from typing import Literal
 
 import psycopg
-from pydantic import Field, model_validator
+from pydantic import BaseModel, Field, StrictBool, StrictInt, model_validator
 
 from roomcraft_schema.catalogue import Approval, CatalogueFile, CatalogueProduct
 from roomcraft_schema.common import Id, StrictModel
+from roomcraft_schema.embeddings import ContentHash
+from roomcraft_schema.media import CatalogueMedia, PhotoReference
 
-from .catalogue import catalogue_snapshot_id, review_hash, validate_catalogue
+from .catalogue import catalogue_snapshot_id, centimetres, review_hash, validate_catalogue
 from .catalogue_bundle import CatalogueBundleStore, read_bundle, rebind_bundle
 from .catalogue_expiry import expiry_report
+from .catalogue_media import CatalogueMediaIndex
 from .catalogue_refresh import refresh_product
 from .catalogue_renewal import (
     SavedPageCapture,
@@ -274,7 +278,10 @@ def stage_batch(
                     issues=[issue.model_dump(mode="json") for issue in issues],
                     next_step="review price/stock; unchanged media/vectors may be rebound"
                     if task.kind in ("price", "stock")
-                    else "complete source/use and media review; Thanh reviews vector inputs",
+                    else (
+                        "complete source/use and media review, compare each captured photo "
+                        "with npm run catalogue:drawings in web; Thanh reviews vector inputs"
+                    ),
                 )
             except (ValueError, OSError, RecursionError, CatalogueStoreError) as exc:
                 result.update(status="error", reason=str(exc))
@@ -409,6 +416,105 @@ def publish_run(
     return result
 
 
+class _CollectionResult(BaseModel):
+    """Only fields needed for matching, ignoring notes and unrelated capture metadata."""
+
+    product_id: Id
+    status: Literal["needs_review", "error"]
+    product: CatalogueProduct | None = None
+    photo: PhotoReference | None = None
+
+
+class _PhotoReceipt(BaseModel):
+    request_url: str
+    status: StrictInt
+    complete: StrictBool
+    sha256: ContentHash
+
+
+def _check_collected_photos(directory: Path, index: CatalogueMediaIndex) -> dict[str, str]:
+    """Match saved operator evidence to staged media. Never fetch replacement bytes here."""
+    captures = {}
+    results = sorted(directory.glob("[0-9][0-9][0-9]-result.json"))
+    if not 1 <= len(results) <= 20:
+        raise ValueError("expected one bounded collection run")
+    for path in results:
+        result = _CollectionResult.model_validate_json(_read(path))
+        if result.status == "error":
+            continue
+        product_id = result.product_id
+        product, photo = result.product, result.photo
+        if not product or product.id != product_id:
+            raise ValueError("collected article identity mismatch")
+        record = index.get(product_id)
+        if record is None:
+            continue  # Some research candidates are deliberately left out of the catalogue.
+        if not photo or not record.photo:
+            raise ValueError("missing photo for collected article")
+        stem = path.name[:3] + "-image"
+        image = directory / (stem + ".body")
+        receipt = _PhotoReceipt.model_validate_json(_read(directory / (stem + ".json"), 100_000))
+        if (
+            product_id in captures
+            or product.retailer_id != record.retailer_id
+            or product.variant_id != record.variant_id
+            or product.image_url != photo.original_url
+            or product.image_sha256 != photo.source_hash
+            or photo.source_hash != record.photo.source_hash
+            or photo.original_url != record.photo.original_url
+            or receipt.request_url != str(record.photo.original_url)
+            or receipt.status != 200
+            or not receipt.complete
+            or receipt.sha256 != record.photo.source_hash
+            or content_hash(_read(image)) != record.photo.source_hash
+        ):
+            raise ValueError("collected photo does not match the staged article")
+        captures[product_id] = image.name
+    if not captures:
+        raise ValueError("no matching collected photos")
+    return captures
+
+
+def drawing_inputs(
+    catalogue: CatalogueFile, media: CatalogueMedia, collection: Path | None = None
+) -> dict:
+    """Offline illustration review before publication, including unapproved items.
+
+    Check the same article, URL, photo hash and interchangeable groups as the live
+    reader. Never put photo URLs, prices, approvals or model inputs in the sheet.
+    """
+    index = CatalogueMediaIndex(catalogue, media)
+    captures = _check_collected_photos(collection, index) if collection else {}
+    rows = []
+    for product in catalogue.products:
+        record = index.get(product.id)
+        dims = product.assembly.dimensions if product.assembly else product.dimensions
+        if not product.category or not dims or dims.kind != "assembled":
+            raise ValueError("drawing review requires a category and assembled dimensions")
+        width, depth = (ceil(centimetres(side)) for side in (dims.width, dims.depth))
+        if min(width, depth) <= 0:
+            raise ValueError("drawing review requires a positive footprint")
+        rows.append(
+            {
+                "facts": {
+                    "product_id": product.id,
+                    "category": product.category,
+                    "width_cm": width,
+                    "depth_cm": depth,
+                },
+                "title": product.title,
+                "colour_label": record.colour_label if record else None,
+                "plan_finish": record.plan_finish.colours.model_dump()
+                if record and record.plan_finish
+                else None,
+                "source_hash": record.photo.source_hash if record and record.photo else None,
+                "capture": captures.get(product.id),
+                "compatible_variant_product_ids": index.variant_ids(product.id),
+            }
+        )
+    return {"catalogue_snapshot": index.snapshot_id, "products": rows}
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
@@ -416,6 +522,10 @@ def main() -> int:
     check.add_argument("catalogue", type=Path)
     check.add_argument("--postal-code", required=True)
     check.add_argument("--due-days", type=int, default=7)
+    drawings = commands.add_parser("drawings", help="Validate inputs for web's catalogue:drawings")
+    drawings.add_argument("catalogue", type=Path)
+    drawings.add_argument("--media", type=Path, required=True)
+    drawings.add_argument("--collection", type=Path, help="Check locally captured article photos")
     current = commands.add_parser("current", help="Read/export the current database catalogue")
     current.add_argument("--output", type=Path)
     capture = commands.add_parser(
@@ -461,6 +571,12 @@ def main() -> int:
                 read_catalogue_file(args.catalogue),
                 postal_code=args.postal_code,
                 due_days=args.due_days,
+            )
+        elif args.command == "drawings":
+            result = drawing_inputs(
+                read_catalogue_file(args.catalogue),
+                CatalogueMedia.model_validate_json(_read(args.media)),
+                args.collection,
             )
         elif args.command == "capture":
             raw = _read(args.source)

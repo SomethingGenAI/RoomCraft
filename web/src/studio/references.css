@@ -1,0 +1,117 @@
+.rc-heading {position:relative}
+.rc-heading .rc-photo-toggle {
+  position:absolute;right:var(--gutter);top:clamp(10px,2.4dvh,24px);font-size:13px;
+  padding:6px 9px;border:1px solid var(--line);color:var(--accent);min-width:36px
+}
+.rc-photo-toggle img {width:24px;height:24px;object-fit:cover;border-radius:4px}
+.rc-reference {margin:10px 0 0;background:var(--canvas);border-radius:11px;overflow:hidden}
+.rc-reference .rc-ref-image {position:relative;width:100%;height:clamp(94px,20dvh,238px);display:block;padding:0;cursor:zoom-in}
+.rc-panel .rc-ref-image svg {position:absolute;bottom:6px;right:6px;background:#ffffffdf;color:var(--label);border-radius:7px;padding:4px;width:25px;height:25px}
+.rc-ref-image img {width:100%;height:100%;object-fit:contain;display:block}
+.rc-reference>div,.rc-gallery .rc-photo-actions {display:flex;align-items:center;font-size:12px;gap:4px;font-variant-numeric:tabular-nums}
+.rc-reference>div button {padding:4px 8px;min-width:34px}
+.rc-reference>div button:last-child {margin-left:auto}
+.rc-reference :focus-visible {outline-offset:-3px}
+.rc-studio .rc-gallery {
+  color:var(--label);position:fixed;inset:0;margin:auto;padding:16px 24px 21px;max-height:94dvh;
+  border:none;border-radius:20px;box-shadow:0 12px 70px #17140f30;background:#fff;overflow:auto;overscroll-behavior:contain;
+  width:min(514px,94vw);max-width:94vw
+}
+.rc-gallery::backdrop {background:rgb(24 22 21 / 38%)}
+.rc-studio .rc-gallery:has(.rc-photo-stage) {width:min(780px,94vw)}
+.rc-studio .rc-gallery>input[hidden] {display:none}
+.rc-gallery header,.rc-gallery footer {display:flex;gap:10px;justify-content:space-between;align-items:center}
+.rc-gallery header {margin-bottom:12px}
+.rc-gallery header h2 {margin:0;font-size:19px}
+.rc-gallery header button {font-size:24px;line-height:1;font-weight:400;padding:4px 12px;background:var(--canvas);border-radius:50%}
+.rc-studio .rc-photo-empty {padding:32px 16px 25px;border:1px dashed #aba398;text-align:center;border-radius:14px;background:var(--canvas)}
+.rc-photo-empty>svg,.rc-photo-broken>svg {width:36px;height:36px;color:var(--accent)}
+.rc-studio .rc-gallery p {display:block;text-wrap:pretty;line-height:1.55}
+.rc-studio .rc-photo-empty p {max-width:330px;margin:6px auto 19px}
+.rc-studio .rc-photo-empty h3 {margin-top:7px;font-size:17px}
+.rc-studio .rc-gallery .rc-primary {width:auto;min-height:42px}
+.rc-gallery footer button {white-space:nowrap}
+.rc-photo-empty small {margin-top:13px}
+.rc-gallery footer {margin:12px auto;font-size:14px}
+.rc-gallery footer button:only-child {margin:auto;color:var(--accent)}
+.rc-gallery>small {text-align:center;text-wrap:balance}
+.rc-gallery[data-over=true] {outline:3px solid var(--selection);outline-offset:-5px}
+.rc-gallery .rc-photo-stage {
+  position:relative;display:grid;place-content:center;height:clamp(154px,calc(92dvh - 295px),515px);
+  border-radius:12px;overflow:hidden;background:var(--canvas)
+}
+.rc-gallery .photo-image-viewport {position:absolute;inset:0;overflow:hidden;touch-action:none}
+.rc-gallery .photo-image-viewport>div {position:absolute;inset:0}
+.rc-gallery .photo-image-viewport img {display:block;width:100%;height:100%;object-fit:contain;user-select:none;padding:0}
+.rc-gallery .rc-photo-zoom {display:flex;position:absolute;bottom:10px;right:10px;background:#ffffffef;border-radius:11px;box-shadow:var(--lift)}
+.rc-gallery .rc-photo-zoom button {font-size:12px;min-width:36px;padding:4px}
+.rc-gallery .rc-photo-broken {gap:6px;justify-items:center}
+.rc-gallery .rc-photo-remove {color:#963d19;margin-left:auto;font-size:13px}
+.rc-gallery .rc-photo-actions {margin:4px 0}
+.rc-gallery .rc-film {display:flex;gap:6px;overflow:auto;padding:4px;overscroll-behavior:contain}
+.rc-gallery .rc-film button {width:70px;height:54px;padding:2px;flex:none;border:2px solid transparent}
+.rc-gallery .rc-film button[aria-pressed=true] {border-color:var(--accent)}
+.rc-gallery .rc-film img {height:100%;width:100%;object-fit:cover;border-radius:6px}
+.rc-studio .rc-gallery .field-error {padding:8px 10px;background:#fff2eb;color:#863425;border-radius:9px;margin:12px 0 0}
+@media (max-width:755px), (max-height:500px) {
+  .rc-heading nav {margin-right:48px}
+  .rc-heading .rc-photo-toggle {top:8px;right:12px;min-height:40px;width:40px;padding:4px}
+  .rc-heading .rc-photo-toggle span {display:none}
+  .rc-reference {display:flex;gap:6px;align-items:center;margin-top:6px}
+  .rc-reference .rc-ref-image {min-width:0;flex:1;height:clamp(64px,11dvh,114px)}
+  .rc-reference>div {flex-wrap:wrap;width:126px;justify-content:center;gap:0}
+  .rc-reference>div button:last-child {margin:0;width:100%}
+}
+@media (max-height:690px) {
+  .rc-reference {display:flex;align-items:center;gap:4px;margin-top:4px}
+  .rc-reference>div {width:auto;gap:0}
+  .rc-reference>div button:last-child {width:auto;font-size:12px}
+  .rc-reference .rc-ref-image {flex:1;height:55px}
+}
+@media (max-width:560px) {
+  .rc-studio .rc-gallery {padding:15px 13px;border-radius:16px}
+  .rc-studio .rc-gallery footer {font-size:13px;gap:3px}
+  .rc-studio .rc-gallery footer button {padding-inline:9px}
+  .rc-gallery .rc-film button {width:60px;height:48px}
+  .rc-gallery .rc-photo-actions button {padding-inline:8px}
+}
+@media (max-height:500px) and (min-width:500px), (500px <= width <= 755px) and (min-aspect-ratio:2/3) {
+  .rc-heading .rc-photo-toggle {top:6px;right:9px;min-height:38px}
+  .rc-heading nav {margin-right:44px}
+  .rc-heading nav button {font-size:12px;padding-inline:0}
+}
+@media (max-width:360px) {
+  .rc-studio .rc-gallery footer button {padding-inline:7px;gap:2px;font-size:12px}
+  .rc-studio .rc-gallery footer button svg {display:none}
+}
+@media screen {
+  .rc-panel:has(.rc-reference[data-large=true]) .rc-body {display:none}
+  .rc-heading:has(.rc-reference[data-large=true]) {display:flex;flex-direction:column;flex:1;min-height:0}
+  .rc-panel .rc-reference[data-large=true] {flex:1;display:flex;flex-direction:column;gap:0;min-height:0}
+  .rc-reference[data-large=true]>div {width:100%;justify-content:start}
+  .rc-reference[data-large=true]>div button:last-child {width:auto;margin-left:auto}
+  .rc-reference[data-large=true] .rc-ref-image {flex:1;min-height:0;cursor:zoom-out}
+}
+@media print {.rc-gallery,.rc-reference {display:none!important}}
+
+.rc-gallery:has([role=alert]) .rc-photo-stage {height:clamp(115px,calc(92dvh - 363px),450px)}
+@media (max-height:510px) {
+  .rc-studio .rc-gallery {padding:10px 15px}
+  .rc-studio .rc-gallery header {margin-bottom:5px}
+  .rc-gallery .rc-film {display:none}
+  .rc-studio .rc-gallery footer {margin:4px 0}
+  .rc-gallery .rc-photo-stage {height:clamp(95px,calc(92dvh - 210px),260px)}
+}
+/* On a landscape phone, give the image the full height next to its controls. */
+@media (max-height:510px) and (min-width:540px) {
+  .rc-studio .rc-gallery[open]:has(.rc-photo-stage) {
+    display:grid;grid-template-columns:minmax(0,1fr) 230px;column-gap:14px;
+    grid-template-rows:auto auto auto auto auto;align-items:center;
+  }
+  .rc-studio .rc-gallery .rc-photo-stage {grid-area:1/1/-1/2;height:calc(94dvh - 24px)}
+  .rc-gallery:has(.rc-photo-stage)>:not(.rc-photo-stage) {grid-column:2}
+  .rc-gallery .rc-photo-actions {gap:2px}
+  .rc-gallery .rc-photo-actions button {padding-inline:6px;min-width:35px}
+  .rc-gallery:has(.rc-photo-stage) footer {flex-direction:column;gap:3px}
+  .rc-gallery .rc-photo-zoom {bottom:6px;right:6px}
+}

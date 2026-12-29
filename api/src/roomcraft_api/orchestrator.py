@@ -103,7 +103,7 @@ class PlanningInputs:
     catalogue: CatalogueFile
     validation: CatalogueValidation
     policy: CheckPolicy
-    entrance_id: str
+    entrance_id: str | None
     user_wish: str
     owned_access_sides: Mapping[str, list[AccessSide]] = field(default_factory=dict)
     # Edits: earlier unpinned products the agent may keep without searching (prompt data only).
@@ -365,7 +365,24 @@ class _Planner:
         self.rounds.append(result)
         if not result.complete:
             return None
-        return selection_from_agent(state, plan, self.inputs.catalogue, self.validation())
+        budget_retry_slots: frozenset[str] = frozenset()
+        if feedback and "OVER_BUDGET" in state.violation_codes:
+            original_ids = {item.id for item in self.inputs.original.items}
+            budget_retry_slots = frozenset(
+                item.id
+                for item in plan.items
+                if isinstance(item, CatalogueItem)
+                and item.role == "must_have"
+                and item.id not in original_ids
+                and not item.pinned
+            )
+        return selection_from_agent(
+            state,
+            plan,
+            self.inputs.catalogue,
+            self.validation(),
+            budget_retry_slots=budget_retry_slots,
+        )
 
     def substitute(self, selection: Plan, feedback: RecoveryFeedback) -> Plan | None:
         """Recovery adapter: the agent proposes a substitute; the solver decides again.
@@ -526,6 +543,7 @@ def plan_room(
         delivery_resolver=lambda plan, _remaining: resolve_delivery(plan, planner.validation()),
         previous_placements=previous_placements(inputs, candidate),
         product_categories={p.id: p.category for p in inputs.catalogue.products},
+        owned_categories=inputs.owned_item_categories,
     )
     final = recovery.attempts[-1].result
     if recovery.status != "verified" or final.plan is None or final.report is None:

@@ -64,6 +64,17 @@
           "format": "date-time",
           "type": "string"
         },
+        "plan_finish": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/PlanFinish"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
         "planning_snapshot": {
           "anyOf": [
             {
@@ -786,6 +797,51 @@
       "title": "PhotoReference",
       "type": "object"
     },
+    "PlanFinish": {
+      "additionalProperties": false,
+      "description": "Approximate illustration colours. These cannot supply geometry, SVG or photo URLs.",
+      "properties": {
+        "frame": {
+          "pattern": "^#[0-9a-fA-F]{6}$",
+          "type": "string"
+        },
+        "surface": {
+          "pattern": "^#[0-9a-fA-F]{6}$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "frame",
+        "surface"
+      ],
+      "title": "PlanFinish",
+      "type": "object"
+    },
+    "PlanFinishOverride": {
+      "additionalProperties": false,
+      "description": "Optional operator correction for one exact article and reference photo.",
+      "properties": {
+        "product_id": {
+          "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.",
+          "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+          "type": "string"
+        },
+        "source_hash": {
+          "pattern": "^sha256:[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "colours": {
+          "$ref": "#/$defs/PlanFinish"
+        }
+      },
+      "required": [
+        "product_id",
+        "source_hash",
+        "colours"
+      ],
+      "title": "PlanFinishOverride",
+      "type": "object"
+    },
     "ProductMedia": {
       "additionalProperties": false,
       "properties": {
@@ -857,6 +913,17 @@
           "anyOf": [
             {
               "$ref": "#/$defs/PhotoReference"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "plan_finish": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/PlanFinishOverride"
             },
             {
               "type": "null"

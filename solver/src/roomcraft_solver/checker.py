@@ -18,6 +18,7 @@ from roomcraft_schema import (
     CatalogueItem,
     CheckReport,
     DoorOpening,
+    FengShuiRoomConfig,
     InputIssue,
     ItemPlacement,
     Plan,
@@ -285,7 +286,14 @@ def _check_trusted_inputs(room: Room, plan: Plan, context: VerificationContext) 
                     detail="Rotation violates policy.",
                 )
             )
-    if not any(isinstance(o, DoorOpening) and o.id == context.entrance_id for o in room.openings):
+    doors = {o.id for o in room.openings if isinstance(o, DoorOpening)}
+    needs_entrance = context.policy.require_walkway or isinstance(
+        context.feng_shui, FengShuiRoomConfig
+    )
+    if context.entrance_id is None:
+        if doors or needs_entrance:
+            issues.append(InputIssue(code="INVALID_ENTRANCE", detail="Entrance is required."))
+    elif context.entrance_id not in doors:
         issues.append(InputIssue(code="INVALID_ENTRANCE", detail="Entrance must identify a door."))
     return issues
 

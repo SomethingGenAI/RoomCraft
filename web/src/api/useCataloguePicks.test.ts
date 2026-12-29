@@ -182,3 +182,22 @@ it('keeps distinct card SKUs and Like feedback when an old colour list overlaps 
   expect(result.current.picks.map(pick => pick.variantId)).toEqual(['white_chair', 'grey_chair'])
   expect(result.current.feedback).toEqual(feedback)
 })
+
+it('Studio advances on both votes, skips sister finishes and refills with the exact feedback', async () => {
+  vi.mocked(recommendFurniture).mockImplementation(async (request) =>
+    ranked(request.feedback?.length ? [grey, lamp] : [white, grey, desk], request.preference_revision))
+  const { result } = renderHook(() => useCataloguePicks(wishes, true, 'deck'))
+  await waitFor(() => expect(result.current.picks.map(p => p.variantId)).toEqual(['white_chair', 'desk']))
+  const [first, second] = result.current.picks
+  act(() => result.current.change([{ ...first, variantId: 'grey_chair', vote: 'like' }, second]))
+  expect(result.current.picks.map(p => p.variantId)).toEqual(['desk'])
+  act(() => result.current.change([{ ...second, vote: 'pass' }]))
+  await waitFor(() => expect(result.current.picks.map(p => p.variantId)).toEqual(['lamp']))
+  expect(recommendFurniture).toHaveBeenCalledTimes(2)
+  const refill = vi.mocked(recommendFurniture).mock.calls[1][0]
+  expect(refill.feedback).toEqual([
+    {product_id:'grey_chair',variant_id:'sku-grey_chair',vote:'like'},
+    {product_id:'desk',variant_id:'sku-desk',vote:'pass'},
+  ])
+  expect(refill.exclude_product_ids?.sort()).toEqual(['desk', 'grey_chair', 'white_chair'])
+})

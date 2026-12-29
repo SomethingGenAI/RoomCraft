@@ -65,7 +65,8 @@ export function readPiece(room: RoomDraft, selection: ElementSelection, data: Fo
   }
   const details = pieceDetails(room, selection)
   const selectedWall = data.has('wall') ? number('wall') : details.wall
-  const offset = details.offset
+  const offset = data.has('offset') ? number('offset') : details.offset
+  if (!Number.isSafeInteger(offset) || offset < 0) return 'Enter a positive wall offset or zero.'
   if (kind === 'door') {
     next.openings = replaceOrAdd(next.openings, { id, kind, wall: selectedWall, offset_cm: offset, width_cm: number('width'), hinge: data.get('hinge') as 'start' | 'end', swing: data.get('swing') as 'inward' | 'outward' })
   } else if (kind === 'window') {

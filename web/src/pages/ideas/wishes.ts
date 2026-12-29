@@ -1,3 +1,7 @@
+import type { Category } from '../../../../schema/ts/roomcraft'
+
+export const roomStyles = ['Scandinavian', 'Minimal', 'Industrial', 'Cosy', 'No preference'] as const
+
 export const wishCategories = [
   { id: 'bed', label: 'Bed' },
   { id: 'desk', label: 'Desk' },
@@ -8,7 +12,16 @@ export const wishCategories = [
   { id: 'lamp', label: 'Lighting' },
 ] as const
 
-export type WishCategory = typeof wishCategories[number]['id']
+// Chat also accepts categories beyond the seven common quick picks.
+export type WishCategory = Exclude<Category, 'shelving' | 'lighting'> | 'shelf' | 'lamp'
+
+export function intakeCategory(id: WishCategory): Category {
+  return id === 'shelf' ? 'shelving' : id === 'lamp' ? 'lighting' : id
+}
+
+export function wishCategory(category: Category): WishCategory {
+  return category === 'shelving' ? 'shelf' : category === 'lighting' ? 'lamp' : category
+}
 
 /** Local intake only; map to the shared API contract when wish intake is agreed. */
 export interface WishesDraft {
@@ -18,6 +31,9 @@ export interface WishesDraft {
   budget: string
   budgetTouched: boolean
   mustHave: WishCategory[]
+  /** Deselecting the only chat-inferred requirement can leave the same empty
+   * button list we started with. The new choice must still supersede chat. */
+  requirementsRevision?: number
 }
 
 export function emptyWishes(): WishesDraft {

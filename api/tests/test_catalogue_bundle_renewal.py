@@ -23,8 +23,10 @@ from roomcraft_api import catalogue_bundle, catalogue_routes
 from roomcraft_api.catalogue import catalogue_snapshot_id
 from roomcraft_api.catalogue_bundle import CatalogueBundleStore, RetrievalBundle, rebind_bundle
 from roomcraft_api.catalogue_store import CatalogueStoreError, ConcurrentCatalogueUpdate
+from roomcraft_api.config import Settings, get_settings
 from roomcraft_api.main import app
 from roomcraft_schema import CatalogueFile
+from roomcraft_schema.media import PlanFinish, PlanFinishOverride
 
 
 def renewed(catalogue: CatalogueFile) -> CatalogueFile:
@@ -36,11 +38,13 @@ def renewed(catalogue: CatalogueFile) -> CatalogueFile:
     return changed
 
 
+@pytest.mark.parametrize("with_finish", [False, True])
 def test_rebound_price_bundle_is_current_over_http_and_keeps_archived_evidence(
     database: Database,
     catalogue: CatalogueFile,
     bundle: RetrievalBundle,
     monkeypatch: pytest.MonkeyPatch,
+    with_finish: bool,
 ) -> None:
     class FixtureClock(datetime):
         @classmethod
@@ -48,6 +52,12 @@ def test_rebound_price_bundle_is_current_over_http_and_keeps_archived_evidence(
             return NOW
 
     monkeypatch.setattr(catalogue_routes, "datetime", FixtureClock)
+    colours = PlanFinish(frame="#dec199", surface="#aaa59f")
+    if with_finish:
+        record = bundle.media.products[0]
+        record.plan_finish = PlanFinishOverride(
+            product_id=record.product_id, source_hash=record.photo.source_hash, colours=colours
+        )
     changed = renewed(catalogue)
     before = bundle.model_dump_json()
     rebound = rebind_bundle(changed, catalogue, bundle)
@@ -69,6 +79,7 @@ def test_rebound_price_bundle_is_current_over_http_and_keeps_archived_evidence(
             return CatalogueBundleStore(connection).current()
 
     app.dependency_overrides[catalogue_routes.get_current_catalogue] = current
+    app.dependency_overrides[get_settings] = lambda: Settings(_env_file=None)
     try:
         with TestClient(app) as http:
             response = http.get("/api/catalogue")
@@ -76,6 +87,9 @@ def test_rebound_price_bundle_is_current_over_http_and_keeps_archived_evidence(
         assert response.json()["catalogue_snapshot"] == rebound.catalogue_snapshot
         assert response.json()["bundle_id"] == rebound.id
         assert response.json()["products"][0]["facts"]["merchandise_cents"] == 5999
+        assert response.json()["products"][0]["plan_finish"] == (
+            colours.model_dump() if with_finish else None
+        )
     finally:
         app.dependency_overrides.clear()
 

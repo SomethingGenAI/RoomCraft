@@ -1,5 +1,5 @@
 import { noticeLockedResponse } from './access'
-import type { CatalogueView, StyleRecommendationsRequest, StyleRecommendationsResponse } from '../../../schema/ts/roomcraft'
+import type { CatalogueView, PlanDestination, StyleRecommendationsRequest, StyleRecommendationsResponse } from '../../../schema/ts/roomcraft'
 
 /** Backend validates catalogue facts; the browser sends only user choices and stable IDs. */
 async function readResponse<T>(response: Response): Promise<T> {
@@ -15,8 +15,12 @@ async function readResponse<T>(response: Response): Promise<T> {
   return response.json() as Promise<T>
 }
 
-export async function loadCatalogue(signal?: AbortSignal): Promise<CatalogueView> {
-  return readResponse(await fetch('/api/catalogue', { signal }))
+export async function loadCatalogue(signal?: AbortSignal, destination?: PlanDestination): Promise<CatalogueView> {
+  const query = new URLSearchParams()
+  for (const [key, value] of Object.entries(destination ?? {})) {
+    if (typeof value === 'string') query.set(key, value)
+  }
+  return readResponse(await fetch('/api/catalogue' + (query.size ? '?' + query : ''), { signal }))
 }
 
 export async function recommendFurniture(

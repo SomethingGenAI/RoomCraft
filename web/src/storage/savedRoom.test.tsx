@@ -37,7 +37,7 @@ afterEach(() => { cleanup(); vi.restoreAllMocks(); vi.unstubAllGlobals() })
 
 type HookProps = { view: CatalogueView | null; loading: boolean }
 const furnishingHook = (initialProps: HookProps = { view: catalogue, loading: false }) =>
-  renderHook(({ view, loading }: HookProps) => useFurnishing(room, wishes, view, [], 1, [], loading), { initialProps })
+  renderHook(({ view, loading }: HookProps) => useFurnishing(room, wishes, view, [], 1, [], undefined, loading), { initialProps })
 const room = roomFixture()
 
 /** Generate and pin through the real hook, then take what the app would save. */

@@ -86,7 +86,9 @@ class VerificationContext(StrictModel):
     pinned_product_ids: dict[Id, Id] = Field(default_factory=dict)
     pinned_assemblies: dict[Id, list[PurchaseIdentity]] = Field(default_factory=dict)
     access_sides: dict[Id, list[AccessSide]]
-    entrance_id: Id
+    entrance_id: Id | None = Field(
+        description="Null only for a room with no measured doors and no entrance-dependent checks."
+    )
     feng_shui: FengShuiConfig | FengShuiRoomConfig | None = None
 
     @model_validator(mode="after")

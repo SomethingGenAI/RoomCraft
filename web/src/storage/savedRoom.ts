@@ -24,7 +24,7 @@ function isRoom(room: unknown): room is RoomDraft {
     isList(room.openings, item => hasNumbers(item, 'wall', 'offset_cm', 'width_cm') && isText((item as Fields).id)) &&
     [room.obstacles, room.keep_free_zones].every(items => isList(items, item => hasNumbers(item, 'x_cm', 'y_cm', 'w_cm', 'd_cm') && isText((item as Fields).id))) &&
     isList(room.owned_items, item => hasNumbers(item, 'w_cm', 'd_cm', 'height_cm') && isText((item as Fields).id) && isText((item as Fields).label) && isPlaced((item as Fields).placement)) &&
-    [room.sloped_zones, room.wall_anchor_permissions].every(items => isList(items, isObject)) &&
+    isList(room.sloped_zones, zone => hasNumbers(zone, 'wall', 'low_height_cm', 'full_height_at_cm')) && isList(room.wall_anchor_permissions, isObject) &&
     [room.owned_item_info, room.piece_shapes, room.window_clearance_depths, room.radiator_walls].every(value => value === undefined || isObject(value)) &&
     (room.origin_offset === undefined || hasNumbers(room.origin_offset, 'x_cm', 'y_cm'))
 }

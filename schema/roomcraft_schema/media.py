@@ -31,6 +31,7 @@ PhotoDisplayUse = Literal["external_display", "rehost_display", "derivative_disp
 PhotoAudience = Literal["public_web", "classroom_demo"]
 PhotoStatus = Literal["ready", "missing", "rights_unconfirmed", "restricted", "permission_expired"]
 Pixels = Annotated[StrictInt, Field(ge=1, le=20000)]
+Swatch = Annotated[str, Field(strict=True, pattern=r"^#[0-9a-fA-F]{6}$")]
 
 
 class ImageGrantSubject(StrictModel):
@@ -142,6 +143,21 @@ class PhotoReference(StrictModel):
         return self
 
 
+class PlanFinish(StrictModel):
+    """Approximate illustration colours. These cannot supply geometry, SVG or photo URLs."""
+
+    frame: Swatch
+    surface: Swatch
+
+
+class PlanFinishOverride(StrictModel):
+    """Optional operator correction for one exact article and reference photo."""
+
+    product_id: Id
+    source_hash: ContentHash
+    colours: PlanFinish
+
+
 class ProductMedia(StrictModel):
     product_id: Id
     retailer_id: Id
@@ -155,12 +171,27 @@ class ProductMedia(StrictModel):
     alt_text: str = Field(min_length=1, max_length=300)
     configuration_note: str | None = Field(default=None, max_length=500)
     photo: PhotoReference | None = None
+    plan_finish: PlanFinishOverride | None = None
     missing_reason: Literal["not_sourced", "retrieval_failed", "identity_unconfirmed"] | None = None
+
+    @model_serializer(mode="wrap")
+    def _preserve_legacy_bytes(self, handler: SerializerFunctionWrapHandler) -> dict:
+        # Published bundle IDs cover the full serialised media manifest.
+        result = handler(self)
+        if self.plan_finish is None:
+            result.pop("plan_finish", None)
+        return result
 
     @model_validator(mode="after")
     def _photo_or_reason(self) -> ProductMedia:
         if (self.photo is None) == (self.missing_reason is None):
             raise ValueError("provide an exact photo or an explicit missing-photo reason")
+        if self.plan_finish and (
+            self.photo is None
+            or self.plan_finish.product_id != self.product_id
+            or self.plan_finish.source_hash != self.photo.source_hash
+        ):
+            raise ValueError("plan finish must match the exact product and photo")
         if self.photo and self.photo.rights.grant:
             subject = self.photo.rights.grant.subject
             if (
