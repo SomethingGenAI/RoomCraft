@@ -5,11 +5,10 @@ from dataclasses import replace
 from decimal import Decimal
 
 import pytest
-from test_catalogue_rag_flow import load_real_inputs, make_real_candidate
+from test_catalogue_rag_flow import load_real_inputs
 from test_cheaper_edit_boundary import desk_edit
-from test_orchestrator import LedgerModel, proposal
 from test_planning_routes import CheaperDeskInterpreter
-from test_planning_service import SETTINGS, FakeProducer, request, runtime
+from test_planning_service import SETTINGS, request, runtime
 
 from roomcraft_api import planning_service
 from roomcraft_api.api_cost import PlanCostLedger
@@ -23,10 +22,8 @@ from roomcraft_api.llm_client import (
     LLMUnavailableError,
     Usage,
 )
-from roomcraft_api.planning_service import PlanningResult, PreviousPlan, run_planning
-from roomcraft_schema import SolveLimits
+from roomcraft_api.planning_service import PlanningResult, run_planning
 from roomcraft_schema.intake import WishProfile
-from roomcraft_solver.placement import solve_layout
 
 # End-to-end planning flow (real catalogue + solver); deselect with -m 'not slow'.
 pytestmark = pytest.mark.slow
@@ -302,56 +299,24 @@ def test_zero_call_preflight_precedes_binding_and_common_log(
     assert "input_rejection=unsupported_must_have" in logs[0]
 
 
-@pytest.mark.parametrize(
-    "message",
-    [
-        "use a cheaper desk and add a floor lamp",
-        "not cheaper, just move chair",
-        "use a cheaper desk and chair",
-        "use a cheaper desk but rotate chair",
-    ],
-)
-def test_compound_and_general_edits_use_existing_loop_and_keep_required_pinned_items(
-    message: str,
+def test_compound_edit_cannot_release_an_unrelated_selection(
     caplog: pytest.LogCaptureFixture,
 ) -> None:
     caplog.set_level(logging.INFO)
-    data, products = request()
-    room, previous, context = make_real_candidate()
-    solved = solve_layout(room, previous, context, SolveLimits(time_limit_s=10, max_candidates=20))
-    assert solved.status == "verified"
-    previous = solved.plan
-    previous.items = [i for i in previous.items if i.id in {"item_bed", "item_desk"}]
-    previous.placements = [p for p in previous.placements if p.item in {"item_bed", "item_desk"}]
-    data.previous = PreviousPlan(previous, frozenset({"item_bed"}), message)
-    data.user_wish += "\nChange to the current plan: " + message
-    model = LedgerModel(proposal(products), refuse_after=99)
-    _, _, _, queries, as_of = load_real_inputs()
-    producer = FakeProducer(queries)
-    ledger = PlanCostLedger(Decimal("1"))
+    data = desk_edit()
+    data.previous = replace(data.previous, change_request="Use a cheaper desk and add a floor lamp")
+    # Only the swap was interpreted. Reject the partial operation before the second model call.
     result = run_planning(
         data,
-        model,
+        AccountedInterpreter(),
         runtime=runtime(),
         settings=SETTINGS,
-        ledger=ledger,
-        producer_factory=lambda settings, used, deadline=None: producer,
-        now=lambda: as_of,
+        ledger=PlanCostLedger(Decimal("1")),
+        now=lambda: load_real_inputs()[-1],
     )
-    assert result.outcome.released, result.outcome.reason
-    assert result.outcome.agent_rounds and result.outcome.interpretation_results == []
-    assert model.bound == [ledger] and producer.texts
-    items = {i.id: i for i in result.outcome.plan.items}
-    assert items["item_bed"].pinned and items["item_bed"].product_id == previous.items[0].product_id
-    by_product = {p.id: p.category for p in runtime().catalogue.products}
-    assert {by_product[i.product_id] for i in items.values()} >= {"bed", "desk", "floor_lamp"}
-    assert next(p for p in result.outcome.plan.placements if p.item == "item_bed") == next(
-        p for p in previous.placements if p.item == "item_bed"
-    )
-    logs = request_logs(caplog)
-    assert len(logs) == 1 and "llm_calls=2" in logs[0]
-    # This proves routing and verified constraints, not guaranteed generic edit intent/K3.
-    assert message not in caplog.text
+    assert result.outcome.status == "user_action_required" and result.outcome.plan is None
+    assert len(result.outcome.interpretation_results) == 1
+    assert len(request_logs(caplog)) == 1 and "llm_calls=1" in request_logs(caplog)[0]
 
 
 def test_final_rejection_is_the_only_request_record(

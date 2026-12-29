@@ -435,6 +435,10 @@ class SourceCollector:
             "colour_label_en": text.colour_label if text else None,
             "photo": photo.model_dump(mode="json") if photo else None,
             "status": "needs_review",
+            "next_step": (
+                "Review the exact article, English finish and photo in the media manifest. "
+                "Run catalogue:drawings with this collection before publication."
+            ),
         }
 
 

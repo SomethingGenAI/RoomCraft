@@ -1767,7 +1767,7 @@
         }
       ],
       "default": null,
-      "description": "The entrance door; may be omitted with one door."
+      "description": "Identify the entrance if several doors are drawn. Route checks need a door."
     },
     "feedback": {
       "description": "Like/Pass votes from Picks.",

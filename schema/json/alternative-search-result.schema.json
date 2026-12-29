@@ -2434,9 +2434,17 @@
           "type": "object"
         },
         "entrance_id": {
-          "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.",
-          "pattern": "^[a-z][a-z0-9_-]{0,63}$",
-          "type": "string"
+          "anyOf": [
+            {
+              "description": "Stable identifier: lowercase letters, digits, '_' or '-'; starts with a letter.",
+              "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Null only for a room with no measured doors and no entrance-dependent checks."
         },
         "feng_shui": {
           "anyOf": [

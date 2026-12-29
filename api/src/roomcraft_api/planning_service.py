@@ -56,12 +56,24 @@ from roomcraft_solver.explanations import (
     render_solve_explanation,
     render_verification_explanation,
 )
+from roomcraft_solver.placement import solve_layout
 
-from .agent_selection import check_product_exclusions, required_products_for
+from .agent_selection import (
+    check_product_exclusions,
+    must_have_minimum,
+    required_products_for,
+)
 from .agent_tools import ToolDispatcher, TurnState, TurnStateError, turn_state_for
 from .api_cost import PlanCostLedger
 from .catalogue import validate_catalogue
 from .catalogue_agent import AgentCatalogueSearch
+from .catalogue_edits import (
+    SelectionEdit,
+    UnclearEdit,
+    check_swap_category,
+    edit_signal,
+    selection_edit,
+)
 from .catalogue_quotes import resolve_delivery
 from .catalogue_recommendations import CatalogueRecommender
 from .config import REPO_ROOT, Settings, get_settings
@@ -78,6 +90,7 @@ from .llm_client import (
     plan_cost_ledger,
 )
 from .llm_tasks import (
+    EditDecision,
     LLMOutputError,
     PlanContext,
     TextGenerator,
@@ -88,6 +101,7 @@ from .orchestrator import (
     REQUEST_DEADLINE,
     PlanningInputs,
     PlanningOutcome,
+    build_context,
     input_status,
     log_planning_request,
     plan_room,
@@ -210,7 +224,7 @@ class PlanRequestData:
     style_text: str
     budget_cents: int
     policy: CheckPolicy
-    entrance_id: str
+    entrance_id: str | None
     destination: Destination
     plan_id: str = "plan"
     feedback: list[ProductFeedback] = field(default_factory=list)
@@ -218,6 +232,19 @@ class PlanRequestData:
     owned_access_sides: Mapping[str, list[AccessSide]] = field(default_factory=dict)
     previous: PreviousPlan | None = None
     retained_product_ids: tuple[str, ...] = ()
+
+    @property
+    def movement_reference(self) -> Plan | None:
+        """A redesign keeps pins through start_plan, without preferring the other old poses."""
+        if self.previous is None:
+            return None
+        if (
+            self.previous.pinned_item_ids
+            and not self.previous.change_request
+            and not self.retained_product_ids
+        ):
+            return None
+        return self.previous.plan
 
 
 @dataclass
@@ -426,6 +453,51 @@ def input_problem(data: PlanRequestData, catalogue: CatalogueFile) -> tuple[str,
     return None
 
 
+def _read_edit(
+    client: TextGenerator,
+    message: str,
+    categories: dict[str, str],
+    data: PlanRequestData,
+    previous: PreviousPlan,
+    runtime: CatalogueRuntime,
+    deadline: float | None,
+) -> tuple[EditDecision, LLMResult] | PlanningOutcome:
+    try:
+        return interpret_edit(
+            client,
+            message,
+            PlanContext(
+                categories,
+                data.owned_item_categories,
+                previous.pinned_item_ids,
+                addable_categories=runtime.recommender.catalogue_categories,
+            ),
+            deadline=deadline,
+        )
+    except LLMSpendLimitError as exc:
+        return PlanningOutcome(
+            "spend_limit", "PLAN_API_SPEND_LIMIT", failed_interpretation_requests=exc.requests_sent
+        )
+    except LLMDeadlineError as exc:
+        return PlanningOutcome(
+            "agent_incomplete", "time_limit", failed_interpretation_requests=exc.requests_sent
+        )
+    except LLMOutputError as exc:
+        return PlanningOutcome(
+            "agent_incomplete",
+            "time_limit"
+            if exc.reason == "time_limit"
+            else "The item edit was incomplete. Please try again.",
+            interpretation_results=[exc.result] if exc.result is not None else [],
+        )
+    except (LLMConfigError, LLMRequestError, LLMUnavailableError) as exc:
+        return PlanningOutcome(
+            "agent_unavailable",
+            "Could not interpret the item edit.",
+            failed_interpretation_requests=getattr(exc, "requests_sent", 0),
+        )
+
+
 def _cheaper_edit(
     data: PlanRequestData,
     previous: PreviousPlan,
@@ -436,15 +508,14 @@ def _cheaper_edit(
     deadline: float | None,
     state: TurnState,
     now: Callable[[], datetime],
+    decision: EditDecision | None = None,
 ) -> PlanningOutcome:
     interpretations: list[LLMResult] = []
-    failed_requests = 0
     alternative_attempts: list[AlternativeAttempt] = []
     alternative_status: str | None = None
 
     def done(outcome: PlanningOutcome) -> PlanningOutcome:
         outcome.interpretation_results = interpretations
-        outcome.failed_interpretation_requests = failed_requests
         outcome.alternative_attempts = alternative_attempts
         outcome.alternative_search_status = alternative_status
         return outcome
@@ -477,49 +548,12 @@ def _cheaper_edit(
         for item in previous.plan.items
         if isinstance(item, CatalogueItem) and item.product_id in products
     }
-    try:
-        # The model names the target. Catalogue facts and the solver decide the replacement.
-        decision, interpretation = interpret_edit(
-            client,
-            message,
-            PlanContext(
-                categories,
-                data.owned_item_categories,
-                previous.pinned_item_ids,
-                addable_categories=runtime.recommender.catalogue_categories,
-            ),
-            deadline=deadline,
-        )
+    if decision is None:
+        parsed = _read_edit(client, message, categories, data, previous, runtime, deadline)
+        if isinstance(parsed, PlanningOutcome):
+            return parsed
+        decision, interpretation = parsed
         interpretations.append(interpretation)
-    except LLMSpendLimitError as exc:
-        failed_requests = exc.requests_sent
-        return done(PlanningOutcome("spend_limit", "PLAN_API_SPEND_LIMIT"))
-    except LLMDeadlineError as exc:
-        failed_requests = exc.requests_sent
-        return done(PlanningOutcome("agent_incomplete", "time_limit"))
-    except LLMOutputError as exc:
-        if exc.result is not None:
-            interpretations.append(exc.result)
-        logger.warning(
-            "cheaper_edit_interpretation_rejected task=%s reason=%s", exc.task, exc.reason
-        )
-        if exc.reason == "time_limit":
-            return done(PlanningOutcome("agent_incomplete", "time_limit"))
-        return done(
-            PlanningOutcome(
-                "agent_incomplete", "The cheaper-item edit was incomplete. Please try again."
-            )
-        )
-    except (LLMConfigError, LLMRequestError, LLMUnavailableError) as exc:
-        failed_requests = getattr(exc, "requests_sent", 0)
-        logger.warning(
-            "cheaper_edit_provider_unavailable error=%s requests_sent=%s",
-            type(exc).__name__,
-            getattr(exc, "requests_sent", 0),
-        )
-        return done(
-            PlanningOutcome("agent_unavailable", "Could not interpret the cheaper-item edit.")
-        )
     ops = decision.command.operations
     if (
         not decision.accepted
@@ -535,6 +569,13 @@ def _cheaper_edit(
     cheaper_clauses = [
         clause for clause in _EDIT_CLAUSE.split(message) if _CHEAPER_EDIT.search(clause)
     ]
+    try:
+        for clause in cheaper_clauses:
+            check_swap_category(
+                clause, categories[target], {p.category for p in products.values() if p.category}
+            )
+    except UnclearEdit as exc:
+        return done(PlanningOutcome("user_action_required", str(exc)))
     named_categories = {
         category
         for category in set(categories.values())
@@ -668,6 +709,52 @@ def _cheaper_edit(
     return done(PlanningOutcome("not_verified", "The search did not verify a cheaper replacement."))
 
 
+def _solve_owned_only(
+    data: PlanRequestData,
+    original: Plan,
+    state: TurnState,
+    runtime: CatalogueRuntime,
+    validation: CatalogueValidation,
+    settings: Settings,
+    deadline: float | None,
+    now: Callable[[], datetime],
+) -> PlanningOutcome:
+    from .manual_planning import check_manual_plan
+
+    try:
+        required_products_for(state, [], runtime.catalogue)
+    except ValueError:
+        return PlanningOutcome("user_action_required", "The removal would leave a must-have unmet.")
+    inputs = PlanningInputs(
+        data.room,
+        original,
+        runtime.catalogue,
+        validation,
+        data.policy,
+        data.entrance_id,
+        data.user_wish,
+        owned_access_sides=data.owned_access_sides,
+        owned_item_categories=data.owned_item_categories,
+    )
+    context = build_context(inputs, original)
+    remaining = deadline - time.monotonic() if deadline is not None else None
+    if remaining is not None and remaining <= 0:
+        return PlanningOutcome("agent_incomplete", "time_limit")
+    solved = solve_layout(
+        data.room,
+        original,
+        context,
+        SolveLimits(
+            time_limit_s=remaining,
+            search_time_limit_s=settings.plan_solver_search_time_limit_s,
+            max_candidates=settings.plan_max_candidates,
+        ),
+    )
+    if solved.status != "verified" or solved.plan is None:
+        return PlanningOutcome("not_verified", "The remaining layout could not be verified.")
+    return check_manual_plan(data, solved.plan, runtime, now=now).outcome
+
+
 def run_planning(
     data: PlanRequestData,
     client: TextGenerator,
@@ -691,14 +778,36 @@ def run_planning(
     runtime = runtime or default_catalogue_runtime()
     ledger = ledger or plan_cost_ledger(settings)
     started = time.monotonic()
+    # A full redesign carries the previous plan only to enforce pins. It still
+    # selects a whole room. Use the same distinction as the movement objective.
     default_limit = (
-        settings.plan_edit_time_limit_s if data.previous is not None else settings.plan_time_limit_s
+        settings.plan_edit_time_limit_s
+        if data.movement_reference is not None
+        else settings.plan_time_limit_s
     )
     limit = default_limit if time_limit_s is None else time_limit_s
     deadline = None if settings.preview_disable_time_limits else started + limit
     as_of = now()
 
+    edit: SelectionEdit | None = None
+    interpretation: LLMResult | None = None
+    # A failed optional interpretation before falling back to the planner; its calls still count.
+    skipped: PlanningOutcome | None = None
+
     def finish(outcome: PlanningOutcome, explanation: Explanation | None = None) -> PlanningResult:
+        if interpretation is not None:
+            outcome.interpretation_results.append(interpretation)
+        if skipped is not None:
+            outcome.interpretation_results[:0] = skipped.interpretation_results
+            outcome.failed_interpretation_requests += skipped.failed_interpretation_requests
+        # A plan verified after the deadline is still verified; only the edit itself is checked.
+        if edit is not None and outcome.released:
+            ids = [i.product_id for i in outcome.plan.items if isinstance(i, CatalogueItem)]
+            if not edit.matches(ids):
+                outcome.status = "not_verified"
+                outcome.reason = "The verified plan did not apply the requested edit."
+                outcome.plan = outcome.report = outcome.context = None
+                explanation = None
         if outcome.released:
             assert outcome.plan is not None and outcome.context is not None
             try:
@@ -789,6 +898,23 @@ def run_planning(
                     },
                 )
             )
+        # Intake has already established the requirements. After input checks,
+        # reject only proven shortfalls before planning, embeddings or search.
+        minimum, priced = must_have_minimum(state, original, runtime.catalogue, validation)
+        if data.budget_cents < minimum:
+            reason = "budget_below_must_have_minimum"
+            return finish(
+                PlanningOutcome(
+                    "user_action_required",
+                    reason,
+                    rejection={
+                        "reason": reason,
+                        "categories": priced,
+                        "minimum_cents": minimum,
+                        "recovery": "raise_budget_or_remove_must_have",
+                    },
+                )
+            )
         if deadline is not None and time.monotonic() >= deadline:
             return finish(PlanningOutcome("agent_incomplete", "time_limit"))
         try:
@@ -815,7 +941,104 @@ def run_planning(
                 now,
             )
             return finish(outcome, explain(data.room, outcome))
+        if previous is not None and previous.change_request:
+            categories = {p.id: p.category for p in runtime.catalogue.products if p.category}
+            by_item = {
+                i.id: categories[i.product_id]
+                for i in previous.plan.items
+                if isinstance(i, CatalogueItem) and i.product_id in categories
+            }
+            signal = edit_signal(
+                previous.change_request,
+                set(by_item.values()) | set(data.owned_item_categories.values()),
+                set(runtime.recommender.catalogue_categories),
+            )
+            # Layout/taste edits go straight to the planner: no interpreter call to pay for or fail.
+            parsed = (
+                _read_edit(
+                    bound_client,
+                    previous.change_request,
+                    by_item,
+                    data,
+                    previous,
+                    runtime,
+                    deadline,
+                )
+                if signal != "none"
+                else None
+            )
+            decision = None
+            if isinstance(parsed, PlanningOutcome):
+                # An explicit selection change must never become an unchecked replan.
+                if (
+                    signal == "strong"
+                    or parsed.status == "spend_limit"
+                    or parsed.reason == "time_limit"
+                ):
+                    return finish(parsed)
+                skipped = parsed
+            elif parsed is not None:
+                decision, interpretation = parsed
+            if decision is not None and (decision.command.operations or signal == "strong"):
+                disliked = {
+                    p.id
+                    for p in runtime.catalogue.products
+                    if set(p.style_tags) & state.disliked_attribute_tags
+                }
+                try:
+                    edit = selection_edit(
+                        decision,
+                        previous.change_request,
+                        previous.plan,
+                        previous.pinned_item_ids,
+                        runtime.catalogue,
+                        validation,
+                        state.excluded_product_ids | disliked,
+                    )
+                except UnclearEdit as exc:
+                    return finish(PlanningOutcome("user_action_required", str(exc)))
+                ops = decision.command.operations
+                if (
+                    len(ops) == 1
+                    and ops[0].action == "swap"
+                    and ops[0].change == "cheaper"
+                    and not re.search(
+                        r"\b(move|position|place|rotate|near|face|layout)\b",
+                        previous.change_request,
+                        re.I,
+                    )
+                ):
+                    outcome = _cheaper_edit(
+                        data,
+                        previous,
+                        previous.change_request,
+                        bound_client,
+                        runtime,
+                        settings,
+                        deadline,
+                        state,
+                        now,
+                        decision,
+                    )
+                    return finish(outcome, explain(data.room, outcome))
+                allowed = edit.retained.union(*edit.choices)
+                if not allowed:
+                    # No catalogue products remain for the agent to propose.
+                    outcome = _solve_owned_only(
+                        data, original, state, runtime, validation, settings, deadline, now
+                    )
+                    return finish(outcome, explain(data.room, outcome))
+                excluded = state.excluded_product_ids | (categories.keys() - allowed)
+                # The catalogue query accepts at most 500 exclusions. The proposal and
+                # final checks enforce the exact same edit for larger catalogues too.
+                if len(excluded) <= 500:
+                    state.excluded_product_ids = frozenset(excluded)
         earlier = offer_earlier_products(state, data, runtime.catalogue, validation)
+        # Existing SKUs are already offered above. Reserve search hits for new
+        # candidates when an edit asks for another piece from the same category.
+        search_exclusions = []
+        if edit is not None and len(state.excluded_product_ids | edit.retained) <= 500:
+            search_exclusions = sorted(edit.retained)
         if deadline is not None and time.monotonic() >= deadline:
             return finish(PlanningOutcome("agent_incomplete", "time_limit"))
         # #57: every factory receives the request deadline; the live producer also gets
@@ -838,6 +1061,7 @@ def run_planning(
                     preference_revision=0,
                     query=query,
                     feedback=list(data.feedback),
+                    exclude_product_ids=search_exclusions,
                 ),
                 embed_query=producer.embed_text,
                 postal_code=data.destination.postal_code,
@@ -871,11 +1095,13 @@ def run_planning(
                     bed_access_profile=data.destination.bed_access_profile,
                     include_catalogue_use_clearance=data.policy.include_catalogue_use_clearance,
                 ),
-                previous_plan=data.previous.plan if data.previous is not None else None,
+                previous_plan=data.movement_reference,
             )
             outcome = plan_room(
                 bound_client,
-                ToolDispatcher(state, search=search),
+                ToolDispatcher(
+                    state, search=search, selection_check=edit.matches if edit else None
+                ),
                 inputs,
                 settings=settings,
                 ledger=ledger,

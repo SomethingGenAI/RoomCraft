@@ -73,8 +73,11 @@ def test_dated_eligibility_and_complete_vidja_bulb_purchase() -> None:
 def test_each_recipe_preserves_previous_vectors_and_matches_all_photos() -> None:
     catalogue = read_catalogue_file(NEW / "catalogue.json")
     previous = read_catalogue_file(OLD / "catalogue.json")
+    publication = json.loads((NEW / "publication.json").read_text())
     for filename, kind in (("image-vectors.json", "image"), ("profile-vectors.json", "image_text")):
         bundle = read_bundle(catalogue, NEW / "media.json", NEW / filename)
+        key = "active_bundle_id" if kind == "image" else "inactive_profile_bundle_id"
+        assert bundle.id == publication[key]  # Optional media fields cannot change old identities.
         old = read_bundle(previous, OLD / "media.json", OLD / filename)
         assert len(bundle.vectors) == len(bundle.media.products) == 390
         assert bundle.space == old.space

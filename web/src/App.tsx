@@ -4,7 +4,7 @@ import PlanPage from './pages/plan/PlanPage'
 import PhotosPage from './pages/photos/PhotosPage'
 import PicksPage from './pages/picks/PicksPage'
 import FurnishPage from './pages/furnish/FurnishPage'
-import { previewRoom } from './pages/furnish/cataloguePreview'
+import { previewRoom, shiftedPieces } from './pages/furnish/cataloguePreview'
 import { furnishDraftIssue } from './pages/furnish/draftRules'
 import { useFurnishing } from './api/useFurnishing'
 import ReviewPage from './pages/review/ReviewPage'
@@ -14,6 +14,8 @@ import { budgetCents, emptyWishes } from './pages/ideas/wishes'
 import { createRoom } from './pages/plan/model/sample'
 import type { RoomDraft } from './pages/plan/model/room'
 import { ConfirmDialog } from './components/ConfirmDialog'
+import { CourseFooter } from './components/CourseFooter'
+import { RoomCraftBrand } from './components/RoomCraftBrand'
 import { roomIssue } from './pages/plan/model/validation'
 
 const steps = [
@@ -34,7 +36,9 @@ export default function App() {
   const [wishes, setWishes] = useState(emptyWishes)
   const catalogue = useCataloguePicks(wishes, step >= 3)
   const picks = catalogue.picks
-  const furnishing = useFurnishing(room, wishes, catalogue.catalogue, catalogue.feedback, catalogue.preferenceRevision, picks.map(pick => pick.variantId))
+  // Seeing a card is not a colour choice. Only explicit likes are preferences.
+  const furnishing = useFurnishing(room, wishes, catalogue.catalogue, catalogue.feedback, catalogue.preferenceRevision,
+    picks.filter(pick => pick.vote === 'like').map(pick => pick.variantId))
   const [pendingStart, setPendingStart] = useState<boolean | null>(null)
   const [reset, setReset] = useState(false)
   const [editorSession, setEditorSession] = useState(0)
@@ -93,9 +97,8 @@ export default function App() {
   }
 
   function changeMeasuredRoom(next: RoomDraft) {
-    const dx = (next.origin_offset?.x_cm ?? 0) - (room?.origin_offset?.x_cm ?? 0)
-    const dy = (next.origin_offset?.y_cm ?? 0) - (room?.origin_offset?.y_cm ?? 0)
-    if (dx || dy) furnishing.draft(furnishing.pieces.map(item => ({ ...item, placement: item.placement ? { ...item.placement, x_cm: item.placement.x_cm - dx, y_cm: item.placement.y_cm - dy } : item.placement })), furnishing.pins)
+    const shifted = shiftedPieces(room, next, furnishing.pieces)
+    if (shifted) furnishing.draft(shifted, furnishing.pins)
     setRoom(next); setUseExample(next.id === 'sample_room')
   }
 
@@ -103,18 +106,10 @@ export default function App() {
     <>
       <header className="top">
         <div className="top-inner">
-          <a className="brand" href="#welcome" onClick={event => {
+          <RoomCraftBrand href="#welcome" onClick={event => {
             event.preventDefault()
             goToStep(-1)
-          }}>
-            <span className="brand-mark" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-                <rect x="3" y="3" width="18" height="18" rx="1" />
-                <path d="M10 3v18m0-10h11m-5 0v5" />
-              </svg>
-            </span>
-            RoomCraft
-          </a>
+          }} />
         </div>
       </header>
       <main>
@@ -169,13 +164,7 @@ export default function App() {
       </main>
       {pendingStart !== null && <ConfirmDialog title="Start a new room?" description="This replaces your current room and its furniture, and removes all added photos." action="Replace room" onConfirm={() => openRoom(pendingStart)} onCancel={() => setPendingStart(null)} />}
       {reset && <ConfirmDialog title="Reset to the 17 m² example?" description="This replaces your current room and its furniture, and removes all added photos." action="Reset room" onConfirm={resetRoom} onCancel={() => setReset(false)} />}
-      <footer className="site-footer">
-        <div className="footer-inner">
-          <p><strong>RoomCraft</strong><span>Group 15 · Course project</span></p>
-          <p>Foundations and Application of Generative AI<span>(CITHN2014)</span></p>
-          <address>Arcisstraße 21<br />80333 München-Maxvorstadt</address>
-        </div>
-      </footer>
+      <CourseFooter/>
     </>
   )
 }

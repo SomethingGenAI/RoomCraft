@@ -74,7 +74,7 @@ test('user actions name the categories involved and keep IDs in details', () => 
 
 test('solver sentences stay visible, with a hint', () => {
   const { text, details } = describePlanOutcome(outcome('not_verified', 'Selection exceeds the trusted budget, including delivery.'))
-  expect(text).toBe('No layout passed the fit, walkway and budget checks, so none is shown. Selection exceeds the trusted budget, including delivery. Try a larger budget, fewer pieces or smaller furniture.')
+  expect(text).toBe('No layout passed the fit and budget checks, so none is shown. Selection exceeds the trusted budget, including delivery. Try a larger budget, fewer pieces or smaller furniture.')
   expect(details).toBe('not_verified')
 })
 
@@ -92,20 +92,20 @@ const doorSwing = { state: 'rejected', message: 'This candidate failed verificat
 
 test('a failed manual check shows the verifier’s facts instead of generic advice', () => {
   const { text, details } = describePlanOutcome(outcome('not_verified', 'DOOR_SWING_BLOCKED', { explanation: doorSwing }), { manual: true })
-  expect(text).toBe('Your layout did not pass the fit, walkway and budget checks. Furniture blocks the reserved door swing. Minimum axis-aligned separation for this conflict: 12 cm (rounded up).')
+  expect(text).toBe('Your layout did not pass the fit and budget checks. Furniture blocks the reserved door swing. Minimum axis-aligned separation for this conflict: 12 cm (rounded up).')
   expect(text).not.toMatch(/budget,|smaller furniture/)
   expect(details).toBe('not_verified · DOOR_SWING_BLOCKED')
 })
 
 test('a failed manual check without facts falls back to manual advice', () => {
   const { text } = describePlanOutcome(outcome('not_verified', 'manual_check_incomplete'), { manual: true })
-  expect(text).toBe('Your layout did not pass the fit, walkway and budget checks. Move or rotate the piece and check again.')
+  expect(text).toBe('Your layout did not pass the fit and budget checks. Move or rotate the piece and check again.')
 })
 
 test('a generated plan with verifier facts shows them before the generic hint', () => {
   const overBudget = { state: 'infeasible', message: '', facts: [{ text: 'Over budget by €12.00.', code: 'OVER_BUDGET', items: [], value: 1200, unit: 'cents' }] } as PlanResponse['explanation']
   const { text } = describePlanOutcome(outcome('not_verified', 'No layout satisfies the constraints.', { explanation: overBudget }))
-  expect(text).toBe('No layout passed the fit, walkway and budget checks, so none is shown. Over budget by €12.00. Try a larger budget, fewer pieces or smaller furniture.')
+  expect(text).toBe('No layout passed the fit and budget checks, so none is shown. Over budget by €12.00. Try a larger budget, fewer pieces or smaller furniture.')
 })
 
 test('a sentence reason with a code-only rejection explains the rejection code', () => {
@@ -116,10 +116,10 @@ test('a sentence reason with a code-only rejection explains the rejection code',
 
 test('a verified outcome reads as a user message, not the backend log string', () => {
   const plan = describePlanOutcome(outcome('verified', 'all checks passed'))
-  expect(plan).toEqual({ text: 'Here’s your plan. Every piece fits your room, the walkways stay clear and the total is within your budget.', details: '' })
+  expect(plan).toEqual({ text: 'Here’s your plan. Every piece fits your room and the total is within your budget.', details: '' })
   expect(describePlanOutcome(outcome('verified', 'all checks passed'), { edit: true }).text).toMatch(/^Done\. Your updated plan still fits/)
   expect(describePlanOutcome(outcome('verified', 'Verified a cheaper replacement.'), { edit: true }).text).toMatch(/^Done\. I found a cheaper piece/)
-  expect(describePlanOutcome(outcome('verified', 'all manual checks passed'), { manual: true }).text).toBe('Your layout works. Everything fits, the walkways stay clear and the total is within your budget.')
+  expect(describePlanOutcome(outcome('verified', 'all manual checks passed'), { manual: true }).text).toBe('Your layout works. Everything fits and the total is within your budget.')
   for (const reason of ['all checks passed', 'all manual checks passed']) {
     expect(describePlanOutcome(outcome('verified', reason)).text).not.toContain('checks passed')
   }

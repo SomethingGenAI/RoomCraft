@@ -40,6 +40,7 @@ def solve_layout(
     *,
     previous_placements: Sequence[ItemPlacement] = (),
     product_categories: Mapping[str, str | None] | None = None,
+    owned_categories: Mapping[str, str] | None = None,
 ) -> SolveResult:
     """Place a trusted selection; proposal positions/verification have no authority.
 
@@ -50,7 +51,8 @@ def solve_layout(
     ``previous_placements`` are advisory poses for caller-matched retained identities,
     never pins or acceptance evidence. Explicit preferences outrank avoiding movement.
     ``product_categories`` comes from the validated catalogue, keyed by product ID.
-    It only informs soft preferences, including after a selection changes.
+    `owned_categories` comes from the room editor, keyed by owned item ID. Both
+    inform only soft preferences, including after a selection changes.
     """
     started = monotonic()
     attempts = 0
@@ -201,6 +203,7 @@ def solve_layout(
         context,
         previous_placements=previous_placements,
         product_categories=product_categories,
+        owned_categories=owned_categories,
     )
     if model.model.validate():
         return outcome("error", "CP-SAT rejected the constructed constraint model.")

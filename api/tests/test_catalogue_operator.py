@@ -191,6 +191,79 @@ def test_structure_change_requires_general_refresh_and_new_media(
     assert result["product"]["image_sha256"] is None
     assert result["product"]["complete_for_use"] is None
     assert "Thanh" in result["next_step"]
+    assert "catalogue:drawings" in result["next_step"]
+
+
+def test_drawing_review_joins_the_exact_photo_and_rejects_mixed_inputs(
+    reviewed: CatalogueFile, operator_bundle: RetrievalBundle
+) -> None:
+    catalogue, bundle = reviewed, operator_bundle
+    record = bundle.media.products[0]
+    original = bundle.id
+    result = operator.drawing_inputs(catalogue, bundle.media)
+    assert result["catalogue_snapshot"] == bundle.catalogue_snapshot
+    first = result["products"][0]
+    assert first["source_hash"] == record.photo.source_hash
+    assert first["facts"]["product_id"] == record.product_id
+    assert first["facts"]["category"] == catalogue.products[0].category
+    assert first["plan_finish"] is None
+    assert "https://" not in json.dumps(result)
+    assert bundle.id == original
+    record.photo.source_hash = "sha256:" + "b" * 64
+    with pytest.raises(ValueError, match="photo does not match"):
+        operator.drawing_inputs(catalogue, bundle.media)
+
+
+def test_drawing_review_rejects_package_dimensions(
+    reviewed: CatalogueFile, operator_bundle: RetrievalBundle
+) -> None:
+    reviewed.products[0].dimensions.kind = "packaging"
+    operator_bundle.media.catalogue_snapshot = catalogue_snapshot_id(reviewed)
+    with pytest.raises(ValueError, match="assembled dimensions"):
+        operator.drawing_inputs(reviewed, operator_bundle.media)
+
+
+def test_drawing_review_matches_actual_collection_bytes_and_never_renews_a_capture(
+    tmp_path: Path, reviewed: CatalogueFile, operator_bundle: RetrievalBundle
+) -> None:
+    record = operator_bundle.media.products[0]
+    product = reviewed.products[0]
+    body = b"synthetic operator photo evidence"
+    product.image_sha256 = record.photo.source_hash = content_hash(body)
+    operator_bundle.media.catalogue_snapshot = catalogue_snapshot_id(reviewed)
+    result = {
+        "status": "needs_review",
+        "product_id": product.id,
+        "product": product.model_dump(mode="json"),
+        "photo": record.photo.model_dump(mode="json"),
+    }
+    receipt = {
+        "request_url": str(product.image_url),
+        "sha256": record.photo.source_hash,
+        "complete": True,
+        "status": 200,
+    }
+    operator._write(tmp_path / "000-result.json", result)
+    operator._write(tmp_path / "000-image.json", receipt)
+    image = tmp_path / "000-image.body"
+    image.write_bytes(body)
+    sheet = operator.drawing_inputs(reviewed, operator_bundle.media, tmp_path)
+    assert sheet["products"][0]["capture"] == image.name
+    assert "https://" not in json.dumps(sheet)
+    image.write_bytes(b"another finish")
+    with pytest.raises(ValueError, match="photo does not match"):
+        operator.drawing_inputs(reviewed, operator_bundle.media, tmp_path)
+    assert image.read_bytes() == b"another finish"
+    image.write_bytes(body)
+    for bad in [None, [], {**receipt, "complete": 1}, {**receipt, "status": 404}]:
+        (tmp_path / "000-image.json").write_text(json.dumps(bad))
+        with pytest.raises(ValueError):
+            operator.drawing_inputs(reviewed, operator_bundle.media, tmp_path)
+    (tmp_path / "000-image.json").write_text(json.dumps(receipt))
+    for bad in [[], {**result, "product_id": "different"}, {**result, "photo": None}]:
+        (tmp_path / "000-result.json").write_text(json.dumps(bad))
+        with pytest.raises(ValueError):
+            operator.drawing_inputs(reviewed, operator_bundle.media, tmp_path)
 
 
 def test_missing_task_resumes_and_completed_sources_are_not_refetched(

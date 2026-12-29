@@ -12,7 +12,7 @@ from pydantic import AwareDatetime, Field, HttpUrl, model_validator
 from .commerce import FulfilmentMode
 from .common import Cents, Id, StrictModel
 from .embeddings import ContentHash
-from .media import PhotoStatus
+from .media import PhotoStatus, PlanFinish
 from .plan import ProductSnapshot
 from .recommendations import (
     CatalogueRecommendations,
@@ -32,6 +32,7 @@ class CatalogueProductView(StrictModel):
     photo_status: PhotoStatus
     compatible_variant_product_ids: list[Id]
     price_checked_at: AwareDatetime
+    plan_finish: PlanFinish | None = None
     planning_snapshot: ProductSnapshot | None = Field(
         default=None,
         description=(

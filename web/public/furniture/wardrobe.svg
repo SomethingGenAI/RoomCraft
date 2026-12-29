@@ -1,1 +1,64 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 55"><style>.shape{stroke:#8b8780;stroke-width:.8;vector-effect:non-scaling-stroke}</style><g transform="scale(1 1)"><rect x=".5" y=".5" width="79" height="54" rx="1.3" fill="#d8d0c3" stroke="#938a7c" stroke-width=".9"/><rect x="2.6" y="2.6" width="74.8" height="47.4" rx=".6" fill="#ede8df" stroke="#b8aea0" stroke-width=".65"/><path d="M40 3V50" stroke="#b1a89b" stroke-width=".75"/><path d="M1 50H79V54H1Z" fill="#d5ccbd" stroke="#938a7c" stroke-width=".65"/><path d="M31 52H37M43 52H49" stroke="#746e63" stroke-width="1.35" stroke-linecap="round"/></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="120" height="58" viewBox="0 0 120 58" preserveAspectRatio="none">
+  <title>Wardrobe - illustrative top view, front at bottom</title>
+  <defs>
+    <linearGradient id="linen" x2="0" y2="1">
+      <stop offset="0.0" stop-color="#d9d4c9"/>
+      <stop offset="0.3333333333333333" stop-color="#fffef9"/>
+      <stop offset="0.6666666666666666" stop-color="#f8f6ef"/>
+      <stop offset="1.0" stop-color="#dcd5c7"/>
+    </linearGradient>
+    <linearGradient id="sage" x2="0" y2="1">
+      <stop offset="0.0" stop-color="#788b72"/>
+      <stop offset="0.3333333333333333" stop-color="#b2c1a5"/>
+      <stop offset="0.6666666666666666" stop-color="#9aaf90"/>
+      <stop offset="1.0" stop-color="#7c9277"/>
+    </linearGradient>
+    <linearGradient id="oak" x2="0" y2="1">
+      <stop offset="0.0" stop-color="#bc9163"/>
+      <stop offset="0.3333333333333333" stop-color="#eed2a9"/>
+      <stop offset="0.6666666666666666" stop-color="#dfbb8e"/>
+      <stop offset="1.0" stop-color="#be9163"/>
+    </linearGradient>
+    <linearGradient id="clay" x2="0" y2="1">
+      <stop offset="0.0" stop-color="#ba7455"/>
+      <stop offset="0.3333333333333333" stop-color="#e7a885"/>
+      <stop offset="0.6666666666666666" stop-color="#db936f"/>
+      <stop offset="1.0" stop-color="#bc7758"/>
+    </linearGradient>
+    <linearGradient id="wool" x2="0" y2="1">
+      <stop offset="0.0" stop-color="#c49d69"/>
+      <stop offset="0.3333333333333333" stop-color="#efd7ae"/>
+      <stop offset="0.6666666666666666" stop-color="#e4c08b"/>
+      <stop offset="1.0" stop-color="#bc9567"/>
+    </linearGradient>
+    <filter id="soft" x="-20%" y="-20%" width="140%" height="150%">
+      <feDropShadow dx="0" dy="1.5" stdDeviation="1.2" flood-color="#493522" flood-opacity=".25"/>
+    </filter>
+  </defs>
+  <rect x="0.7" y="0.7" width="118.6" height="56.6" rx="2" fill="url(#oak)" stroke="#9f7851" stroke-width="1.4"/>
+  <path d="M2 3 Q42.0 4.6 118 3" fill="none" stroke="#976d43" stroke-width="0.4" opacity=".3"/>
+  <path d="M2 6 Q42.0 7.6 118 6" fill="none" stroke="#976d43" stroke-width="0.4" opacity=".3"/>
+  <path d="M2 9 Q42.0 10.6 118 9" fill="none" stroke="#976d43" stroke-width="0.4" opacity=".3"/>
+  <path d="M2 12 Q42.0 13.6 118 12" fill="none" stroke="#976d43" stroke-width="0.4" opacity=".3"/>
+  <path d="M2 15 Q42.0 16.6 118 15" fill="none" stroke="#976d43" stroke-width="0.4" opacity=".3"/>
+  <path d="M2 18 Q42.0 19.6 118 18" fill="none" stroke="#976d43" stroke-width="0.4" opacity=".3"/>
+  <path d="M2 21 Q42.0 22.6 118 21" fill="none" stroke="#976d43" stroke-width="0.4" opacity=".3"/>
+  <path d="M2 24 Q42.0 25.6 118 24" fill="none" stroke="#976d43" stroke-width="0.4" opacity=".3"/>
+  <path d="M2 27 Q42.0 28.6 118 27" fill="none" stroke="#976d43" stroke-width="0.4" opacity=".3"/>
+  <path d="M2 30 Q42.0 31.6 118 30" fill="none" stroke="#976d43" stroke-width="0.4" opacity=".3"/>
+  <path d="M2 33 Q42.0 34.6 118 33" fill="none" stroke="#976d43" stroke-width="0.4" opacity=".3"/>
+  <path d="M2 36 Q42.0 37.6 118 36" fill="none" stroke="#976d43" stroke-width="0.4" opacity=".3"/>
+  <path d="M2 39 Q42.0 40.6 118 39" fill="none" stroke="#976d43" stroke-width="0.4" opacity=".3"/>
+  <path d="M2 42 Q42.0 43.6 118 42" fill="none" stroke="#976d43" stroke-width="0.4" opacity=".3"/>
+  <path d="M2 45 Q42.0 46.6 118 45" fill="none" stroke="#976d43" stroke-width="0.4" opacity=".3"/>
+  <path d="M2 48 Q42.0 49.6 118 48" fill="none" stroke="#976d43" stroke-width="0.4" opacity=".3"/>
+  <path d="M2 51 Q42.0 52.6 118 51" fill="none" stroke="#976d43" stroke-width="0.4" opacity=".3"/>
+  <path d="M2 54 Q42.0 55.6 118 54" fill="none" stroke="#976d43" stroke-width="0.4" opacity=".3"/>
+  <rect x="2" y="2" width="116" height="54" rx="1" fill="none" stroke="#fff4d9" stroke-opacity=".5"/>
+  <rect x="2.0" y="2" width="38.666666666666664" height="54" rx="1" fill="#fff7e6" fill-opacity=".24" stroke="#a6835e" stroke-width=".7"/>
+  <rect x="15.333333333333332" y="51" width="12" height="2.4" rx="1" fill="#78614a"/>
+  <rect x="40.666666666666664" y="2" width="38.666666666666664" height="54" rx="1" fill="#fff7e6" fill-opacity=".24" stroke="#a6835e" stroke-width=".7"/>
+  <rect x="54.0" y="51" width="12" height="2.4" rx="1" fill="#78614a"/>
+  <rect x="79.33333333333333" y="2" width="38.666666666666664" height="54" rx="1" fill="#fff7e6" fill-opacity=".24" stroke="#a6835e" stroke-width=".7"/>
+  <rect x="92.66666666666666" y="51" width="12" height="2.4" rx="1" fill="#78614a"/>
+</svg>

@@ -144,6 +144,7 @@ def product_views(
                 title=product.title,
                 retailer_id=product.retailer_id,
                 colour_label=record.colour_label if record else None,
+                plan_finish=record.plan_finish.colours if record and record.plan_finish else None,
                 image_url=record.photo.original_url
                 if record and status in shown_statuses
                 else None,

@@ -201,6 +201,34 @@ def test_only_cheaper_fitting_replacement_preserves_every_other_item(scenario: S
     assert scenario.source.model_dump() == before
 
 
+@pytest.mark.parametrize("wider", [False, True])
+def test_cheaper_edit_prefers_the_replaced_spot_but_never_pins_it(
+    scenario: Scenario, wider: bool
+) -> None:
+    if wider:
+        # A wider model at the same spot would overlap the pinned neighbour.
+        cheap = next(p for p in scenario.catalogue.products if p.id == "cheap")
+        cheap.dimensions.width = source_length("90")
+        approve_record(cheap)
+        scenario = _setup(scenario.catalogue)
+    scenario.context.policy.require_walkway = False
+    before = ItemPlacement(item="target", x_cm=117, y_cm=115, rotation=180)
+    kept = scenario.context.pinned_placements[0]
+    scenario.source.placements = [before, kept]
+    scenario.source.verification = None
+    assert verify_plan(scenario.room, scenario.source, scenario.context).passed
+    result = scenario.search(require_lower_item_price=True)
+    assert len(result.alternatives) == 1
+    option = result.alternatives[0]
+    plan = option.result.plan
+    assert verify_plan(scenario.room, plan, option.context).passed
+    assert kept in plan.placements
+    if wider:
+        assert before not in plan.placements
+    else:
+        assert before in plan.placements
+
+
 def test_lost_free_shipping_is_not_a_saving(scenario: Scenario) -> None:
     tariff = scenario.catalogue.delivery_rules[0]
     tariff.rule.fee_cents = 2000

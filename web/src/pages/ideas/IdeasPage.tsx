@@ -1,8 +1,6 @@
 import { useEffect, useRef } from 'react'
-import { budgetCents, MAX_WISHES, MAX_WISH_LENGTH, wishCategories, type WishCategory, type WishesDraft } from './wishes'
+import { budgetCents, MAX_WISHES, MAX_WISH_LENGTH, roomStyles as styles, wishCategories, type WishCategory, type WishesDraft } from './wishes'
 import './ideas.css'
-
-const styles = ['Scandinavian', 'Minimal', 'Industrial', 'Cosy', 'No preference']
 
 // Small line icons from the supplied Ideas reference.
 const icons = {
