@@ -1,0 +1,30 @@
+{
+  "room_id": "jww19_dev_01",
+  "status": "development_draft",
+  "measurement_method": "published_example_plan_and_photo_estimates",
+  "sources": {
+    "floor_plan": "https://jww19.de/img/info/your-room/floor-plan.webp",
+    "photos": "https://www.studierendenwerk-muenchen-oberbayern.de/wohnheime/wohnanlagen/muenchen/muenchen-nord/josef-wirth-weg/"
+  },
+  "plan_dimensions_cm": {
+    "overall_interior_width": 325.5,
+    "overall_interior_length": 563.5,
+    "entrance_width": 90,
+    "window_offset": 73.5,
+    "window_width_from_dimension_chain": 195,
+    "kitchenette_width": 60,
+    "kitchenette_length": 120
+  },
+  "photo_estimates_cm": {
+    "ceiling_height": 250,
+    "window_sill_height": 85
+  },
+  "modeling_assumptions": [
+    "The schema uses whole centimetres. Published half-centimetre values were rounded to the nearest centimetre, with halves rounded up.",
+    "The room covers the living area and entrance corridor. The bathroom and its partition are outside the furnishing outline.",
+    "The bathroom boundary and entrance offset were estimated from the drawing. Small wall recesses are omitted.",
+    "The kitchenette is a fixed obstacle. Its 90 cm height is a placeholder for the base unit. Wall-mounted units and movable furniture are omitted.",
+    "Window operation remains unspecified."
+  ],
+  "on_site_verification": "pending"
+}

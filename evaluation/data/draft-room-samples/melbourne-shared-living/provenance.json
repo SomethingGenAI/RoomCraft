@@ -1,0 +1,22 @@
+{
+  "room_id": "melbourne_shared_living_dev_01",
+  "status": "development_draft",
+  "measurement_method": "user_supplied_dimensioned_plan_and_scaled_image_estimates",
+  "sources": {
+    "floor_plan": "Vom Nutzer bereitgestellte Skizze „Grundriss Wohnbereich“, 5 Bedroom 3 Bathroom Apartment, University of Melbourne"
+  },
+  "plan_dimensions_cm": {
+    "interior_width": 369,
+    "interior_depth": 472,
+    "hall_door_width": 80
+  },
+  "plan_area_m2": 17.4,
+  "modeling_assumptions": [
+    "Die Skizze bezeichnet die Innenmaße, Fläche und Türbreite als circa. Der Maßstab der Bildschirmdatei wurde aus den angegebenen Innenmaßen abgeleitet.",
+    "Türabstand, Fensterbreiten und Fensterabstände sowie die Grundflächen der Küchenzeile, des Kühlschranks und des Heizkörpers wurden aus der Zeichnung abgeleitet und auf ganze Zentimeter gerundet.",
+    "Die Flurtür schwingt aus Sicht des Wohnraums nach außen. Vier Fenster sind als fest bezeichnet. Das RoomCraft-Schema hat keinen eigenen Kipptyp; bei den drei Kippfenstern bleibt operation offen.",
+    "Die Deckenhöhe von 250 cm und alle Brüstungshöhen von 85 cm sind Platzhalter. Die Höhen für Küchenzeile (90 cm), Kühlschrank (180 cm) und Heizkörper (60 cm) sind ebenfalls Platzhalter.",
+    "Kühlschrank und Heizkörper werden an den eingezeichneten Positionen als Hindernisse erfasst. Bewegungsflächen der Kühlschranktür sind nicht bemaßt."
+  ],
+  "on_site_verification": "pending"
+}

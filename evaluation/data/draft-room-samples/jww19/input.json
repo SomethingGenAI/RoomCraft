@@ -1,0 +1,26 @@
+{
+  "room": {
+    "schema_version": "1.0",
+    "id": "jww19_dev_01",
+    "revision": 1,
+    "name": "JWW19 development apartment",
+    "ceiling_height_cm": 250,
+    "outline": [
+      {"x_cm": 0, "y_cm": 0},
+      {"x_cm": 326, "y_cm": 0},
+      {"x_cm": 326, "y_cm": 564},
+      {"x_cm": 159, "y_cm": 564},
+      {"x_cm": 159, "y_cm": 321},
+      {"x_cm": 227, "y_cm": 321},
+      {"x_cm": 227, "y_cm": 306},
+      {"x_cm": 0, "y_cm": 306}
+    ],
+    "openings": [
+      {"id": "entrance", "kind": "door", "wall": 2, "offset_cm": 11, "width_cm": 90, "hinge": "start", "swing": "inward"},
+      {"id": "main_window", "kind": "window", "wall": 0, "offset_cm": 74, "width_cm": 195, "sill_height_cm": 85}
+    ],
+    "obstacles": [
+      {"id": "kitchenette", "kind": "built_in", "label": "Kitchenette", "x_cm": 159, "y_cm": 444, "w_cm": 60, "d_cm": 120, "height_cm": 90}
+    ]
+  }
+}

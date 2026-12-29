@@ -1,0 +1,76 @@
+{
+  "room": {
+    "schema_version": "1.0",
+    "id": "living_kitchen_dev_01",
+    "revision": 1,
+    "name": "Wohnbereich mit offener Küche",
+    "ceiling_height_cm": 250,
+    "outline": [
+      {"x_cm": 52, "y_cm": 0},
+      {"x_cm": 413, "y_cm": 0},
+      {"x_cm": 413, "y_cm": 510},
+      {"x_cm": 688, "y_cm": 510},
+      {"x_cm": 688, "y_cm": 634},
+      {"x_cm": 0, "y_cm": 634}
+    ],
+    "openings": [
+      {
+        "id": "upper_left_window",
+        "kind": "window",
+        "wall": 0,
+        "offset_cm": 73,
+        "width_cm": 100,
+        "sill_height_cm": 85,
+        "operation": {"kind": "fixed"}
+      },
+      {
+        "id": "upper_right_window",
+        "kind": "window",
+        "wall": 0,
+        "offset_cm": 224,
+        "width_cm": 100,
+        "sill_height_cm": 85,
+        "operation": {"kind": "inward", "hinge": "start"}
+      },
+      {
+        "id": "bedroom_door",
+        "kind": "door",
+        "wall": 1,
+        "offset_cm": 166,
+        "width_cm": 93,
+        "hinge": "end",
+        "swing": "outward"
+      },
+      {
+        "id": "bathroom_door",
+        "kind": "door",
+        "wall": 2,
+        "offset_cm": 105,
+        "width_cm": 91,
+        "hinge": "end",
+        "swing": "outward"
+      },
+      {
+        "id": "lower_window",
+        "kind": "window",
+        "wall": 4,
+        "offset_cm": 291,
+        "width_cm": 283,
+        "sill_height_cm": 85,
+        "operation": {"kind": "fixed"}
+      }
+    ],
+    "obstacles": [
+      {
+        "id": "kitchenette",
+        "kind": "built_in",
+        "label": "Küchenzeile",
+        "x_cm": 353,
+        "y_cm": 260,
+        "w_cm": 60,
+        "d_cm": 250,
+        "height_cm": 90
+      }
+    ]
+  }
+}
