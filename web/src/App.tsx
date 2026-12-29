@@ -139,7 +139,10 @@ export default function App() {
           </a>
           <div className="save-controls">
             <span aria-live="polite">{savedRoom.error || (savedRoom.saving ? 'Saved on this device' : '')}</span>
-            {step >= 0 && !savedRoom.saving && <button type="button" className="text-button" onClick={() => setSaveDialog('save')}>Save on this device</button>}
+            {step >= 0 && !savedRoom.saving && <button type="button" className="save-button" onClick={() => setSaveDialog('save')}>
+              <svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14" /></svg>
+              Save on this device
+            </button>}
             {savedRoom.exists && <button type="button" className="text-button" onClick={() => setSaveDialog('delete')}>Delete saved room</button>}
           </div>
         </div>

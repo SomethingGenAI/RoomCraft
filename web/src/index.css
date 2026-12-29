@@ -43,6 +43,8 @@ main { width: 100%; flex: 1; padding-top: 26px; padding-bottom: 36px; }
 .text-button { border: 0; background: none; color: var(--accent-dark); padding: 0; text-align: left; display: inline-flex; align-items: center; gap: 6px; font-weight: 660; font-size: .82rem; justify-self: start; }
 .text-button:hover { text-decoration: underline; }
 .save-controls { margin-left: auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 0 14px; font-size: .78rem; color: var(--muted); }
+.save-button { display: inline-flex; align-items: center; gap: 7px; min-height: 32px; padding: 4px 12px; border: 1.5px solid var(--accent); border-radius: 8px; background: var(--accent-soft); color: var(--accent-dark); font-size: .84rem; font-weight: 700; white-space: nowrap; }
+.save-button:hover { background: var(--accent); color: #fff; }
 
 /* A quiet course credit at the bottom of every page. */
 .site-footer { border-top: 1px solid var(--line); color: var(--muted); font-size: .75rem; line-height: 1.65; }
