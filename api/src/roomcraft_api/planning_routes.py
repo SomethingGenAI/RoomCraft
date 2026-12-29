@@ -4,7 +4,8 @@ Thin HTTP layer over ``planning_service.run_planning``. Every answer has HTTP 20
 ``status``; only ``verified`` carries a plan. 503 means the server is not configured (model
 key, cost settings) or the catalogue is unavailable; 422 means the request is malformed.
 
-Stateless: nothing is stored, so no consent step is needed. An edit sends the last verified
+Stateless: the server stores no room or plan. The web app can keep them in the user's browser,
+with consent, and rechecks a reopened plan through ``/check``. An edit sends the last verified
 plan back in ``previous``; the server trusts none of it (see ``PreviousPlan``) and verifies the
 new plan from scratch. A first plan gets ``PLAN_TIME_LIMIT_S``, an edit
 ``PLAN_EDIT_TIME_LIMIT_S`` (K6). Each request has its own spend ledger

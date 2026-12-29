@@ -1883,3 +1883,29 @@ The combined v2 keeps main's settings (`require_walkway: false`,
 `include_catalogue_use_clearance: false`) with a note covering the ordinary-wall assumption.
 Policy loading stays in main's `planning_policy.py`. The new installation hash test pins the
 ordinary-wall room, which has no wall-anchor permission entry.
+
+## 29 December 2026 — save rooms and plans in the browser, not PostgreSQL (ROO-169)
+
+Status: requested by Luis and implemented; team confirmation pending.
+
+**Deviation.** Proposal §5 lists PostgreSQL for "rooms, plans and logs". Rooms and plans are
+instead kept in the user's browser (`localStorage`, one versioned record). The §7 commitment
+is unchanged: "room plans are stored only with consent and can be deleted at any time."
+
+**Reason.** Users can return to a room without an account, and RoomCraft holds no database of
+people's rooms. This does not mean the data never leaves the device: planning still sends the
+room to our API, and wishes to the model provider.
+
+- Nothing is written before the user confirms "Save on this device". Later edits then update
+  the record. Deleting removes it completely and stops saving in every open tab.
+- Saved: room, furniture and pins, last plan, wishes and their interpretation, budget and step.
+  Not saved: photos, chat replies, furniture-pick votes and undo history.
+- A reopened plan is an unverified draft. It must pass `POST /api/plans/check` against the
+  current catalogue before it is shown as verified. If it fails, the furniture stays as an
+  unverified draft so the user can fix it. Unreadable or other-version records are discarded.
+- Limits: one room per browser and web address; no sync between devices or share links;
+  clearing browser data, and automatic clean-up in some browsers, removes the room.
+
+**Still open:** request logs belong in PostgreSQL as K2/K6 evidence and are not part of this
+change (ROO-146/ROO-169). UAT needs its own consented way to collect plans.
+Owner: B (frontend). No shared-schema, solver or orchestrator change.

@@ -14,6 +14,7 @@ import { budgetCents, emptyWishes } from './pages/ideas/wishes'
 import { createRoom } from './pages/plan/model/sample'
 import type { RoomDraft } from './pages/plan/model/room'
 import { ConfirmDialog } from './components/ConfirmDialog'
+import { useSavedRoom } from './storage/useSavedRoom'
 import { roomIssue } from './pages/plan/model/validation'
 
 const steps = [
@@ -34,11 +35,14 @@ export default function App() {
   const [wishes, setWishes] = useState(emptyWishes)
   const catalogue = useCataloguePicks(wishes, step >= 3)
   const picks = catalogue.picks
-  const furnishing = useFurnishing(room, wishes, catalogue.catalogue, catalogue.feedback, catalogue.preferenceRevision, picks.map(pick => pick.variantId))
+  const furnishing = useFurnishing(room, wishes, catalogue.catalogue, catalogue.feedback, catalogue.preferenceRevision, picks.map(pick => pick.variantId), catalogue.loading)
   const [pendingStart, setPendingStart] = useState<boolean | null>(null)
   const [reset, setReset] = useState(false)
+  const [saveDialog, setSaveDialog] = useState<'save' | 'delete' | null>(null)
+  const [lastStep, setLastStep] = useState(0) // The welcome page is not a place to resume.
   const [editorSession, setEditorSession] = useState(0)
   const [measurementsValid, setMeasurementsValid] = useState(true)
+  const savedRoom = useSavedRoom(room && { room, wishes, furnishing: furnishing.saved(), step: lastStep, furthestStep })
   const heading = useRef<HTMLHeadingElement>(null)
   const [stageActions, setStageActions] = useState<HTMLDivElement | null>(null)
   const current = steps[step]
@@ -57,6 +61,7 @@ export default function App() {
     if (index > 2 && wishesError) return
     if (index === 5 && furnishError) return
     setStep(index)
+    if (index >= 0) setLastStep(index)
     setFurthestStep(previous => Math.max(previous, index))
   }
 
@@ -79,6 +84,23 @@ export default function App() {
     }
     setUseExample(example)
     goToStep(0)
+  }
+
+  /** A reopened plan is unverified until the current catalogue check passes. */
+  function continueSavedRoom() {
+    if (room) { goToStep(lastStep); return }
+    const saved = savedRoom.resume()
+    if (!saved) return
+    // Review needs a fresh check first, and invalid inputs reopen where they can be fixed.
+    const limit = roomIssue(saved.room) ? 0 : budgetCents(saved.wishes.budget) === null ? 2 : 4
+    const target = Math.min(saved.step, limit)
+    setRoom(saved.room)
+    setUseExample(saved.room.id === 'sample_room')
+    setWishes(saved.wishes)
+    furnishing.restore(saved.furnishing)
+    setEditorSession(previous => previous + 1)
+    setFurthestStep(Math.max(saved.furthestStep, target))
+    setStep(target); setLastStep(target)
   }
 
   function resetRoom() {
@@ -115,11 +137,16 @@ export default function App() {
             </span>
             RoomCraft
           </a>
+          <div className="save-controls">
+            <span aria-live="polite">{savedRoom.error || (savedRoom.saving ? 'Saved on this device' : '')}</span>
+            {step >= 0 && !savedRoom.saving && <button type="button" className="text-button" onClick={() => setSaveDialog('save')}>Save on this device</button>}
+            {savedRoom.exists && <button type="button" className="text-button" onClick={() => setSaveDialog('delete')}>Delete saved room</button>}
+          </div>
         </div>
       </header>
       <main>
         {step === -1 ? (
-          <Welcome headingRef={heading} onStart={startRoom} />
+          <Welcome headingRef={heading} onStart={startRoom} onContinue={savedRoom.exists && (!room || savedRoom.saving) ? continueSavedRoom : undefined} />
         ) : (
           <>
             <nav className="steps" aria-label="Planning steps">
@@ -169,6 +196,12 @@ export default function App() {
       </main>
       {pendingStart !== null && <ConfirmDialog title="Start a new room?" description="This replaces your current room and its furniture, and removes all added photos." action="Replace room" onConfirm={() => openRoom(pendingStart)} onCancel={() => setPendingStart(null)} />}
       {reset && <ConfirmDialog title="Reset to the 17 m² example?" description="This replaces your current room and its furniture, and removes all added photos." action="Reset room" onConfirm={resetRoom} onCancel={() => setReset(false)} />}
+      {saveDialog === 'save' && <ConfirmDialog title="Save this room on this device?" action="Save room" destructive={false}
+        description={'Your room, furniture, wishes and budget will be stored in this browser and updated as you work, until you delete them. Photos are not saved. Anyone using this browser can open the room.' + (savedRoom.exists ? ' This replaces the room already saved here.' : '')}
+        onConfirm={() => { savedRoom.start(); setSaveDialog(null) }} onCancel={() => setSaveDialog(null)} />}
+      {saveDialog === 'delete' && <ConfirmDialog title="Delete the saved room?" action="Delete saved room"
+        description={'This removes the saved room, furniture, wishes and budget from this browser.' + (room ? ' The room you have open stays until you close or reload the page.' : '')}
+        onConfirm={() => { savedRoom.remove(); setSaveDialog(null) }} onCancel={() => setSaveDialog(null)} />}
       <footer className="site-footer">
         <div className="footer-inner">
           <p><strong>RoomCraft</strong><span>Group 15 · Course project</span></p>
