@@ -113,10 +113,10 @@ export async function createReviewPdf({ room, rows, planImage, total, budget, dr
   if (!added.length) { text('No new furniture yet.', 14, 151, 9, muted); bottom = 159 }
   if (bottom + 38 > 280) { pdf.addPage(); bottom = 18 }
   const subtotal = added.reduce((sum, item) => sum + item.price, 0)
-  const delivery = added.reduce((sum, item) => sum + item.delivery, 0)
-  for (const [index, [label, value]] of [['Furniture subtotal', euro(subtotal)], ['Estimated delivery', euro(delivery)], ['Estimated total', euro(total)]].entries()) {
+  for (const [index, [label, value]] of [['Furniture subtotal', euro(subtotal)], ['Estimated total', euro(total)]].entries()) {
+    const isTotal = label === 'Estimated total'
     text(label, 125, bottom + 13 + index * 8, 9, muted)
-    pdf.setFont('helvetica', index === 2 ? 'bold' : 'normal').setFontSize(index === 2 ? 11 : 9).setTextColor(index === 2 ? accent : ink)
+    pdf.setFont('helvetica', isTotal ? 'bold' : 'normal').setFontSize(isTotal ? 11 : 9).setTextColor(isTotal ? accent : ink)
     pdf.text(value, 196, bottom + 13 + index * 8, { align: 'right' })
   }
   if (added.some(item => item.unpriced)) text('Some pieces are not priced; totals include priced pieces only.', 14, bottom + 37, 7, muted)

@@ -29,6 +29,7 @@ test.each([true, false])('visible demo and sample-price labels respect draft=%s'
   const pages = pdf.internal.pages.flat().join('\n')
   expect(pages).toContain('Demo')
   expect(pages).not.toContain('\\(AI\\)')
+  expect(pages).not.toContain('Estimated delivery')
   if (draft) expect(pages).toContain('Sample prices, not verified')
   else expect(pages).not.toContain('Sample prices, not verified')
 })

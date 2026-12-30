@@ -98,7 +98,7 @@ export default function ReviewPage({ room, plan = null, mocks, photos = [], budg
         </tbody></table></div>{!added.length && <p className="review-empty">No new furniture yet. Add pieces in Furnish to build your shopping list.</p>}
         <footer className="review-shopping-footer">
           <div className="review-pdf-summary"><span className="review-pdf-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round"><path d="M14 3H5v18h14V8zM14 3v5h5M8 13h8m-8 4h5" /></svg></span><div><strong>Your room plan</strong><p>Layout &amp; shopping list · PDF</p>{exportButton}</div></div>
-          <dl className="review-totals"><div><dt>Furniture subtotal</dt><dd>{euro(subtotal)}</dd></div><div><dt>Estimated delivery</dt><dd>{euro(delivery)}</dd></div><div className="review-total"><dt>Estimated total</dt><dd>{euro(total)}</dd></div></dl>
+          <dl className="review-totals"><div><dt>Furniture subtotal</dt><dd>{euro(subtotal)}</dd></div><div className="review-total"><dt>Estimated total</dt><dd>{euro(total)}</dd></div></dl>
         </footer>
       </section>
       {added.some(item => item.unpriced) && <p className="review-empty">Some pieces are not priced; totals include priced pieces only.</p>}
