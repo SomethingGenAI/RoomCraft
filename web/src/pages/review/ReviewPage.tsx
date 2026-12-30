@@ -69,8 +69,10 @@ export default function ReviewPage({ room, plan = null, mocks, photos = [], budg
   const exportButton = <button className="primary review-download" type="button" disabled={!printable || exporting} onClick={exportPdf}>
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5" /></svg>{exporting ? 'Creating PDF…' : 'Export PDF'}
   </button>
+  const backButton = <button className="secondary review-back" type="button" onClick={onBack}>Back to Room Planning</button>
+  const topActions = <>{backButton}{exportButton}</>
   return <section ref={page} className="review-page" aria-label="Room review">
-    {actionsContainer ? createPortal(exportButton, actionsContainer) : <div className="review-actions">{exportButton}</div>}
+    {actionsContainer ? createPortal(topActions, actionsContainer) : <div className="review-actions">{topActions}</div>}
     {exportError && <p className="review-export-error" role="alert">{exportError}</p>}
     {!printable ? <div className="review-blocked" role="status"><h2>Your plan is not ready to export</h2><p>{issue}</p><button className="secondary" type="button" onClick={onBack}>Return to Furnish</button></div> : <article className="review-document">
       <section className="review-overview" aria-label="Room summary">

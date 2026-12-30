@@ -66,6 +66,15 @@ test('downloads the same snapshot with unrotated product dimensions and exact ce
   expect(screen.getAllByText('(Demo)').length).toBeGreaterThan(0)
 })
 
+test('offers a top-right Back to Room Planning button that returns to the planning steps', () => {
+  const back = vi.fn()
+  render(<ReviewPage room={room} plan={fixture()} onBack={back} />)
+  const button = screen.getByRole('button', { name: 'Back to Room Planning' })
+  expect(button).toBeEnabled()
+  fireEvent.click(button)
+  expect(back).toHaveBeenCalledOnce()
+})
+
 test.each(['missing', 'failed', 'stale', 'total', 'placement'])('blocks final content and PDF for a %s result', async kind => {
   const plan = fixture()
   if (kind === 'missing') plan.verification = null
