@@ -11,6 +11,8 @@
   .confirm-cancel { background: #f1f1f4; color: #555560; }
   .confirm-action { background: #aa463b; color: white; }
   .confirm-action:hover { background: #8c362d; }
+  .confirm-safe { background: var(--accent); color: white; }
+  .confirm-safe:hover { background: var(--accent-dark); }
 }
 
 /* Classroom password prompt: same dialog shell, neutral primary action. */

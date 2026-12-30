@@ -56,23 +56,30 @@ function pinsUnchanged(before: Plan | null, after: Plan, pins: string[]) {
   })
 }
 
+type IntakeCache = { key: string; sourceKey: string; profile: PlanRequest['profile']; wishes: PlanRequest['wishes'] }
+/** Device-local draft. Restoring it never restores a verified status. */
+export type SavedFurnishing = { pieces: CataloguePiece[]; pins: string[]; plan: Plan | null; intake: IntakeCache | null }
+
 /** The manual checker seam accepts a draft; only a backend verified response can release it. */
 export type ManualPlanChange = (pieces: CataloguePiece[], pins: string[]) => void
 
-export function useFurnishing(room: RoomDraft | null, wishes: WishesDraft, catalogue: CatalogueView | null, feedback: ProductFeedback[], preferenceRevision: number, selectedVariantIds: string[] = [], destination: PlanDestination = { postal_code: '80331' }) {
+export function useFurnishing(room: RoomDraft | null, wishes: WishesDraft, catalogue: CatalogueView | null, feedback: ProductFeedback[], preferenceRevision: number, selectedVariantIds: string[] = [], destination: PlanDestination = { postal_code: '80331' }, catalogueLoading = false) {
   const [state, setState] = useState<State>(initial)
   const current = useRef(state)
   const pending = useRef<AbortController | null>(null)
   const sequence = useRef(0)
   const [manualRevision, setManualRevision] = useState(0)
   const manualQueue = useRef<{ pieces: CataloguePiece[]; pins: string[]; before: Pick<State, 'pieces' | 'pins'>; applied?: () => void } | null>(null)
-  const [profileCache, setProfileCache] = useState<{ key: string; sourceKey: string; profile: PlanRequest['profile']; wishes: PlanRequest['wishes'] } | null>(null)
+  const [profileCache, setProfileCache] = useState<IntakeCache | null>(null)
   const historyKey = JSON.stringify([wishes.mustHave, wishes.requirementsRevision, wishes.messages])
   const profileKey = JSON.stringify([wishes.style, historyKey])
   // The editor and the manual check must agree on when new words need intake.
   const needsInterpretation = (wishes.messages.length > 0 || profileCache?.sourceKey === historyKey)
     && profileCache?.key !== profileKey
   const lastVerified = useRef<{ response: PlanResponse; inputKey: string; request: PlanRequest } | null>(null)
+  // Reopened from this device: supplies positions and pins, but no verified status.
+  const restoredPlan = useRef<Plan | null>(null)
+  const restoring = useRef(false)
   const preferences = JSON.stringify([profileKey, feedback, selectedVariantIds])
   const preferencesChanged = state.checkedPreferences !== undefined && state.checkedPreferences !== preferences
   // The catalogue agent must propose at least one purchase. When the only
@@ -102,7 +109,15 @@ export function useFurnishing(room: RoomDraft | null, wishes: WishesDraft, catal
     return () => { pending.current?.abort() }
   }, [identity])
 
-  function reset() { pending.current?.abort(); ++sequence.current; lastVerified.current = null; manualQueue.current = null; setProfileCache(null); update(initial()) }
+  function reset() { pending.current?.abort(); ++sequence.current; lastVerified.current = null; restoredPlan.current = null; restoring.current = false; manualQueue.current = null; setProfileCache(null); update(initial()) }
+  /** Reopen a saved draft and queue the same independent check as a manual edit. */
+  function restore({ pieces, pins, plan, intake }: SavedFurnishing) {
+    reset()
+    restoredPlan.current = plan; setProfileCache(intake)
+    if (pieces.length) { restoring.current = true; manualQueue.current = { pieces, pins, before: { pieces, pins } } }
+    update({ ...initial(), pieces, pins, ownedPositionPlan: plan })
+    setManualRevision(value => value + 1)
+  }
   function invalidate(pieces = current.current.pieces) {
     pending.current?.abort()
     ++sequence.current
@@ -118,6 +133,11 @@ export function useFurnishing(room: RoomDraft | null, wishes: WishesDraft, catal
 
   useEffect(() => {
     const queued = manualQueue.current
+    // Late recommendations change the inputs, so a reopened draft waits for them.
+    if (queued && restoring.current && (!catalogue || catalogueLoading)) {
+      update({ ...current.current, response: null, pending: false, message: 'Saved furniture opened as an unverified draft. It will be checked against the current catalogue.', inputKey: identity })
+      return
+    }
     if (!queued || !room || !catalogue) return
     const budget = budgetCents(wishes.budget)
     const retained = room.owned_items.filter(item => item.mode !== 'replace')
@@ -127,7 +147,7 @@ export function useFurnishing(room: RoomDraft | null, wishes: WishesDraft, catal
       room.openings.filter(opening => opening.kind === 'door').length > 1 ? 'Keep at most one door in Plan before checking.' :
         retained.some(item => !owned[item.id]?.category || !owned[item.id]?.access_sides?.length) ? 'Existing furniture details are missing. Planning is unavailable for this draft.' :
           needsInterpretation ? 'Use Let AI choose to apply your new preferences before checking manual edits.' : ''
-    const remembered = lastVerified.current?.response.plan
+    const remembered = lastVerified.current?.response.plan ?? restoredPlan.current
     const previous = remembered?.room_id === room.id && remembered.room_revision === room.revision ? remembered : null
     if (!previous && queued.pins.length) problem = 'Review pins after changing room measurements. Choose Allow moving before checking.'
     if (problem) {
@@ -153,6 +173,11 @@ export function useFurnishing(room: RoomDraft | null, wishes: WishesDraft, catal
         item.mode !== 'replace' && item.placement ? [{ item: item.id, ...item.placement }] : []),
         ...queued.pieces.flatMap(piece => piece.placement ? [{ item: piece.id, ...piece.placement }] : [])] }
     update({ ...current.current, response: null, pending: true, message: 'Unverified draft. Independent check in progress…', inputKey: key })
+    // Until a reopened draft passes once there is no verified state to return to. Keep each
+    // edit, so several outdated products can be removed one at a time.
+    const unverified = restoring.current
+    const fallback = unverified ? { pieces: queued.pieces, pins: queued.pins } : queued.before
+    const consequence = unverified ? ' Your furniture is kept as an unverified draft.' : ' Your last edit was not applied.'
     const check = async () => {
       try {
         const response = await checkPlan({ request, candidate }, controller.signal)
@@ -160,7 +185,7 @@ export function useFurnishing(room: RoomDraft | null, wishes: WishesDraft, catal
         manualQueue.current = null
         if (verifiedFor(response, request, catalogue.catalogue_snapshot) && matchesDraft(response.plan, candidate)) {
           const plan = response.plan
-          lastVerified.current = { response, inputKey: key, request }
+          lastVerified.current = { response, inputKey: key, request }; restoring.current = false
           const retained = new Set(queued.pieces.filter(piece => piece.manuallyAdded).map(piece => piece.product_id))
           update({ ...current.current, pieces: piecesFromPlan(plan, retained), pins: queued.pins, response, ownedPositionPlan: plan, checkedPreferences: preferences, pending: false, message: describePlanOutcome(response, { manual: true }).text, inputKey: key })
           queued.applied?.()
@@ -169,19 +194,21 @@ export function useFurnishing(room: RoomDraft | null, wishes: WishesDraft, catal
           queued.applied?.()
         } else {
           const notice = response.status === 'verified' ? { text: 'The check response did not match this edit.', details: '' } : describePlanOutcome(response, { manual: true })
-          update({ ...current.current, ...queued.before, response: null, pending: false, message: notice.text + ' Your last edit was not applied.', details: notice.details || undefined, inputKey: key })
+          update({ ...current.current, ...fallback, response: null, pending: false, message: notice.text + consequence, details: notice.details || undefined, inputKey: key })
+          if (unverified) queued.applied?.()
         }
       } catch (error) {
         if (version !== sequence.current || latestIdentity.current !== key || controller.signal.aborted) return
         manualQueue.current = null
-        update({ ...current.current, ...queued.before, response: null, pending: false, message: (error instanceof Error ? error.message : 'Manual check unavailable.') + ' Your last edit was not applied.', details: error instanceof PlanningError ? error.details : undefined, inputKey: key })
+        update({ ...current.current, ...fallback, response: null, pending: false, message: (error instanceof Error ? error.message : 'Manual check unavailable.') + consequence, details: error instanceof PlanningError ? error.details : undefined, inputKey: key })
+        if (unverified) queued.applied?.()
       }
     }
     void check()
     return () => { controller.abort() }
   // A manual action is checked after the current catalogue feedback/colour update renders.
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [manualRevision, identity])
+  }, [manualRevision, identity, catalogueLoading])
 
   async function generate(change?: string, mode: 'standard' | 'redesign' = 'standard'): Promise<Reply | null> {
     if (!room || !catalogue) return system('The real catalogue is unavailable. Browsing will return when it is loaded.')
@@ -197,7 +224,7 @@ export function useFurnishing(room: RoomDraft | null, wishes: WishesDraft, catal
       return null
     }
     const saved = lastVerified.current
-    const remembered = saved?.response.plan
+    const remembered = saved?.response.plan ?? restoredPlan.current
     // A failed *new* edit may leave an older plan in place only if it is
     // currently on screen with the very same measurements, choices and pins.
     const shown = saved?.inputKey === identity && !current.current.pending &&
@@ -305,7 +332,7 @@ export function useFurnishing(room: RoomDraft | null, wishes: WishesDraft, catal
           throw new Error('The plan does not match the requested pins. Check the original pieces and try again.')
         }
         setProfileCache(interpretation)
-        lastVerified.current = { response, inputKey: key, request }
+        lastVerified.current = { response, inputKey: key, request }; restoring.current = false
         update({ ...current.current, response, pins, checkedPreferences: preferences, styleTags: profile.style_tags,
           accepted: { sourceKey: historyKey, mustHave: profile.must_haves },
           pieces: piecesFromPlan(response.plan, retained), ownedPositionPlan: response.plan,
@@ -326,6 +353,7 @@ export function useFurnishing(room: RoomDraft | null, wishes: WishesDraft, catal
   const ownedItems = useMemo(() => room ? ownedWithPlanPositions(room, state.ownedPositionPlan) : [],
     [room, state.ownedPositionPlan])
   const required = state.accepted?.sourceKey === historyKey ? state.accepted.mustHave : undefined
-  return { ...state, required, needsInterpretation, preferencesChanged, response: released, ownedItems, ownedLayout, reset, draft, generate, invalidate }
+  const saved = (): SavedFurnishing => ({ pieces: state.pieces, pins: state.pins, plan: state.ownedPositionPlan, intake: profileCache })
+  return { ...state, saved, restore, required, needsInterpretation, preferencesChanged, response: released, ownedItems, ownedLayout, reset, draft, generate, invalidate }
 }
 export type FurnishingController = ReturnType<typeof useFurnishing>
