@@ -68,6 +68,9 @@ adapter/contract extension; the current singleton smoke does not test that capab
 
 ## Provider, limits and costs
 
+Choose the provider with `--provider gemini` (default) or `--provider bedrock`. This section
+covers Gemini; [Claude on Bedrock](#claude-on-bedrock) lists what differs.
+
 The provider uses the application's `LLM_MODEL`. Metadata for `gemini-3.8-flash` reported
 revision `3.0`, generation and token-counting support on 28 Nov 2026. Token counting succeeded;
 generation access is not established by metadata alone. Future paired runs must record the real
@@ -134,14 +137,60 @@ The old SDK overview still says beta is the default; the installed locked SDK 3.
 version guide establish v1. These corrections do not establish the cause of historical 503/504
 responses or prove generation access or billing.
 
+The price guard stops Gemini runs after 31 December 2026. The rates in the app's
+[price registry](../api/src/roomcraft_api/llm_tiers.json) double on 1 January 2027, and one
+reservation (US$0.06072) then exceeds the default cap. To run Gemini in 2027, check the current
+price first, then set all four values:
+
+```dotenv
+BASELINE_INPUT_USD_PER_MILLION_TOKENS=1.50
+BASELINE_OUTPUT_USD_PER_MILLION_TOKENS=7.50
+BASELINE_PRICING_VALID_UNTIL=<date you confirmed the price for>
+BASELINE_SPEND_CAP_USD=0.20
+```
+
+### Claude on Bedrock
+
+Implemented and tested with a fake client only; **no live Claude baseline call has been made**.
+[The provider](baseline_provider_bedrock.py) uses the app's Bedrock client, its
+`AWS_BEARER_TOKEN_BEDROCK` and `BEDROCK_REGION`, and the model IDs and prices in
+[llm_tiers.json](../api/src/roomcraft_api/llm_tiers.json). The default model is the app's
+balanced Claude model, currently `eu.anthropic.claude-sonnet-5-5`. This is a working assumption
+until the team confirms it. Only Claude models in that registry are accepted.
+
+```dotenv
+BASELINE_BEDROCK_MODEL=eu.anthropic.claude-sonnet-5-5
+BASELINE_BEDROCK_SPEND_CAP_USD=0.25
+BASELINE_BEDROCK_MAX_REQUESTS=3
+BASELINE_BEDROCK_TIMEOUT_S=60
+BASELINE_BEDROCK_MAX_PROMPT_BYTES=100000
+BASELINE_BEDROCK_MAX_OUTPUT_TOKENS=4096
+BASELINE_BEDROCK_EFFORT=low
+```
+
+The rules are the same as for Gemini: one attempt per request, no retry, no output repair, the
+raw reply saved before grading, and a stop after any provider error or unconfirmed usage.
+The differences are:
+
+- **Reservation.** There is no token count before the call. Each attempt reserves one input
+  token per prompt byte plus 1,000, and the full output limit. Reported usage replaces it.
+- **Model identity.** Bedrock reports no model version. Each call records the requested model,
+  region, limits and effort. There is no fallback model, unlike in the app.
+- **Thinking.** Claude counts thinking as output tokens, so `thinking_tokens` is null, not zero.
+  Thinking text is not saved.
+- **JSON.** Gemini runs request a JSON reply through the API. The Claude request only asks for
+  JSON in the prompt. A reply inside a Markdown code block counts as malformed.
+- **Temperature and seed.** Neither is sent. The registered Claude models reject a temperature.
+
 ## Commands and evidence
 
 ```bash
 uv run python -m evaluation.baseline run-dev --max-cases 3 --trials 1
+uv run python -m evaluation.baseline run-dev --provider bedrock --max-cases 3 --trials 1
 uv run python -m evaluation.baseline replay artifacts/evaluation/<run>/results.jsonl
 ```
 
-The first command makes bounded real API attempts. The second only regrades existing outputs
+The first two commands make bounded real API attempts. The third only regrades existing outputs
 with the checker into a new immutable artifact; original files/cost records remain unchanged and
 new API calls/cost are zero. Replay requires the matching prompt/case representation. Every run
 records prompt/model/settings/code/input identity, raw calls before grading, exact candidate/check

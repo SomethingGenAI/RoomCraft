@@ -93,6 +93,18 @@ class GenerationRequest(StrictModel):
         )
 
 
+class BedrockGenerationRequest(StrictModel):
+    """Non-secret settings actually supplied for a Bedrock attempt."""
+
+    provider: Literal["bedrock"] = "bedrock"
+    model: str
+    region: str
+    timeout_s: int = Field(gt=0)
+    sdk_attempts: Literal[1] = 1
+    max_output_tokens: int = Field(gt=0)
+    effort: Literal["low", "medium", "high"]
+
+
 class GenerationCall(StrictModel):
     outcome: str
     prompt_sha256: str
@@ -113,7 +125,7 @@ class GenerationCall(StrictModel):
     )
     error_code: str | None = None
     http_status: int | None = None
-    request_settings: GenerationRequest | None = None
+    request_settings: GenerationRequest | BedrockGenerationRequest | None = None
 
     @model_serializer(mode="wrap")
     def _preserve_historical_call(self, handler: SerializerFunctionWrapHandler) -> dict:

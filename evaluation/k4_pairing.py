@@ -161,6 +161,8 @@ def code_identity() -> dict:
         "evaluation/baseline.py",
         "evaluation/baseline_contract.py",
         "evaluation/baseline_provider.py",
+        "evaluation/baseline_provider_bedrock.py",
+        "api/src/roomcraft_api/llm_tiers.json",
         "evaluation/final.py",
         "evaluation/style.py",
         "evaluation/style_clip.py",

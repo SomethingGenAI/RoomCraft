@@ -87,14 +87,15 @@ uv run python -m evaluation.baseline run-registered-dev \
   --output artifacts/evaluation/my-k4-dev/baseline-001
 ```
 
-It uses the existing bounded provider and configured `BASELINE_*` limits described in
-[baseline.md](baseline.md). It captures all case bytes and rendered prompts before the first
-call, then retains each original `GenerationCall` before grading. There is one bounded
-generation per eligible slot, no solver/reference run, no recovery and no output repair.
-Setup failures and exhausted limits become unattempted rows. An unexpected provider
-exception stops subsequent calls and retains an explicit unknown attempt/cost outcome;
-it does not manufacture a raw call record. Completed invalid geometry is an evaluation
-outcome, not a command execution error.
+It uses Gemini by default. Add `--provider bedrock` for the app's Claude model. Limits are the
+`BASELINE_*` or `BASELINE_BEDROCK_*` settings described in [baseline.md](baseline.md).
+
+It captures all case bytes and rendered prompts before the first call, then retains each
+original `GenerationCall` before grading. There is one bounded generation per eligible slot, no
+solver/reference run, no recovery and no output repair. Setup failures and exhausted limits
+become unattempted rows. An unexpected provider exception stops subsequent calls and retains an
+explicit unknown attempt/cost outcome; it does not manufacture a raw call record. Completed
+invalid geometry is an evaluation outcome, not a command execution error.
 
 Retain the returned `run_sha256` independently with the run; it binds the exact final
 `manifest.json` bytes. Changing the inputs after generation prevents their later join.

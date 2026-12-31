@@ -12,6 +12,7 @@ from datetime import UTC, datetime
 from decimal import Decimal
 from importlib.metadata import version
 from pathlib import Path
+from typing import Literal
 
 from pydantic import Field
 
@@ -21,10 +22,12 @@ from roomcraft_schema.common import StrictModel
 
 from .baseline_contract import PROMPT_PATH, BaselineCase, BaselineGrade, grade_raw, render_prompt
 from .baseline_provider import BaselineSettings, GeminiBaseline, GenerationCall, GenerationFailure
+from .baseline_provider_bedrock import BedrockBaseline, BedrockBaselineSettings
 from .benchmark import ROOT, CaseResult, SyntheticProfile, build_cases, evaluate_case
 from .dataset import SourceSplit, sha256
 from .prepare_data import validate_development, write_immutable
 
+Provider = Literal["gemini", "bedrock"]
 GRADED_OUTCOMES = {"valid", "invalid", "no_plan", "malformed", "invalid_selection"}
 
 
@@ -127,7 +130,34 @@ def _code_hashes() -> dict[str, str]:
     }
 
 
-def run_development(output: Path | None, max_cases: int, trials: int) -> Path:
+def _provider_settings(provider: Provider) -> BaselineSettings | BedrockBaselineSettings:
+    return BedrockBaselineSettings() if provider == "bedrock" else BaselineSettings()
+
+
+def _open_provider(
+    config: BaselineSettings | BedrockBaselineSettings,
+) -> GeminiBaseline | BedrockBaseline:
+    if isinstance(config, BedrockBaselineSettings):
+        return BedrockBaseline(get_settings(), config)
+    return GeminiBaseline(get_settings(), config)
+
+
+def _provider_identity(
+    provider: GeminiBaseline | BedrockBaseline, config: BaselineSettings | BedrockBaselineSettings
+) -> dict:
+    """Manifest facts. Gemini's keys stay exactly as in earlier runs."""
+    if isinstance(provider, BedrockBaseline):
+        return {**provider.identity, "boto3": version("boto3")}
+    return {
+        "model": provider.model,
+        "model_revision": config.model_revision,
+        "settings": config.model_dump(mode="json"),
+    }
+
+
+def run_development(
+    output: Path | None, max_cases: int, trials: int, provider_name: Provider = "gemini"
+) -> Path:
     """Run bounded paid dev attempts; save raw calls before grading or engine comparison."""
     split = SourceSplit.model_validate_json(
         (ROOT / "evaluation/data/source-split.json").read_text(encoding="utf-8")
@@ -152,18 +182,15 @@ def run_development(output: Path | None, max_cases: int, trials: int) -> Path:
             wish_text="Use the required items and layout preferences.",
         )
         prepared.append((engine_case, case, render_prompt(case)))
-    config = BaselineSettings()
+    config = _provider_settings(provider_name)
     directory = _directory(output, "baseline-dev-")
-    application = get_settings()
-    with GeminiBaseline(application, config) as provider:
+    with _open_provider(config) as provider:
         manifest = {
             "scope": "dev_fixture_llm_only_not_full_agent_comparison",
             "full_cases": len(engine_cases),
             "selected_cases": len(chosen),
             "trials_per_case": trials,
-            "model": provider.model,
-            "model_revision": config.model_revision,
-            "settings": config.model_dump(mode="json"),
+            **_provider_identity(provider, config),
             "python": platform.python_version(),
             "google_genai": version("google-genai"),
             "prompt_version": PROMPT_PATH.name,
@@ -256,7 +283,7 @@ def replay(source: Path, output: Path | None) -> Path:
     return directory
 
 
-def run_registered(registry_path: Path, output: Path) -> dict:
+def run_registered(registry_path: Path, output: Path, provider_name: Provider = "gemini") -> dict:
     """Generate once per registered dev slot, retaining the same inputs used by pairing."""
     # Lazy import keeps the offline pairing path free of provider construction.
     from .alternatives import _encoded, _write
@@ -288,16 +315,18 @@ def run_registered(registry_path: Path, output: Path) -> dict:
             request["prompt_sha256"] = sha256(prompt)
         captured[f"requests/{entry.id}.json"] = _encoded(request)
     create_output(output, captured)
-    config = BaselineSettings()
+    config = _provider_settings(provider_name)
     provider_identity = {"settings": config.model_dump(mode="json")}
+    if provider_name == "bedrock":
+        provider_identity["provider"] = provider_name
     provider = None
     results = []
     rows = []
     with ExitStack() as stack:
         if study.cases:
             try:
-                provider = stack.enter_context(GeminiBaseline(get_settings(), config))
-                provider_identity.update(model=provider.model, model_revision=config.model_revision)
+                provider = stack.enter_context(_open_provider(config))
+                provider_identity.update(_provider_identity(provider, config))
             except GenerationFailure as exc:
                 provider_identity["setup_error"] = str(exc)
         _write(
@@ -392,23 +421,25 @@ def main() -> int:
     run.add_argument("--max-cases", type=int, default=3)
     run.add_argument("--trials", type=int, default=1)
     run.add_argument("--output", type=Path)
+    run.add_argument("--provider", choices=["gemini", "bedrock"], default="gemini")
     registered = commands.add_parser("run-registered-dev")
     registered.add_argument("--registry", type=Path, required=True)
     registered.add_argument("--output", type=Path, required=True)
+    registered.add_argument("--provider", choices=["gemini", "bedrock"], default="gemini")
     offline = commands.add_parser("replay")
     offline.add_argument("results", type=Path)
     offline.add_argument("--output", type=Path)
     args = parser.parse_args()
     try:
         if args.command == "run-registered-dev":
-            value = run_registered(args.registry, args.output)
+            value = run_registered(args.registry, args.output, args.provider)
             print(json.dumps(value, indent=2, allow_nan=False))
             summary = value["summary"]
             return int(_operational_failure(summary))
         if args.command == "run-dev":
             if not 1 <= args.max_cases <= 60 or not 1 <= args.trials <= 10:
                 parser.error("choose 1–60 development cases and 1–10 trials")
-            directory = run_development(args.output, args.max_cases, args.trials)
+            directory = run_development(args.output, args.max_cases, args.trials, args.provider)
             summary = json.loads((directory / "summary.json").read_text(encoding="utf-8"))
             print(directory)
             return int(_operational_failure(summary))
