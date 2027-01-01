@@ -51,6 +51,7 @@ from roomcraft_schema.commerce import FulfilmentMode
 from roomcraft_schema.embeddings import EmbeddingSpace, EmbeddingVector
 from roomcraft_schema.intake import WishProfile
 from roomcraft_schema.media import CatalogueMedia
+from roomcraft_schema.planning import PlanPipeline
 from roomcraft_solver.explanations import (
     Explanation,
     render_solve_explanation,
@@ -64,6 +65,7 @@ from .agent_selection import (
     required_products_for,
 )
 from .agent_tools import ToolDispatcher, TurnState, TurnStateError, turn_state_for
+from .ai_only import AiOnlyDispatcher, plan_room_ai_only
 from .api_cost import PlanCostLedger
 from .catalogue import validate_catalogue
 from .catalogue_agent import AgentCatalogueSearch
@@ -232,6 +234,7 @@ class PlanRequestData:
     owned_access_sides: Mapping[str, list[AccessSide]] = field(default_factory=dict)
     previous: PreviousPlan | None = None
     retained_product_ids: tuple[str, ...] = ()
+    pipeline: PlanPipeline = "roomcraft"
 
     @property
     def movement_reference(self) -> Plan | None:
@@ -432,8 +435,11 @@ def input_problem(data: PlanRequestData, catalogue: CatalogueFile) -> tuple[str,
     Returns ``(reason, ids)`` for the first problem, else None. Checked before any paid call:
     - feedback has one vote per product (the style search refuses duplicates);
     - feedback names catalogue products with their exact variant (as Picks requires);
-    - every retained owned item has access sides (the fit check needs them).
+    - every retained owned item has access sides (the fit check needs them);
+    - the AI-only comparison makes first plans, not edits.
     """
+    if data.pipeline == "ai_only" and data.previous is not None:
+        return "ai_only_first_plan_only", []
     counts: dict[str, int] = {}
     for vote in data.feedback:
         counts[vote.product_id] = counts.get(vote.product_id, 0) + 1
@@ -1097,18 +1103,36 @@ def run_planning(
                 ),
                 previous_plan=data.movement_reference,
             )
-            outcome = plan_room(
-                bound_client,
-                ToolDispatcher(
-                    state, search=search, selection_check=edit.matches if edit else None
-                ),
-                inputs,
-                settings=settings,
-                ledger=ledger,
-                time_limit_s=max(0, deadline - time.monotonic()) if deadline is not None else None,
-                ledger_bound=True,
-                log_request=False,
-            )
+            if data.pipeline == "ai_only":
+                outcome = plan_room_ai_only(
+                    bound_client,
+                    AiOnlyDispatcher(
+                        state,
+                        search=search,
+                        validation=validation,
+                        movable_owned_ids=frozenset(
+                            i.id for i in inputs.room.owned_items if i.mode == "place_anywhere"
+                        ),
+                    ),
+                    inputs,
+                    settings=settings,
+                    deadline=deadline,
+                )
+            else:
+                outcome = plan_room(
+                    bound_client,
+                    ToolDispatcher(
+                        state, search=search, selection_check=edit.matches if edit else None
+                    ),
+                    inputs,
+                    settings=settings,
+                    ledger=ledger,
+                    time_limit_s=(
+                        max(0, deadline - time.monotonic()) if deadline is not None else None
+                    ),
+                    ledger_bound=True,
+                    log_request=False,
+                )
     except TurnStateError as exc:
         return finish(PlanningOutcome(input_status(exc), exc.reason, rejection=exc.as_result()))
     except EditRejected as exc:
@@ -1180,8 +1204,9 @@ def require_release_eligibility(
 
 def explain(room: Room, outcome: PlanningOutcome) -> Explanation | None:
     """A's code-owned facts for the final solve attempt; None when nothing was solved."""
-    if outcome.released and outcome.plan is not None and outcome.context is not None:
-        return render_verification_explanation(room, outcome.plan, outcome.context, outcome.report)
+    plan = outcome.plan if outcome.released else outcome.unverified_plan
+    if plan is not None and outcome.context is not None:
+        return render_verification_explanation(room, plan, outcome.context, outcome.report)
     if outcome.recovery is None or outcome.context is None or not outcome.recovery.attempts:
         return None
     final = outcome.recovery.attempts[-1].result

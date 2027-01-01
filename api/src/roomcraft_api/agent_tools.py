@@ -398,6 +398,8 @@ def _no_catalogue(_: CatalogQuery) -> list[CatalogHit]:
 class ToolDispatcher:
     """Validates and runs proposed tool calls for one turn. Never raises on model input."""
 
+    tool_args: Mapping[str, type[_Args]] = TOOL_ARGS
+
     def __init__(
         self,
         state: TurnState,
@@ -443,12 +445,12 @@ class ToolDispatcher:
 
     def dispatch(self, name: str | None, args: object) -> dict[str, object]:
         tool = str(name or "")
-        if tool not in TOOL_ARGS:
+        if tool not in self.tool_args:
             return _rejected(tool, "tool_not_authorized")
         if args is not None and not isinstance(args, Mapping):
             return _rejected(tool, "invalid_arguments", details="arguments must be an object")
         try:
-            parsed = TOOL_ARGS[tool].model_validate(dict(args or {}))
+            parsed = self.tool_args[tool].model_validate(dict(args or {}))
         except ValidationError as exc:
             errors = [
                 {"field": ".".join(map(str, e["loc"])), "problem": e["msg"]} for e in exc.errors()

@@ -146,6 +146,7 @@ def request_data(request: PlanRequest, policy: CheckPolicy) -> PlanRequestData:
         owned_item_categories={k: v.category for k, v in request.owned_items.items()},
         owned_access_sides={k: list(v.access_sides) for k, v in request.owned_items.items()},
         retained_product_ids=tuple(request.retained_product_ids),
+        pipeline=request.pipeline,
         plan_id=previous.plan.id if previous is not None else "plan",
         previous=(
             PreviousPlan(
@@ -311,6 +312,7 @@ def response(
         status=outcome.status,
         reason=outcome.reason,
         plan=plan,
+        unverified_plan=outcome.unverified_plan,
         verified_against=request.room if plan is not None else None,
         shopping_list=shopping,
         delivery_cents=(

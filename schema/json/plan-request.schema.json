@@ -1810,6 +1810,15 @@
       ],
       "default": null,
       "description": "Set for an edit; omitted for a first plan."
+    },
+    "pipeline": {
+      "default": "roomcraft",
+      "description": "ai_only is the comparison without the solver; it makes first plans only.",
+      "enum": [
+        "roomcraft",
+        "ai_only"
+      ],
+      "type": "string"
     }
   },
   "required": [

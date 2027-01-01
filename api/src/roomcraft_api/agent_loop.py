@@ -27,7 +27,7 @@ from typing import Literal
 from .agent_tools import ToolDispatcher, agent_generate_config
 from .config import Settings, get_settings
 from .llm_client import LLMDeadlineError, LLMRequestError, LLMResult
-from .llm_messages import Message, ToolCall, ToolResult
+from .llm_messages import GenerationConfig, Message, ToolCall, ToolResult
 from .llm_tasks import TextGenerator
 
 logger = logging.getLogger(__name__)
@@ -40,6 +40,7 @@ StopReason = Literal[
     "user_action_required",
     "time_limit",
     "input_limit",
+    "proposal_rejected",  # only with ``final_tool``: code refused the one final call
 ]
 
 
@@ -84,15 +85,20 @@ def run_agent_round(
     prompt_id: str | None = None,
     settings: Settings | None = None,
     deadline: float | None = None,
+    config: GenerationConfig | None = None,
+    final_tool: str | None = None,
 ) -> AgentRoundResult:
     """Run the agent until it has proposed a selection and preferences, or a limit is hit.
 
     ``deadline`` is a ``time.monotonic()`` value: no new model call starts after it, so the
     agent shares the request's time budget with the solver. The client also cuts each call's
     timeout to the time left, so a call in flight cannot overrun it by ``LLM_TIMEOUT_S``.
+
+    The AI-only pipeline passes its own ``config`` and a ``final_tool``: the first call of that
+    tool ends the round whether code accepts it or not, so the model gets no second attempt.
     """
     limits = settings or get_settings()  # AGENT_MAX_STEPS, AGENT_MAX_CALLS_PER_STEP
-    config = agent_generate_config(
+    config = config or agent_generate_config(
         system_prompt, require_design_rationale=prompt_id == "agent_system.v7"
     )
     history: list[Message] = [Message(role="user", text=user_message)]
@@ -149,6 +155,7 @@ def run_agent_round(
         parts: list[ToolResult] = []
         accepted_batch = True
         late_batch = False
+        final_accepted: bool | None = None
         for n, call in enumerate(calls):
             if deadline is not None and time.monotonic() >= deadline:
                 late_batch = True
@@ -157,6 +164,9 @@ def run_agent_round(
                 parts.append(_too_many(call, limits.agent_max_calls_per_step))
                 result.rejections.append("too_many_tool_calls")
                 accepted_batch = False
+                if call.name == final_tool:  # refused, but still the one attempt
+                    final_accepted = False
+                    break
                 continue
             part = dispatcher.tool_result(call)
             response_json = part.response
@@ -173,6 +183,9 @@ def run_agent_round(
             if response_json and response_json.get("status") == "rejected":
                 result.rejections.append(str(response_json.get("reason")))
             parts.append(part)
+            if call.name == final_tool:
+                final_accepted = accepted
+                break
         history.append(Message(role="user", tool_results=tuple(parts)))
         if late_batch or (deadline is not None and time.monotonic() >= deadline):
             result.stop_reason = "time_limit"
@@ -182,6 +195,9 @@ def run_agent_round(
             reason = str(rejection["reason"])
             if reason not in result.rejections:
                 result.rejections.append(reason)
+            break
+        if final_accepted is not None:
+            result.stop_reason = "complete" if final_accepted else "proposal_rejected"
             break
         ready = dispatcher.state.selection is not None and dispatcher.state.preferences is not None
         if capped and not (

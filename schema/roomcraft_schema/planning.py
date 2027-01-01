@@ -3,7 +3,8 @@
 The browser sends the measured room, the wish profile from ``POST /api/intake/messages``, the
 user's own wishes, budget and destination. The backend validates the catalogue, runs the
 agent, solver and independent checker, and answers with a status. Only ``status == "verified"``
-carries a plan; every other status explains why no plan was released.
+carries a plan; every other status explains why no plan was released. The one exception is the
+``ai_only`` comparison pipeline (ROO-37): its failed layouts come back as ``unverified_plan``.
 
 The check policy (including clearances) is not part of the request: the server sets it.
 Prices, sizes and every number in the response come from validated catalogue data and the
@@ -37,6 +38,10 @@ PlanStatus = Literal[
     "not_verified",  # no verified layout (infeasible, over budget, time or search limit)
     "release_check_failed",  # the solver said verified but the independent re-check did not
 ]
+
+# roomcraft: the agent chooses products, the solver places them, failed checks are revised.
+# ai_only: the evaluation baseline (ROO-37). The model also sets the positions, in one shot.
+PlanPipeline = Literal["roomcraft", "ai_only"]
 
 
 class PlanDestination(StrictModel):
@@ -116,6 +121,10 @@ class PlanRequest(StrictModel):
     )
     previous: PreviousPlan | None = Field(
         default=None, description="Set for an edit; omitted for a first plan."
+    )
+    pipeline: PlanPipeline = Field(
+        default="roomcraft",
+        description="ai_only is the comparison without the solver; it makes first plans only.",
     )
 
     @model_validator(mode="after")
@@ -233,6 +242,11 @@ class PlanResponse(StrictModel):
     status: PlanStatus
     reason: str
     plan: Plan | None = None
+    unverified_plan: Plan | None = Field(
+        default=None,
+        description="ai_only pipeline: the layout that FAILED the checks, with its violations. "
+        "Never show it as a RoomCraft plan or without saying that it is not verified.",
+    )
     verified_against: Room | None = Field(
         default=None, description="The measurements the released plan was verified against."
     )
@@ -254,4 +268,6 @@ class PlanResponse(StrictModel):
             raise ValueError("a plan is returned exactly when the status is verified")
         if released and (self.verified_against is None or self.total_cents is None):
             raise ValueError("a released plan needs its measurements and total")
+        if self.unverified_plan is not None and self.status != "not_verified":
+            raise ValueError("an unverified plan is returned only when the checks failed")
         return self
