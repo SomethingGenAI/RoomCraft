@@ -154,8 +154,7 @@ def test_production_service_forwards_the_shared_embedding_deadline_scope(
             assert scoped == [100.0]
         return real_plan(*args, **kwargs)
 
-    monkeypatch.setattr(planning_service, "GeminiEmbeddingProducer", ScopedProducer)
-    monkeypatch.setattr(planning_service, "gemini_producer", factory)
+    monkeypatch.setattr(planning_service, "query_producer", factory)
     monkeypatch.setattr(planning_service, "plan_room", plan)
     result = run_planning(
         data,

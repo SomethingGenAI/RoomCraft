@@ -218,7 +218,7 @@ def test_embedding_calls_share_operation_deadline_without_reset(
 ) -> None:
     from test_embedding_provider import FakeClient
 
-    from roomcraft_api import embedding_provider
+    from roomcraft_api import embedding_client, embedding_gemini
     from roomcraft_api.embedding_provider import EmbeddingFailure, GeminiEmbeddingProducer
     from roomcraft_api.embeddings import ImageEmbeddingCache
 
@@ -230,8 +230,8 @@ def test_embedding_calls_share_operation_deadline_without_reset(
         initial_options.append(kwargs["http_options"])
         return sdk
 
-    monkeypatch.setattr(embedding_provider.genai, "Client", client)
-    monkeypatch.setattr(embedding_provider, "time", SimpleNamespace(monotonic=lambda: clock[0]))
+    monkeypatch.setattr(embedding_gemini.genai, "Client", client)
+    monkeypatch.setattr(embedding_client, "time", SimpleNamespace(monotonic=lambda: clock[0]))
     settings = Settings(
         _env_file=None,
         gemini_api_key="offline",
