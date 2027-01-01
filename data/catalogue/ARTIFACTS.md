@@ -122,3 +122,10 @@ Unknown files and duplicate classifications still fail.
 The feature stack's tests validate exact media/SKU/image joins, proposed-theme bindings and
 the real-vector/independent-fit flow. This index adds portable file/envelope coverage; it
 does not grant image rights, approve aesthetic labels or establish physical/UAT results.
+
+## Bedrock image embeddings
+
+The optional `bedrock-image-vectors-390` stage groups
+[`bedrock-titan.json`](bedrock-2027-01-01/bedrock-titan.json) and
+[`bedrock-cohere.json`](bedrock-2027-01-01/bedrock-cohere.json). Both exports cover the
+390 products in the December 17 catalogue. Gemini remains the default.
