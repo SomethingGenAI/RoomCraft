@@ -5,7 +5,7 @@ purpose: LLM-only baseline (proposal section 8, K1 and K4); ROO-37. The model pl
 placeholders: room, requirements, selected_products, budget, delivery, policy, user_wish
 examples: none, like the RoomCraft agent prompt it is compared with.
 changes: adds the solver's default layout preferences, item sides, owned-item sizes and delivery terms.
-dev_score: not measured; see v1 for the first live runs.
+dev_score: 1 of 1 dev layouts passed the checker (p03, which failed with v1; Claude Sonnet 5.5, 1 January 2027).
 ---
 # Role
 
