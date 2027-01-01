@@ -8,9 +8,14 @@ catalogue search, model, limits, spend ledger and checker with ``plan_room``. It
 - One ``propose_plan`` call, final even when code refuses it. Nothing is repaired afterwards.
   RoomCraft's agent may correct a refused tool call and has up to three revision rounds.
 
-A layout that fails the checks is returned as ``unverified_plan``, never as ``plan``. A proposal
-code cannot turn into a plan (an invented product, a missing must-have) is ``selection_rejected``:
-also a failure, but with nothing to draw. Count the two separately.
+Every one of these outcomes is a failed attempt and counts in an evaluation:
+
+- ``not_verified``: the layout broke a rule. It is returned as ``unverified_plan``, never ``plan``.
+- ``selection_rejected``: no plan to draw, e.g. an invented product, a missing must-have or a
+  negative position.
+- ``agent_incomplete``: no usable final call within the step, time or output limit.
+
+Provider, spend-limit and input errors are not attempts.
 """
 
 from __future__ import annotations
@@ -145,7 +150,6 @@ class AiOnlyDispatcher(ToolDispatcher):
         delivery = validation.delivery
         self._delivery_rules = delivery.product_rule_ids if len(delivery.rules) > 1 else {}
         self.placements: list[ItemPlacement] = []
-        self.rejection: dict[str, object] | None = None
 
     def product_facts(self, product_id: str) -> dict[str, object]:
         facts = placement_facts(self._eligible[product_id])
@@ -200,8 +204,7 @@ class AiOnlyDispatcher(ToolDispatcher):
         ):
             result = _rejected("propose_plan", "invalid_owned_items", ids=sorted(set(placed)))
         if result["status"] == "rejected":
-            self.rejection = {**result, "tool": "propose_plan"}
-            return self.rejection
+            return {**result, "tool": "propose_plan"}
         self.state.preferences = []  # the model places items itself; there is nothing to prefer
         self.placements = [
             ItemPlacement(item=item, x_cm=p.x_cm, y_cm=p.y_cm, rotation=p.rotation)
@@ -335,11 +338,9 @@ def plan_room_ai_only(
             **values,  # type: ignore[arg-type]
         )
 
-    if dispatcher.rejection is not None:
-        reason = str(dispatcher.rejection["reason"])
-        return done("selection_rejected", reason, rejection=dispatcher.rejection)
-    if round_.stop_reason == "proposal_rejected":  # malformed arguments, e.g. a negative position
-        return done("selection_rejected", round_.rejections[-1])
+    if round_.stop_reason == "proposal_rejected":
+        rejection = dict(round_.history[-1].tool_results[-1].response)
+        return done("selection_rejected", str(rejection["reason"]), rejection=rejection)
     if not round_.complete:
         return done("agent_incomplete", round_.stop_reason)
 
@@ -352,8 +353,7 @@ def plan_room_ai_only(
             for item in inputs.room.owned_items
             if item.mode == "fixed" and item.placement is not None
         ]
-        fixed_ids = {p.item for p in fixed}
-        plan.placements = fixed + [p for p in dispatcher.placements if p.item not in fixed_ids]
+        plan.placements = fixed + dispatcher.placements
         context = build_context(inputs, plan)
         try:
             plan.delivery = quote_delivery(plan, context)

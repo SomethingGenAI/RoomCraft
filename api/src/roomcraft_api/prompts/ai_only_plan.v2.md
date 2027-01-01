@@ -5,7 +5,7 @@ purpose: LLM-only baseline (proposal section 8, K1 and K4); ROO-37. The model pl
 placeholders: room, requirements, selected_products, budget, delivery, policy, user_wish
 examples: none, like the RoomCraft agent prompt it is compared with.
 changes: adds the solver's default layout preferences, item sides, owned-item sizes and delivery terms.
-dev_score: 1 of 1 dev layouts passed the checker (p03, which failed with v1; Claude Sonnet 5.5, 1 January 2027).
+dev_score: not measured in this wording. Before preference 3 was narrowed, 1 of 1 dev layouts passed (p03, Claude Sonnet 5.5, 1 January 2027).
 ---
 # Role
 
@@ -137,9 +137,10 @@ These are not checked and never justify breaking a rule. The user's explicit wis
 2. Workstation: put the chair at the desk's front, centred on it, 5 to 20 cm away and turned
    towards the desk (its rotation differs by 180). Keep 35 cm free behind the chair. Daylight
    should reach the desk from the side.
-3. Reach: leave a free spot of `policy.walkway_width_cm` by `policy.walkway_width_cm` at each of an
-   item's `access_sides`. For a bed, one spot at its left or right side is enough. Keep 45 cm free
-   across the front of a wardrobe, cabinet or chest of drawers.
+3. Reach: leave a free spot of `policy.walkway_width_cm` by `policy.walkway_width_cm` at each of the
+   `access_sides` of the items in preference 1. For a bed, one spot at its left or right side is
+   enough. A desk with its chair needs none. Keep 45 cm free across the front of a wardrobe,
+   cabinet or chest of drawers.
 4. Side tables and floor lamps: place them beside the seating they serve, 10 to 30 cm away. In a
    room with a bed and no sofa or armchair, place them beside the head of the bed, at most 30 cm
    away and with the same rotation.

@@ -146,6 +146,7 @@ def test_unusable_proposal_fails_without_a_second_try(
     result, model = ai_only(data, script)
     outcome = outcome_of(result)
     assert (outcome.status, outcome.reason) == ("selection_rejected", reason)
+    assert outcome.rejection["tool"] == "propose_plan"
     assert outcome.plan is None and outcome.unverified_plan is None
     assert len(model.histories) == 2
 

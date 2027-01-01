@@ -640,7 +640,7 @@ def log_planning_request(outcome: PlanningOutcome, ledger: PlanCostLedger | None
         "alternative_search_status=%s "
         "tool_rejections=%s input_rejection=%s llm_calls=%d llm_requests=%d fallback_calls=%d "
         "failed_llm_requests=%d prompt_tokens=%d output_tokens=%d thinking_tokens=%d "
-        "cached_tokens=%d tool_use_prompt_tokens=%d ledger_eur=%s",
+        "cached_tokens=%d tool_use_prompt_tokens=%d ledger_eur=%s prompt=%s",
         outcome.status,
         outcome.elapsed_s,
         len(outcome.agent_rounds),
@@ -667,4 +667,5 @@ def log_planning_request(outcome: PlanningOutcome, ledger: PlanCostLedger | None
         sum(r.usage.cached_tokens for r in llm),
         sum(r.usage.tool_use_prompt_tokens for r in llm),
         None if ledger is None else ledger.accounted_eur,
+        outcome.agent_rounds[-1].prompt_id if outcome.agent_rounds else None,
     )
