@@ -5,7 +5,7 @@ purpose: LLM-only baseline (proposal section 8, K1 and K4); ROO-37. The model pl
 placeholders: room, requirements, selected_products, budget, delivery, policy, user_wish
 examples: none, like the RoomCraft agent prompt it is compared with.
 changes: first version.
-dev_score: not measured; no live run yet.
+dev_score: 6 of 7 dev layouts passed the checker (p01-p06, p08; one run each, Claude Sonnet 5.5, 1 January 2027).
 ---
 # Role
 

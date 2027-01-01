@@ -1,25 +1,22 @@
 """AI-only comparison pipeline (ROO-37): the model chooses AND places the furniture, in one shot.
 
-This is the LLM-only baseline of the proposal (K1, K4), not the product. It answers what the
-solver and the revision rounds add, so only those two differ from ``plan_room``:
+This is the LLM-only baseline of the proposal (K1, K4), not the product. It shares the request,
+catalogue search, model, limits, spend ledger and checker with ``plan_room``. It differs in:
 
-- Same: request, input checks, catalogue search, model, limits, spend ledger and checker.
-- Different: the model submits positions with ``propose_plan``. That one call is final. Nothing
-  repairs, moves or removes an item afterwards, and the model never sees the check result.
+- No solver. The prompt states the rules the solver enforces and its default layout preferences,
+  and each product comes with its use space, access sides and wall fixing.
+- One ``propose_plan`` call, final even when code refuses it. Nothing is repaired afterwards.
+  RoomCraft's agent may correct a refused tool call and has up to three revision rounds.
 
-The model is told everything the solver knows: the measured room, every checked rule with the
-active policy's numbers, the delivery prices, and each product's use space, access sides and wall
-fixing (the product agent does not get the last three, because the solver handles them).
-
-A layout that fails the checks is returned as ``unverified_plan`` with its violations, never as
-``plan``. A proposal code cannot turn into a plan (an invented product, a missing must-have) is
-``selection_rejected``; it is a failure too, but there is nothing to draw.
+A layout that fails the checks is returned as ``unverified_plan``, never as ``plan``. A proposal
+code cannot turn into a plan (an invented product, a missing must-have) is ``selection_rejected``:
+also a failure, but with nothing to draw. Count the two separately.
 """
 
 from __future__ import annotations
 
 import time
-from typing import Literal
+from typing import Annotated, Literal
 
 from pydantic import Field
 
@@ -57,23 +54,31 @@ from .orchestrator import (
 )
 from .prompts import load_prompt
 
-PROMPT_VERSION = 1  # ai_only_plan.v<N>.md
+PROMPT_VERSION = 2  # ai_only_plan.v<N>.md
 
 
-class _Position(_Args):
-    x_cm: int = Field(ge=0, description="Left edge of the footprint after rotation.")
-    y_cm: int = Field(ge=0, description="Top edge of the footprint after rotation.")
-    rotation: Literal[0, 90, 180, 270] = Field(
-        description="Direction the front faces: 0 down, 90 left, 180 up, 270 right."
-    )
+_Rotation = Annotated[
+    Literal[0, 90, 180, 270],
+    Field(description="Direction the front faces: 0 down, 90 left, 180 up, 270 right."),
+]
+_X = Annotated[int, Field(ge=0, description="Left edge of the footprint after rotation.")]
+_Y = Annotated[int, Field(ge=0, description="Top edge of the footprint after rotation.")]
 
 
-class PlacedProduct(_Position):
+# Field order is the order the model writes: item, then rotation, which sets the footprint that
+# the position depends on.
+class PlacedProduct(_Args):
     product_id: str = _product_id("A product_id returned by search_catalog or already selected.")
+    rotation: _Rotation
+    x_cm: _X
+    y_cm: _Y
 
 
-class PlacedOwnedItem(_Position):
+class PlacedOwnedItem(_Args):
     item_id: str = _product_id("The id of an owned item with mode place_anywhere.")
+    rotation: _Rotation
+    x_cm: _X
+    y_cm: _Y
 
 
 class ProposePlanArgs(_Args):
@@ -127,9 +132,15 @@ class AiOnlyDispatcher(ToolDispatcher):
     tool_args = _TOOLS
 
     def __init__(
-        self, state: TurnState, search: CatalogSearch, *, validation: CatalogueValidation
+        self,
+        state: TurnState,
+        search: CatalogSearch,
+        *,
+        validation: CatalogueValidation,
+        movable_owned_ids: frozenset[str] = frozenset(),
     ) -> None:
         super().__init__(state, search)
+        self._movable_owned_ids = movable_owned_ids
         self._eligible = {a.product_id: a for a in validation.assessments if a.eligible}
         delivery = validation.delivery
         self._delivery_rules = delivery.product_rule_ids if len(delivery.rules) > 1 else {}
@@ -142,11 +153,32 @@ class AiOnlyDispatcher(ToolDispatcher):
             facts["delivery_rule"] = rule
         return facts
 
+    def selected_products(self) -> list[dict[str, object]]:
+        """Products the user already chose; the model never searches for them."""
+        products = []
+        for key in sorted(self.state.retained_product_ids):
+            snapshot = self._eligible[key].snapshot
+            assert snapshot is not None  # eligible assessments always carry one
+            products.append(
+                {
+                    "product_id": key,
+                    "category": self.state.product_categories[key],
+                    "price_cents": snapshot.price_cents,
+                    "size_cm": {
+                        "width": snapshot.w_cm,
+                        "depth": snapshot.d_cm,
+                        "height": snapshot.height_cm,
+                    },
+                    **self.product_facts(key),
+                }
+            )
+        return products
+
     def _search_catalog(self, args: SearchCatalogArgs) -> dict[str, object]:
         result = super()._search_catalog(args)
         for hit in result.get("results", []):  # type: ignore[attr-defined]
-            # The link and variant number repeat the ID and title. Without them the request is
-            # no larger than RoomCraft's, so it does not hit the input limit any earlier.
+            # The link and variant number do not help the model choose or place. Leaving them out
+            # makes room for the placement facts under the input limit both pipelines share.
             hit.pop("product_url", None)
             hit.pop("variant_id", None)
             hit.update(self.product_facts(hit["product_id"]))
@@ -164,7 +196,7 @@ class AiOnlyDispatcher(ToolDispatcher):
         )
         placed = [p.item_id for p in args.owned_items]
         if result["status"] != "rejected" and (
-            len(set(placed)) != len(placed) or not set(placed) <= self.state.owned_item_ids
+            len(set(placed)) != len(placed) or not set(placed) <= self._movable_owned_ids
         ):
             result = _rejected("propose_plan", "invalid_owned_items", ids=sorted(set(placed)))
         if result["status"] == "rejected":
@@ -219,6 +251,16 @@ def _policy(inputs: PlanningInputs) -> dict[str, object]:
     }
 
 
+def _unsupported_delivery(validation: CatalogueValidation) -> bool:
+    """Tariffs the prompt cannot state. Stop before a paid call instead of hiding the rule."""
+    return validation.delivery.fulfilment_mode != "self_transport" and any(
+        rule.exact_basket is not None
+        or rule.product_surcharges
+        or (rule.subtotal_basis == "reference" and not rule.regular_price_only)
+        for rule in validation.delivery.rules.values()
+    )
+
+
 def _delivery(validation: CatalogueValidation) -> dict[str, object]:
     delivery = validation.delivery
     if delivery.fulfilment_mode == "self_transport":
@@ -238,27 +280,6 @@ def _delivery(validation: CatalogueValidation) -> dict[str, object]:
     }
 
 
-def _selected_products(dispatcher: AiOnlyDispatcher) -> list[dict[str, object]]:
-    """Products the user already chose. The model never searches for them, so they need facts."""
-    products = []
-    for key in sorted(dispatcher.state.retained_product_ids):
-        snapshot = dispatcher._eligible[key].snapshot
-        products.append(
-            {
-                "product_id": key,
-                "category": dispatcher.state.product_categories[key],
-                "price_cents": snapshot.price_cents,
-                "size_cm": {
-                    "width": snapshot.w_cm,
-                    "depth": snapshot.d_cm,
-                    "height": snapshot.height_cm,
-                },
-                **dispatcher.product_facts(key),
-            }
-        )
-    return products
-
-
 def plan_room_ai_only(
     client: TextGenerator,
     dispatcher: AiOnlyDispatcher,
@@ -269,11 +290,13 @@ def plan_room_ai_only(
 ) -> PlanningOutcome:
     """One model round, then the independent checker. ``run_planning`` handles the rest."""
     started = time.monotonic()
+    if _unsupported_delivery(inputs.validation):
+        return PlanningOutcome("invalid_input", "ai_only_delivery_rule_unsupported")
     prompt = load_prompt("ai_only_plan", PROMPT_VERSION)
     system = prompt.render(
         room=_room(inputs),
         requirements=_requirements(dispatcher.state, inputs.catalogue),
-        selected_products=_selected_products(dispatcher),
+        selected_products=dispatcher.selected_products(),
         budget=format_eur(inputs.original.budget_cents),
         delivery=_delivery(inputs.validation),
         policy=_policy(inputs),
@@ -332,7 +355,10 @@ def plan_room_ai_only(
         fixed_ids = {p.item for p in fixed}
         plan.placements = fixed + [p for p in dispatcher.placements if p.item not in fixed_ids]
         context = build_context(inputs, plan)
-        plan.delivery = quote_delivery(plan, context)
+        try:
+            plan.delivery = quote_delivery(plan, context)
+        except ValueError:
+            return done("selection_rejected", "delivery_quote_failed")
         plan = Plan.model_validate(plan.model_dump())
     except TurnStateError:
         raise  # a conflict in the user's input; run_planning reports it

@@ -164,6 +164,9 @@ def run_agent_round(
                 parts.append(_too_many(call, limits.agent_max_calls_per_step))
                 result.rejections.append("too_many_tool_calls")
                 accepted_batch = False
+                if call.name == final_tool:  # refused, but still the one attempt
+                    final_accepted = False
+                    break
                 continue
             part = dispatcher.tool_result(call)
             response_json = part.response

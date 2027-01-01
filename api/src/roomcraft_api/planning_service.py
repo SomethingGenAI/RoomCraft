@@ -1106,7 +1106,14 @@ def run_planning(
             if data.pipeline == "ai_only":
                 outcome = plan_room_ai_only(
                     bound_client,
-                    AiOnlyDispatcher(state, search=search, validation=validation),
+                    AiOnlyDispatcher(
+                        state,
+                        search=search,
+                        validation=validation,
+                        movable_owned_ids=frozenset(
+                            i.id for i in inputs.room.owned_items if i.mode == "place_anywhere"
+                        ),
+                    ),
                     inputs,
                     settings=settings,
                     deadline=deadline,

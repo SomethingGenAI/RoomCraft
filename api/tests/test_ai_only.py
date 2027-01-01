@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from dataclasses import replace
 from decimal import Decimal
 
 import pytest
@@ -9,9 +10,16 @@ from test_agent_loop import call
 from test_catalogue_rag_flow import load_real_inputs
 from test_orchestrator import LedgerModel, proposal
 from test_planning_routes import body, client  # noqa: F401 (fixture)
-from test_planning_service import KEPT_BED, FakeProducer, request, run
+from test_planning_service import DESTINATION, KEPT_BED, FakeProducer, request, run
 
-from roomcraft_api.ai_only import PROMPT_VERSION, _policy, placement_facts
+from roomcraft_api.ai_only import (
+    PROMPT_VERSION,
+    PlacedOwnedItem,
+    PlacedProduct,
+    _policy,
+    _unsupported_delivery,
+    placement_facts,
+)
 from roomcraft_api.api_cost import PlanCostLedger
 from roomcraft_api.llm_tasks import format_eur
 from roomcraft_api.orchestrator import PlanningInputs, PlanningOutcome
@@ -21,6 +29,7 @@ from roomcraft_schema import Plan, PlanResponse
 from roomcraft_schema.checking import CheckPolicy
 from roomcraft_schema.installation import WallAnchoring
 from roomcraft_schema.room import Placement, SlopedZone
+from roomcraft_solver import placement_model as solver
 
 # End-to-end planning flow (real catalogue + solver); deselect with -m 'not slow'.
 pytestmark = pytest.mark.slow
@@ -168,6 +177,53 @@ def test_owned_furniture_is_fixed_by_code_or_placed_by_the_model(solved: Plan) -
     plan = outcome.plan or outcome.unverified_plan
     assert {p.item: p for p in plan.placements}["own_bed"].x_cm == 300
 
+    # Moving a fixed item is the model's mistake. Code must not quietly put it back.
+    moved = {**own, "item_id": "fixed_box"}
+    outcome = outcome_of(ai_only(data, turns(products, owned_items=[own, moved]))[0])
+    assert (outcome.status, outcome.reason) == ("selection_rejected", "invalid_owned_items")
+
+
+def test_final_plan_beyond_the_call_limit_is_not_a_second_chance(solved: Plan) -> None:
+    data, _ = request()
+    search, final, _ = turns(positions(solved))
+    padding = [call("search_catalog", category="bed", style="scandinavian")] * 6
+    result, model = ai_only(data, [search, [*padding, *final], final])
+    outcome = outcome_of(result)
+    assert (outcome.status, outcome.reason) == ("selection_rejected", "too_many_tool_calls")
+    assert len(model.histories) == 2
+
+
+def test_products_the_user_already_chose_come_with_size_and_price(solved: Plan) -> None:
+    kept = solved.items[0].product_id
+    data, _ = request(retained_product_ids=(kept,))
+    result, model = ai_only(data, turns(positions(solved)))
+    assert outcome_of(result).released, outcome_of(result).reason
+    block = model.systems[0].split("<selected_products>")[1].split("</selected_products>")[0]
+    assert kept in block and "price_cents" in block and "size_cm" in block
+
+
+def test_delivery_prices_are_stated_and_charged(solved: Plan) -> None:
+    data, _ = request(
+        budget_cents=300000,
+        destination=replace(DESTINATION, fulfilment_mode="delivery", pickup_store_id=None),
+    )
+    result, model = ai_only(data, turns(positions(solved)))
+    outcome = outcome_of(result)
+    assert outcome.released, outcome.reason
+    fee = sum(order.fee_cents for order in outcome.plan.delivery.orders)
+    assert fee > 0 and f'"fee_cents": {fee}' in model.systems[0]
+
+
+def test_tariffs_the_prompt_cannot_state_are_recognised() -> None:
+    from roomcraft_api.catalogue import validate_catalogue
+
+    catalogue, _, _, _, as_of = load_real_inputs()
+    validation = validate_catalogue(catalogue, postal_code="80331", as_of=as_of)
+    assert not _unsupported_delivery(validation)
+    key, rule = next(iter(validation.delivery.rules.items()))
+    validation.delivery.rules[key] = rule.model_copy(update={"product_surcharges": True})
+    assert _unsupported_delivery(validation)
+
 
 def test_edits_are_refused_before_any_paid_call(solved: Plan) -> None:
     data, _ = request(previous=PreviousPlan(solved, frozenset(), "a cheaper desk"))
@@ -223,6 +279,25 @@ def test_every_checked_policy_number_reaches_the_prompt() -> None:
         "include_catalogue_use_clearance",
         "allowed_rotations",
     }
+
+
+def test_prompt_states_the_solvers_layout_preferences() -> None:
+    """RoomCraft gets these from the solver. A changed number there must change the prompt."""
+    template = load_prompt("ai_only_plan", PROMPT_VERSION).template
+    text = " ".join(template.split("# Layout preferences")[1].split("# Tools")[0].split())
+    for fact in (
+        f"Keep {solver.CHAIR_PULLBACK_CM} cm free behind the chair",
+        f"Keep {solver.STORAGE_FRONT_CM} cm free across the front",
+        f"{solver.NEAR_MIN_GAP_CM} to {solver.NEAR_MAX_GAP_CM} cm away",
+        f"at most {solver.NEAR_MAX_GAP_CM} cm away",
+    ):
+        assert fact in text, fact
+
+
+def test_model_names_the_item_and_rotation_before_the_position() -> None:
+    """The position depends on both, and the model writes the fields in schema order."""
+    assert list(PlacedProduct.model_fields) == ["product_id", "rotation", "x_cm", "y_cm"]
+    assert list(PlacedOwnedItem.model_fields) == ["item_id", "rotation", "x_cm", "y_cm"]
 
 
 def test_use_space_and_wall_fixing_are_given_per_product() -> None:
