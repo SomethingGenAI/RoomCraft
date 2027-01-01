@@ -122,6 +122,7 @@ class PlanningOutcome:
     status: PlanningStatus
     reason: str
     plan: Plan | None = None  # set only when status == "verified"
+    unverified_plan: Plan | None = None  # ai_only pipeline only: the layout that failed
     report: CheckReport | None = None
     context: VerificationContext | None = None
     recovery: RecoveryResult | None = None

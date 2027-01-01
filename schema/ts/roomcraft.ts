@@ -3894,6 +3894,10 @@ export interface PlanRequest {
    * Set for an edit; omitted for a first plan.
    */
   previous?: PreviousPlan | null;
+  /**
+   * ai_only is the comparison without the solver; it makes first plans only.
+   */
+  pipeline?: "roomcraft" | "ai_only";
 }
 /**
  * This interface was referenced by `RoomCraftSchema`'s JSON-Schema
@@ -4968,6 +4972,10 @@ export interface PlanResponse {
     | "release_check_failed";
   reason: string;
   plan?: Plan | null;
+  /**
+   * ai_only pipeline: the layout that FAILED the checks, with its violations. Never show it as a RoomCraft plan or without saying that it is not verified.
+   */
+  unverified_plan?: Plan | null;
   /**
    * The measurements the released plan was verified against.
    */

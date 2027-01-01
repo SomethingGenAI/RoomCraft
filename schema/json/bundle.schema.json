@@ -5035,6 +5035,15 @@
           ],
           "default": null,
           "description": "Set for an edit; omitted for a first plan."
+        },
+        "pipeline": {
+          "default": "roomcraft",
+          "description": "ai_only is the comparison without the solver; it makes first plans only.",
+          "enum": [
+            "roomcraft",
+            "ai_only"
+          ],
+          "type": "string"
         }
       },
       "required": [
@@ -5078,6 +5087,18 @@
             }
           ],
           "default": null
+        },
+        "unverified_plan": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Plan"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "ai_only pipeline: the layout that FAILED the checks, with its violations. Never show it as a RoomCraft plan or without saying that it is not verified."
         },
         "verified_against": {
           "anyOf": [

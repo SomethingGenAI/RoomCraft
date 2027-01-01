@@ -1623,6 +1623,18 @@
       ],
       "default": null
     },
+    "unverified_plan": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Plan"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "ai_only pipeline: the layout that FAILED the checks, with its violations. Never show it as a RoomCraft plan or without saying that it is not verified."
+    },
     "verified_against": {
       "anyOf": [
         {
