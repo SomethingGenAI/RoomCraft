@@ -56,6 +56,18 @@ class RetrievalBundle(StrictModel):
             ):
                 raise CatalogueStoreError("BUNDLE_VECTOR_MISMATCH")
 
+    def require_alternative(
+        self, catalogue: CatalogueFile, active: RetrievalBundle, expected_space: EmbeddingSpace
+    ) -> None:
+        """A different index may replace vectors only, never catalogue or media facts."""
+        if (
+            self.catalogue_snapshot != active.catalogue_snapshot
+            or self.media != active.media
+            or self.space != expected_space
+            or self.vectors.keys() != {product.id for product in catalogue.products}
+        ):
+            raise CatalogueStoreError("INCOMPATIBLE_RETRIEVAL_BUNDLE")
+
     @property
     def id(self) -> str:
         """Identity includes media rights/variants and vector provenance, not only prices."""
@@ -102,6 +114,36 @@ class CatalogueBundleStore:
             raise CatalogueStoreError("CURRENT_BUNDLE_MISMATCH")
         return catalogue, bundle
 
+    def _insert(self, bundle: RetrievalBundle) -> str:
+        bundle_id = bundle.id
+        self.connection.execute(
+            """INSERT INTO catalogue_retrieval_bundles
+               (bundle_id, catalogue_snapshot, payload) VALUES (%s,%s,%s)
+               ON CONFLICT (bundle_id) DO NOTHING""",
+            (bundle_id, bundle.catalogue_snapshot, Jsonb(bundle.model_dump(mode="json"))),
+        )
+        self.load(bundle_id)
+        return bundle_id
+
+    def stage_bundle(
+        self, bundle: RetrievalBundle, *, expected_bundle: str, expected_space: EmbeddingSpace
+    ) -> str:
+        """Insert an inactive alternative for the current publication without moving its head."""
+        _validate_id(expected_bundle)
+        bundle = RetrievalBundle.model_validate(bundle.model_dump())
+        if len(bundle.model_dump_json().encode("utf-8")) > MAX_BUNDLE_BYTES:
+            raise CatalogueStoreError("BUNDLE_TOO_LARGE")
+        with self.connection.transaction():
+            row = self.connection.execute(
+                "SELECT bundle_id FROM catalogue_head WHERE singleton=TRUE FOR SHARE"
+            ).fetchone()
+            if row is None or row[0] != expected_bundle:
+                raise ConcurrentCatalogueUpdate("CURRENT_BUNDLE_CHANGED")
+            catalogue, active = self.current()
+            bundle.require_alternative(catalogue, active, expected_space)
+            bundle.validate_against(catalogue)
+            return self._insert(bundle)
+
     def import_bundle(
         self,
         catalogue: CatalogueFile,
@@ -113,6 +155,8 @@ class CatalogueBundleStore:
         """Publish the complete bundle and pointer atomically, retaining prior versions."""
         catalogue = CatalogueFile.model_validate(catalogue.model_dump())
         bundle = RetrievalBundle.model_validate(bundle.model_dump())
+        if bundle.space.provider == "bedrock":
+            raise CatalogueStoreError("BEDROCK_REQUIRES_STAGING")
         bundle.validate_against(catalogue)
         if len(bundle.model_dump_json().encode("utf-8")) > MAX_BUNDLE_BYTES:
             raise CatalogueStoreError("BUNDLE_TOO_LARGE")
@@ -127,13 +171,7 @@ class CatalogueBundleStore:
             if row[0] != bundle.id and row[0] != expected_bundle:
                 raise ConcurrentCatalogueUpdate("CURRENT_BUNDLE_CHANGED")
             self.catalogues.import_catalogue(catalogue, expected_current=expected_current)
-            self.connection.execute(
-                """INSERT INTO catalogue_retrieval_bundles
-                   (bundle_id, catalogue_snapshot, payload) VALUES (%s,%s,%s)
-                   ON CONFLICT (bundle_id) DO NOTHING""",
-                (bundle.id, bundle.catalogue_snapshot, Jsonb(bundle.model_dump(mode="json"))),
-            )
-            self.load(bundle.id)
+            self._insert(bundle)
             self.connection.execute(
                 """UPDATE catalogue_head SET bundle_id=%s, updated_at=CURRENT_TIMESTAMP
                    WHERE singleton=TRUE AND bundle_id IS DISTINCT FROM %s""",
@@ -153,7 +191,7 @@ def _read_json(path: Path) -> dict:
 
 
 def read_bundle(catalogue: CatalogueFile, media_path: Path, vectors_path: Path) -> RetrievalBundle:
-    """Consume the existing Gemini export; unrelated CLIP evaluation data is not loaded."""
+    """Accept original Gemini exports or explicit Bedrock sidecars. Ignore legacy CLIP data."""
     media = CatalogueMedia.model_validate(_read_json(media_path))
     export = _read_json(vectors_path)
     records = export["products"]
@@ -163,11 +201,20 @@ def read_bundle(catalogue: CatalogueFile, media_path: Path, vectors_path: Path) 
     snapshot = catalogue_snapshot_id(catalogue)
     if export["catalogue_snapshot_id"] != snapshot:
         raise CatalogueStoreError("VECTOR_EXPORT_CATALOGUE_MISMATCH")
+    legacy = "gemini_space" in export
+    if legacy == ("space" in export) or any(
+        ("gemini" in row) != legacy or ("vector" in row) == legacy for row in records
+    ):
+        raise CatalogueStoreError("AMBIGUOUS_VECTOR_EXPORT")
+    space = EmbeddingSpace.model_validate(export["gemini_space" if legacy else "space"])
+    if (space.provider == "google") != legacy:
+        raise CatalogueStoreError("VECTOR_EXPORT_PROVIDER_MISMATCH")
+    key = "gemini" if legacy else "vector"
     bundle = RetrievalBundle(
         catalogue_snapshot=snapshot,
         media=media,
-        space=EmbeddingSpace.model_validate(export["gemini_space"]),
-        vectors={r["product_id"]: EmbeddingVector.model_validate(r["gemini"]) for r in records},
+        space=space,
+        vectors={r["product_id"]: EmbeddingVector.model_validate(r[key]) for r in records},
     )
     bundle.validate_against(catalogue)
     return bundle
@@ -215,6 +262,7 @@ def main() -> int:
     parser.add_argument("catalogue", type=Path)
     parser.add_argument("--media", type=Path)
     parser.add_argument("--vectors", type=Path)
+    parser.add_argument("--stage", action="store_true", help="Insert an inactive Bedrock bundle")
     parser.add_argument(
         "--rebind-from-bundle",
         action="store_true",
@@ -223,6 +271,10 @@ def main() -> int:
     parser.add_argument("--expected-current", required=True, help="snapshot ID or none")
     parser.add_argument("--expected-bundle", required=True, help="bundle ID or none")
     args = parser.parse_args()
+    if args.stage and (
+        args.rebind_from_bundle or "none" in (args.expected_current, args.expected_bundle)
+    ):
+        parser.error("staging requires both current IDs and an explicit vector file")
     if args.rebind_from_bundle:
         if args.media or args.vectors or "none" in (args.expected_current, args.expected_bundle):
             parser.error("rebind needs existing expected IDs and cannot accept media/vector files")
@@ -242,16 +294,29 @@ def main() -> int:
                     raise CatalogueStoreError("BUNDLE_CATALOGUE_MISMATCH")
                 bundle = rebind_bundle(catalogue, previous_catalogue, previous)
             assert bundle is not None
-            bundle_id = store.import_bundle(
-                catalogue,
-                bundle,
-                expected_current=None if args.expected_current == "none" else args.expected_current,
-                expected_bundle=None if args.expected_bundle == "none" else args.expected_bundle,
-            )
+            if args.stage:
+                if args.expected_current != bundle.catalogue_snapshot:
+                    raise CatalogueStoreError("BUNDLE_CATALOGUE_MISMATCH")
+                bundle_id = store.stage_bundle(
+                    bundle,
+                    expected_bundle=args.expected_bundle,
+                    expected_space=settings.bedrock_embedding_space(),
+                )
+            else:
+                bundle_id = store.import_bundle(
+                    catalogue,
+                    bundle,
+                    expected_current=None
+                    if args.expected_current == "none"
+                    else args.expected_current,
+                    expected_bundle=None
+                    if args.expected_bundle == "none"
+                    else args.expected_bundle,
+                )
         print(
             json.dumps(
                 {
-                    "status": "imported",
+                    "status": "staged" if args.stage else "imported",
                     "catalogue_snapshot": bundle.catalogue_snapshot,
                     "bundle_id": bundle_id,
                     "products": len(catalogue.products),

@@ -10,6 +10,8 @@ from typing import Annotated, Literal
 from pydantic import Field, SecretStr, field_validator, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
+from roomcraft_schema.embeddings import ContentHash, EmbeddingSpace
+
 from .llm_tiers import Task, Tier, TierModels, load_tiers
 
 REPO_ROOT = Path(__file__).resolve().parents[3]
@@ -40,6 +42,17 @@ class Settings(BaseSettings):
     llm_planning_tier: Tier | None = None
     llm_model: str = Field(default_factory=lambda: load_tiers().tiers["gemini"]["budget"].primary)
     llm_fallback_model: str | None = None
+    embedding_profile: Literal["gemini", "bedrock-titan", "bedrock-cohere"] = "gemini"
+    # Immutable publication pins. A newer catalogue needs matching, reviewed sidecars.
+    titan_bundle_id: ContentHash = (
+        "sha256:e5337de591349260b557fc09dc9d21de41fd19c89122dea6a7f6c121d8d0b82e"
+    )
+    cohere_bundle_id: ContentHash = (
+        "sha256:57e919d0f7c49ff10debb919b2c4c47900f2a685aa9c6fc23a29100e415616fe"
+    )
+    titan_usd_per_image: Decimal = Field(default=Decimal("0.0001"), gt=0)
+    titan_text_usd_per_million_tokens: Decimal = Field(default=Decimal("1"), gt=0)
+    cohere_usd_per_million_tokens: Decimal = Field(default=Decimal("0.12"), gt=0)
     embedding_model: str = "gemini-embedding-2"
     # This adapter requires the confirmed multimodal model revision, not an alias alone.
     embedding_model_revision: str = "2"
@@ -129,6 +142,24 @@ class Settings(BaseSettings):
     # and is refused unless the app is password-protected.
     photo_display_mode: Literal["licensed_only", "classroom_demo"] = "licensed_only"
 
+    @model_validator(mode="before")
+    @classmethod
+    def _catalogue_files(cls, values: object) -> object:
+        """Keep legacy offline paths for Gemini and pair Bedrock with its exact publication."""
+        if isinstance(values, dict) and values.get("embedding_profile") in (
+            "bedrock-titan",
+            "bedrock-cohere",
+        ):
+            publication = Path("data/catalogue/student-room-2026-12-17")
+            values = dict(values)
+            values.setdefault("catalogue_path", publication / "catalogue.json")
+            values.setdefault("catalogue_media_path", publication / "media.json")
+            values.setdefault(
+                "catalogue_vectors_path",
+                Path("data/catalogue/bedrock-2027-01-01") / f"{values['embedding_profile']}.json",
+            )
+        return values
+
     @model_validator(mode="after")
     def _preview_is_local(self) -> "Settings":
         if self.preview_disable_time_limits and (
@@ -186,6 +217,34 @@ class Settings(BaseSettings):
             return None
         input_usd, output_usd = info.usd_prices(datetime.now(UTC).date())
         return input_usd * rate, output_usd * rate
+
+    def bedrock_embedding_space(self) -> EmbeddingSpace:
+        """Pin the route, output width and exact image/query preparation together."""
+        if self.embedding_profile == "bedrock-titan":
+            return EmbeddingSpace(
+                provider="bedrock",
+                model="amazon.titan-embed-image-v1",
+                model_revision="1",
+                dimensions=1024,
+                recipe_id="titan-image-search-v1",
+            )
+        if self.embedding_profile == "bedrock-cohere":
+            return EmbeddingSpace(
+                provider="bedrock",
+                model="eu.cohere.embed-v4:0",
+                model_revision="4:0",
+                dimensions=1024,
+                recipe_id="cohere-image-search-v1",
+            )
+        raise ValueError("select a Bedrock embedding profile")
+
+    @property
+    def embedding_bundle_id(self) -> str | None:
+        if self.embedding_profile == "bedrock-titan":
+            return self.titan_bundle_id
+        if self.embedding_profile == "bedrock-cohere":
+            return self.cohere_bundle_id
+        return None
 
     @field_validator("embedding_dimensions")
     @classmethod
