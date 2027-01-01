@@ -166,7 +166,6 @@ def test_ineligible_products_cannot_rank(catalogue: CatalogueFile, space: Embedd
     [
         ("absent", "MISSING_EMBEDDING"),
         ("image", "STALE_IMAGE"),
-        ("space", "WRONG_SPACE"),
         ("kind", "WRONG_INPUT_KIND"),
         ("hash", "MISSING_IMAGE_HASH"),
     ],
@@ -179,8 +178,6 @@ def test_missing_or_stale_vectors_are_explicitly_excluded(
         vectors.pop("test_product")
     elif failure == "image":
         vectors["test_product"].source_hash = content_hash(b"older-image")
-    elif failure == "space":
-        vectors["test_product"].space = space.model_copy(update={"model_revision": "older"})
     elif failure == "kind":
         vectors["test_product"].input_kind = "text"
     else:
@@ -191,6 +188,30 @@ def test_missing_or_stale_vectors_are_explicitly_excluded(
     result = index.rank(_vector(space, [1.0, 0.0]), limit=3)
     assert result.excluded["test_product"] == reason
     assert [h.product_id for h in result.hits] == ["second"]
+
+
+@pytest.mark.parametrize(
+    "change",
+    [
+        {"model": "other"},
+        {"model_revision": "older"},
+        {"recipe_id": "other-recipe"},
+        {"dimensions": 3},
+    ],
+)
+@pytest.mark.parametrize("row", ["eligible", "ineligible", "extra"])
+def test_index_rejects_mixed_spaces_before_filtering(
+    catalogue: CatalogueFile, space: EmbeddingSpace, change: dict, row: str
+) -> None:
+    _, vectors = _indexed(catalogue, space)
+    if row == "ineligible":
+        catalogue.products[0].approval = None
+    other = space.model_copy(update=change)
+    key = "extra" if row == "extra" else "test_product"
+    vectors[key] = _vector(other, [1.0] * other.dimensions)
+    validation = validate_catalogue(catalogue, postal_code="80331", as_of=NOW)
+    with pytest.raises(ValueError, match="same embedding space"):
+        CatalogueVectorIndex(catalogue, validation, space, vectors)
 
 
 def test_cannot_reuse_validation_for_changed_catalogue(
