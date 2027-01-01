@@ -11,7 +11,7 @@ import pytest
 from google.genai import types
 from pydantic import SecretStr, ValidationError
 
-from roomcraft_api import embedding_provider
+from roomcraft_api import embedding_client, embedding_gemini
 from roomcraft_api.api_cost import PlanCostLedger
 from roomcraft_api.config import Settings
 from roomcraft_api.embedding_provider import EmbeddingFailure, GeminiEmbeddingProducer
@@ -82,7 +82,7 @@ def sdk(monkeypatch: pytest.MonkeyPatch) -> FakeClient:
         assert kwargs["http_options"].retry_options.attempts == 1
         return fake
 
-    monkeypatch.setattr(embedding_provider.genai, "Client", factory)
+    monkeypatch.setattr(embedding_gemini.genai, "Client", factory)
     return fake
 
 
@@ -132,7 +132,7 @@ def test_scoped_deadline_bounds_embeddings_and_restores_shared_producer(
     monkeypatch: pytest.MonkeyPatch,
     raises: bool,
 ) -> None:
-    monkeypatch.setattr(embedding_provider.time, "monotonic", lambda: 0.0)
+    monkeypatch.setattr(embedding_client.time, "monotonic", lambda: 0.0)
     ledger = PlanCostLedger(Decimal("0.01"), usd_to_eur=Decimal("1"))
     with GeminiEmbeddingProducer(
         settings, ImageEmbeddingCache(tmp_path), ledger=ledger, deadline=100
@@ -158,7 +158,7 @@ def test_embedding_retry_cannot_exceed_substitution_deadline(
     settings: Settings, sdk: FakeClient, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     clock = [0.0]
-    monkeypatch.setattr(embedding_provider.time, "monotonic", lambda: clock[0])
+    monkeypatch.setattr(embedding_client.time, "monotonic", lambda: clock[0])
     settings.embedding_max_retries = 1
     settings.embedding_retry_delay_s = 0
 
@@ -416,7 +416,7 @@ def test_late_success_is_not_cached(
     settings: Settings, sdk: FakeClient, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     clock = [0.0]
-    monkeypatch.setattr(embedding_provider, "time", SimpleNamespace(monotonic=lambda: clock[0]))
+    monkeypatch.setattr(embedding_client, "time", SimpleNamespace(monotonic=lambda: clock[0]))
 
     def late() -> types.EmbedContentResponse:
         clock[0] = settings.embedding_timeout_s + 1

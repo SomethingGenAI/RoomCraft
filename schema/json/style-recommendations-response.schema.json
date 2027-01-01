@@ -365,7 +365,10 @@
       "description": "Exact provider/model revision and preprocessing recipe shared by image/text vectors.\n\nThe producer must confirm multimodal compatibility before using a real model.\nMerely constructing this metadata is not evidence of provider access or quality.",
       "properties": {
         "provider": {
-          "const": "google",
+          "enum": [
+            "google",
+            "bedrock"
+          ],
           "type": "string"
         },
         "model": {

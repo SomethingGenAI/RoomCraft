@@ -33,7 +33,7 @@ from .catalogue_recommendations import CatalogueRecommender
 from .catalogue_store import CatalogueStoreError
 from .config import REPO_ROOT, Settings, get_settings
 from .db import get_pool
-from .embedding_provider import EmbeddingFailure, GeminiEmbeddingProducer
+from .embedding_provider import EmbeddingFailure, make_embedding_producer, matches_profile
 from .embeddings import ImageEmbeddingCache
 from .llm_client import plan_cost_ledger
 from .planning_policy import check_policy
@@ -62,6 +62,16 @@ def get_current_catalogue() -> CatalogueData:
         catalogue, bundle = _immutable_catalogue(row[1])
         if bundle.catalogue_snapshot != row[0]:
             raise CatalogueStoreError("CURRENT_BUNDLE_MISMATCH")
+        settings = get_settings()
+        if bundle.space.provider != "google":
+            raise CatalogueStoreError("UNEXPECTED_CATALOGUE_HEAD")
+        if settings.embedding_profile != "gemini":
+            selected_id = settings.embedding_bundle_id
+            if selected_id is None:
+                raise CatalogueStoreError("MISSING_RETRIEVAL_BUNDLE")
+            _, selected = _immutable_catalogue(selected_id)
+            selected.require_alternative(catalogue, bundle, settings.bedrock_embedding_space())
+            bundle = selected
         # Cache only immutable catalogue evidence, never user taste or feedback. Each
         # caller receives its own copy; freshness is reassessed by the request handler.
         return catalogue.model_copy(deep=True), bundle.model_copy(deep=True)
@@ -77,17 +87,13 @@ def get_style_embedder(
     data: Annotated[CatalogueData, Depends(get_current_catalogue)],
 ) -> EmbedStyle:
     _, bundle = data
-    if (
-        settings.embedding_model,
-        settings.embedding_model_revision,
-        settings.embedding_dimensions,
-    ) != (bundle.space.model, bundle.space.model_revision, bundle.space.dimensions):
+    if not matches_profile(settings, bundle.space):
         raise HTTPException(503, "The style model configuration does not match the catalogue.")
 
     def embed(text: str, ledger: PlanCostLedger) -> EmbeddingVector:
         cache = ImageEmbeddingCache(REPO_ROOT / ".roomcraft-cache/image-embeddings")
-        with GeminiEmbeddingProducer(
-            settings, cache, ledger=ledger, recipe_id=bundle.space.recipe_id
+        with make_embedding_producer(
+            settings, cache, ledger=ledger, space=bundle.space
         ) as producer:
             return producer.embed_text(text)
 

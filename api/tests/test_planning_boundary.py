@@ -143,7 +143,7 @@ def test_default_query_producer_uses_runtime_space_and_recipe(
     profile: bool, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     from roomcraft_api.embedding_profiles import PROFILE_RECIPE_ID
-    from roomcraft_api.planning_service import gemini_producer
+    from roomcraft_api.planning_service import query_producer
 
     space = runtime().recommender.embedding_space
     if profile:
@@ -164,7 +164,7 @@ def test_default_query_producer_uses_runtime_space_and_recipe(
             close=lambda: closed.append(True),
         )
 
-    monkeypatch.setattr("roomcraft_api.embedding_provider.genai.Client", sdk_client)
+    monkeypatch.setattr("roomcraft_api.embedding_gemini.genai.Client", sdk_client)
     settings = SETTINGS.model_copy(
         update={
             "gemini_api_key": SecretStr("offline"),
@@ -172,7 +172,7 @@ def test_default_query_producer_uses_runtime_space_and_recipe(
             "embedding_dimensions": 768,
         }
     )
-    with gemini_producer(settings, PlanCostLedger(Decimal("1")), space=space) as producer:
+    with query_producer(settings, PlanCostLedger(Decimal("1")), space=space) as producer:
         assert producer.space == space
     assert len(constructions) == 1 and closed == [True]
     assert settings.embedding_model == "wrong_alias" and settings.embedding_dimensions == 768

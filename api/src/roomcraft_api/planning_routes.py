@@ -44,7 +44,7 @@ from .planning_service import (
     PlanRequestData,
     PreviousPlan,
     ProducerFactory,
-    gemini_producer,
+    query_producer,
     run_planning,
 )
 
@@ -97,7 +97,7 @@ def get_catalogue(
 
 def get_producer_factory() -> ProducerFactory:
     """Style-embedding producer; tests override it with a fake."""
-    return gemini_producer
+    return query_producer
 
 
 def get_clock() -> Callable[[], datetime]:

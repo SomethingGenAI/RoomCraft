@@ -404,6 +404,16 @@
       ],
       "role": "Published 90-product coverage follow-up preserving 300; exact English/photo records, separate embedding recipes and source/development/publication receipts.",
       "validation": "Inventory/envelopes here; count/identity/preservation, dated eligibility, full bulb-pack cost and both exact media/vector joins in test_catalogue_coverage_390.py. Authored software evidence, not physical/human/KPI approval."
+    },
+    {
+      "id": "bedrock-image-vectors-390",
+      "activate_when": "bedrock-2027-01-01/bedrock-titan.json",
+      "files": [
+        "bedrock-2027-01-01/bedrock-titan.json",
+        "bedrock-2027-01-01/bedrock-cohere.json"
+      ],
+      "role": "Optional Titan and Cohere image embeddings for the 390-product December 17 catalogue. Gemini remains the default.",
+      "validation": "Both exports must be present together. test_embedding_bedrock.py checks pinned bundle IDs, embedding spaces, product coverage and photo hashes."
     }
   ]
 }

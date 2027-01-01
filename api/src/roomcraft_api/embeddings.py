@@ -173,6 +173,9 @@ class CatalogueVectorIndex:
         self.snapshot_id = catalogue_snapshot_id(catalogue)
         if validation.snapshot_id != self.snapshot_id:
             raise ValueError("eligibility results refer to a different catalogue snapshot")
+        # A mixed export is invalid even if today's filters would hide the mismatched rows.
+        if any(vector.space != self.space for vector in vectors.values()):
+            raise ValueError("all catalogue vectors must use exactly the same embedding space")
         assessments = {a.product_id: a for a in validation.assessments}
         self._excluded: dict[str, str] = {}
         self._entries: list[tuple[str, str, int, list[float]]] = []

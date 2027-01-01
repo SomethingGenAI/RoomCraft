@@ -43,6 +43,20 @@ def bundle(catalogue: CatalogueFile) -> RetrievalBundle:
     )
 
 
+def test_bundle_rejects_provider_only_mismatch(
+    catalogue: CatalogueFile, bundle: RetrievalBundle
+) -> None:
+    bundle.space = EmbeddingSpace.model_validate(
+        {**bundle.space.model_dump(), "provider": "bedrock"}
+    )
+    with pytest.raises(CatalogueStoreError, match="BUNDLE_VECTOR_MISMATCH"):
+        bundle.validate_against(catalogue)
+    for vector in bundle.vectors.values():
+        vector.space = bundle.space
+    bundle.validate_against(catalogue)
+    assert RetrievalBundle.model_validate_json(bundle.model_dump_json()) == bundle
+
+
 def test_complete_bundle_round_trip_and_immutable_idempotent_import(
     database: Database, catalogue: CatalogueFile, bundle: RetrievalBundle
 ) -> None:

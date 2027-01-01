@@ -29,7 +29,7 @@ class EmbeddingSpace(StrictModel):
     Merely constructing this metadata is not evidence of provider access or quality.
     """
 
-    provider: Literal["google"]
+    provider: Literal["google", "bedrock"]
     model: str = Field(min_length=1, max_length=200)
     model_revision: str = Field(min_length=1, max_length=200)
     dimensions: Annotated[StrictInt, Field(ge=1, le=8192)]

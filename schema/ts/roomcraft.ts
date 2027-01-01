@@ -2108,7 +2108,7 @@ export interface EmbeddingVector {
  * via the `definition` "EmbeddingSpace".
  */
 export interface EmbeddingSpace {
-  provider: "google";
+  provider: "google" | "bedrock";
   model: string;
   model_revision: string;
   dimensions: number;

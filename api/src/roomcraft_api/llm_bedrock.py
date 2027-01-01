@@ -211,7 +211,7 @@ def converse_request(
     return request
 
 
-def bedrock_sdk_client(settings: Settings, service: str, read_timeout_s: int) -> Any:  # noqa: ANN401
+def bedrock_sdk_client(settings: Settings, service: str, read_timeout_s: float) -> Any:  # noqa: ANN401
     """Use only the configured key. Do not discover ambient developer credentials."""
     token = settings.aws_bearer_token_bedrock
     if not token:

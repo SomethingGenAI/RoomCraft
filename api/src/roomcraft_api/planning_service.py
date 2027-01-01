@@ -21,7 +21,6 @@ the other earlier products are offered to the agent again; the new plan is verif
 
 from __future__ import annotations
 
-import json
 import logging
 import re
 import tempfile
@@ -67,6 +66,7 @@ from .agent_tools import ToolDispatcher, TurnState, TurnStateError, turn_state_f
 from .api_cost import PlanCostLedger
 from .catalogue import validate_catalogue
 from .catalogue_agent import AgentCatalogueSearch
+from .catalogue_bundle import read_bundle
 from .catalogue_edits import (
     SelectionEdit,
     UnclearEdit,
@@ -77,7 +77,7 @@ from .catalogue_edits import (
 from .catalogue_quotes import resolve_delivery
 from .catalogue_recommendations import CatalogueRecommender
 from .config import REPO_ROOT, Settings, get_settings
-from .embedding_provider import EmbeddingFailure, GeminiEmbeddingProducer
+from .embedding_provider import EmbeddingFailure, make_embedding_producer, matches_profile
 from .embeddings import ImageEmbeddingCache
 from .intake.catalogue_terms import catalogue_terms
 from .llm_client import (
@@ -162,15 +162,22 @@ def _resolve(path: Path) -> Path:
 def load_catalogue_runtime(settings: Settings) -> CatalogueRuntime:
     """Load the catalogue, media and image vectors named in the settings."""
     catalogue = CatalogueFile.model_validate_json(_resolve(settings.catalogue_path).read_bytes())
-    media = CatalogueMedia.model_validate_json(_resolve(settings.catalogue_media_path).read_bytes())
-    export = json.loads(_resolve(settings.catalogue_vectors_path).read_bytes())
-    space = EmbeddingSpace.model_validate(export["gemini_space"])
-    vectors = {
-        item["product_id"]: EmbeddingVector.model_validate(item["gemini"])
-        for item in export["products"]
-    }
-    recommender = CatalogueRecommender(catalogue, media, space, vectors, settings=settings)
-    return CatalogueRuntime(catalogue, media, recommender)
+    bundle = read_bundle(
+        catalogue,
+        _resolve(settings.catalogue_media_path),
+        _resolve(settings.catalogue_vectors_path),
+    )
+    if settings.embedding_profile != "gemini":
+        if not matches_profile(settings, bundle.space) or len(bundle.vectors) != len(
+            catalogue.products
+        ):
+            raise EmbeddingFailure("MODEL_MISMATCH")
+    elif bundle.space.provider != "google":
+        raise EmbeddingFailure("MODEL_MISMATCH")
+    recommender = CatalogueRecommender(
+        catalogue, bundle.media, bundle.space, bundle.vectors, settings=settings
+    )
+    return CatalogueRuntime(catalogue, bundle.media, recommender)
 
 
 @lru_cache(maxsize=1)
@@ -274,7 +281,7 @@ class ProducerFactory(Protocol):
     ) -> EmbeddingProducer: ...
 
 
-def gemini_producer(
+def query_producer(
     settings: Settings,
     ledger: PlanCostLedger,
     *,
@@ -283,7 +290,8 @@ def gemini_producer(
 ) -> EmbeddingProducer:
     # Style queries are never cached or stored; the image cache is unused on this path.
     cache = ImageEmbeddingCache(Path(tempfile.gettempdir()) / "roomcraft-unused-image-cache")
-    if space is not None:
+    # Historical Gemini runs use the model and width recorded in their catalogue.
+    if space is not None and space.provider == "google" and settings.embedding_profile == "gemini":
         settings = Settings.model_validate(
             {
                 **settings.model_dump(),
@@ -292,8 +300,7 @@ def gemini_producer(
                 "embedding_dimensions": space.dimensions,
             }
         )
-    options = {} if space is None else {"recipe_id": space.recipe_id}
-    return GeminiEmbeddingProducer(settings, cache, ledger=ledger, deadline=deadline, **options)
+    return make_embedding_producer(settings, cache, ledger=ledger, deadline=deadline, space=space)
 
 
 def start_plan(data: PlanRequestData, validation: CatalogueValidation) -> Plan:
@@ -762,7 +769,7 @@ def run_planning(
     runtime: CatalogueRuntime | None = None,
     settings: Settings | None = None,
     ledger: PlanCostLedger | None = None,
-    producer_factory: ProducerFactory = gemini_producer,
+    producer_factory: ProducerFactory = query_producer,
     now: Callable[[], datetime] = lambda: datetime.now(UTC),
     time_limit_s: float | None = None,
 ) -> PlanningResult:
@@ -1044,10 +1051,10 @@ def run_planning(
         # #57: every factory receives the request deadline; the live producer also gets
         # the catalogue's exact embedding space.
         producer_context = (
-            gemini_producer(
+            query_producer(
                 settings, ledger, space=runtime.recommender.embedding_space, deadline=deadline
             )
-            if producer_factory is gemini_producer
+            if producer_factory is query_producer
             else producer_factory(settings, ledger, deadline=deadline)
         )
         with producer_context as producer:
@@ -1078,11 +1085,7 @@ def run_planning(
                 policy=data.policy,
                 entrance_id=data.entrance_id,
                 user_wish=data.user_wish,
-                substitution_deadline_scope=(
-                    producer.deadline_scope
-                    if isinstance(producer, GeminiEmbeddingProducer)
-                    else None
-                ),
+                substitution_deadline_scope=getattr(producer, "deadline_scope", None),
                 owned_access_sides=data.owned_access_sides,
                 owned_item_categories=data.owned_item_categories,
                 earlier_products=earlier,

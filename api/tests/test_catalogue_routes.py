@@ -232,7 +232,7 @@ def test_model_space_mismatch_stops_before_any_provider_request(
     def unexpected(*args: object, **kwargs: object) -> None:
         raise AssertionError("wrong-space query must never construct a provider")
 
-    monkeypatch.setattr(catalogue_routes, "GeminiEmbeddingProducer", unexpected)
+    monkeypatch.setattr(catalogue_routes, "make_embedding_producer", unexpected)
     response = http.post("/api/catalogue/recommendations", json=payload(bundle))
     assert response.status_code == 503
     assert "configuration" in response.json()["detail"]
@@ -294,7 +294,7 @@ def test_query_producer_uses_the_current_profile_bundle_recipe(
 
     app.dependency_overrides[catalogue_routes.get_current_catalogue] = lambda: (catalogue, bundle)
     app.dependency_overrides.pop(catalogue_routes.get_style_embedder)
-    monkeypatch.setattr(catalogue_routes, "GeminiEmbeddingProducer", FixtureProducer)
+    monkeypatch.setattr("roomcraft_api.embedding_provider.GeminiEmbeddingProducer", FixtureProducer)
     response = http.post("/api/catalogue/recommendations", json=payload(bundle))
     assert response.status_code == 200
     assert response.json()["ranking"]["space"]["recipe_id"] == PROFILE_RECIPE_ID
@@ -388,5 +388,76 @@ def test_current_pointer_and_defensive_copies_prevent_cached_stale_facts(
         with pytest.raises(HTTPException) as error:
             catalogue_routes.get_current_catalogue()
         assert error.value.status_code == 503
+    finally:
+        catalogue_routes._immutable_catalogue.cache_clear()
+
+
+def test_staging_and_switching_never_publish_an_alternative(
+    database: Database,
+    catalogue: CatalogueFile,
+    bundle: RetrievalBundle,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    from roomcraft_api.catalogue_store import CatalogueStoreError, ConcurrentCatalogueUpdate
+    from roomcraft_api.planning_routes import get_catalogue
+
+    class TestPool:
+        def connection(self, *, timeout: int):
+            return database.connect()
+
+    monkeypatch.setattr(catalogue_routes, "get_pool", lambda: TestPool())
+    cfg = Settings(_env_file=None, embedding_profile="bedrock-titan")
+    monkeypatch.setattr(catalogue_routes, "get_settings", lambda: cfg)
+    alternative = bundle.model_copy(deep=True)
+    alternative.space = cfg.bedrock_embedding_space()
+    for vector in alternative.vectors.values():
+        vector.space = alternative.space
+        vector.values = [1.0] * alternative.space.dimensions
+    options = dict(expected_bundle=bundle.id, expected_space=alternative.space)
+    catalogue_routes._immutable_catalogue.cache_clear()
+    try:
+        with database.connect() as connection:
+            store = CatalogueBundleStore(connection)
+            store.import_bundle(catalogue, bundle, expected_current=None, expected_bundle=None)
+            with pytest.raises(CatalogueStoreError, match="REQUIRES_STAGING"):
+                store.import_bundle(
+                    catalogue,
+                    alternative,
+                    expected_current=bundle.catalogue_snapshot,
+                    expected_bundle=bundle.id,
+                )
+            with pytest.raises(ConcurrentCatalogueUpdate):
+                store.stage_bundle(
+                    alternative, expected_bundle=alternative.id, expected_space=alternative.space
+                )
+            for change in ["vectors", "media"]:
+                bad = alternative.model_copy(deep=True)
+                if change == "media":
+                    bad.media.products[0].alt_text = "Other photo metadata"
+                else:
+                    bad.vectors.clear()
+                with pytest.raises(CatalogueStoreError, match="INCOMPATIBLE"):
+                    store.stage_bundle(bad, **options)
+            with pytest.raises(HTTPException) as missing:
+                catalogue_routes.get_current_catalogue()
+            assert missing.value.status_code == 503
+            for _ in range(2):
+                assert store.stage_bundle(alternative, **options) == alternative.id
+            assert store.current() == (catalogue, bundle)
+            assert (
+                connection.execute("SELECT count(*) FROM catalogue_retrieval_bundles").fetchone()[0]
+                == 2
+            )
+        cfg.titan_bundle_id = alternative.id
+        selected = catalogue_routes.get_current_catalogue()
+        assert selected == (catalogue, alternative)
+        assert get_catalogue(selected, cfg).recommender.embedding_space == alternative.space
+        cfg.embedding_profile = "bedrock-cohere"
+        cfg.cohere_bundle_id = alternative.id
+        with pytest.raises(HTTPException) as mismatch:
+            catalogue_routes.get_current_catalogue()
+        assert mismatch.value.status_code == 503
+        cfg.embedding_profile = "gemini"
+        assert catalogue_routes.get_current_catalogue() == (catalogue, bundle)
     finally:
         catalogue_routes._immutable_catalogue.cache_clear()
