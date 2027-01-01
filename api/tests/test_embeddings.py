@@ -193,6 +193,7 @@ def test_missing_or_stale_vectors_are_explicitly_excluded(
 @pytest.mark.parametrize(
     "change",
     [
+        {"provider": "bedrock"},
         {"model": "other"},
         {"model_revision": "older"},
         {"recipe_id": "other-recipe"},
@@ -228,6 +229,24 @@ def test_query_space_must_match(catalogue: CatalogueFile, space: EmbeddingSpace)
     query = _vector(space.model_copy(update={"model_revision": "other"}), [1.0, 0.0])
     with pytest.raises(ValueError, match="same embedding space"):
         index.rank(query, limit=3)
+
+
+def test_provider_alone_separates_cache_query_and_feedback(
+    catalogue: CatalogueFile, space: EmbeddingSpace, tmp_path: Path
+) -> None:
+    index, vectors = _indexed(catalogue, space)
+    image = vectors["test_product"]
+    other = EmbeddingSpace.model_validate({**space.model_dump(), "provider": "bedrock"})
+    query = _vector(other, [1.0, 0.0], b"style", "text")
+    cache = ImageEmbeddingCache(tmp_path)
+    cache.put(image)
+    assert cache.get(other, image.source_hash) is None
+    with pytest.raises(ValueError, match="same embedding space"):
+        index.rank(query, limit=1)
+    with pytest.raises(ValueError, match="same embedding space"):
+        blend_style(
+            query, liked=[image], disliked=[], like_weight=1, dislike_weight=0, created_at=NOW
+        )
 
 
 def test_style_feedback_moves_direction(space: EmbeddingSpace) -> None:
