@@ -2025,3 +2025,20 @@ room to our API, and wishes to the model provider.
 **Still open:** request logs belong in PostgreSQL as K2/K6 evidence and are not part of this
 change (ROO-146/ROO-169). UAT needs its own consented way to collect plans.
 Owner: B (frontend). No shared-schema, solver or orchestrator change.
+
+## 1 January 2027 — limitation: retailer photos and the support link (ROO-174)
+
+Status: proposed by Luis in the review of PR #111, agreed by Akshat; team confirmation pending.
+
+The app shows IKEA and JYSK product photos whose usage rights are not confirmed (see the
+5 December entry on classroom photo display). We accept this because RoomCraft is a course
+project and is not planned for public release.
+
+- The Buy Me a Coffee link in the footer weakens the non-commercial argument from 5 December.
+  Pilots may also include people from outside the course, which weakens the teaching argument.
+- Tips are voluntary and unlock nothing. The support page uses no retailer photos or logos.
+- While the photos stay as they are, we do not promote the app or the support page publicly.
+  This may cost us the course bonus, which asks for target users outside our own circle.
+- Before any public release, the photos must be licensed, replaced or removed.
+
+This is the team's risk judgement, not legal advice. To be included in the final report.
